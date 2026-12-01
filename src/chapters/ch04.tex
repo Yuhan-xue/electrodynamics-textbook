@@ -1,0 +1,1250 @@
+% tcolorbox 的语义盒以 tcb@cnt@* 计数器登记标签；sty 里的 \crefname 用的是盒子名
+% （thm/ex/warn/...），cleveref 按计数器名查找类型格式，故在此把计数器别名接到已有格式上，
+% 否则 \cref 到语义盒会退化成问号加编号。
+\makeatletter
+\crefalias{tcb@cnt@theorem}{thm}
+\crefalias{tcb@cnt@definition}{def}
+\crefalias{tcb@cnt@corollary}{cor}
+\crefalias{tcb@cnt@example}{ex}
+\crefalias{tcb@cnt@insight}{ins}
+\crefalias{tcb@cnt@warning}{warn}
+\crefalias{tcb@cnt@history}{hist}
+\crefalias{tcb@cnt@review}{rev}
+\crefalias{tcb@cnt@tip}{tip}
+\makeatother
+
+\chapter{静电学边值问题}\label{ch:boundary}
+\epigraph{当能把所谈论的东西测量出来、并用数字表达时，才算对它有所认识。}{--- 开尔文勋爵，1883}
+
+\chapterlead{导体一进场，电荷就重新分布，泊松方程的源不再是已知量——真正给定的是边界上的电势或电荷。三类几何对应三套工具：平面、球面、圆柱面用镜像电荷把边界"搬走"；矩形、球、圆柱这类可分离边界用本征函数展开；远离源处用多极矩做渐近；把三者写成同一个积分的是格林函数。读完这一章，任意一个由导体围成的静电场问题，应当能先判断它属于哪一类，再动手算出一个可以核对的数。}
+
+\begin{goal}
+\begin{itemize}[nosep]
+\item 对平面、球面、圆柱三类边界，写出镜像电荷的位置与电量，并说明它为何必须落在求解区域之外。
+\item 在直角、球、柱三种坐标下分离拉普拉斯方程，写出本征函数族，以及由正交性积分定出的系数公式。
+\item 用贝塞尔函数的零点写出圆柱域内边值问题的级数解，并用首项估算一个具体电势值。
+\item 把给定电荷分布展开到四极矩，判断远场的主导阶，并估算截断带来的相对误差。
+\item 由格林函数写出泊松方程的积分形式解，说明 Dirichlet 与 Neumann 边界对格林函数提出的不同要求。
+\end{itemize}
+\end{goal}
+
+\begin{route}
+\begin{itemize}[nosep]
+\item \textbf{最短路径}（约 40 分钟）：\cref{sec:image} 的平面与球面两小节 $\to$ \cref{sec:sep-sphere} $\to$ \cref{sec:multipole} 前两小节。这条路径足够支撑 \cref{ch:magnetostatics} 里矢势的类比。
+\item \textbf{标准路径}：按节顺序读，例题先自己算再对照；\cref{sec:bessel} 与 \cref{sec:green} 的推导跟着写一遍。
+\item \textbf{深入路径}：补 \cref{sec:bessel} 的级数收敛性讨论与 \cref{sec:green-theorem} 的 Neumann 构造，再做章末 [C] 组习题。
+\end{itemize}
+\end{route}
+
+\section{镜像法}\label{sec:image}
+
+静电学的困难不在积分，而在边界：一旦有导体，表面电荷分布本身未知，泊松方程的源项就依赖待求的场。镜像法绕开这个循环——把导体换成区域外的几个虚构点电荷，让原边界条件自动成立。由唯一性定理，区域内的解就是真解。
+
+\index{镜像法}
+\index{边界条件!导体表面}
+
+\subsection{唯一性定理签发的许可证}\label{sec:image-principle}
+
+\begin{theorem}{唯一性定理}{uniqueness-ch4}
+在区域 $V$ 内给定电荷分布 $\rho$，并在边界面 $S$ 上给定电势 $\phi|_S$（Dirichlet 条件），或给定电势的法向导数 $\partial\phi/\partial n|_S$（Neumann 条件），则 $V$ 内的电场唯一确定；Neumann 情形下电势可差一个常数。
+\end{theorem}
+
+证明的思路已写在 \cref{ch:electrostatics}：设两个解之差为 $\delta\phi$，它在 $V$ 内满足拉普拉斯方程、在 $S$ 上满足齐次边界条件；对 $\delta\phi$ 用格林第一恒等式得 $\int_V|\grad\delta\phi|^2\dd V=0$，故 $\delta\phi$ 在 $V$ 内为常数，Dirichlet 条件下该常数为零。定理的价值不在证明，而在于它把"验证解"变成了"构造解"的合法手段：只要构造出一个满足全部条件的场，就不必再问它是不是唯一。
+
+\begin{theorem}{镜像法的构造条件}{image-principle}
+设求解区域为 $V$，真实电荷全部位于 $V$ 内。若能在 $V$ \textbf{之外}放置一组虚构电荷，使
+\begin{enumerate}[label=(\roman*),nosep]
+\item $V$ 内除真实电荷所在点外处处满足 $\lap\phi=0$；
+\item $S$ 上满足给定的边界条件，
+\end{enumerate}
+则由 \cref{thm:uniqueness-ch4}，真实电荷与虚构电荷共同产生的场在 $V$ 内就是真解。虚构电荷称为\textbf{镜像电荷}（image charge）。
+\end{theorem}
+
+\index{镜像电荷}
+\index{唯一性定理}
+
+条件 (i) 要求镜像电荷不能落在 $V$ 内——否则它会在区域内引入一个本不存在的源。条件 (ii) 把"边界上的感应电荷"这一整片未知分布，压缩成有限个点电荷的参数，代价是只有高度对称的边界才能做到。能凑出有限镜像的边界只有三类：平面、球面、圆柱面；它们的共同点是存在一个把边界映到自身的反演变换。
+
+\subsection{平面：点电荷与无限大接地导体板}\label{sec:image-plane}
+
+无限大接地导体板位于 $z=0$，点电荷 $q$ 在 $(0,0,d)$，求解 $z>0$。边界条件只有一条：$\phi(x,y,0)=0$。
+
+在板下方对称位置 $(0,0,-d)$ 放一个电荷 $q'$。对板上任意点 $(x,y,0)$，到两个电荷的距离相等，记 $r_+=r_-=\sqrt{x^2+y^2+d^2}$，则
+\[
+\phi(x,y,0)=\frac{1}{4\pi\eps_0}\left(\frac{q}{r_+}+\frac{q'}{r_-}\right)=\frac{q+q'}{4\pi\eps_0 r_+}.
+\]
+取 $q'=-q$，板上电势处处为零。上半空间内除 $(0,0,d)$ 外无源，\cref{thm:image-principle} 的两个条件全部满足，于是
+\begin{equation}
+\phi(x,y,z)=\frac{q}{4\pi\eps_0}\left[\frac{1}{\sqrt{x^2+y^2+(z-d)^2}}-\frac{1}{\sqrt{x^2+y^2+(z+d)^2}}\right],\qquad z>0 .
+\label{eq:image-plane}
+\end{equation}
+
+\index{镜像法!平面边界}
+\index{导体板}
+
+\begin{example}{点电荷与接地导体板：感应电荷、受力与自能}{image-plane}
+\diffTag{基础}
+点电荷 $q=\SI{1.0}{nC}$ 位于接地导体板上方 $d=\SI{1.0}{cm}$ 处。求板上感应电荷面密度 $\sigma(\rho)$、总感应电荷、电荷所受的力，以及把电荷从无穷远移到该位置时外力所做的功。
+\tcblower
+\textbf{解：}取柱坐标 $(\rho,\varphi,z)$，$\rho=\sqrt{x^2+y^2}$。板上电场只有法向分量，$E_z=-\partial\phi/\partial z$，故
+\begin{equation}
+\sigma(\rho)=-\eps_0\left.\frac{\partial\phi}{\partial z}\right|_{z=0}
+=-\frac{qd}{2\pi\left(\rho^2+d^2\right)^{3/2}} .
+\label{eq:image-plane-sigma}
+\end{equation}
+符号为负：$q>0$ 时板上感应出负电荷，最近处 $\rho=0$ 的密度最大，向外按 $1/\rho^3$ 衰减。
+
+总感应电荷由极坐标积分给出：
+\[
+Q_{\text{ind}}=\int_0^{\infty}\sigma(\rho)\,2\pi\rho\dd\rho
+=-qd\int_0^{\infty}\frac{\rho\dd\rho}{\left(\rho^2+d^2\right)^{3/2}}=-q,
+\]
+其中用到 $\int_0^\infty\rho(\rho^2+d^2)^{-3/2}\dd\rho=1/d$。数值上 $Q_{\text{ind}}=-1.0$ nC；这个总量恰好等于镜像电荷，因为导体从地面取走的电荷正是 $q'$。
+
+受力：板对 $q$ 的全部作用已被 $q'$ 替代，两者相距 $2d$，故
+\begin{equation}
+F=-\frac{1}{4\pi\eps_0}\frac{q^2}{(2d)^2}=-\frac{q^2}{16\pi\eps_0d^2}
+=-2.2\times10^{-5}\ \si{N},
+\label{eq:image-plane-force}
+\end{equation}
+负号表示指向板。表面密度峰值 $\sigma(0)=-q/(2\pi d^2)=-1.6\times10^{-6}\ \si{C/m^2}$，对应板上场强 $E_z(0^+)=1.8\times10^{5}\ \si{V/m}$。
+
+外力功：外力须平衡吸力，$F_{\text{外}}=+q^2/(16\pi\eps_0z^2)\unitvec z$，从无穷远移到 $d$：
+\begin{equation}
+W_{\text{外}}=\int_{\infty}^{d}\frac{q^2}{16\pi\eps_0z^2}\dd z=-\frac{q^2}{16\pi\eps_0d}=-2.2\times10^{-7}\ \si{J}.
+\label{eq:image-plane-work}
+\end{equation}
+外力做负功，系统的静电能减少了同样的数量。
+
+\textbf{讨论：}(1) 式 \eqref{eq:image-plane-work} 里没有因子 2 的"两电荷"结果。若把 $q$ 与一个固定的真实电荷 $-q$ 放在相距 $2d$ 处，相互作用能是 $-q^2/(8\pi\eps_0d)$，比这里大一倍。差别来自感应电荷是"随动的"：电荷移近时感应量同步增长，克服的力从零开始逐渐增大，故能量只记一半。(2) $d\to0$ 时 $F\to\infty$，但真实导体表面有粗糙度与逸出功，经典点电荷模型在 $d$ 小于纳米量级时失效。(3) 板尺寸有限时，$d$ 与板边尺度可比处会出现边缘效应，式 \eqref{eq:image-plane} 高估了吸力。
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=0.92]
+  \fill[pattern=north east lines,pattern color=ink!45] (-4.0,-0.32) rectangle (4.0,0);
+  \draw[thick,ink] (-4.0,0)--(4.0,0);
+  \node[above right,font=\small] at (1.9,0.02) {接地导体板 $\phi=0$};
+  \draw[->,ink] (0,0)--(0,3.7) node[right,font=\small] {$z$ (\si{cm})};
+  \draw[->,ink] (-4.0,0)--(4.0,0) node[below,font=\small] {$\rho$};
+  \fill[crimson] (0,2.4) circle (2.4pt) node[right,font=\small] {$q$};
+  \fill[primary] (0,-2.4) circle (2.4pt) node[right,font=\small] {$q'=-q$};
+  \draw[dashed,ink!55] (0,2.4)--(0,-2.4);
+  \node[font=\scriptsize,left] at (0,1.2) {$d$};
+  \node[font=\scriptsize,left] at (0,-1.2) {$d$};
+  \foreach \x in {-2.6,-1.4,0,1.4,2.6}{
+    \draw[->,crimson!55,thin] (0.06,2.32) .. controls (0.55*\x,1.75) and (0.85*\x,0.55) .. (0.9*\x,0.06);
+  }
+  \node[font=\scriptsize,align=center] at (-2.9,1.55) {真实空间\\$z>0$};
+  \node[font=\scriptsize,align=center,primary] at (2.9,-1.3) {镜像区 $z<0$\\无真实场};
+  \draw[->,primary!70,thick] (0.55,-2.4)--(0.55,-3.3) node[right,font=\scriptsize] {$F$};
+\end{tikzpicture}
+\caption{接地导体板上方点电荷的镜像构造。横轴为 $\rho$、纵轴为 $z$（cm），板位于 $z=0$；真实电荷 $q$ 在 $z=d$，镜像电荷 $-q$ 在 $z=-d$，两者关于板对称。红色箭头是 $z>0$ 区域的真实场线，垂直于板终止，对应式 \eqref{eq:image-plane-sigma} 的负感应电荷；$z<0$ 区域内没有真实场，镜像电荷只用来在板上凑出 $\phi=0$。}
+\label{fig:image-plane}
+\end{figure}
+
+\subsection{球面：点电荷与接地导体球}\label{sec:image-sphere}
+
+球心在原点、半径 $R$ 的接地导体球，球外 $r=a$ 处（$a>R$）有点电荷 $q$，求解 $r>R$。镜像电荷必须在球内（区域之外），由轴对称性位于 $q$ 与球心的连线上，设它在 $r=b$ 处（$b<R$），电量为 $q'$。
+
+球面上的边界条件是
+\[
+\frac{q}{|\vecr-a\unitvec z|}+\frac{q'}{|\vecr-b\unitvec z|}=0,\qquad r=R .
+\]
+用余弦定理把两个距离写成极角 $\theta$ 的函数：
+\[
+r_1^2=R^2+a^2-2Ra\cos\theta,\qquad r_2^2=R^2+b^2-2Rb\cos\theta .
+\]
+要使上式对一切 $\theta$ 成立，$q/r_1$ 与 $q'/r_2$ 必须依赖同一个 $\theta$ 函数，即 $r_2^2$ 与 $r_1^2$ 只差一个常数因子：
+\[
+R^2+b^2-2Rb\cos\theta=\kappa\left(R^2+a^2-2Ra\cos\theta\right).
+\]
+比较常数项与 $\cos\theta$ 项，得 $Rb=\kappa Ra$，即 $\kappa=b/a$；再代入常数项：
+\[
+R^2+b^2=\frac{b}{a}\left(R^2+a^2\right)
+\;\Longrightarrow\;
+R^2(a-b)=ab(a-b)
+\;\Longrightarrow\;
+b=\frac{R^2}{a}.
+\]
+于是 $\kappa=R^2/a^2$，$r_2=(R/a)r_1$，边界条件化为 $q/r_1+q'/((R/a)r_1)=0$，即
+\begin{equation}
+q'=-\frac{R}{a}q,\qquad b=\frac{R^2}{a}.
+\label{eq:image-sphere-params}
+\end{equation}
+球外电势为
+\begin{equation}
+\phi(\vecr)=\frac{q}{4\pi\eps_0}\left[\frac{1}{|\vecr-a\unitvec z|}
+-\frac{R/a}{\left|\vecr-(R^2/a)\unitvec z\right|}\right],\qquad r>R .
+\label{eq:image-sphere}
+\end{equation}
+
+\index{镜像法!球面边界}
+\index{导体球}
+\index{反演变换}
+
+位置关系 $b=R^2/a$ 是一个\textbf{反演}：球内点与球外点互为关于球面的反演点。平面情形可以看作 $R\to\infty$ 的极限，此时 $b\to a$、$q'\to-q$，退化为上小节的对称镜像。电量却要按 $R/a$ 缩放——这一点与平面不同，是球面边界"弯曲"的直接后果。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[thick,primary!70,fill=primary!4] (0,0) circle (1.3);
+  \fill[ink] (0,0) circle (1.5pt) node[below left,font=\small] {$O$};
+  \draw[->,ink!45] (-2.4,0)--(4.2,0) node[below,font=\small] {$z$};
+  \fill[crimson] (2.9,0) circle (2.4pt) node[above right,font=\small] {$q$};
+  \fill[primary] (0.583,0) circle (2.4pt) node[below,font=\small] {$q'$};
+  \draw[dashed,ink!55] (0,0)--(2.9,0);
+  \node[font=\scriptsize,below] at (1.45,-0.02) {$a$};
+  \node[font=\scriptsize,below] at (0.29,-0.02) {$b$};
+  \coordinate (P) at (62:1.3);
+  \fill[accent] (P) circle (1.8pt) node[above right,font=\small] {$P$};
+  \draw[thick,accent!80] (0,0)--(P) node[midway,left,font=\scriptsize] {$R$};
+  \draw[crimson,dashed] (P)--(2.9,0) node[midway,above right,font=\scriptsize] {$r_1$};
+  \draw[primary,dashed] (P)--(0.583,0) node[midway,below left,font=\scriptsize] {$r_2$};
+  \draw (0.5,0) arc (0:62:0.5);
+  \node[font=\scriptsize] at (0.38,0.36) {$\theta$};
+  \node[font=\scriptsize,align=center,primary] at (-1.55,-1.75) {球内 $r<R$：\\镜像区};
+\end{tikzpicture}
+\caption{接地导体球的镜像几何。球半径 $R$，真实电荷 $q$ 距球心 $a$，镜像电荷 $q'=-qR/a$ 在球内距球心 $b=R^2/a$ 处，三者在同一直线上。对球面上任一点 $P$，有 $r_2=(R/a)r_1$（相似三角形 $OPq$ 与 $Oq'P$），这正是球面为等势面的几何原因；$a=12$ cm、$R=5$ cm 时 $b=2.1$ cm。}
+\label{fig:image-sphere}
+\end{figure}
+
+\begin{example}{接地导体球外的点电荷：感应电荷与受力}{image-sphere}
+\diffTag{提高}
+半径 $R=\SI{5.0}{cm}$ 的接地导体球，球外 $a=\SI{12}{cm}$ 处有点电荷 $q=\SI{1.0}{nC}$。求镜像电荷的大小与位置、球面感应电荷面密度 $\sigma(\theta)$、总感应电荷，以及电荷所受的力。
+\tcblower
+\textbf{解：}由式 \eqref{eq:image-sphere-params}，
+\[
+q'=-\frac{R}{a}q=-\frac{5.0}{12}\times1.0\ \mathrm{nC}=-4.2\times10^{-10}\ \si{C},
+\qquad
+b=\frac{R^2}{a}=\frac{(5.0)^2}{12}\ \mathrm{cm}=2.1\ \si{cm}.
+\]
+
+面密度由 $r=R$ 处法向场给出。把式 \eqref{eq:image-sphere} 对 $r$ 求导，在球面上化简约去 $r_2$ 后得到
+\begin{equation}
+\sigma(\theta)=-\frac{q\left(a^2-R^2\right)}{4\pi R\left(R^2+a^2-2aR\cos\theta\right)^{3/2}} ,
+\label{eq:image-sphere-sigma}
+\end{equation}
+其中 $\theta$ 从 $q$ 所在方向量起。代入数值：最近点 $\theta=0$ 处 $\sigma=-5.5\times10^{-8}\ \si{C/m^2}$，最远点 $\theta=\pi$ 处 $\sigma=-3.9\times10^{-9}\ \si{C/m^2}$，相差约 14 倍。球面上处处为负——接地球总是把异号电荷吸到最近处。
+
+总感应电荷为
+\begin{equation}
+Q_{\text{ind}}=\oint_S\sigma\dd S=-q\frac{R}{a}=-4.2\times10^{-10}\ \si{C},
+\label{eq:image-sphere-qind}
+\end{equation}
+与镜像电荷等量，远小于平面情形的 $-q$：球面弯曲使感应电荷"摊"到更大立体角上。
+
+受力：$q$ 与 $q'$ 相距 $a-b=(a^2-R^2)/a$，
+\begin{equation}
+F=-\frac{1}{4\pi\eps_0}\frac{|q q'|}{(a-b)^2}
+=-\frac{q^2Ra}{4\pi\eps_0\left(a^2-R^2\right)^2}
+=-3.8\times10^{-7}\ \si{N},
+\label{eq:image-sphere-force}
+\end{equation}
+仍为吸引。$a\gg R$ 时 $F\approx-q^2R/(4\pi\eps_0a^3)$，与"电荷—固定偶极"的 $1/a^3$ 一致。
+
+\textbf{讨论：}若球是孤立的中性导体而非接地，镜像要再加一个 $+qR/a$ 的点电荷于球心，使总感应电荷为零。此时球面电势不再是零，而是
+\[
+\phi_S=\frac{q}{4\pi\eps_0a},
+\]
+恰等于真实电荷在球心处产生的电势。受力变为两项之和
+\[
+F=\frac{q^2}{4\pi\eps_0}\left[-\frac{Ra}{\left(a^2-R^2\right)^2}+\frac{R}{a^3}\right],
+\]
+大 $a$ 时两项几乎抵消，领头项是 $-2q^2R^3/(4\pi\eps_0a^5)$——中性球仍被吸引，但衰减快得多，这是"电荷诱导出偶极、偶极再被吸引"的 $1/a^5$ 律。
+\end{example}
+
+\subsection{线电荷与圆柱导体}\label{sec:image-line}
+
+二维情形：无限长线电荷 $\lambda$ 平行于无限长接地导体圆柱（半径 $R$），到轴距离 $d>R$。单根线电荷的势是 $-\dfrac{\lambda}{2\pi\eps_0}\ln\rho$，两根异号线电荷叠加后可以写成距离比的函数：
+\[
+\phi=\frac{\lambda}{2\pi\eps_0}\ln\frac{r_2}{r_1}+\text{const},
+\]
+其中 $r_1$、$r_2$ 分别是到 $+\lambda$ 与 $-\lambda$ 的距离。令镜像线电荷 $-\lambda$ 位于 $b$ 处，在圆柱面上
+\[
+r_2^2=R^2+b^2-2Rb\cos\theta
+=\frac{R^2}{d^2}\left(d^2+R^2-2Rd\cos\theta\right)
+=\frac{R^2}{d^2}\,r_1^2,
+\]
+最后一步用到 $b=R^2/d$。于是 $\rho=R$ 上 $r_2=(R/d)r_1$，势为常数；选取常数使圆柱面为零电势，
+\begin{equation}
+\phi(\rho,\varphi)=\frac{\lambda}{2\pi\eps_0}\ln\frac{r_2}{r_1}
+-\frac{\lambda}{2\pi\eps_0}\ln\frac{R}{d}
+=\frac{\lambda}{2\pi\eps_0}\ln\!\left(\frac{d\,r_2}{R\,r_1}\right).
+\label{eq:image-line}
+\end{equation}
+
+\index{镜像法!圆柱边界}
+\index{线电荷}
+\index{导体圆柱}
+
+反演位置 $b=R^2/d$ 与球面完全相同，电量却是不缩放的 $-\lambda$。差别来自势的维度：三维点源势按 $1/r$ 衰减，二维线源势按 $\ln r$ 增长，缩放因子必须由"边界上势为常数"这一条重新定，而它只允许等值反号。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \draw[thick,primary!70,fill=primary!4] (0,0) circle (1.1);
+  \fill[ink] (0,0) circle (1.4pt) node[below left,font=\small] {$O$};
+  \fill[crimson] (2.55,0) circle (2.3pt) node[above right,font=\small] {$+\lambda$};
+  \fill[accent] (0.474,0) circle (2.3pt) node[above,font=\small] {$-\lambda$};
+  \draw[dashed,ink!55] (-1.6,0)--(3.3,0);
+  \node[font=\scriptsize,below] at (1.275,-0.02) {$d$};
+  \node[font=\scriptsize,below] at (0.237,-0.02) {$b$};
+  \coordinate (P) at (48:1.1);
+  \fill[moss] (P) circle (1.7pt) node[above right,font=\small] {$P$};
+  \draw[crimson,dashed] (P)--(2.55,0) node[midway,above right,font=\scriptsize] {$r_1$};
+  \draw[accent,dashed] (P)--(0.474,0) node[midway,below,font=\scriptsize] {$r_2$};
+  \draw (0.42,0) arc (0:48:0.42);
+  \node[font=\scriptsize] at (0.33,0.28) {$\varphi$};
+  \draw[->,accent!80,thick] (2.9,0.45)--(3.5,0.45) node[right,font=\scriptsize] {$f$};
+  \node[font=\scriptsize,align=center] at (0,-1.75) {圆柱面 $\phi=0$，$\sigma(\varphi)<0$};
+\end{tikzpicture}
+\caption{线电荷与接地导体圆柱的截面。圆柱半径 $R=2.0$ cm，线电荷 $+\lambda$ 距轴 $d=10$ cm，镜像线电荷 $-\lambda$ 在轴与源之间 $b=R^2/d=0.4$ cm 处。对柱面上任一点 $P$，$r_2/r_1=R/d$ 为常数，故柱面是等势面；$f$ 为线电荷所受的单位长度吸引力，指向柱轴。}
+\label{fig:image-line}
+\end{figure}
+
+\begin{example}{线电荷与接地导体圆柱}{image-line}
+\diffTag{提高}
+无限长线电荷 $\lambda=\SI{1.0e-8}{C/m}$ 与半径 $R=\SI{2.0}{cm}$ 的无限长接地导体圆柱平行，到柱轴距离 $d=\SI{10}{cm}$。求镜像线电荷的位置、单位长度受力、柱面感应电荷面密度，以及柱面总感应电荷。
+\tcblower
+\textbf{解：}镜像线电荷 $-\lambda$ 位于 $b=R^2/d=(2.0)^2/10\ \mathrm{cm}=0.40$ cm 处。
+
+单位长度受力：两根线电荷相距 $d-b=d-R^2/d$，
+\[
+f=-\frac{\lambda^2}{2\pi\eps_0\left(d-R^2/d\right)}
+=-\frac{\lambda^2d}{2\pi\eps_0\left(d^2-R^2\right)}
+=-1.9\times10^{-5}\ \si{N/m},
+\]
+指向柱轴。与平面情形的 $-\lambda^2/(2\pi\eps_0\cdot2d)=-1.8\times10^{-5}$ N/m 几乎相同——因为 $d\gg R$ 时圆柱在源附近近似为平面。
+
+柱面面密度由 $E_\rho(R)=-\partial\phi/\partial\rho$ 算出：
+\begin{equation}
+\sigma(\varphi)=-\frac{\lambda\left(d^2-R^2\right)}{2\pi R\left(d^2+R^2-2dR\cos\varphi\right)},
+\label{eq:image-line-sigma}
+\end{equation}
+$\varphi$ 从源所在方向量起。数值：最近处 $\sigma(0)=-1.2\times10^{-7}\ \si{C/m^2}$，最远处 $\sigma(\pi)=-5.3\times10^{-8}\ \si{C/m^2}$。沿整个柱面积分得单位长度感应电荷
+\[
+\int_0^{2\pi}\sigma(\varphi)R\dd\varphi=-\lambda,
+\]
+数值验证为 $-1.0000\times10^{-8}$ C/m，与镜像线电荷等量。
+
+若线电荷换成半径 $r_0$ 的细导线，则导线与圆柱之间的单位长度电容为
+\begin{equation}
+C'=\frac{2\pi\eps_0}{\ln\left[\left(d^2-R^2\right)/(Rr_0)\right]} .
+\label{eq:image-line-cap}
+\end{equation}
+$R\to\infty$ 而 $h=d-R$ 固定时，$\left(d^2-R^2\right)/R\to2h$，式 \eqref{eq:image-line-cap} 退化为导线—平面结果 $C'=2\pi\eps_0/\ln(2h/r_0)$，可作极限校验。
+
+\textbf{讨论：}式 \eqref{eq:image-line-sigma} 中 $\sigma$ 与 $\lambda$ 之比只依赖 $R/d$ 与 $\varphi$，与 $\lambda$ 无关——这是线性介质中边值问题的普遍性质：几何定形状，源定幅度。若圆柱换成第二根同半径圆柱（双线传输线），两根线电荷的镜像结构给出 $C'=\pi\eps_0/\operatorname{acosh}(D/2R)$，$D$ 为轴间距，这是 $D\gg R$ 时电话线的标准公式。
+\end{example}
+
+镜像不限于单个反射面。两块夹角为 $\theta$ 的接地导体板围出楔形区域时，若 $\pi/\theta=n$ 为正整数，反复反射只产生有限个镜像：电荷排在以交线为心、半径 $r_0$ 的圆上，共 $2n-1$ 个镜像电荷，加上真实电荷共 $2n$ 个，符号逐个交替，相邻两个关于同一块板对称。直角墙角 $n=2$ 得 3 个镜像，$60^\circ$ 楔角 $n=3$ 得 5 个（习题 4.8），$180^\circ$ 时退化为单平面的一张镜像。夹角不是 $\pi/n$ 时反射不封闭，镜像数目无限且彼此不重合，这一条正是 \cref{warn:image-limits} 第三条的物理内容。
+
+\index{镜像法!多次反射}
+
+\subsection{镜像法能用在哪里}\label{sec:image-limits}
+
+\begin{warning}{镜像法的三个越界用法}{image-limits}
+\begin{enumerate}
+\item \textbf{把镜像电荷算进求解区域。}区域内的电荷分布只包含真实电荷。球面问题里镜像点在球内，平面问题里镜像点在板后；若在区域内再对镜像电荷积分一次，等于把同一片感应电荷数了两遍。判断标准：镜像点必须落在被导体挖掉的那部分空间。
+\item \textbf{把镜像电量记成 $-q$。}平面是 $-q$，球面是 $-qR/a$，线电荷与圆柱是 $-\lambda$（不缩放）。三种结果不能互相套用。可靠的记法是两个条件：边界上势为零、反演位置 $b=R^2/d$。
+\item \textbf{在边界形状不正当时硬用。}镜像法只对平面、球面、圆柱面及它们的组合成立；两个相交平面需夹角为 $\pi/n$ 才能凑出有限个镜像。一般形状的导体没有解析镜像，应改用分离变量（规则边界）或数值方法。
+\end{enumerate}
+\end{warning}
+
+\section{分离变量法}\label{sec:separation}
+
+边界是矩形、球、圆柱这类"坐标面"时，拉普拉斯方程可以在对应坐标系里拆成三个常微分方程。每个方程带一个分离常数，边界条件把连续谱筛成离散的本征值，解就是本征函数的级数。系数不再靠猜，而由正交性积分给出——这是分离变量相对镜像法的长处：它对任意边界值都成立，代价是解以无穷级数出现。
+
+步骤可以固定成五步。第一步选坐标系，使所有边界落在坐标面上；选错坐标系，方程根本分不开。第二步写出该坐标系下 $\lap\phi=0$ 的展开，设 $\phi=R_1R_2R_3$ 并除以 $\phi$，把方程拆成三个只含单个变量的常微分方程，每拆一次引入一个分离常数。第三步解这三个方程，舍去在区域内部发散或非单值的解。第四步用齐次边界条件定出分离常数的离散取值（本征值），同时定下本征函数。第五步把剩下的非齐次边界条件乘上本征函数再积分，靠正交性逐个定出系数。后面三小节的差别全在第二、三、四步的形式，第五步永远是同一个动作。
+
+\index{分离变量法}
+\index{拉普拉斯方程}
+
+\subsection{直角坐标}\label{sec:sep-cart}
+
+设 $\phi=X(x)Y(y)Z(z)$，代入 $\lap\phi=0$ 并除以 $\phi$：
+\[
+\frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}=0 .
+\]
+三项各依赖一个变量，和为常数，故每项必为常数。记 $X''/X=-k_x^2$、$Y''/Y=-k_y^2$，则 $Z''/Z=k_x^2+k_y^2\equiv k_z^2$。二维情形（$\partial_z=0$）取 $k_z=0$，得 $k_y=\pm \ii k_x$：
+\begin{equation}
+\phi(x,y)=\sum_n\left(A_n\cos k_nx+B_n\sin k_nx\right)\left(C_n\ee^{k_ny}+D_n\ee^{-k_ny}\right).
+\label{eq:cart-general}
+\end{equation}
+边界是零电势的直边时，$\sin/\cos$ 与 $\sinh/\cosh$ 替代指数，级数就是傅里叶级数。
+
+给出一个能直接复算的示范。$0<x<a$、$0<y<b$ 的矩形，三边接地，$y=b$ 边保持 $V_0\sin(\pi x/a)$。$x=0,a$ 处为零要求 $X_n=\sin(n\pi x/a)$、$k_n=n\pi/a$；$y=0$ 处为零要求 $Y_n=\sinh(k_ny)$。于是
+\[
+\phi=\sum_{n=1}^{\infty}A_n\sin\frac{n\pi x}{a}\,\sinh\frac{n\pi y}{a}.
+\]
+在 $y=b$ 处
+\[
+\sum_{n=1}^{\infty}A_n\sinh\frac{n\pi b}{a}\,\sin\frac{n\pi x}{a}=V_0\sin\frac{\pi x}{a}.
+\]
+两边乘 $\sin(m\pi x/a)$ 并在 $[0,a]$ 上积分，正交性 $\int_0^a\sin\frac{n\pi x}{a}\sin\frac{m\pi x}{a}\dd x=\frac{a}{2}\delta_{mn}$ 使求和只剩 $n=m$：
+\begin{equation}
+A_n=\frac{2}{a\sinh(n\pi b/a)}\int_0^a V(x)\sin\frac{n\pi x}{a}\dd x .
+\label{eq:cart-coeff}
+\end{equation}
+本题 $V(x)=V_0\sin(\pi x/a)$，只有 $n=1$ 项：
+\begin{equation}
+\phi(x,y)=V_0\,\frac{\sin(\pi x/a)\,\sinh(\pi y/a)}{\sinh(\pi b/a)} .
+\label{eq:cart-box}
+\end{equation}
+检验：$y=0$ 处为零；$y=b$ 处回到边界值。取 $b=a$，中心点 $\phi=V_0\sinh(\pi/2)/\sinh(\pi)=0.199\,V_0$——这个数可以直接用来检查数值代码。
+
+半无限长槽是同一套展开的另一半用法。宽度 $a$ 的两块平行板自 $z=0$ 伸向 $z\to\infty$，侧壁 $x=0,a$ 接地，端盖 $z=0$ 保持 $V_0$。$z\to\infty$ 时电势必须趋于零，$Z$ 取衰减解 $\ee^{-k_nz}$ 而不是 $\sinh$；$x$ 方向仍由接地的侧壁定出 $k_n=n\pi/a$：
+\begin{equation}
+\phi(x,z)=\sum_{n=1}^{\infty}A_n\sin\frac{n\pi x}{a}\ee^{-n\pi z/a},
+\qquad
+A_n=\frac{2}{a}\int_0^aV_0\sin\frac{n\pi x}{a}\dd x=\frac{4V_0}{n\pi}\quad(n\ \text{为奇数}).
+\label{eq:trough}
+\end{equation}
+端盖上 $V_0$ 是常数，它的正弦级数只含奇次项，偶数项系数为零。
+
+数值：取 $a=\SI{5.0}{cm}$、$V_0=\SI{100}{V}$，在 $(x,z)=(a/2,a)$ 处级数给出 $5.50$ V，首项 $5.50$ V 已把误差压到 $0.05\%$；$(a/2,a/2)$ 处 $26.1$ V；$(a/2,2a)$ 处 $0.24$ V；偏离中线取 $(a/4,a)$ 得 $3.89$ V。与 \cref{ex:bessel-cylinder} 的圆管对照：同样端面 $100$ V、同样在轴线上一倍尺寸处取点，圆管给 $14.05$ V，矩形槽只有 $5.50$ V。差别来自模式的起步值——圆管首个零点 $x_{01}=2.4048$，矩形槽首个本征值 $\pi=3.14$ 且只取奇次，$\ee^{-n\pi z/a}$ 衰减得更快。屏蔽设计里的这类差异只能按具体截面重算。
+
+\index{直角坐标}
+\index{正交性!傅里叶级数}
+\index{本征值问题}
+
+\subsection{球坐标：勒让德多项式}\label{sec:sep-sphere}
+
+轴对称（$\partial_\varphi=0$）时设 $\phi=R(r)\Theta(\theta)$，代入球坐标拉普拉斯方程并乘以 $r^2/(R\Theta)$：
+\[
+\frac{1}{R}\frac{\dd}{\dd r}\left(r^2\frac{\dd R}{\dd r}\right)
++\frac{1}{\Theta\sin\theta}\frac{\dd}{\dd\theta}\left(\sin\theta\frac{\dd\Theta}{\dd\theta}\right)=0 .
+\]
+第一项只依赖 $r$，第二项只依赖 $\theta$，故各自为常数。取分离常数为 $l(l+1)$：径向方程
+\[
+r^2R''+2rR'-l(l+1)R=0
+\]
+的解是 $r^{l}$ 与 $r^{-(l+1)}$；角向方程令 $\mu=\cos\theta$ 后化为勒让德方程
+\begin{equation}
+\left(1-\mu^2\right)\frac{\dd^2P}{\dd\mu^2}-2\mu\frac{\dd P}{\dd\mu}+l(l+1)P=0 .
+\label{eq:legendre-eq}
+\end{equation}
+在 $\mu=\pm1$（南北极）保持有限的解，只有 $l$ 为非负整数时的 $P_l(\mu)$；第二解 $Q_l$ 在两极对数发散，舍去。
+
+\begin{theorem}{球坐标轴对称通解}{spherical-general}
+与方位角无关的拉普拉斯方程解可写成
+\begin{equation}
+\phi(r,\theta)=\sum_{l=0}^{\infty}\left(A_lr^{l}+B_lr^{-(l+1)}\right)P_l(\cos\theta),
+\label{eq:spherical-general}
+\end{equation}
+系数由边界条件定；$P_l$ 在 $[-1,1]$ 上正交，
+\begin{equation}
+\int_{-1}^{1}P_l(\mu)P_{l'}(\mu)\dd\mu=\frac{2}{2l+1}\delta_{ll'} .
+\label{eq:legendre-orth}
+\end{equation}
+\end{theorem}
+
+\index{勒让德多项式}
+\index{球坐标}
+\index{本征函数!球谐函数}
+
+前几阶为 $P_0=1$、$P_1=\mu$、$P_2=(3\mu^2-1)/2$、$P_3=(5\mu^3-3\mu)/2$。$l=0$ 项球对称，对应单极；$l=1$ 项 $\propto\cos\theta$，对应偶极；$l=2$ 项对应四极。$r^l$ 项在原点有限，用于球内；$r^{-(l+1)}$ 项在无穷远趋于零，用于球外。
+
+\begin{example}{均匀外场中的接地导体球}{conductor-sphere}
+\diffTag{提高}
+半径 $R=\SI{5.0}{cm}$ 的接地导体球置于均匀外电场 $\vecE_0=E_0\unitvec z$（$E_0=\SI{1.0e5}{V/m}$）中。求球外电势、表面电荷密度、球的最大表面场强，以及球外偶极项的等效偶极矩。
+\tcblower
+\textbf{解：}取球坐标，极轴沿 $\vecE_0$。边界条件：
+\begin{enumerate}[label=(\arabic*),nosep]
+\item $r\to\infty$：$\phi\to-E_0r\cos\theta=-E_0rP_1(\cos\theta)$；
+\item $r=R$：$\phi=0$。
+\end{enumerate}
+球外通解取 \eqref{eq:spherical-general}。条件 (1) 只允许 $l=1$ 的 $A_1=-E_0$，其余 $A_l=0$；条件 (2) 在 $r=R$ 上逐项比较：
+\[
+-E_0RP_1+\sum_lB_lR^{-(l+1)}P_l=0
+\;\Longrightarrow\;
+B_1=E_0R^3,\quad B_{l\neq1}=0 .
+\]
+于是
+\begin{equation}
+\phi(r,\theta)=-E_0\left(r-\frac{R^3}{r^2}\right)\cos\theta,\qquad r\ge R .
+\label{eq:conductor-sphere-phi}
+\end{equation}
+电场分量
+\begin{equation}
+E_r=E_0\cos\theta\left(1+\frac{2R^3}{r^3}\right),\qquad
+E_\theta=-E_0\sin\theta\left(1-\frac{R^3}{r^3}\right).
+\label{eq:conductor-sphere-E}
+\end{equation}
+在 $r=R$ 上 $E_\theta=0$（导体表面切向场为零，校验通过），$E_r=3E_0\cos\theta$，故
+\begin{equation}
+\sigma(\theta)=3\eps_0E_0\cos\theta .
+\label{eq:conductor-sphere-sigma}
+\end{equation}
+数值：$\sigma_{\max}=3\times8.854\times10^{-12}\times1.0\times10^{5}
+=2.7\times10^{-6}\ \si{C/m^2}$，位于两极；赤道上 $\sigma=0$。最大表面场强 $3E_0=3.0\times10^{5}$ V/m，是外场的三倍。
+
+球外 $r^{-2}$ 项可读作位于球心的偶极子，偶极矩
+\[
+p=4\pi\eps_0R^3E_0=4\pi\times8.854\times10^{-12}\times(0.05)^3\times1.0\times10^{5}
+=1.4\times10^{-9}\ \si{C\cdot m}.
+\]
+\textbf{讨论：}式 \eqref{eq:conductor-sphere-phi} 的两项各有来历：$-E_0r\cos\theta$ 是外场，$E_0R^3\cos\theta/r^2$ 是感应电荷的偶极场。总感应电荷 $\oint\sigma\dd S=0$——正负电荷等量，球是接地的但净电荷为零，因为外场把电荷从一极搬到另一极。若球不接地而是孤立中性球，结果完全相同：外场下孤立球本来就不带净电荷。这一点与"点电荷靠近球"的情形不同，那里接地与否决定净感应电荷。场强增强因子 3 是球面的几何性质，与 $R$、$E_0$ 无关。
+\end{example}
+
+边界值不是单一谐波时，系数逐个由正交性投影给出。上半球保持 $V_0$、下半球接地的球壳是最干净的检验：边界函数在赤道跳变，$A_lR^l=\frac{2l+1}{2}\int_0^1V(\mu)P_l(\mu)\dd\mu$ 需要积分 $\int_0^1P_l\dd\mu$。由递推 $(2l+1)P_l=\frac{\dd}{\dd\mu}(P_{l+1}-P_{l-1})$ 与 $P_l(1)=1$，
+\begin{equation}
+\int_0^1P_l(\mu)\dd\mu=\frac{P_{l-1}(0)-P_{l+1}(0)}{2l+1}\quad(l\ge1),
+\label{eq:legendre-half-integral}
+\end{equation}
+故 $A_lR^l=\frac{V_0}{2}\left[P_{l-1}(0)-P_{l+1}(0)\right]$，而 $A_0=V_0/2$。奇数阶 $P_l(0)=0$，于是只有奇数阶系数非零：
+\begin{equation}
+\phi(r,\theta)=\frac{V_0}{2}\left[1+\frac{3}{2}\frac{r}{R}P_1-\frac{7}{8}\left(\frac{r}{R}\right)^3P_3
++\frac{11}{16}\left(\frac{r}{R}\right)^5P_5-\cdots\right],
+\label{eq:split-sphere}
+\end{equation}
+其中用到 $P_0(0)=1$、$P_2(0)=-\frac12$、$P_4(0)=\frac38$。
+
+取 $V_0=\SI{100}{V}$：$r=0.5R$ 的极轴上得 $82.9$ V；$r=0.9R$、$\theta=60^\circ$ 得 $94.7$ V。赤道面上全部奇数阶 $P_{2k+1}(0)=0$，与偶数阶系数为零一起给出 $\phi=V_0/2$，且对一切 $r$ 成立——上半球与下半球在中平面上的贡献恰好各占一半，这个精确结论可以当作任何数值求解器的验收点。
+
+级数在球面附近收敛很慢：$P_{2k}(0)\sim(-1)^k/\sqrt{\pi k}$，系数按 $k^{-1/2}$ 衰减。截到第 20 项时 $r=0.5R$ 已收敛到 $0.01$ V 以内，而 $r=0.9R$、$\theta=60^\circ$ 还差约 $1$ V；$r\to R$ 时级数在跳变点附近出现吉布斯振荡，逐点取极限得不到边界值。
+
+轴对称的假设在这里可以去掉。一般的球坐标解用球谐函数展开，
+\[
+\phi=\sum_{l=0}^{\infty}\sum_{m=-l}^{l}\left(A_{lm}r^l+B_{lm}r^{-(l+1)}\right)Y_{lm}(\theta,\varphi),
+\]
+$Y_{lm}$ 在球面上正交归一。本章要用的是加法定理，它把两个方向之间的夹角 $\gamma$ 并进一个求和：
+\begin{equation}
+P_l(\cos\gamma)=\frac{4\pi}{2l+1}\sum_{m=-l}^{l}Y_{lm}(\theta,\varphi)Y^*_{lm}(\theta',\varphi').
+\label{eq:addition-theorem}
+\end{equation}
+\cref{eq:multipole-series} 里的 $P_l(\cos\gamma)$ 靠它才能对任意电荷分布展开，\cref{ch:radiation} 的多极辐射也直接用它把源的多极矩与辐射方向图接起来。
+
+\subsection{柱坐标（二维）：欧拉方程}\label{sec:sep-cyl2d}
+
+二维（$\partial_z=0$）时设 $\phi=R(\rho)\Phi(\varphi)$。角向方程 $\Phi''=-m^2\Phi$ 给出 $\cos m\varphi$、$\sin m\varphi$（$m$ 为整数，保证 $\varphi\to\varphi+2\pi$ 单值）；径向方程
+\[
+\rho^2R''+\rho R'-m^2R=0
+\]
+是欧拉方程，解为 $\rho^{m}$ 与 $\rho^{-m}$，$m=0$ 时退化为 $1$ 与 $\ln\rho$。通解为
+\begin{equation}
+\phi(\rho,\varphi)=A_0+B_0\ln\rho
++\sum_{m\ge1}\left(A_m\rho^{m}+B_m\rho^{-m}\right)\cos m\varphi
++\sum_{m\ge1}\left(C_m\rho^{m}+D_m\rho^{-m}\right)\sin m\varphi .
+\label{eq:cyl-2d}
+\end{equation}
+
+\index{柱坐标}
+\index{欧拉方程}
+
+均匀横向场中的接地导体圆柱是这一族解的标准用法。设 $\vecE_0=E_0\unitvec x$，外场势为 $-E_0\rho\cos\varphi$；圆柱半径 $R$、接地。取 $m=1$ 的两项，
+\[
+\phi=-E_0\rho\cos\varphi+\frac{B_1}{\rho}\cos\varphi ,
+\]
+在 $\rho=R$ 上为零要求 $B_1=E_0R^2$，故
+\begin{equation}
+\phi(\rho,\varphi)=-E_0\left(\rho-\frac{R^2}{\rho}\right)\cos\varphi,\qquad \rho\ge R .
+\label{eq:cyl-transverse}
+\end{equation}
+径向场 $E_\rho=E_0\cos\varphi\left(1+R^2/\rho^2\right)$，柱面上 $E_\rho=2E_0\cos\varphi$，故
+\begin{equation}
+\sigma(\varphi)=2\eps_0E_0\cos\varphi .
+\label{eq:cyl-transverse-sigma}
+\end{equation}
+与球面的 $3E_0$ 相比，增强因子从 3 降到 2。这个差别只取决于垂直于场的截面维数：二维圆是 2，三维球是 3，一般地增强因子等于截面维数。
+
+\subsection{柱坐标（三维）：贝塞尔函数}\label{sec:bessel}
+
+只要场沿 $z$ 变化，柱坐标的径向方程就不再是欧拉方程。设 $\phi=R(\rho)\Phi(\varphi)Z(z)$，角向仍给出 $\cos m\varphi$、$\sin m\varphi$；把 $z$ 方向的分离常数取为 $k^2$（即 $Z''=k^2Z$，对应沿 $z$ 指数衰减或增长的解），径向方程为
+\begin{equation}
+\rho^2\frac{\dd^2R}{\dd\rho^2}+\rho\frac{\dd R}{\dd\rho}
++\left(k^2\rho^2-m^2\right)R=0 .
+\label{eq:bessel-eq}
+\end{equation}
+这是 $m$ 阶贝塞尔方程，两个线性无关解为 $J_m(k\rho)$ 与 $Y_m(k\rho)$（后者也称诺依曼函数 $N_m$）。$Y_m$ 在 $\rho\to0$ 时发散（$m=0$ 时按 $\ln\rho$，$m\ge1$ 时按 $\rho^{-m}$），故凡包含轴线的区域一律舍去，只留 $J_m$。
+
+\begin{theorem}{圆柱域的通解与贝塞尔边界条件}{bessel-general}
+设圆柱域半径 $a$、含轴线，柱面 $\rho=a$ 上给定齐次边界条件 $\phi=0$。要求 $J_m(ka)=0$，即
+\begin{equation}
+k_{mn}=\frac{x_{mn}}{a},
+\label{eq:bessel-eigenvalue}
+\end{equation}
+其中 $x_{mn}$ 是 $J_m(x)$ 的第 $n$ 个正零点。通解为
+\begin{equation}
+\phi(\rho,\varphi,z)=\sum_{m=0}^{\infty}\sum_{n=1}^{\infty}
+J_m\!\left(\frac{x_{mn}\rho}{a}\right)
+\left(A_{mn}\cos m\varphi+B_{mn}\sin m\varphi\right)
+\left(C_{mn}\ee^{-k_{mn}z}+D_{mn}\ee^{k_{mn}z}\right).
+\label{eq:bessel-general}
+\end{equation}
+$J_m$ 在 $[0,a]$ 上以权 $\rho$ 正交：
+\begin{equation}
+\int_0^aJ_m\!\left(\frac{x_{mn}\rho}{a}\right)J_m\!\left(\frac{x_{ml}\rho}{a}\right)\rho\dd\rho
+=\frac{a^2}{2}J_{m+1}\!\left(x_{mn}\right)^2\delta_{nl} .
+\label{eq:bessel-orth}
+\end{equation}
+\end{theorem}
+
+\index{贝塞尔函数}
+\index{诺依曼函数}
+\index{边界条件!圆柱面}
+\index{正交性!贝塞尔函数}
+
+几点使用要点。第一，$m\ge1$ 时 $J_m(0)=0$，所以轴线上这些模式自动为零；$k=0$ 虽然是 $J_m(0)=0$ 的平凡根，但它对应 $Z$ 与 $z$ 无关，不属于本征值序列。第二，$m\ge1$ 时 $J_m$ 的第一个零点 $x_{11}=3.8317$ 比 $x_{01}=2.4048$ 大，说明带角向变化的模式沿 $z$ 衰减更快。第三，小宗量行为 $J_m(x)\approx(x/2)^m/m!$ 解释了为什么高阶模式在轴附近被强烈压低：$m$ 每增加 1，轴上振幅多一个 $(\rho/a)^m$ 因子。第四，$z$ 方向若是有限区间，$\ee^{\pm kz}$ 换成 $\sinh$、$\cosh$ 的组合，形式与直角坐标完全平行。
+
+常用零点：$x_{01}=2.4048$、$x_{02}=5.5201$、$x_{03}=8.6537$；$x_{11}=3.8317$、$x_{12}=7.0156$。大 $x$ 时 $J_m(x)\approx\sqrt{2/(\pi x)}\cos\left(x-m\pi/2-\pi/4\right)$，零点渐近等间距 $\pi$，图 \ref{fig:bessel} 中可以看到这一趋势。
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$m$ & $x_{m1}$ & $x_{m2}$ & $x_{m3}$\\
+\midrule
+0 & 2.4048 & 5.5201 & 8.6537\\
+1 & 3.8317 & 7.0156 & 10.1735\\
+2 & 5.1356 & 8.4172 & 11.6198\\
+3 & 6.3802 & 9.7610 & 13.0152\\
+\bottomrule
+\end{tabular}
+\caption{$J_m(x)$ 的前三个正零点。表中数值由 $J_m(x_{mn})=0$ 定出，是圆柱域本征值 $k_{mn}=x_{mn}/a$ 的直接来源。同一阶内相邻零点近似相差 $\pi$；阶数每增加 1，第一个零点右移约 $1.3$。系数公式 \cref{eq:bessel-tube-m1} 还要用到 $J_{m+1}(x_{mn})$，可由递推 $J_{m+1}(x)=2mJ_m(x)/x-J_{m-1}(x)$ 在零点处算出。}
+\label{tab:bessel-zeros}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,xscale=0.52,yscale=2.5]
+  \draw[->,ink] (0,0)--(13.2,0) node[below,font=\small] {$x=k\rho$};
+  \draw[->,ink] (0,-0.62)--(0,1.18) node[left,font=\small] {$J_m(x)$};
+  \foreach \y in {-0.5,0.5,1.0}{
+    \draw[ink!20] (0,\y)--(12.4,\y);
+    \node[left,font=\scriptsize] at (0,\y) {$\y$};
+  }
+  \draw[ink!45] (0,0)--(12.4,0);
+  \draw[thick,primary] plot[smooth] coordinates {
+    (0,1) (0.4,0.96) (0.8,0.846) (1.2,0.671) (1.6,0.455) (2,0.224) (2.4,0.003)
+    (2.8,-0.185) (3.2,-0.32) (3.6,-0.392) (4,-0.397) (4.4,-0.342) (4.8,-0.24)
+    (5.2,-0.11) (5.6,0.027) (6,0.151) (6.4,0.243) (6.8,0.293) (7.2,0.295)
+    (7.6,0.252) (8,0.172) (8.4,0.069) (8.8,-0.039) (9.2,-0.137) (9.6,-0.209)
+    (10,-0.246) (10.4,-0.243) (10.8,-0.203) (11.2,-0.133) (11.6,-0.045) (12,0.048)};
+  \draw[thick,warm,dashed] plot[smooth] coordinates {
+    (0,0) (0.4,0.196) (0.8,0.369) (1.2,0.498) (1.6,0.57) (2,0.577) (2.4,0.52)
+    (2.8,0.41) (3.2,0.261) (3.6,0.095) (4,-0.066) (4.4,-0.203) (4.8,-0.298)
+    (5.2,-0.343) (5.6,-0.334) (6,-0.277) (6.4,-0.182) (6.8,-0.065) (7.2,0.054)
+    (7.6,0.159) (8,0.235) (8.4,0.271) (8.8,0.264) (9.2,0.217) (9.6,0.14)
+    (10,0.043) (10.4,-0.055) (10.8,-0.142) (11.2,-0.204) (11.6,-0.232) (12,-0.223)};
+  \foreach \x/\lab in {2.4048/x_{01},5.5201/x_{02},8.6537/x_{03}}{
+    \draw[ink!45,dotted] (\x,0)--(\x,0.86);
+    \node[font=\scriptsize,above,rotate=90] at (\x,0.06) {$\lab$};
+  }
+  \foreach \x/\lab in {3.8317/x_{11},7.0156/x_{12}}{
+    \draw[ink!30,dotted] (\x,0)--(\x,-0.5);
+    \node[font=\scriptsize,below,rotate=90] at (\x,-0.06) {$\lab$};
+  }
+  \node[font=\small,primary] at (9.9,0.95) {$J_0(x)$};
+  \node[font=\small,warm] at (10.9,-0.42) {$J_1(x)$};
+\end{tikzpicture}
+\caption{零阶与一阶贝塞尔函数。横轴 $x=k\rho$，纵轴为函数值（无量纲）；实线 $J_0$、虚线 $J_1$。竖虚线标出前三个零点 $x_{01}=2.4048$、$x_{02}=5.5201$、$x_{03}=8.6537$ 与前两个 $J_1$ 零点 $x_{11}=3.8317$、$x_{12}=7.0156$，它们由柱面边界条件 $J_m(ka)=0$ 定出；两曲线都呈衰减振荡且零点渐近等间距，故高次模沿 $z$ 衰减更快。}
+\label{fig:bessel}
+\end{figure}
+
+\begin{example}{接地圆柱管端面的电势分布}{bessel-cylinder}
+\diffTag{提高}
+半径 $a=\SI{5.0}{cm}$ 的无限长接地导体圆管，管内为 $z>0$；$z=0$ 端用绝缘薄片封住并维持电势 $V_0=\SI{100}{V}$，管壁接地。求管内电势，并计算轴线上 $z=a$ 处的电势。
+\tcblower
+\textbf{解：}轴对称且与 $\varphi$ 无关，取 $m=0$。边界条件：$\rho=a$ 处 $\phi=0$；$z\to\infty$ 时 $\phi\to0$；$z=0$ 处 $\phi=V_0$。由 \eqref{eq:bessel-general} 去掉 $\ee^{kz}$ 项（它在 $z\to\infty$ 发散），
+\begin{equation}
+\phi(\rho,z)=\sum_{n=1}^{\infty}A_nJ_0\!\left(\frac{x_{0n}\rho}{a}\right)\ee^{-x_{0n}z/a}.
+\label{eq:bessel-tube}
+\end{equation}
+在 $z=0$ 处令 $\rho=a\,t$，用正交性 \eqref{eq:bessel-orth} 投影：
+\[
+A_n=\frac{2}{a^2J_1(x_{0n})^2}\int_0^aV_0J_0\!\left(\frac{x_{0n}\rho}{a}\right)\rho\dd\rho
+=\frac{2V_0}{x_{0n}J_1(x_{0n})},
+\]
+其中用到 $\int_0^xtJ_0(t)\dd t=xJ_1(x)$。前三个系数：
+\[
+A_1=\frac{2\times100}{2.4048\times0.5191}=160.2\ \si{V},\quad
+A_2=\frac{200}{5.5201\times(-0.3403)}=-106.5\ \si{V},\quad
+A_3=85.1\ \si{V}.
+\]
+轴上 $J_0(0)=1$，故 $\phi(0,z)=\sum_nA_n\ee^{-x_{0n}z/a}$。在 $z=a=5.0$ cm：
+\begin{align*}
+\phi(0,a)&=160.2\,\ee^{-2.4048}-106.5\,\ee^{-5.5201}+85.1\,\ee^{-8.6537}-\cdots\\
+&=14.47-0.43+0.01-\cdots=14.05\ \si{V}.
+\end{align*}
+首项给出 14.47 V，误差 3%；加上第二项即得 14.04 V，误差 0.1%。
+
+\textbf{讨论：}(1) 级数在 $z\to0$ 时收敛很慢，因为边界电势在 $\rho=a$ 处从 $V_0$ 跳到 $0$，是不连续函数，级数在跳变点附近出现吉布斯振荡；工程上取 $z>0.2a$ 后两三项就够用。(2) 系数 $A_1=160$ V 大于 $V_0$ 并不矛盾：$J_0$ 在 $\rho=a$ 处为零，首项在端面上的"有效覆盖"只有中间部分，需要高次项的负贡献把边缘压到零。(3) 若端面电势改为 $V_0(\rho/a)\cos\varphi$，则只有 $m=1$ 的模式，系数由 $J_1$ 的零点与同样的正交性给出，形式完全平行——这正是式 \eqref{eq:bessel-general} 保留 $m$ 指标的原因。
+\end{example}
+
+\subsection{带角向变化的柱坐标解}\label{sec:bessel-angular}
+
+同一根管子，端面电势换成随方位角变化的 $V_0(\rho/a)\cos\varphi$。角向因子必须与端面一致，否则正交性把其余 $m$ 全部投影为零，故只留 $m=1$：
+\[
+\phi(\rho,\varphi,z)=\sum_{n=1}^{\infty}A_nJ_1\!\left(\frac{x_{1n}\rho}{a}\right)\cos\varphi\,\ee^{-x_{1n}z/a}.
+\]
+在 $z=0$ 处投影，分母换成 $J_2$ 的归一因子，并用 $\int_0^xt^2J_1(t)\dd t=x^2J_2(x)$：
+\begin{equation}
+A_n=\frac{2}{a^2J_2(x_{1n})^2}\int_0^aV_0\frac{\rho}{a}J_1\!\left(\frac{x_{1n}\rho}{a}\right)\rho\dd\rho
+=\frac{2V_0}{x_{1n}J_2(x_{1n})}.
+\label{eq:bessel-tube-m1}
+\end{equation}
+{\sloppy 与 \cref{eq:bessel-tube} 相比，下标整体后移一位：$m$ 阶端面 $\left(\rho/a\right)^m\cos m\varphi$ 的系数通式是 $2V_0/\left[x_{mn}J_{m+1}(x_{mn})\right]$。这个规律来自 $\int_0^xt^{m+1}J_m(t)\dd t=x^{m+1}J_{m+1}(x)$，每一阶多积一次幂就多推一阶贝塞尔函数。\par}
+
+数值（$V_0=\SI{100}{V}$、$a=\SI{5.0}{cm}$）：$J_2(x_{11})=J_2(3.8317)=0.4028$、$J_2(x_{12})=-0.3001$，故
+\[
+A_1=129.6\ \si{V},\quad A_2=-95.0\ \si{V},\quad A_3=78.7\ \si{V},\quad A_4=-68.7\ \si{V}.
+\]
+在 $\rho=0.6a$、$\varphi=0$、$z=a$ 处，首项给 $1.52$ V，四项合计 $1.53$ V；同样位置换成 $z=2a$ 只剩 $0.033$ V。收敛比 $m=0$ 的情形快，因为 $x_{1n}$ 整体大于 $x_{0n}$，$\ee^{-x_{mn}z/a}$ 衰减更狠。轴线上的电势恒为零（$J_1(0)=0$），与端面电势在 $\rho=0$ 处为零自洽：凡带角向变化的模式在轴上必定消失。
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& 直角坐标 & 球坐标（轴对称） & 柱坐标（$\partial_z\neq0$）\\
+\midrule
+本征函数 & $\sin(k_nx)$ & $P_l(\cos\theta)$ & $J_m(k_{mn}\rho)$\\
+本征值条件 & $k_n=n\pi/a$ & $l=0,1,2,\dots$ & $k_{mn}=x_{mn}/a$\\
+正交权 & $1$ & $1$（$\mu=\cos\theta$）& $\rho$\\
+第三方向因子 & $\ee^{\pm k_ny}$、$\sinh$ & $r^{l}$、$r^{-(l+1)}$ & $\ee^{\pm k_{mn}z}$、$\sinh$\\
+典型几何 & 矩形、平行板槽 & 球、圆锥 & 圆柱、圆盘\\
+\bottomrule
+\end{tabular}
+\caption{三种可分离坐标系的对照。表中列出分离变量的本征函数、本征值条件、投影时使用的正交权、第三方向上的径向因子与适用几何；前提是边界与该坐标系的坐标面重合，且区域在对应方向上是单连通的。}
+\label{tab:sep-compare}
+\end{table}
+
+\begin{series}{数学基础}
+贝塞尔函数与勒让德多项式在《数学基础》"特殊函数"一章有完整处理：母函数、递推关系、正交性与渐近展开。本章只用三件事——零点 $x_{mn}$（边界条件 $J_m(ka)=0$ 的根）、权 $\rho$ 下的正交归一 \eqref{eq:bessel-orth}、以及 $x\to0$ 的小宗量行为。需要导数、积分或大 $x$ 渐近时去那一章查；那里还给出球贝塞尔函数 $j_l$、$y_l$，\cref{ch:waves} 的球面波与 \cref{ch:radiation} 的多极辐射都要用到。
+\end{series}
+
+\section{多极展开}\label{sec:multipole}
+
+镜像法与分离变量都要求边界规则。若只关心远离电荷分布处的场，边界细节被"平均"掉，剩下的信息只有分布的几个矩。多极展开把电势写成 $1/r$ 的幂级数，每一项对应电荷分布的一个球谐分量；取几项由精度要求与对称性决定。
+
+\index{多极展开}
+
+\subsection{从 $1/|\vecr-\vecr'|$ 的展开出发}\label{sec:multipole-expansion}
+
+设源分布在原点附近，场点 $r\gg r'$。由余弦定理并利用勒让德多项式的母函数展开，
+\begin{equation}
+\frac{1}{|\vecr-\vecr'|}
+=\frac{1}{\sqrt{r^2-2rr'\cos\gamma+r'^2}}
+=\sum_{l=0}^{\infty}\frac{r'^{l}}{r^{l+1}}P_l(\cos\gamma),
+\label{eq:legendre-expansion}
+\end{equation}
+其中 $\cos\gamma=\unitvec r\cdot\unitvec r'$ 是两个方向夹角的余弦。把它代入
+$\phi=\frac{1}{4\pi\eps_0}\int\frac{\rho(\vecr')}{|\vecr-\vecr'|}\dd^3r'$，逐项积分：
+\begin{equation}
+\phi(\vecr)=\frac{1}{4\pi\eps_0}\sum_{l=0}^{\infty}\frac{1}{r^{l+1}}
+\int r'^{l}P_l(\cos\gamma)\rho(\vecr')\dd^3r' .
+\label{eq:multipole-series}
+\end{equation}
+
+前三项可以写成矢量形式。$l=0$：$P_0=1$，得 $Q/r$。$l=1$：$P_1=\cos\gamma=\unitvec r\cdot\unitvec r'$，得 $\vecp\cdot\unitvec r/r^2$。$l=2$：$P_2=(3\cos^2\gamma-1)/2$，而
+\[
+r'^2\left(3\cos^2\gamma-1\right)=3\left(\vecr'\cdot\unitvec r\right)^2-r'^2
+=\left(3x'_ix'_j-r'^2\delta_{ij}\right)\hat r_i\hat r_j ,
+\]
+故第二项为 $Q_{ij}\hat r_i\hat r_j/(2r^3)$。
+
+\begin{theorem}{多极展开}{multipole}
+远离源分布处（$r>r_{\max}$），电势为
+\begin{equation}
+\phi(\vecr)=\frac{1}{4\pi\eps_0}\left[\frac{Q}{r}+\frac{\vecp\cdot\unitvec r}{r^2}
++\frac{1}{2r^3}Q_{ij}\hat r_i\hat r_j+\cdots\right],
+\label{eq:multipole}
+\end{equation}
+其中
+\begin{equation}
+Q=\int\rho\dd^3r',\qquad
+\vecp=\int\vecr'\rho(\vecr')\dd^3r',\qquad
+Q_{ij}=\int\left(3x'_ix'_j-r'^2\delta_{ij}\right)\rho(\vecr')\dd^3r'
+\label{eq:multipole-moments}
+\end{equation}
+分别是总电荷（单极矩）、电偶极矩与电四极矩张量。
+\end{theorem}
+
+\index{电偶极矩}
+\index{电四极矩}
+\index{单极矩}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  \fill[primary!12] plot[smooth cycle] coordinates
+    {(-1.5,0.35) (-0.8,1.15) (0.5,1.05) (1.15,0.25) (0.55,-0.7) (-0.6,-0.9) (-1.4,-0.2)};
+  \draw[primary!65] plot[smooth cycle] coordinates
+    {(-1.5,0.35) (-0.8,1.15) (0.5,1.05) (1.15,0.25) (0.55,-0.7) (-0.6,-0.9) (-1.4,-0.2)};
+  \node[font=\small] at (-0.55,-0.2) {$\rho(\vecr')$};
+  \fill[ink] (0,0) circle (1.7pt) node[below left,font=\scriptsize] {$O$};
+  \fill[crimson] (0.55,0.75) circle (1.7pt);
+  \draw[->,crimson,thick] (0,0)--(0.55,0.75) node[midway,above left,font=\scriptsize] {$\vecr'$};
+  \coordinate (P) at (4.8,1.6);
+  \fill[accent] (P) circle (2.3pt) node[right,font=\small] {$P$};
+  \draw[->,accent,thick] (0,0)--(P) node[midway,below right,font=\small] {$r$};
+  \draw[dashed,crimson] (0.55,0.75)--(P) node[midway,right,font=\small] {$|\vecr-\vecr'|$};
+  \draw[ink!70] (1.234,0.410) arc (18.4:53.7:1.3);
+  \node[font=\scriptsize] at (1.29,0.94) {$\gamma$};
+  \node[font=\scriptsize,align=left,anchor=west] at (1.9,-1.5)
+    {$r\gg r_{\max}$：$\dfrac{1}{|\vecr-\vecr'|}=\sum\limits_l\dfrac{r'^l}{r^{l+1}}P_l(\cos\gamma)$};
+\end{tikzpicture}
+\caption{多极展开的几何。原点 $O$ 取在源分布内部，源点 $\vecr'$ 扫过整个带电体（最大尺度 $r_{\max}$），场点 $P$ 在远处（$r\gg r_{\max}$），$\gamma$ 是 $\vecr$ 与 $\vecr'$ 的夹角；示意图，未按比例。展开参数是比值 $r'/r$，第 $l$ 项带因子 $(r'/r)^l$，故 $r$ 每增大一个量级，高阶项就缩小一个量级。}
+\label{fig:multipole}
+\end{figure}
+
+展开式的出处是勒让德多项式的母函数。取 $r>r'$、$t=r'/r$，把根式提出 $r$：
+\[
+\frac{1}{|\vecr-\vecr'|}=\frac1r\,\frac{1}{\sqrt{1-2t\cos\gamma+t^2}}
+=\frac1r\sum_{l=0}^{\infty}t^lP_l(\cos\gamma),
+\]
+中括号里正是 $P_l$ 的母函数。收敛半径由 $t=r'/r$ 决定：$r>r_{\max}$ 时 $t<1$，级数一致收敛；$r$ 逼近源的外缘时 $t\to1$，而 $P_l(\cos\gamma)$ 在 $\gamma=0$ 处根本不衰减（$P_l(1)=1$），级数失效。奇点就落在 $|\vecr-\vecr'|=0$ 上。远场的确切含义因此不是"距离大"，而是"距离大于源的尺寸"。
+
+\subsection{各阶矩说明什么}\label{sec:multipole-moments}
+
+\textbf{单极项}只认总电荷，与分布形状无关，按 $1/r$ 衰减。\textbf{偶极项}衡量正负电荷中心的不重合程度，按 $1/r^2$ 衰减；若 $Q\neq0$，偶极矩依赖原点的选取（原点平移 $\vect{a}$ 时 $\vecp\to\vecp+Q\vect{a}$），只有中性系统（$Q=0$）的偶极矩与原点无关。\textbf{四极项}按 $1/r^3$ 衰减，$Q_{ij}$ 是对称无迹张量，独立分量 5 个；球对称分布的一切 $l\ge1$ 的矩都为零，远场就是纯库仑场；中心对称分布（$\rho(-\vecr)=\rho(\vecr)$）只压掉奇阶矩，$Q=0$ 时主导项一般是四极矩，要立方对称这类更高对称性才把四极也压掉，那时由 $l=4$ 的十六极矩主导。
+
+主导阶的判断只看前几个矩是否为零：$Q\neq0$ 时单极项压倒一切；$Q=0$、$\vecp\neq0$ 时偶极项主导；$Q=\vecp=0$ 时从四极项起。量级上第 $l$ 项与第 $l-1$ 项之比约为 $r_{\max}/r$，要 1% 的精度需要 $r\gtrsim10\,r_{\max}$；对延展分布（长线电荷、无限大平面）不能直接展开，因为 $r_{\max}$ 本身发散。
+
+\textbf{多极矩可以从外场响应里读出来。}\cref{ex:conductor-sphere} 的解在球外只有 $l=1$ 项，把它改写成偶极场 $\vecp\cdot\hat r/(4\pi\eps_0r^2)$ 后读出 $\vecp=4\pi\eps_0R^3\vecE_0$，比值
+\begin{equation}
+\alpha=\frac{p}{E_0}=4\pi\eps_0R^3
+\label{eq:sphere-polarizability}
+\end{equation}
+就是导体球的极化率。$R=\SI{5.0}{cm}$ 给出 $\alpha=1.39\times10^{-14}\ \si{C\cdot m^2/V}$，$E_0=\SI{1.0e5}{V/m}$ 时 $p=1.39\times10^{-9}\ \si{C\cdot m}$。介质球在同一位置上的系数是 $\alpha=4\pi\eps_0R^3(\eps_r-1)/(\eps_r+2)$，$\eps_r\to\infty$ 回到导体，$\eps_r\to1$ 退化为零。这条读法把多极展开与极化率接在一起：远场里能测到的只有少数几个矩，实验测的正是这些矩对外场的响应。
+
+\subsection{一个可复算的例子：圆盘的四极矩}\label{sec:multipole-disk}
+
+半径 $R$、总电荷 $Q$ 的均匀带电圆盘，求轴线上的电势并展开到四极项。面密度 $\sigma=Q/(\pi R^2)$，轴线上 $z>0$：
+\begin{equation}
+\phi(z)=\frac{1}{4\pi\eps_0}\int_0^R\frac{\sigma\,2\pi\rho\dd\rho}{\sqrt{\rho^2+z^2}}
+=\frac{\sigma}{2\eps_0}\left(\sqrt{R^2+z^2}-z\right).
+\label{eq:disk-potential}
+\end{equation}
+对 $z\gg R$ 展开 $\sqrt{R^2+z^2}=z\left(1+R^2/2z^2-R^4/8z^4+\cdots\right)$，
+\begin{equation}
+\phi(z)=\frac{Q}{4\pi\eps_0z}-\frac{QR^2}{16\pi\eps_0z^3}+O\left(z^{-5}\right).
+\label{eq:disk-multipole}
+\end{equation}
+第一项是单极项；偶极项为零（圆盘关于中心对称）；第三项应与四极项公式一致。轴上 $\hat r_i\hat r_j=\delta_{iz}\delta_{jz}$，故四极贡献为 $Q_{zz}/(2z^3)$：
+\[
+Q_{zz}=\int\left(3z'^2-r'^2\right)\sigma\dd S=-\int\rho'^2\sigma\dd S
+=-\sigma\cdot2\pi\cdot\frac{R^4}{4}=-\frac{QR^2}{2},
+\]
+代入得 $\dfrac{1}{4\pi\eps_0}\dfrac{Q_{zz}}{2z^3}=-\dfrac{QR^2}{16\pi\eps_0z^3}$，与式 \eqref{eq:disk-multipole} 一致。
+
+数值：$Q=\SI{1.0}{nC}$、$R=\SI{3.0}{cm}$、$z=\SI{30}{cm}$ 时，单极项 $29.96$ V，四极项 $-0.075$ V，相对修正 $-0.25\%$；若换成同样总电荷、同样半径的细圆环，$Q_{zz}=-QR^2=-4.5\times10^{-13}\ \si{C\cdot m^2}$，是圆盘的两倍，因为全部电荷都落在 $\rho'=R$ 处。
+
+高两阶的项可以顺手校验。展开 $\sqrt{R^2+z^2}=z\left(1+\frac{R^2}{2z^2}-\frac{R^4}{8z^4}+\frac{R^6}{16z^6}-\cdots\right)$，圆盘电势的下一项是 $+\dfrac{QR^4}{32\pi\eps_0z^5}$；而 $z^{-4}$ 项必须缺失——它对应八极矩（$l=3$），圆盘关于中平面 $z=0$ 反射对称，奇阶矩全为零。$z^{-5}$ 项来自十六极矩（$l=4$），与单极项之比为 $(R/z)^4/8$，上述数值下是 $1.25\times10^{-5}$，即 $3.7\times10^{-4}$ V，比四极修正又小两个量级。
+
+\index{圆盘!多极展开}
+\index{远场近似}
+
+\subsection{约定与陷阱}\label{sec:multipole-warning}
+
+\begin{warning}{四极矩的三套约定}{quadrupole-convention}
+同一片电荷分布，文献里至少有三种四极矩写法：本书与 Jackson 用 $Q_{ij}=\int(3x'_ix'_j-r'^2\delta_{ij})\rho\dd^3r'$，配势系数 $1/(2r^3)$；部分教材用未减迹的 $\tilde Q_{ij}=\int x'_ix'_j\rho\dd^3r'$，需再减去 $\frac13\delta_{ij}\int r'^2\rho$ 才能与上式互换；还有些球谐展开的书写成 $Q_{lm}=\int r'^lY_{lm}^*\rho\dd^3r'$，与笛卡儿分量差一个常数矩阵。三套写法本身都正确，混用才会出错——典型症状是算出的四极势比正确值大 3 倍或少一个 $1/2$。自检办法：对轴线上的均匀圆盘分别用 $\int(3z'^2-r'^2)\rho\dd^3r'$ 与直接展开式算一次，若两者给出同一个 $-QR^2/(16\pi\eps_0z^3)$，约定就用对了。
+\end{warning}
+
+\begin{insight}{多极展开是球面上的傅里叶分析}{multipole-harmonics}
+式 \eqref{eq:multipole-series} 中的每一项 $\int r'^lP_l(\cos\gamma)\rho\dd^3r'$ 是把电荷分布投影到 $l$ 阶球谐函数上。这与傅里叶级数把函数投影到 $\sin n x$、$\cos n x$ 上是同一件事，只是基函数从区间上的三角函数换成了球面上的球谐函数。由此可以立刻得到两条结论：基函数正交（\cref{eq:legendre-orth}）保证各阶矩互不干扰；源分布的对称性直接决定哪些投影为零。原子核的电四极矩、分子的多极矩、引力波的四极辐射，用的都是这同一个投影。
+\end{insight}
+
+\section{格林函数法}\label{sec:green}
+
+镜像法给闭式解，分离变量给级数解，两者的适用范围都由边界形状定死：前者要求边界能反演成有限个点电荷，后者要求边界与某套正交坐标面重合。格林函数换一个起点——先求单位点源在给定边界下的响应，再把任意源与任意边界值积分上去。"解边值问题"于是变成"求一个积分核"。
+
+\subsection{点源响应}\label{sec:green-def}
+
+\begin{definition}{格林函数}{green-ch4}
+在区域 $V$ 内满足
+\begin{equation}
+\lap G(\vecr,\vecr')=-4\pi\delta^{(3)}(\vecr-\vecr'),
+\label{eq:green-def}
+\end{equation}
+并在边界 $S$ 上满足指定齐次边界条件的解，称为该边值问题的\textbf{格林函数}。无界空间的解为
+\begin{equation}
+G_0(\vecr,\vecr')=\frac{1}{|\vecr-\vecr'|}.
+\label{eq:green-free}
+\end{equation}
+\end{definition}
+
+\index{格林函数}
+\index{点源!响应}
+
+系数 $-4\pi$ 的取法使 $G_0$ 正好是库仑势的核：把 \cref{eq:green-free} 代入 \cref{eq:green-def}，用 $\lap(1/r)=-4\pi\delta^{(3)}(\vecr)$ 即得。有边界时写
+\begin{equation}
+G(\vecr,\vecr')=G_0(\vecr,\vecr')+F(\vecr,\vecr'),
+\label{eq:green-split}
+\end{equation}
+其中 $F$ 在 $V$ 内满足 $\lap F=0$，作用是把 $G$ 在 $S$ 上调成齐次边界值。这与镜像法里的"加一个区域外的虚构电荷"是同一个动作，区别只在 $F$ 不必是点电荷产生的。
+
+物理读法：$G(\vecr,\vecr')$ 是 $\vecr'$ 处的单位点源在 $\vecr$ 处产生的、已被边界改造过的势。任意源分布的解由叠加得到，
+\begin{equation}
+\phi(\vecr)=\frac{1}{4\pi\eps_0}\int_VG(\vecr,\vecr')\rho(\vecr')\dd^3r',
+\label{eq:green-superpose}
+\end{equation}
+这是 \cref{eq:green-solution} 在边界项为零时的特例。
+
+$G_0$ 还可以从傅里叶变换得到，这条路在 \cref{ch:waves} 与 \cref{ch:radiation} 里会反复用到。对 \cref{eq:green-def} 作三维傅里叶变换，$\delta^{(3)}$ 变成 $1$、$\lap$ 变成 $-\veck^2$：
+\begin{equation}
+G_0(\vecr,\vecr')=\int\frac{\dd^3k}{(2\pi)^3}\,\frac{4\pi}{k^2}\,\ee^{\ii\veck\cdot(\vecr-\vecr')}
+=\frac{1}{|\vecr-\vecr'|}.
+\label{eq:green-fourier}
+\end{equation}
+$1/k^2$ 的逆变换正是库仑核，与 $\lap(1/r)=-4\pi\delta^{(3)}$ 是同一句话的两种写法。谱表示的好处是把微分方程换成代数式：边界一出现，把 $\ee^{\ii\veck\cdot\vecr}$ 换成满足边界条件的本征函数、把 $1/k^2$ 换成 $1/k_n^2$，立刻得到分离变量的级数解——两条路径在频域里合并成同一套展开。
+
+\cref{eq:green-superpose} 对泊松方程同样成立：源项被 $G$ 卷积后自动继承边界条件，不必先求齐次解再拼特解。有源区内 $G$ 的奇点在 $\vecr=\vecr'$，积分在那里仍收敛：三维体积元 $\dd^3r'\sim R^2\dd R$ 与 $G\sim1/R$ 相乘给出 $\propto R\dd R$，奇点被压成可积的。二维没有这个便利——$\ln\rho$ 的积分要按柯西主值处理，源点必须避开或单独扣除。
+
+\subsection{格林定理给出积分形式解}\label{sec:green-theorem}
+
+对 $V$ 内两个标量场 $\phi$ 与 $G$ 用格林第二恒等式。$G$ 在 $\vecr'=\vecr$ 处有奇点，先挖去以 $\vecr$ 为心、$\epsilon$ 为半径的小球再令 $\epsilon\to0$，边界多出一项来自小球的贡献，结果正是 $\phi(\vecr)$ 本身：
+\begin{equation}
+\int_V\left(\phi\lap{}'G-G\lap{}'\phi\right)\dd^3r'
+=\oint_S\left(\phi\frac{\partial G}{\partial n'}-G\frac{\partial\phi}{\partial n'}\right)\dd S'.
+\label{eq:green-identity}
+\end{equation}
+代入 $\lap{}'\phi=-\rho/\eps_0$ 与 \cref{eq:green-def}，左端的 $\delta$ 项把体积分换成 $-4\pi\phi(\vecr)$，整理得
+\begin{equation}
+\phi(\vecr)=\frac{1}{4\pi\eps_0}\int_VG\rho\dd^3r'
++\frac{1}{4\pi}\oint_S\left(G\frac{\partial\phi}{\partial n'}-\phi\frac{\partial G}{\partial n'}\right)\dd S'.
+\label{eq:green-solution}
+\end{equation}
+
+\index{格林定理}
+\index{泊松方程!积分形式解}
+
+两项分工清楚：体项把源按 $G$ 加权叠加，面项由边界上的电势及其法向导数决定。麻烦在于 $\phi$ 与 $\partial\phi/\partial n'$ 在边界上不能同时任意给定——对椭圆型方程，同时指定两者是超定的——所以要让 $G$ 的边界条件替我们消去其中一项。这就是格林函数必须"满足齐次边界条件"的原因：它的边界行为编码了哪些信息是允许给定的。
+
+\textbf{Dirichlet 条件}取 $G_D|_S=0$，面项只剩 $\phi$ 的贡献：
+\begin{equation}
+\phi(\vecr)=\frac{1}{4\pi\eps_0}\int_VG_D(\vecr,\vecr')\rho(\vecr')\dd^3r'
+-\frac{1}{4\pi}\oint_S\phi(\vecr')\frac{\partial G_D}{\partial n'}\dd S'.
+\label{eq:green-dirichlet}
+\end{equation}
+第二项中的 $-\partial G_D/\partial n'$ 正是边界上的感应电荷面密度：边界如何"分摊"给定的电势，全由它决定。
+
+\textbf{互易性。}$\lap$ 是自伴算符，把 \cref{eq:green-identity} 的场点与源点对调不会改变左边的值，故
+\begin{equation}
+G(\vecr,\vecr')=G(\vecr',\vecr),
+\label{eq:green-reciprocity}
+\end{equation}
+前提是两点都在区域内、且用的是同一套齐次边界条件。互易性有直接用处：某个源点对应容易算、另一个难算时，交换两者。\cref{ex:green-sphere} 的对称性检验用的就是这条性质。
+
+\textbf{半空间。}$z>0$、$z=0$ 接地的半空间，其 Dirichlet 格林函数由镜像给出：
+\begin{equation}
+G_D(\vecr,\vecr')=\frac{1}{|\vecr-\vecr'|}-\frac{1}{|\vecr-\vecr''|},\qquad \vecr''=(x',y',-z').
+\label{eq:green-halfspace}
+\end{equation}
+平面上两项相等，$G_D|_S=0$。把它代入 \cref{eq:green-dirichlet}，面项给出的正是 \cref{ex:image-plane} 的感应电荷分布：镜像法与格林函数法在半空间上逐点重合（习题 4.9）。
+
+\textbf{Neumann 条件}不能取 $\partial G_N/\partial n'|_S=0$。把 \cref{eq:green-def} 在 $V$ 上积分并用高斯定理，
+\begin{equation}
+\oint_S\frac{\partial G}{\partial n'}\dd S'=\int_V\lap{}'G\dd^3r'=-4\pi ,
+\label{eq:green-neumann-flux}
+\end{equation}
+法向导数的面积分恒为 $-4\pi$，处处为零不可能。标准做法是取 $\partial G_N/\partial n'|_S=-4\pi/S_{\text{总}}$（$S_{\text{总}}$ 为 $S$ 的面积），此时
+\begin{equation}
+\phi(\vecr)=\frac{1}{4\pi\eps_0}\int_VG_N\rho\dd^3r'
++\frac{1}{4\pi}\oint_SG_N\frac{\partial\phi}{\partial n'}\dd S'
++\langle\phi\rangle_S ,
+\label{eq:green-neumann}
+\end{equation}
+末项是边界电势的平均值 $\langle\phi\rangle_S=S_{\text{总}}^{-1}\oint_S\phi\dd S'$。它与唯一性定理里"Neumann 解可差一个常数"是同一件事的两种说法。
+
+\begin{warning}{格林函数的两处易错}{green-pitfall}
+（1）把 Neumann 的格林函数取成 $\partial G_N/\partial n'=0$。\cref{eq:green-neumann-flux} 说明这与点源的总通量矛盾；强行这样取，\cref{eq:green-solution} 会漏掉一个常数项，算出的电势整体偏低 $\langle\phi\rangle_S$。（2）把奇点放到边界上。$G$ 的奇点在 $\vecr'=\vecr$，若求解点在边界上，挖球时只剩半个球，$\delta$ 项的系数从 $-4\pi$ 变成 $-2\pi$，\cref{eq:green-solution} 要相应改系数。边界上的场由面电荷决定，本就不该用"区域内"的公式去算。
+\end{warning}
+
+\subsection{例题：接地导体球的格林函数}\label{sec:green-example}
+
+\begin{example}{接地导体球的格林函数}{green-sphere}
+\diffTag{提高}
+半径 $R$ 的接地导体球，求球外的 Dirichlet 格林函数 $G_D(\vecr,\vecr')$；验证它在球面上为零、关于两个自变量对称、并在 $R\to0$ 与 $r'\to\infty$ 时退化为应有形式；再用它复算点电荷 $q$ 在球面上的感应电荷总量。
+
+\tcblower
+\textbf{解：}球的镜像构造（\cref{fig:image-sphere}）把点源 $\vecr'$ 的响应写成两项，第二项是反演点 $(R^2/r'^2)\vecr'$ 处的负源：
+\begin{equation}
+G_D(\vecr,\vecr')=\frac{1}{|\vecr-\vecr'|}
+-\frac{R}{r'}\,\frac{1}{\left|\vecr-\dfrac{R^2}{r'^2}\vecr'\right|}.
+\label{eq:green-sphere}
+\end{equation}
+
+\emph{边界为零。}对球面上任一点 $r=R$，由余弦定理
+\[
+\left|\vecr-\frac{R^2}{r'^2}\vecr'\right|^2
+=R^2+\frac{R^4}{r'^2}-\frac{2R^3}{r'}\cos\gamma
+=\frac{R^2}{r'^2}\left(R^2+r'^2-2Rr'\cos\gamma\right)
+=\frac{R^2}{r'^2}\left|\vecr-\vecr'\right|^2 ,
+\]
+故第二项等于 $1/|\vecr-\vecr'|$，两项相消，$G_D|_S=0$。数值上取 $R=\SI{5.0}{cm}$、$r'=\SI{12}{cm}$、$\gamma$ 从 $0$ 扫到 $\pi$，$|G_D|$ 的最大值为 $1.8\times10^{-15}\ \si{m^{-1}}$，是机器零。
+
+\emph{对称性。}把两个自变量互换后 \cref{eq:green-sphere} 的形式变了，但数值必须相同。取 $r=\SI{8.0}{cm}$、$r'=\SI{15}{cm}$、夹角 $40^\circ$，两侧都给出 $4.856\ \si{m^{-1}}$；再取 $(12,30,90^\circ)$ 与 $(20,7.0,150^\circ)$，分别得到 $1.709\ \si{m^{-1}}$ 与 $0.719\ \si{m^{-1}}$，差值为零。对称性不是巧合：\cref{eq:green-def} 的算符自伴，交换源点与场点必然给出同一个核。
+
+\emph{两个极限。}$R\to0$ 时第二项消失，$G_D\to G_0$，对应"没有球就没有边界"。$r'\to\infty$ 时第二项按 $R/r'\to0$ 衰减，而第一项按 $1/r'\to0$ 衰减，两者都趋于零——接地导体球把远处的源完全屏蔽，这是导体接地的物理内容。
+
+\emph{复算感应电荷。}球外点电荷的解由 \cref{eq:green-superpose} 给出：$\phi=q\,G_D/(4\pi\eps_0)$，与 \cref{eq:image-sphere} 逐项相同，只是把 $a$ 写成 $r'$。总感应电荷用高斯定理算：
+\[
+Q_{\text{ind}}=-\eps_0\oint_S\frac{\partial\phi}{\partial r}\dd S
+=-\frac{qR}{r'},
+\]
+与 \cref{eq:image-sphere-qind} 一致。取 $R=\SI{5.0}{cm}$、$r'=\SI{12}{cm}$、$q=\SI{1.0}{nC}$ 得 $Q_{\text{ind}}=-4.2\times10^{-10}\ \si{C}$。
+
+\textbf{讨论：}（1）$G_D$ 的球谐展开就是 \cref{eq:spherical-general} 用正交性定系数得到的级数，闭式只是把它求和，两条路径必须给出同一个核。（2）$r'\to R$ 时奇点贴到边界，\cref{eq:green-sphere} 仍成立，但 $\partial G_D/\partial n'$ 在奇点附近变化剧烈，数值积分要加密。（3）接地球的 $G_D$ 只差一个镜像项，这正是"镜像法是格林函数的特例"的具体含义。
+
+\index{格林函数!导体球}
+\index{感应电荷!总电量}
+\end{example}
+
+\subsection{三种方法的关系}\label{sec:green-unify}
+
+\begin{insight}{镜像、分离变量、格林函数是同一件事的三种写法}{three-methods}
+三者只在"如何表示点源响应 $G$"上不同。镜像法用有限个点电荷写出闭式 $G$，仅对平面、球面、圆柱面成立；分离变量把 $G$ 展成本征函数的级数，适用于一切可分离的边界；格林函数法把 $G$ 当作待求的核，给出统一的积分表示 \cref{eq:green-solution}，还额外暴露出边界项的贡献。三条路径给出的 $G$ 必须相同：平面上把 $G_0$ 减去关于板的反射项就是镜像法；球面上把球谐级数求和就得到 \cref{eq:green-sphere} 的闭式。真正的分水岭不在方法而在边界——写不出解析 $G$ 时只剩数值一条路，而有限元与边界元离散的，仍是同一个 $G$。
+\end{insight}
+
+边界形状写不出解析 $G$ 时，\cref{eq:green-dirichlet} 仍然可用。把面 $S$ 切成 $N$ 个面元，$\partial G_D/\partial n'$ 在面元上的积分成为矩阵元素，未知量取面元上的电势，解一个 $N\times N$ 线性方程组，再回代求区域内任一点的场——这就是边界元法。存储与运算量按 $N^2$ 增长，快速多极子把它压到 $N\log N$。有限元走另一条路：直接把 $\lap\phi=0$ 离散在体积网格上，不需要 $G$，但要剖分整个体积。两者算的是同一个边值问题，选哪一种取决于边界复杂还是介质复杂。
+
+\begin{history}{格林函数从哪里来}{green}
+乔治·格林（George Green，1793--1841）是诺丁汉磨坊主之子，八岁到九岁间上过一年学，此后在父亲的磨坊做工，靠自学读懂拉普拉斯与泊松的著作。1828 年他自费出版《论数学分析在电磁理论中的应用》，把"点源响应 + 叠加"写成后来称为格林函数的积分核，并给出格林定理。这本小册子首印不足百册，几乎无人问津。1833 年，四十岁的格林进入剑桥；1845 年开尔文重新发现它并促成重印，格林函数才成为标准工具。今天静电学、量子场论与偏微分方程里的"格林函数"，都沿用他的记号。
+\end{history}
+
+\index{格林!George}
+\index{边值问题!数值方法}
+
+\begin{summary}
+\begin{itemize}[nosep]
+\item \textbf{镜像法}在求解区域之外放虚构电荷，使边界条件成立，由唯一性定理保证正确。平面：$q'=-q$ 于镜像点；球面：$q'=-qR/a$ 于 $b=R^2/a$；线电荷与圆柱：$-\lambda$ 于 $b=R^2/d$（位置关系相同，强度不缩放）。
+\item \textbf{分离变量}把 $\lap\phi=0$ 按坐标拆成本征方程：直角坐标用 $\sin/\sinh$，球坐标用 $P_l(\cos\theta)$ 配 $r^l$、$r^{-(l+1)}$，柱坐标二维用 $\rho^{\pm m}$ 与 $\ln\rho$，柱坐标三维用 $J_m(x_{mn}\rho/a)$。所有系数都由带权正交性积分给出。
+\item \textbf{贝塞尔函数}的入场条件是"$z$ 方向有变化且边界是圆柱面"：$J_m(ka)=0$ 把连续谱切成离散零点 $x_{mn}$，首项已能给出 3\% 以内的估计。
+\item \textbf{多极展开}把远场写成 $1/r$ 的幂级数，第 $l$ 项量级为 $(r_{\max}/r)^l$；由 $Q$、$\vecp$、$Q_{ij}$ 是否为零判断主导阶，四极势为 $Q_{ij}\hat r_i\hat r_j/(2r^3)$。
+\item \textbf{格林函数}满足 $\lap G=-4\pi\delta^{(3)}$ 与齐次边界条件，积分形式解 = 体项（源）+ 面项（边界值）；Dirichlet 取 $G_D|_S=0$，Neumann 取 $\partial G_N/\partial n'=-4\pi/S_{\text{总}}$ 并保留常数项。
+\end{itemize}
+\end{summary}
+
+\begin{miniquiz}
+\textbf{一、选择题}
+\begin{enumerate}[label=\arabic*]
+\item 接地导体球（半径 $R$）外距球心 $a$ 处的点电荷 $q$，其镜像电荷位于：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 球心处，电量 $-qR/a$
+  \item 球心处，电量 $-q$
+  \item 球内距球心 $R^2/a$ 处，电量 $-qR/a$
+  \item 球外对称点，电量 $-q$
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案4}{off}
+  \textit{答案：C。位置由反演关系 $b=R^2/a$ 定，电量按 $q'=-qR/a$ 缩放；只有平面情形才是不缩放的 $-q$。}
+\end{ocg}
+
+\item 柱坐标下贝塞尔函数出现在分离变量解中，必要的条件是：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 只要用柱坐标就必然出现
+  \item 场与 $z$ 无关
+  \item 场沿 $z$ 方向有变化，且边界是圆柱面
+  \item 场具有轴对称性
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案4}{off}
+  \textit{答案：C。$\partial_z=0$ 时径向方程退化为欧拉方程，解是 $\rho^{\pm m}$ 与 $\ln\rho$；只有保留 $Z(z)$ 项、分离常数取 $k^2$ 时，径向方程才成为贝塞尔方程。}
+\end{ocg}
+
+\item 中心对称的电荷分布（$Q=0$）在远场的主导多极矩是：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 单极矩
+  \item 偶极矩
+  \item 四极矩
+  \item 八极矩
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案4}{off}
+  \textit{答案：C。中心对称（$\rho(-\vecr)=\rho(\vecr)$）把一切奇阶矩压掉，四极矩一般不为零；若分布同时是球对称的，连四极也消失，远场退回纯库仑场。}
+\end{ocg}
+
+\item Dirichlet 边值问题的格林函数在边界上满足：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item $G_D=0$
+  \item $\partial G_D/\partial n'=0$
+  \item $G_D=1$
+  \item $\partial G_D/\partial n'=-4\pi/S_{\text{总}}$
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案4}{off}
+  \textit{答案：A。$G_D|_S=0$ 消去 \cref{eq:green-solution} 中的 $\partial\phi/\partial n'$ 项，只留下给定的边界电势；D 是 Neumann 的取法。}
+\end{ocg}
+\end{enumerate}
+
+\vspace{0.4em}
+\textbf{二、判断题}
+\begin{enumerate}[label=\arabic*.,resume]
+\item 镜像电荷就是导体表面上真实存在的感应电荷。
+\begin{ocg}{答案}{ocg答案4}{off}
+  \textit{答案：错误。镜像电荷是区域外的虚构等效源，真实感应电荷分布在导体表面上；两者只在"对区域内产生同一电场"这一点上等价，总量一般也不相等（球面情形为 $-qR/a\neq-q$）。}
+\end{ocg}
+
+\item 球坐标轴对称解中，$l=1$ 项对应电偶极矩。
+\begin{ocg}{答案}{ocg答案4}{off}
+  \textit{答案：正确。$P_1(\cos\theta)=\cos\theta$，与 \cref{eq:multipole} 的 $\vecp\cdot\unitvec r/r^2$ 同形，$A_1$、$B_1$ 与偶极矩分量一一对应。}
+\end{ocg}
+\end{enumerate}
+
+\vspace{0.4em}
+\textbf{三、填空题}
+\begin{enumerate}[label=\arabic*.,resume]
+\item 均匀外场 $E_0$ 中接地导体球表面的最大场强为 \underline{\hspace{1.6cm}} $E_0$。
+\begin{ocg}{答案}{ocg答案4}{off}
+  \textit{答案：$3$。$\sigma=3\eps_0E_0\cos\theta$，两极处 $E_r=3E_0$；同样条件下的导体圆柱是 $2E_0$。}
+\end{ocg}
+
+\item 半径 $a$ 的圆柱域中满足 $J_0(ka)=0$ 的最小 $k$ 为 \underline{\hspace{1.6cm}}$/a$。
+\begin{ocg}{答案}{ocg答案4}{off}
+  \textit{答案：$2.4048$。即 $J_0$ 的第一个零点 $x_{01}$；第二、三个零点依次为 $5.5201$、$8.6537$。}
+\end{ocg}
+\end{enumerate}
+\end{miniquiz}
+\toggleButton{显示答案}{ocg答案4}
+
+\begin{chapterreview}
+三种方法的适用面与代价可以并排比较：
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.15\linewidth}p{0.24\linewidth}p{0.29\linewidth}p{0.24\linewidth}@{}}
+\toprule
+方法 & 适用边界 & 输入 & 输出形式 \\
+\midrule
+镜像法 & 平面、球面、圆柱面 & 导体形状与源的位置 & 有限项闭式 \\
+分离变量 & 矩形、球、圆柱 & 边界上的 $\phi$ 或 $\partial\phi/\partial n$ & 本征函数级数 \\
+格林函数 & 任意（须先求得 $G$） & 源分布与边界值 & 体积分 $+$ 面积分 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}[nosep]
+\item \textbf{核心工具}：镜像电荷、本征函数展开、贝塞尔零点 $x_{mn}$、多极矩、Dirichlet 格林函数。
+\item \textbf{判断链}：先看边界形状能否反演 $\to$ 再看能否分离 $\to$ 都不行则求 $G$ 或数值求解；远场则直接判主导多极阶。
+\item \textbf{自检验}：能否在十分钟内写出均匀外场中导体球与导体圆柱的 $\sigma(\theta)$ 并说明 $3E_0$ 与 $2E_0$ 的来源？
+\item \textbf{衔接预告}：\cref{ch:magnetostatics} 把本章全部工具平移到稳恒电流的磁场，区别只在源从标量 $\rho$ 变成矢量 $\vecJ$。
+\end{itemize}
+\end{chapterreview}
+
+\begin{tip}{本章自检清单}{ch4-checklist}
+学完本章后对照下列条目逐条自测，全部通过即可进入下一章：
+\begin{itemize}[label=$\square$, nosep]
+\item 写出平面、球面、圆柱三种镜像的电量与位置，并说明为何必须在区域外
+\item 独立完成矩形域与球域的分离变量，系数由正交性积分定出
+\item 用 $J_0$ 的前两个零点估算圆柱管轴线上的电势，并判断截断误差
+\item 把给定分布展开到四极矩，说明每一阶矩的物理含义
+\item 由格林定理推出 Dirichlet 问题的积分形式解
+\end{itemize}
+\end{tip}
+
+% ---------- 第4章综合练习题 ----------
+\section*{第4章综合练习题}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{[B]} 点电荷 $q$ 距无限大接地导体板 $d$。求板上感应电荷面密度 $\sigma(\rho)$ 与总感应电荷，并讨论 $d\to\infty$ 与 $d\to0$ 两个极限下 $\sigma$ 的峰值行为。
+
+\item \textbf{[B]} 半径 $R$ 的接地导体球，球外距球心 $a=2R$ 处有点电荷 $q$。求镜像电荷的电量与位置、球面感应电荷总量，以及 $q$ 所受的力。
+
+\item \textbf{[B]} 两块平行接地导体板位于 $z=0$ 与 $z=L$，点电荷 $q$ 在 $z=L/2$。用无限镜像序列写出两板之间的电势，并说明级数的收敛阶。
+
+\item \textbf{[A]} 矩形区域 $0<x<a$、$0<y<b$，$x=0$、$y=0$、$y=b$ 三边接地，$x=a$ 边保持电势 $V_0$。求区域内的电势；取 $a=b$、$V_0=\SI{100}{V}$，求中心点的电势值。
+
+\item \textbf{[A]} 均匀外场 $E_0$（沿 $x$ 方向）中存在一个半径为 $R$ 的接地导体圆柱，柱轴沿 $z$ 方向。求柱外电势、表面电荷密度与最大场强，并与同样条件下的导体球比较。
+
+\item \textbf{[A]} 半径 $a=\SI{5.0}{cm}$ 的接地圆柱管，端面 $z=0$ 处保持电势 $V_0=\SI{100}{V}$。取首项与次项，求轴线上 $z=a$ 处的电势，并估计截断误差。
+
+\item \textbf{[A]} 半径 $b$、总电荷 $Q$ 的细圆环，求多极展开到四极项，并给出轴线 $z=10b$ 处四极项相对单极项的比值。
+
+\item \textbf{[C]} 两块半无限大接地导体板相交成 $60^\circ$，点电荷 $q$ 位于角平分线上、距交线 $r_0$。用镜像法确定所需镜像电荷的数目与位置，并说明电荷符号的规律。
+
+\item \textbf{[C]} 用格林函数法求半空间 $z>0$（$z=0$ 为接地平面）的 Dirichlet 格林函数，说明它与镜像法的关系，并用它写出 $z=a$ 处点电荷 $q$ 在板上的感应电荷面密度。
+
+\item \textbf{[C]} 证明：若电荷分布满足 $\rho(-\vecr)=\rho(\vecr)$，则多极展开中一切奇数阶矩为零。
+
+\item \textbf{[A]} 两块互相垂直的接地导体板围成直角墙角，点电荷 $q=\SI{1.0}{nC}$ 位于板内距两板各 $\SI{1.0}{cm}$ 处。写出所需镜像电荷的位置与电量，求 $q$ 所受的合力，并与只有一块板时比较。
+
+\item \textbf{[C]} 半径 $R$ 的接地导体球外距球心 $a$ 处有点电荷 $q$。用镜像法（或格林函数）求电荷与球之间的相互作用能，并说明计算中出现的因子 $1/2$ 从哪里来。
+
+\item \textbf{[A]} 半径 $a=\SI{5.0}{cm}$ 的接地圆柱管，端面 $z=0$ 上给出电势 $V_0(\rho/a)^2\cos2\varphi$，$V_0=\SI{100}{V}$。写出 $z>0$ 的电势级数与前三个系数，并求 $(\rho,z)=(0.6a,a)$ 处的电势。
+
+\item \textbf{[B]} 半空间 $z>0$ 内两个点电荷 $q_1$、$q_2$ 同在高度 $h$、相距 $d$，$z=0$ 为接地平面。求二者的相互作用能与相互作用力，并说明 $d\gg h$ 时相对库仑值的偏离按什么幂次衰减。
+\end{enumerate}
+
+% ---------- 第4章习题解答 ----------
+\section*{第4章习题解答}
+
+\textbf{4.1} 取柱坐标，$\sigma(\rho)=-\eps_0\partial_z\phi|_{z=0}=-qd/\left[2\pi(\rho^2+d^2)^{3/2}\right]$，峰值 $\sigma(0)=-q/(2\pi d^2)$；总感应电荷 $Q_{\text{ind}}=\int_0^\infty\sigma\,2\pi\rho\dd\rho=-q$，与 $d$ 无关。$d\to\infty$ 时峰值按 $d^{-2}$ 衰减，板"感觉不到"电荷；$d\to0$ 时峰值发散，但积分仍是 $-q$——分布被压缩到原点附近，总通量不变。
+
+\textbf{4.2} $q'=-qR/a=-q/2$，位于 $b=R^2/a=R/2$ 处（球内）；$Q_{\text{ind}}=-qR/a=-q/2$；$F=-\dfrac{1}{4\pi\eps_0}\dfrac{q^2Ra}{(a^2-R^2)^2}=-\dfrac{q^2}{18\pi\eps_0R^2}$，指向球心。
+
+\textbf{4.3} 对两板反复反射，得到沿 $z$ 轴的两串镜像：正电荷在 $z=2nL+L/2$，负电荷在 $z=2nL-L/2$（$n$ 为整数），
+\[
+\phi=\frac{q}{4\pi\eps_0}\sum_{n=-\infty}^{\infty}\left[\frac{1}{|\vecr-(2nL+L/2)\unitvec z|}-\frac{1}{|\vecr-(2nL-L/2)\unitvec z|}\right].
+\]
+$n$ 很大时正负项两两相消，通项按 $1/n^2$ 衰减，级数一致收敛；离板越近需要保留的项越多。
+
+\textbf{4.4} 以 $x=a$ 边为源边，$X(x)=\sinh(n\pi x/b)$、$Y(y)=\sin(n\pi y/b)$，
+\[
+\phi=\sum_{n\ \text{odd}}\frac{4V_0}{n\pi\sinh(n\pi a/b)}\sinh\frac{n\pi x}{b}\sin\frac{n\pi y}{b}.
+\]
+$a=b$、$V_0=\SI{100}{V}$、中心点 $(a/2,b/2)$：首项 $25.4$ V，次项 $-0.38$ V，第三项 $0.001$ V，合计 $25.0$ V，约为 $V_0/4$。
+
+\textbf{4.5} $\phi=-E_0\left(\rho-R^2/\rho\right)\cos\varphi$，$\sigma=2\eps_0E_0\cos\varphi$，最大场强 $E_{\max}=2E_0$（在迎风与背风两点）。导体球是 $3E_0$：增强因子恰等于垂直于外场的空间维数（柱面 2、球面 3）。
+
+\textbf{4.6} 系数 $A_n=2V_0/\left[x_{0n}J_1(x_{0n})\right]$，$A_1=160.2$ V、$A_2=-106.5$ V。轴线上
+\[
+\phi(0,z)=\sum_n A_n\ee^{-x_{0n}z/a},\qquad
+\phi(0,a)=160.2\ee^{-2.4048}-106.5\ee^{-5.5201}+\cdots=14.5-0.43=14.0\ \si{V}.
+\]
+首项高估 $3\%$；次项已把误差压到 $0.1$ V 量级。
+
+\textbf{4.7} $Q_{zz}=-Qb^2$，$\vecp=0$，故
+\[
+\phi=\frac{Q}{4\pi\eps_0z}-\frac{Qb^2}{8\pi\eps_0z^3}+O(z^{-5}).
+\]
+四极项与单极项之比为 $b^2/(2z^2)$，$z=10b$ 时为 $0.5\%$；同一半径的圆盘是它的一半（$Q_{zz}=-QR^2/2$）。
+
+\textbf{4.8} 楔角 $60^\circ=\pi/3$，需要 $2n-1=5$ 个镜像（$n=3$）。六个电荷全部位于以交线为心、半径 $r_0$ 的圆上，角位置为 $\theta_k=30^\circ+60^\circ k$（$k=0,1,\dots,5$），符号按 $k$ 交替：$+,-,+,-,+,-$。$k=0$ 是真实电荷，其余五个是镜像；两板上的边界条件由相邻电荷对逐一抵消。
+
+\textbf{4.9} $G_D(\vecr,\vecr')=\dfrac{1}{|\vecr-\vecr'|}-\dfrac{1}{|\vecr-\vecr'_m|}$，其中 $\vecr'_m$ 是 $\vecr'$ 关于 $z=0$ 的镜像点。它与镜像法给出的核逐项相同，因此 $\phi=qG_D/(4\pi\eps_0)$ 就是镜像解。板上面电荷 $\sigma=-\eps_0\partial_z\phi|_{z=0}=-\dfrac{qa}{2\pi(\rho^2+a^2)^{3/2}}$，与 \cref{eq:image-plane-sigma} 一致，总感应电荷为 $-q$。
+
+\textbf{4.10} 以原点为中心作代换 $\vecr'\to-\vecr'$，第 $l$ 阶矩的被积函数 $r'^lP_l(\cos\gamma)\rho(\vecr')$ 中，$r'^l$ 不变、$P_l$ 在 $\cos\gamma\to-\cos\gamma$ 时变号（$l$ 为奇数），而 $\rho$ 不变，故积分等于自身的相反数，只能为零。物理上：奇阶矩衡量"正负电荷中心的偏离"，中心对称分布没有这种偏离。
+
+\textbf{4.11} 直角墙角需要 3 个镜像：$(-h,h)$ 与 $(h,-h)$ 处各放 $-q$，$(-h,-h)$ 处放 $+q$，$h=\SI{1.0}{cm}$。$q$ 受三段力叠加，两个相邻的 $-q$ 各给出指向本侧板的分量，对角 $+q$ 给出背离墙角的斥力：
+\[
+F_x=F_y=-\frac{1}{4\pi\eps_0}\frac{q^2}{4h^2}+\frac{1}{4\pi\eps_0}\frac{q^2}{8h^2}\cdot\frac{1}{\sqrt2}
+=-\frac{q^2}{4\pi\eps_0h^2}\times0.1616 .
+\]
+取 $q=\SI{1.0}{nC}$、$h=\SI{1.0}{cm}$：$|F_x|=|F_y|=1.5\times10^{-5}$ N，合力 $2.1\times10^{-5}$ N，方向沿墙角平分线指向交线。单板情形是 $q^2/(4\pi\eps_0\cdot4h^2)=2.2\times10^{-5}$ N，两板同时存在时该分量反而小了三分之一——对角的正镜像把电荷往外推，这是几何屏蔽的常见效应。
+
+\textbf{4.12} 镜像电荷 $q'=-qR/a$ 位于 $b=R^2/a$ 处，它在 $q$ 处的电势为
+\[
+\phi_{\text{ind}}=\frac{1}{4\pi\eps_0}\frac{q'}{a-b}=-\frac{1}{4\pi\eps_0}\frac{qR}{a^2-R^2},
+\]
+故 $U=\frac12q\phi_{\text{ind}}=-\dfrac{q^2R}{8\pi\eps_0\left(a^2-R^2\right)}$。取 $R=\SI{5.0}{cm}$、$a=\SI{12}{cm}$、$q=\SI{1.0}{nC}$ 得 $U=-1.9\times10^{-8}$ J。因子 $1/2$ 的来源是感应电荷随 $q$ 线性增长：把电荷从无穷远移近时外力做的功为 $\int_0^q\phi_{\text{ind}}(q')\dd q'$，被积函数随 $q'$ 线性变化，积分只取首尾乘积的一半。直接用 $q\phi_{\text{ind}}$ 会把能量算大一倍，这是自能型相互作用的通例。
+
+\textbf{4.13} 角向因子为 $\cos2\varphi$，只留 $m=2$，本征值 $k_n=x_{2n}/a$。由正交性
+\[
+A_n=\frac{2V_0}{a^2J_3^2(x_{2n})}\int_0^a\rho\left(\frac{\rho}{a}\right)^2J_2\!\left(\frac{x_{2n}\rho}{a}\right)\dd\rho
+=\frac{2V_0}{x_{2n}J_3(x_{2n})},
+\]
+用到正交归一 $\int_0^a\rho J_2^2\dd\rho=\frac{a^2}{2}J_3^2(x_{2n})$ 与 $\int_0^1u^3J_2(xu)\dd u=J_3(x)/x$。代入 $x_{21}=5.1356$、$J_3=0.3397$；$x_{22}=8.4172$、$J_3=-0.2714$；$x_{23}=11.6198$、$J_3=0.2324$，得 $A_1=114.7$ V、$A_2=-87.6$ V、$A_3=74.0$ V。$(0.6a,a)$ 处
+\[
+\phi=\sum_{n=1}^{3}A_nJ_2\!\left(0.6x_{2n}\right)\ee^{-x_{2n}}=\SI{0.327}{V},
+\]
+首项给出 $0.328$ V。与 $m=0$ 的同尺寸管子相比，$x_{21}=5.14$ 几乎是 $x_{01}=2.40$ 的两倍，同样距离上的电势衰减快得多——角向变化越剧烈，场越早被"挤"回端面附近。
+
+\textbf{4.14} 把实电荷与镜像作为一个整体求自由空间总能量，再扣掉各自与板的自能。镜像配对给出 $q_1q_2/d$ 与 $q_1'q_2'/d$ 两项、$q_1q_2'$ 与 $q_1'q_2$ 两项距离均为 $\sqrt{d^2+4h^2}$，$q_1'=-q_1$、$q_2'=-q_2$，于是
+\[
+U_{12}=\frac{q_1q_2}{4\pi\eps_0}\left[\frac1d-\frac{1}{\sqrt{d^2+4h^2}}\right],\qquad
+F_{12}=\frac{q_1q_2}{4\pi\eps_0}\left[\frac{1}{d^2}-\frac{d}{\left(d^2+4h^2\right)^{3/2}}\right].
+\]
+方括号恒为正，同号电荷的排斥被板"削弱"了；$d\gg h$ 时方括号 $\to 6h^2/d^2$，修正按 $h^2/d^2$ 衰减，力的修正是 $6h^2/d^4$。两块镜像是同一根板的两处感应，不是独立自由度，把 $U_{12}$ 再除以二会重复扣除自能，结果就错了。
+
+\begin{warning}{第 4 章常见误区}{ch4-pitfalls}
+\begin{enumerate}[nosep]
+\item 把镜像电荷当成真实电荷。镜像只在求解区域内与真实场等价，区域内不出现镜像电荷；算力、算能量时都不是"多了一个电荷"，而是"边界被换成了一个等效源"。对镜像位置本身求场、求能量都要扣除自能，否则会得到两倍的结果。
+\item 三个镜像公式互相套用。平面是 $q'=-q$、等距反演；球面是 $q'=-qR/a$、$b=R^2/a$；线电荷与圆柱是 $-\lambda$、$b=R^2/d$（强度不缩放）。三者只在各自的几何下成立，球面的电量缩放因子不能搬到圆柱上，\cref{warn:image-limits} 里的三条越界用法都源于此。
+\item 分离变量选错坐标系。边界不在坐标面上（斜面、偏心球、有限长柱的端面与侧壁不同轴）时，本征函数族对边界不再正交，级数无法逐项定系数；这时要么改用格林函数或数值方法，要么把区域切成几个可分离的子区域再拼接。
+\item 系数积分漏掉权函数。正交性带权：直角坐标权为 $1$，球坐标与柱坐标的 $\rho$ 或 $r^2\sin\theta$ 因子必须在被积函数里。漏掉权函数，系数会系统性地偏大或偏小，而解的边界值看起来"差不多"，很难发现。
+\item 贝塞尔展开用错本征值方程。侧壁接地给 $J_m(ka)=0$，侧壁绝缘（$\partial_\rho\phi=0$）给 $J_m'(ka)=0$，两者零点完全不同；端面若在 $z=L$ 而不是 $z=0$，指数因子要换成 $\sinh$ 型以保证 $z=L$ 处为零。
+\item 格林函数的面法向搞反。$\partial G/\partial n'$ 对源点求导、法向朝区域外；Neumann 情形还要补上 $\oint(1/S_{\text{总}})$ 的常数项，否则 $\int G\dd S'\ne0$ 与相容性条件 $\oint\partial\phi/\partial n\dd S=0$ 冲突。
+\end{enumerate}
+\end{warning}

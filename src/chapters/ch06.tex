@@ -1,0 +1,1093 @@
+\chapter{介质中的静磁学}\label{ch:magnetic-media}
+
+% cleveref 映射：sty 的 \crefname 用的是标签前缀 ex/thm/def，
+% 而 tcolorbox 语义盒的计数器名为 tcb@cnt@example 等，故在此补齐类型名。
+\crefname{tcb@cnt@example}{例题}{例题}
+\crefname{tcb@cnt@theorem}{定理}{定理}
+\crefname{tcb@cnt@definition}{定义}{定义}
+\crefname{tcb@cnt@corollary}{推论}{推论}
+\crefname{tcb@cnt@insight}{物理洞见}{物理洞见}
+\crefname{tcb@cnt@warning}{常见误区}{常见误区}
+\crefname{tcb@cnt@history}{物理史话}{物理史话}
+\crefname{tcb@cnt@review}{本节要点}{本节要点}
+\crefname{tcb@cnt@tip}{学习提示}{学习提示}
+
+% cleveref 的格式串（\crefname 只提供类型名，格式需另行给出）
+\crefformat{tcb@cnt@example}{例题~#2#1#3}
+\Crefformat{tcb@cnt@example}{例题~#2#1#3}
+\crefformat{tcb@cnt@theorem}{定理~#2#1#3}
+\Crefformat{tcb@cnt@theorem}{定理~#2#1#3}
+\crefformat{tcb@cnt@definition}{定义~#2#1#3}
+\Crefformat{tcb@cnt@definition}{定义~#2#1#3}
+\crefformat{tcb@cnt@insight}{物理洞见~#2#1#3}
+\Crefformat{tcb@cnt@insight}{物理洞见~#2#1#3}
+\crefformat{tcb@cnt@warning}{常见误区~#2#1#3}
+\Crefformat{tcb@cnt@warning}{常见误区~#2#1#3}
+\crefformat{tcb@cnt@history}{物理史话~#2#1#3}
+\Crefformat{tcb@cnt@history}{物理史话~#2#1#3}
+\epigraph{我常说，当你能测量你所谈论的东西，并用数字把它表达出来时，你才算对它有所了解。}{--- 开尔文勋爵，1883 年}
+
+\chapterlead{把一块软铁放进线圈，同样的安培匝数可以把磁场放大上千倍；把这块铁加热到 770 $^\circ$C，放大效应又消失。磁介质的物理就是解释这种「介质改变场」的效应，并把它变成可算的量：用磁化强度 $\vect{M}$ 记录单位体积的磁偶极矩，用磁化电流 $\vecJ_M=\curl\vect{M}$ 把介质的响应折算成真实电流，再用 $\vect{H}=\vecB/\muz-\vect{M}$ 把自由电流从总电流里分离出来。三件工具——$\vect{M}$ 的源、$\vect{H}$ 的环路定理、$\vecB$ 与 $\vect{H}$ 的边界条件——合起来能算出磁路里的磁通、气隙里的储能、屏蔽罩内的残余场，也能说明变压器铁芯为什么发热、永磁体为什么有一个工作点。}
+
+\begin{goal}
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item 用拉莫尔进动与朗之万函数分别导出抗磁、顺磁磁化率的量级，并说明铁磁为什么不能由这两种机制解释。
+\item 由分子电流图像推出 $\vecJ_M=\curl\vect{M}$ 与 $\vect{K}_M=\vect{M}\times\unitvec{n}$，并在给定几何中算出磁化电流与总电流。
+\item 写出磁学边界条件，求磁通在分界面上的折射角、磁路磁通与气隙储能。
+\item 由磁滞回线读出 $B_s$、$B_r$、$H_c$，估算磁滞损耗与球壳的磁屏蔽系数。
+\end{enumerate}
+\end{goal}
+
+\begin{route}
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{最短路径}（4 小时）：\cref{sec:mag-micro} 的三类机制 → \cref{sec:mag-m} 的 $\vect{M}$ 与磁化电流 → \cref{sec:mag-h} 的 $\vect{H}$ → \cref{sec:mag-bc} 的边界条件；节 6.5、6.6 略读，跳过拉莫尔进动的推导。
+\item \textbf{标准路径}（8 小时）：六节顺读，做 \cref{ex:mag-chi}、\cref{ex:mag-circuit}、\cref{ex:mag-loss} 三道例题，磁路部分与 \cref{fig:mag-circuit} 的磁阻网络对照。
+\item \textbf{深入路径}：\cref{sec:mag-h} 的磁标势与退磁因子 → \cref{sec:mag-domain} 的布朗判据与磁能积 → 习题 8、9；再读《磁重联》的磁通量冻结。
+\end{itemize}
+\end{route}
+
+\section{磁化的微观机制}\label{sec:mag-micro}
+
+磁介质的响应来自三个尺度不同的机制：外场在原子内部感应的环流、永久磁矩在热运动中的取向、相邻原子磁矩之间的量子交换耦合。三者的磁化率跨越十一个数量级，从 $10^{-5}$ 到 $10^{6}$。这个跨度把材料分成抗磁、顺磁、铁磁三类，也决定了它们各自能做什么：抗磁体用来稳定超导磁悬浮，顺磁盐用来做极低温测温，铁磁体用来做磁路与磁存储。三个机制按强度递增的顺序展开，每一层都给下一层留下一个"为什么还不够"的问题。
+
+\subsection{抗磁性：拉莫尔进动}\label{sec:mag-dia}
+
+抗磁性是外场在原子内部感应出的环流。把原子看成电子云加原子核：外场从零缓慢加上去时，电子轨道整体绕磁场方向进动，进动产生的附加电流与外场方向相反，磁矩因此反向。这是楞次定律在原子尺度上的版本，对所有物质都成立，量级却很小。
+
+定量估计用拉莫尔定理。设一个电子以角速度 $\omega_0$、半径 $\rho$ 绕核做圆周运动，轨道面垂直于外场 $\vecB$。弱磁场下，体系的附加运动是绕 $\vecB$ 的匀速进动，进动角速度矢量
+\begin{equation}
+\vect{\omega}_L = -\frac{q}{2m_e}\vecB = \frac{e}{2m_e}\vecB ,
+\label{eq:mag-larmor}
+\end{equation}
+电子带负电，进动方向与 $\vecB$ 同向。\index{拉莫尔进动}
+
+电荷 $q$ 以角速度 $\omega$ 在半径 $\rho$ 的圆上运动时，等效磁矩为 $\vecm=(q/2)\langle\rho^2\rangle\vect{\omega}$（电流乘面积，再把 $\omega$ 写成矢量）。代入 $q=-e$ 与 \eqref{eq:mag-larmor}：
+\begin{equation}
+\Delta\vecm = -\frac{e^2}{4m_e}\langle\rho^2\rangle\,\vecB .
+\label{eq:mag-dia-moment}
+\end{equation}
+一个原子有 $Z$ 个电子，各向同性平均给出 $\langle\rho^2\rangle=\tfrac23\langle r^2\rangle$，求和后
+\begin{equation}
+\chi_{\text{dia}} = \frac{\muz M}{B} = -\frac{\muz n Z e^2\langle r^2\rangle}{6m_e},
+\label{eq:mag-chi-dia}
+\end{equation}
+其中 $n$ 是原子数密度，$M=n\Delta m$；第二步用了弱磁响应下 $H\approx B/\muz$。
+
+\eqref{eq:mag-chi-dia} 有三个可检验的含义。负号表示磁化与外场反向，磁化率是负的；量级与 $Z\langle r^2\rangle$ 成正比，所以重原子、大轨道的抗磁性更强，铋的 $\chi_m=-1.7\times10^{-4}$ 是金属中最强的；温度只通过 $n$ 的微小热膨胀进入，所以抗磁磁化率几乎不随温度变化。\index{抗磁性}\index{磁化率}
+
+超导体的 $\chi_m=-1$ 常被当作"最强的抗磁"，机制却不同：迈斯纳效应是宏观量子态把磁通完全排出，不是拉莫尔进动的放大。两者在数值表里并列，物理上要分开。\index{迈斯纳效应}
+
+\subsection{顺磁性：取向与居里定律}\label{sec:mag-para}
+
+顺磁性来自永久磁矩。未成对电子的自旋与轨道运动给出一个玻尔磁子量级的磁矩
+\begin{equation}
+\mu_B=\frac{e\hbar}{2m_e}=9.274\times10^{-24}\ \si{A.m^2},
+\label{eq:mag-mub}
+\end{equation}
+它在磁场中的能量是 $-\vecm\cdot\vecB$。热运动试图打乱取向，磁场试图对齐取向，两者的比就是朗之万参数 $x=mB/(k_BT)$。\index{顺磁性}\index{玻尔磁子}
+
+对经典偶极子做正则平均，$\langle\cos\theta\rangle=\coth x-1/x\equiv L(x)$，磁化强度为
+\begin{equation}
+M = n m L(x), \qquad x=\frac{\muz m H}{k_BT}.
+\label{eq:mag-langevin}
+\end{equation}
+弱场、高温（$x\ll1$）时 $L(x)\approx x/3$，于是
+\begin{equation}
+\chi_{\text{para}} = \frac{\muz n m^2}{3k_BT} \equiv \frac{C}{T},
+\label{eq:mag-curie}
+\end{equation}
+这就是居里定律，$C$ 是居里常数。\index{居里定律}\index{朗之万函数}
+
+量子的修正只改常数：把 $m^2$ 换成 $m_{\text{eff}}^2=g^2J(J+1)\mu_B^2$，$L(x)$ 换成布里渊函数，小 $x$ 极限仍是 $1/T$。对 $S=1/2$、$g=2$，$m_{\text{eff}}=\sqrt3\,\mu_B$。取 $n=2.0\times10^{28}\ \si{m^{-3}}$、$m=\mu_B$、$T=300$ K，\eqref{eq:mag-curie} 给出 $\chi\approx1.7\times10^{-4}$，与顺磁盐的实测值同量级；\cref{ex:mag-chi} 把这一步算完。
+
+温度依赖是顺磁性的指纹。铁磁体在居里温度以上也回到顺磁态，但磁化率遵守修正式
+\begin{equation}
+\chi = \frac{C}{T-T_C}\quad(T>T_C),
+\label{eq:mag-curie-weiss}
+\end{equation}
+其中 $T_C$ 是居里温度；反铁磁体的分母是 $T+\theta$。偏离 $1/T$ 本身就是"磁矩之间有相互作用"的证据。\index{居里-外斯定律}\index{居里温度}
+
+\subsection{铁磁性：交换耦合}\label{sec:mag-ferro}
+
+铁磁体的相对磁导率可以达到 $10^5$，而单个原子的磁矩只有 $\mu_B$ 量级。把铁原子（每个约 $2.2\mu_B$）的磁矩全部排列起来，$M_s=1.71\times10^6$ A/m，$\muz M_s=2.15$ T，这正好是铁的饱和磁感应强度。数值对上了，机制却没有：300 K 时 $k_BT=0.026$ eV，而两个相邻原子磁矩的偶极--偶极作用只有 $\muz m/(4\pi a^3)\approx0.13$ T（取 $a=0.25$ nm），折合等效场 $10^5$ A/m 量级，远小于热运动。
+
+外斯在 1907 年假设存在一个正比于磁化强度的内场 $H_W=\lambda M$。把它加进 \eqref{eq:mag-curie}，得到 $\chi=C/(T-\lambda C)$，与 \eqref{eq:mag-curie-weiss} 对照即 $T_C=\lambda C$。用铁的 $M_s$ 与 $T_C=1043$ K 反解：$C\approx1.1$ K，$\lambda\approx10^3$，于是
+\begin{equation}
+H_W=\lambda M_s\approx1.7\times10^9\ \si{A/m}, \qquad \muz H_W\approx2\times10^3\ \si{T}.
+\label{eq:mag-weiss-field}
+\end{equation}
+这个等效内场比实验室最强的稳态磁场高三个数量级，比偶极--偶极作用高四个数量级。它不可能来自磁相互作用。\index{外斯分子场}\index{铁磁性}
+
+正确的来源是量子交换作用。电子的波函数必须反对称，自旋平行的组态在库仑能上更低，能量可以写成 $E_{\text{ex}}=-2J\sum_{\langle i,j\rangle}\vect{S}_i\cdot\vect{S}_j$，交换积分 $J$ 的量级是 $0.01$--$0.1$ eV，对应 $k_BT_C$：铁的 $T_C=1043$ K 给出 $0.090$ eV。这是库仑能与泡利原理的共同结果，经典磁偶极模型给不出来。\index{交换相互作用}
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+材料 & Fe & Co & Ni \\
+\midrule
+$T_C$（K） & 1043 & 1388 & 627 \\
+$\muz M_s$（T） & 2.15 & 1.79 & 0.61 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+交换作用解释了自发磁化，却没有解释一块退火纯铁在零场下为什么不显磁性。答案是磁畴：样品分裂成许多自发磁化方向不同的小区，整体的净磁矩为零。磁畴的能量学与畴壁结构放在 \cref{sec:mag-domain}，那里会看到同一个交换作用怎样与静磁能竞争。
+
+还有两类相关的有序态。反铁磁体中相邻磁矩完全反平行，净磁矩为零（MnO、Cr）；亚铁磁体中两个子晶格的磁矩反平行但不相等，留下净磁矩，铁氧体属于这一类。它们的磁化率在有序温度附近出现峰值，这是判断有序类型的实验依据。\index{反铁磁性}\index{亚铁磁性}
+
+\begin{table}[htbp]
+\centering
+\caption{三类磁性（及超导）的宏观参数与微观机制，$T=300$ K；铁磁、亚铁磁给 $\mu_r$ 的最大值，其余给体积磁化率 $\chi_m$。}
+\label{tab:mag-classes}
+\begin{tabular}{@{}llll@{}}
+\toprule
+类别 & 代表 & $\chi_m$ 或 $\mu_r$ & 微观机制 \\
+\midrule
+抗磁 & Bi、Cu、H$_2$O & $-1.7\times10^{-4}$ 至 $-9\times10^{-6}$ & 外场感应的拉莫尔环流 \\
+顺磁 & Al、Pt、稀土盐 & $+2\times10^{-5}$ 至 $+10^{-3}$ & 永久磁矩的热取向 \\
+铁磁 & Fe、Co、Ni & $\mu_r=10^2$--$10^6$ & 交换作用使磁矩平行 \\
+亚铁磁 & MnZn 铁氧体 & $\mu_r=10^2$--$10^4$ & 反向子晶格磁矩不抵消 \\
+反铁磁 & MnO、Cr & $\sim10^{-4}$（有峰值） & 反向子晶格磁矩抵消 \\
+超导 & Nb、YBCO & $-1$ & 迈斯纳效应（宏观量子态） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}{抗磁与顺磁磁化率的量级}{mag-chi}
+\diffTag{基础}
+估算两类弱磁体的磁化率。(a) 一固体，原子序数 $Z=6$，原子数密度 $n=1.0\times10^{29}\ \si{m^{-3}}$，取 $\langle r^2\rangle=a_0^2=2.8\times10^{-21}\ \si{m^2}$，用 \eqref{eq:mag-chi-dia} 求 $\chi_{\text{dia}}$。(b) 一顺磁盐，离子数密度 $n=2.0\times10^{28}\ \si{m^{-3}}$，每个离子磁矩 $m=1.0\,\mu_B$，$T=300$ K，用 \eqref{eq:mag-curie} 求 $\chi_{\text{para}}$。比较两者，并说明为什么铁磁体的 $\mu_r\sim10^3$ 不能由这两个机制拼出来。
+\tcblower
+\textbf{解：}
+
+(a) 代入数值，$e^2=2.566\times10^{-38}\ \si{C^2}$：
+\[
+\chi_{\text{dia}}
+= -\frac{(4\pi\times10^{-7})(1.0\times10^{29})(6)(2.566\times10^{-38})(2.8\times10^{-21})}{6(9.109\times10^{-31})}
+= -9.9\times10^{-6}.
+\]
+
+(b) 用 $\mu_B=9.274\times10^{-24}\ \si{A.m^2}$、$k_B=1.381\times10^{-23}\ \si{J/K}$：
+\[
+\chi_{\text{para}}
+= \frac{(4\pi\times10^{-7})(2.0\times10^{28})(9.274\times10^{-24})^2}{3(1.381\times10^{-23})(300)}
+= 1.7\times10^{-4}.
+\]
+
+\textbf{讨论：}
+
+两者相差约 $18$ 倍，都远小于 $1$。水（$\chi_m=-9.0\times10^{-6}$）与铜（$-9.6\times10^{-6}$）和 (a) 同量级；顺磁盐的 $10^{-4}$ 与 (b) 同量级，说明这两个公式抓住了主导项，剩下的因子来自 $\langle r^2\rangle$ 的粗略取值。
+
+注意两式的温度行为完全不同：抗磁项不含 $T$，顺磁项按 $1/T$ 下降。在 4 K 下 (b) 会增大到 $1.3\times10^{-2}$，但那时 $x=\muz mH/(k_BT)$ 可能不再远小于 1，线性化失效。
+
+铁磁体的 $\mu_r\sim10^3$ 相当于 $\chi_m\sim10^3$，比 (a)、(b) 大七个数量级。把两个弱机制相加或相乘都到不了这个量级，因为它们的物理前提（独立原子、热取向）在铁磁体里根本不成立：交换作用让磁矩集体平行，热运动不再是主导。\index{磁化率}
+\end{example}
+
+\section{磁多极展开与磁化强度}\label{sec:mag-m}
+
+介质由原子构成，每个原子携带一个或几个电流环。远处看，这些环就是磁偶极子；"远处"到底多远、下一阶修正有多大，需要多极展开来回答。展开的第一个非零项是偶极项——这是磁学与电学最重要的结构差别，也是"没有磁单极"在数学上的直接后果。把偶极矩对体积取平均得到磁化强度 $\vect{M}$；$\vect{M}$ 的非均匀性等价于体磁化电流，$\vect{M}$ 在表面的切向分量等价于面磁化电流。
+
+\subsection{矢势的多极展开}\label{sec:mag-multipole}
+
+\cref{ch:magnetostatics} 给出稳恒电流分布的矢势
+\begin{equation}
+\vecA(\vecr)=\frac{\muz}{4\pi}\int\frac{\vecJ(\vecr')}{|\vecr-\vecr'|}\diff^3r' .
+\label{eq:mag-vector-potential}
+\end{equation}
+在 $r\gg r'$ 的区域展开分母：
+\begin{equation}
+\frac{1}{|\vecr-\vecr'|}
+= \frac1r+\frac{\unitvec{r}\cdot\vecr'}{r^2}
++\frac{3(\unitvec{r}\cdot\vecr')^2-r'^2}{2r^3}+\cdots
+\label{eq:mag-multipole-expansion}
+\end{equation}
+逐项代入 \eqref{eq:mag-vector-potential}，得到单极项、偶极项、四极项。\index{磁多极展开}
+
+单极项是 $\vecA^{(0)}=(\muz/4\pi r)\int\vecJ\diff^3r'$。这个积分恒为零：由稳恒条件 $\divg'\vecJ=0$ 与局域性，
+\begin{equation}
+\int J_i\diff^3r'=\int\grad'\cdot(x_i'\vecJ)\diff^3r'=0 ,
+\label{eq:mag-no-monopole}
+\end{equation}
+散度定理把体积分换成无穷远面上的通量，而电流局域在有限区域。于是
+\begin{equation}
+\boxed{\ \vecA^{(0)}=0\ }
+\label{eq:mag-monopole-vanish}
+\end{equation}
+磁多极展开从偶极项开始。这与电多极展开从单极项（总电荷）开始形成对照：电场有散度源，磁场没有。
+
+偶极项是
+\begin{equation}
+\vecA^{(1)}=\frac{\muz}{4\pi}\frac{\vecm\times\vecr}{r^3},
+\qquad
+\vecm=\frac12\int\vecr'\times\vecJ(\vecr')\diff^3r' .
+\label{eq:mag-dipole-A}
+\end{equation}
+推导的物理图像比代数更清楚：任意局域稳恒电流可以切成许多小电流环的叠加，半径为 $a$、电流为 $I$ 的小环在远处就是一个偶极子，$\vecm=I\pi a^2\unitvec{n}$；把环的贡献按 \eqref{eq:mag-dipole-A} 叠加，就得到体分布的偶极矩。\index{磁偶极矩}
+
+四极项衰减得更快：
+\begin{equation}
+\vecA^{(2)}=\frac{\muz}{4\pi}\frac{1}{r^3}\int\frac{3(\unitvec{r}\cdot\vecr')^2-r'^2}{2}\,\vecJ(\vecr')\diff^3r' ,
+\label{eq:mag-quadrupole-A}
+\end{equation}
+它比偶极项多一个 $1/r$，场强比偶极场多两个 $1/r$。具有反演对称的电流分布（例如两个共面、反向的相同电流环）偶极矩为零，四极项成为主导。\index{磁四极矩}
+
+\eqref{eq:mag-dipole-A} 是后面所有内容的出发点：原子电流环、磁针、永磁体，在足够远处都只表现为一个 $\vecm$；而宏观介质就是大量 $\vecm$ 的集合。
+
+\subsection{磁化强度}\label{sec:mag-M-def}
+
+\begin{definition}{磁化强度}{mag-M}
+单位体积内的磁偶极矩称为\textbf{磁化强度}：
+\begin{equation}
+\vect{M}=\lim_{\Delta V\to0}\frac{\sum_i\vecm_i}{\Delta V},
+\label{eq:mag-M-def}
+\end{equation}
+单位是 $\si{A/m}$，与 $\vect{H}$ 相同。极限的实际含义是：$\Delta V$ 包含足够多的原子，又远小于宏观不均匀的尺度。\index{磁化强度}
+\end{definition}
+
+均匀磁化时 $\vect{M}=n\vecm$。铁饱和时 $M_s=1.71\times10^6$ A/m，对应每个原子 $2.2\mu_B$；水在 1 T 下的 $M$ 只有 $10^{-2}$ A/m 量级。两者的差别全部来自 \cref{sec:mag-micro} 的三个机制。
+
+$\vect{M}$ 是宏观平均场，在原子尺度上剧烈起伏。这种"粗粒化"是磁介质理论的全部技巧：只要宏观量在原子间距上变化缓慢，介质就可以用连续的 $\vect{M}(\vecr)$ 描述。
+
+\subsection{磁化电流}\label{sec:mag-bound}
+
+把 $\vect{M}$ 的微观图像翻译成电流，是本章第一个技术性结果。介质内部，相邻原子环流的公共边电流方向相反、互相抵消；只有 $\vect{M}$ 不均匀的地方才留下净电流，表面则留下未被抵消的半边环流。
+
+\begin{theorem}{磁化电流密度}{mag-bound-current}
+磁化介质中等效的体电流密度与面电流密度为
+\begin{equation}
+\vecJ_M=\curl\vect{M},
+\qquad
+\vect{K}_M=\vect{M}\times\unitvec{n},
+\label{eq:mag-bound-current}
+\end{equation}
+其中 $\unitvec{n}$ 是介质表面的外法向。\index{磁化电流}\index{磁化面电流}
+\end{theorem}
+
+\textbf{推导（体电流）}：取以闭合曲线 $C$ 为边界的曲面 $S$，数一数有多少分子环流被 $C$ "套住"。环流面积矢量为 $\vect{a}$、电流为 $I$、数密度为 $n$ 时，沿 $C$ 走过 $\diff\vect{l}$ 扫过的体积内，被套住的环流数目是 $n\,\vect{a}\cdot\unitvec{t}\,\diff l$，每个贡献电流 $I$。于是穿过 $S$ 的总磁化电流为
+\[
+I_M=\oint_C nI\,\vect{a}\cdot\diff\vect{l}=\oint_C\vect{M}\cdot\diff\vect{l}
+=\int_S\curl\vect{M}\cdot\diff\vect{S},
+\]
+比较两边即得 $\vecJ_M=\curl\vect{M}$。
+
+\textbf{推导（面电流）}：在表面附近，环流只有一部分留在介质内，未被抵消的电流沿表面流动。单位宽度上的电流等于 $\vect{M}$ 的切向分量，方向由右手定则给出 $\vect{K}_M=\vect{M}\times\unitvec{n}$。对轴向磁化的圆柱，$\vect{M}=M\unitvec{z}$、$\unitvec{n}=\unitvec{\rho}$，得 $\vect{K}_M=M\unitvec{\phi}$——正是螺线管的面电流形式。
+
+两条推论值得记住。第一，$\divg\vecJ_M=\divg(\curl\vect{M})=0$：磁化电流是闭合的，不在任何地方堆积电荷，这与极化电荷 $\rho_b=-\divg\vect{P}$ 形成鲜明对比。第二，磁化电流虽然叫"束缚电流"，它产生的磁场与自由电流完全一样，$\vecB$ 分不清两者的来源。
+
+\begin{insight}{为什么极化用散度、磁化用旋度}{mag-PM-asymmetry}
+电偶极与磁偶极的宏观描述不对称：极化强度以散度进入 $\rho_b=-\divg\vect{P}$，磁化强度以旋度进入 $\vecJ_M=\curl\vect{M}$。根源是源的几何性质不同。电荷是标量源，电场的散度由它决定，偶极子叠起来的效果是"偶极矩的散度"；自然界没有磁荷，磁场的散度恒为零，磁偶极子只能以环流的方式叠加，环流的密度是"偶极矩的旋度"。
+
+这个不对称不是数学技巧，而是 $q$ 存在、$g$ 不存在的直接后果。第 7 章引入位移电流后方程组会更对称，但磁单极的缺席不会被修补。\index{磁单极子}
+\end{insight}
+
+\begin{example}{磁化电流有多大}{mag-solenoid}
+\diffTag{基础}
+长直螺线管单位长度 $n=2000\ \si{m^{-1}}$，电流 $I=1.5$ A，管内充满 $\mu_r=500$ 的线性磁介质。求 $H$、$B$、$M$、体磁化电流与面磁化电流密度，并用"总电流"复核 $B$。
+\tcblower
+\textbf{解：}
+
+由对称性，$\vect{H}$ 沿轴向，安培环路取矩形回路（一边在管内、一边在管外远处）：
+\[
+H=nI=2000\times1.5=3.0\times10^3\ \si{A/m}.
+\]
+线性介质：
+\[
+B=\muz\mu_rH=(4\pi\times10^{-7})(500)(3.0\times10^3)=1.88\ \si{T},
+\]
+\[
+M=\chi_mH=(\mu_r-1)H=499\times3.0\times10^3=1.50\times10^6\ \si{A/m}.
+\]
+$\vect{M}$ 均匀，体磁化电流 $\vecJ_M=\curl\vect{M}=0$。面磁化电流在管壁（$\unitvec{n}=\unitvec{\rho}$）上：
+\[
+K_M=M=1.50\times10^6\ \si{A/m},
+\]
+方向与自由电流相同（绕轴环流）。
+
+\textbf{复核：}单位长度上的总电流是自由电流 $nI=3.0\times10^3$ A/m 与磁化面电流 $K_M=1.50\times10^6$ A/m 之和，
+\[
+B=\muz(nI+K_M)=(4\pi\times10^{-7})(1.503\times10^6)=1.89\ \si{T},
+\]
+与 $B=\mu H$ 一致（末位差异来自舍入）。
+
+\textbf{讨论：}
+
+磁化电流是自由电流的 499 倍，磁场的绝大部分由介质"贡献"。但 $\vect{H}$ 的环路定理只数自由电流，$H=nI$ 一步就能写出——这正是引入 $\vect{H}$ 的理由。若介质是铁磁体，$\mu_r$ 不是常数：$B=1.88$ T 已接近铁的饱和值 2.15 T，此时 $\mu_r=500$ 的假设失效，必须查磁化曲线。\index{磁化电流}
+\end{example}
+\section{磁场强度与介质方程}\label{sec:mag-h}
+
+磁化电流与自由电流在 $\vecB$ 里混在一起，这使介质的磁学问题比电学问题多绕一步。取安培环路定理 $\curl\vecB=\muz(\vecJ_f+\vecJ_M)$，代入 $\vecJ_M=\curl\vect{M}$ 得 $\curl(\vecB/\muz-\vect{M})=\vecJ_f$。括号里的组合只由自由电流决定，把它命名为磁场强度。引入这个辅助场的代价是：$\vect{H}$ 不再是"作用在电荷上的场"，边界条件与能量都要按新的变量重写。\index{磁场强度}
+
+\begin{definition}{磁场强度}{mag-H}
+介质中的磁场强度定义为
+\begin{equation}
+\vect{H}=\frac{\vecB}{\muz}-\vect{M},
+\label{eq:mag-H-def}
+\end{equation}
+单位 $\si{A/m}$。真空里 $\vect{M}=0$，$\vect{H}=\vecB/\muz$，与无介质时的定义一致。
+\end{definition}
+
+\begin{theorem}{$\vect{H}$ 的环路定理}{mag-H-ampere}
+对任意闭合回路，
+\begin{equation}
+\oint\vect{H}\cdot\diff\vect{l}=I_f,
+\qquad
+\curl\vect{H}=\vecJ_f .
+\label{eq:mag-H-ampere}
+\end{equation}
+\end{theorem}
+
+\textbf{证明}：由 $\curl\vecB=\muz(\vecJ_f+\vecJ_M)$ 与 $\vecJ_M=\curl\vect{M}$，
+\[
+\curl\vect{H}=\curl\left(\frac{\vecB}{\muz}-\vect{M}\right)=\vecJ_f+\vecJ_M-\vecJ_M=\vecJ_f .
+\]
+积分形式由斯托克斯定理得到。
+
+\eqref{eq:mag-H-ampere} 的用处是减少"数电流"的负担：只要回路上能画出 $\vect{H}$ 的对称性，磁化电流就被自动吸收。代价也同样直接：$\nabla\cdot\vect{H}$ 没有简单形式。由 $\divg\vecB=0$ 得 $\divg\vect{H}=\divg(\vecB/\muz-\vect{M})=-\divg\vect{M}$，磁化强度的散度成为 $\vect{H}$ 的"源"。\index{磁化电流}
+
+\begin{table}[htbp]
+\centering
+\caption{四个场量的角色：$\vecE$、$\vecB$ 是决定受力的场，$\vect{D}$、$\vect{H}$ 是只由自由源决定的辅助场。}
+\label{tab:mag-fields}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+场 & 定义 & 源 & 单位 & 决定 \\
+\midrule
+$\vecE$ & $\vecF=q\vecE$ & 总电荷（含极化电荷） & V/m & 库仑力 \\
+$\vect{D}$ & $\vect{D}=\eps_0\vecE+\vec{P}$ & 自由电荷 & C/m$^2$ & $\divg\vect{D}=\rho_f$ \\
+$\vecB$ & $\vecF=q\vecv\times\vecB$ & 总电流（含磁化电流） & T & 洛伦兹力 \\
+$\vect{H}$ & $\vect{H}=\vecB/\muz-\vect{M}$ & 自由电流 & A/m & $\curl\vect{H}=\vecJ_f$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{本构关系}\label{sec:mag-constitutive}
+
+要把方程组闭合，需要一个把 $\vecB$ 与 $\vect{H}$ 联系起来的方程，也就是本构关系。严格来说它不属于麦克斯韦方程组，它记录的是介质的响应。三种形式对应三类材料。
+
+\textbf{线性各向同性}：
+\begin{equation}
+\vect{M}=\chi_m\vect{H},
+\qquad
+\vecB=\muz(1+\chi_m)\vect{H}=\mu\vect{H},
+\qquad
+\mu_r=1+\chi_m .
+\label{eq:mag-linear}
+\end{equation}
+弱磁体的 $\chi_m$ 就是 \cref{sec:mag-micro} 算出的量：抗磁 $10^{-5}$，顺磁 $10^{-4}$，$\mu_r$ 与 1 的差在第五、第四位。铁磁体的 $\chi_m$ 可达 $10^5$，但只在磁化曲线的初始段近似为常数。\index{本构关系}\index{磁导率}
+
+\textbf{线性各向异性}：晶体的 $\mu$ 是张量，$\vecB$ 与 $\vect{H}$ 不再共线。单晶铁、铁氧体、磁性薄膜都属于这一类，微波频段的旋磁效应（法拉第旋转）就来自这个张量的非对角元。\index{磁各向异性}
+
+\textbf{非线性}：铁磁材料的 $B$-$H$ 关系是一条有饱和、有滞回的回线，$\mu_r$ 只能定义为工作点处的斜率或割线。\cref{sec:mag-domain} 专门处理它。
+
+\begin{warning}{$\vect{H}$ 不是"外加场"}{mag-H-not-applied}
+常见误读：把 $\vect{H}$ 当成外部施加的量、把 $\vecB$ 当成介质内的响应。这个图像只在自由电流全部位于介质外部、且介质形状无关紧要时成立。对一块有限大小的磁体，介质内部的 $\vect{H}$ 由自由电流与全部磁化电流共同决定，而磁化电流又依赖 $\vect{M}$；真实的外加场是"若撤去介质"时空间中会有的那个 $\vecB$。
+
+一个直接的反例：均匀磁化的永久磁铁内部没有自由电流，$\curl\vect{H}=0$，但 $\vect{H}$ 并不为零，它取 \cref{sec:mag-scalar-potential} 的退磁场值，方向与 $\vect{M}$ 相反。若把 $\vect{H}$ 当外场，就会得出"永磁体内部外加场为负"的荒谬结论。算题的准则是先数源（自由电流、自由电荷），再用边界条件或对称性定场；$\vect{H}$ 与 $\vecB$ 都是待求量，谁也不比谁"更基本"。\index{退磁场}
+\end{warning}
+
+\subsection{磁标势与退磁场}\label{sec:mag-scalar-potential}
+
+在 $\vecJ_f=0$ 的区域，$\curl\vect{H}=0$，$\vect{H}$ 可以写成标量势的梯度。再由 $\divg\vecB=0$ 得到势方程：
+\begin{equation}
+\vect{H}=-\grad\varphi_m ,
+\qquad
+\divg(\mu\grad\varphi_m)=0 .
+\label{eq:mag-scalar-potential}
+\end{equation}
+均匀介质中 $\varphi_m$ 满足拉普拉斯方程，介质的全部影响压缩到边界条件上：$\varphi_m$ 连续、$\mu\,\partial\varphi_m/\partial n$ 连续。\index{磁标势}
+
+标量势的代价是它只在无自由电流的区域有效；存在自由电流时 $\curl\vect{H}\neq0$，必须回到矢量方法。但对永磁体、退磁场的计算，标量势是标准工具。
+
+有限大小磁体的一个标志性结果是退磁场。均匀磁化的椭球，内部各处的 $\vect{H}$ 均匀，且与 $\vect{M}$ 反向，正比于 $\vect{M}$：
+\begin{equation}
+\vect{H}_{\text{dem}}=-\vect{N}\vect{M},
+\qquad
+N_x+N_y+N_z=1 ,
+\label{eq:mag-demag-field}
+\end{equation}
+$\vect{N}$ 是退磁张量，分量之和为 1。\index{退磁因子}\index{退磁张量}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+形状 & $N_{\parallel}$（沿长轴） & $N_{\perp}$ & 备注 \\
+\midrule
+球 & $1/3$ & $1/3$ & 各向同性 \\
+长圆柱（长径比 $\gg1$） & $\to0$ & $1/2$ & 长棒中段近似无退磁 \\
+无限大薄片 & 0 & 1 & 垂直磁化最强退磁 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+对球形磁介质（$N=1/3$）置于均匀外场 $\vecB_0$ 中，内部场满足 $H_{\text{in}}=H_0-\tfrac13M$，代入线性关系 $B_{\text{in}}=\mu H_{\text{in}}$ 并与 $\vecB_0$ 相接，得到
+\begin{equation}
+\vecB_{\text{in}}=\frac{3\mu_r}{\mu_r+2}\vecB_0 ,
+\qquad
+\vect{H}_{\text{in}}=\frac{3}{\mu_r+2}\vect{H}_0 .
+\label{eq:mag-sphere-field}
+\end{equation}
+$\mu_r\gg1$ 时球内 $B$ 放大到 $3B_0$，$H$ 却缩到 $3H_0/\mu_r$：$\vecB$ 大而 $\vect{H}$ 小，这再次说明两者不是同一件事，而且 $\vect{H}$ 在强磁体内部被退磁。
+
+退磁场只有对椭球才处处均匀；对长方体、圆柱、永磁体，$N$ 是平均意义的，精确计算需要数值方法。用平均 $N_d$ 做估计时，长径比 20 的圆柱棒 $N_d\approx(D/L)^2[\ln(2L/D)-1]\approx0.0067$，习题 7 用它估算永磁体的工作点。
+
+\section{磁学边界条件}\label{sec:mag-bc}
+
+两种介质的分界面上，$\vecB$ 与 $\vect{H}$ 的切向分量关系必须分开写：$\divg\vecB=0$ 给法向条件，$\curl\vect{H}=\vecJ_f$ 给切向条件。这两条关系决定了磁通线在界面上怎样弯折，而弯折的方式正是磁路与磁屏蔽的技术基础。\index{磁学边界条件}
+
+\begin{theorem}{磁感应强度与磁场强度的边界条件}{mag-bc}
+设分界面上单位法向 $\unitvec{n}$ 由介质 1 指向介质 2，自由面电流密度为 $\vect{K}_f$，则
+\begin{equation}
+\boxed{
+\unitvec{n}\cdot(\vecB_2-\vecB_1)=0 ,
+\qquad
+\unitvec{n}\times(\vect{H}_2-\vect{H}_1)=\vect{K}_f }
+\label{eq:mag-bc-vector}
+\end{equation}
+即法向分量 $B_{2n}=B_{1n}$ 连续；切向分量 $\vect{H}_{2t}-\vect{H}_{1t}=\vect{K}_f\times\unitvec{n}$。\index{边界条件}
+\end{theorem}
+
+\textbf{证明（法向）}：在界面上取扁平圆柱盒，上下底面平行于界面、面积 $S$，厚度趋于零。由 $\divg\vecB=0$ 的积分形式 $\oint\vecB\cdot\diff\vec{S}=0$，侧面积趋于零，只剩上下底面：
+\[
+B_{2n}S-B_{1n}S=0\ \Longrightarrow\ B_{2n}=B_{1n}.
+\]
+磁通线在界面两侧的"通量密度"不变——这与 $\vect{D}$ 的 $D_{1n}-D_{2n}=\sigma_f$ 不同，根源仍是磁荷不存在。
+
+\textbf{证明（切向）}：在界面上取狭长矩形回路，一边在介质 1、一边在介质 2，长度为 $\ell$，垂直于界面的两边趋于零。由 $\oint\vect{H}\cdot\diff\vect{l}=I_{f,\text{encl}}$：
+\[
+\vect{H}_2\cdot\hat{t}\,\ell-\vect{H}_1\cdot\hat{t}\,\ell=K_f\ell ,
+\]
+写成矢量式即 $\unitvec{n}\times(\vect{H}_2-\vect{H}_1)=\vect{K}_f$。
+
+再补充一条不含自由源的推论。由 $\divg\vecB=0$ 与 $\divg\vect{H}=-\divg\vect{M}$，磁化面"荷"密度 $\sigma_m=\unitvec{n}\cdot(\vect{M}_1-\vect{M}_2)$，于是
+\begin{equation}
+H_{2n}-H_{1n}=\sigma_m .
+\label{eq:mag-Hn-jump}
+\end{equation}
+无面电流时两介质交界面仍可能有法向跃变，只要磁化强度的法向分量不连续。$\vect{H}$ 的这个"不干净"之处常被忽略，却正是退磁场的来源。
+
+\subsection{磁通折射}\label{sec:mag-refract}
+
+设界面无自由面电流，用 $\theta$ 表示场与界面法向的夹角。切向条件给 $H_2\sin\theta_2=H_1\sin\theta_1$，法向条件给 $B_2\cos\theta_2=B_1\cos\theta_1$。两式相除，消去场强，得到只含角度与磁导率的折射定律：
+\begin{equation}
+\frac{\tan\theta_2}{\tan\theta_1}=\frac{\mu_1}{\mu_2}.
+\label{eq:mag-refract}
+\end{equation}
+\index{磁通折射}
+
+\eqref{eq:mag-refract} 的物理含义可以用极限读出来。$\mu_2\gg\mu_1$ 时 $\tan\theta_2\ll\tan\theta_1$：磁通线从弱磁介质进入强磁介质后几乎垂直于界面，也就是在强磁体内"顺着界面走"；反过来，从铁磁体射入空气时磁通线几乎垂直于界面射出，几乎不"侧漏"。\cref{fig:mag-refraction} 画出前一种走向；把图中的箭头倒过来读，就是反方向的情形——从铁磁体射入空气，磁通线几乎垂直于界面射出。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  % 界面 y=0：上方为介质 1，下方为介质 2（灰色）
+  \fill[black!6] (-3.2,0) rectangle (3.2,-2.15);
+  \draw[thick] (-3.4,0) -- (3.4,0);
+  \node[anchor=south west] at (-3.3,0.04) {介质 1（$\mu_1$）};
+  \node[anchor=north west] at (-3.3,-0.04) {介质 2（$\mu_2$）};
+  % 法向虚线
+  \draw[dashed] (0,1.55) -- (0,-2.0);
+  % 法向单位矢量：由介质 1 指向介质 2
+  \draw[->] (-1.15,0.45) -- (-1.15,-0.45) node[midway,left] {$\unitvec{n}$};
+  % 入射磁通线
+  \coordinate (P) at (0,0);
+  \coordinate (A) at (-1.45,1.45);
+  \draw[very thick,-{Stealth[length=5pt]}] (A) -- (P);
+  \node[anchor=south east] at (-1.42,1.5) {$\vecB_1$、$\vect{H}_1$};
+  % 折射后的磁通线，几乎沿法向
+  \coordinate (B) at (0.28,-1.95);
+  \draw[very thick,-{Stealth[length=5pt]}] (P) -- (B);
+  \node[anchor=north west] at (0.4,-1.45) {$\vecB_2$、$\vect{H}_2$};
+  % 角度标注
+  \draw (0,0.85) arc (90:135:0.85);
+  \node at (-0.6,1.02) {$\theta_1$};
+  \draw (0,-0.62) arc (270:278.2:0.62);
+  \node at (0.24,-0.8) {$\theta_2$};
+  % 界面条件
+  \node[align=left,anchor=west] at (1.1,-0.55)
+    {\footnotesize $B_{1n}=B_{2n}$\\[1pt] $H_{1t}=H_{2t}$（$\vect{K}_f=0$）};
+\end{tikzpicture}
+\caption{磁通线在介质分界面上的折射。上方介质 1 的磁导率为 $\mu_1$，下方介质 2 的磁导率为 $\mu_2$，界面为水平面，$\unitvec{n}$ 由 1 指向 2，$\theta_1,\theta_2$ 是 $\vecB$ 与法向的夹角。图中取 $\mu_2>\mu_1$，由 \eqref{eq:mag-refract} 得 $\theta_2<\theta_1$，磁通线进入强磁介质后更靠拢法向；从铁磁体射向空气时，出射场几乎垂直于界面。}
+\label{fig:mag-refraction}
+\end{figure}
+
+\begin{example}{铁磁--空气界面的磁场}{mag-refract}
+\label{ex:ferromagnet-bc-ex-v2}% 兼容第5章对 v2 标签的引用，指向同一道例题
+\diffTag{基础}
+铁磁材料（$\mu_r=2000$）表面附近的磁场与表面法向成 $60^\circ$，大小 $H_1=100\ \si{A/m}$。界面无自由面电流。求空气侧磁场 $\vect{H}_2$ 的大小与方向，以及两侧 $\vecB$ 的大小。
+\tcblower
+\textbf{解：}
+
+把 $\vect{H}_1$ 分解为法向与切向：
+\[
+H_{1n}=H_1\cos60^\circ=50\ \si{A/m},
+\qquad
+H_{1t}=H_1\sin60^\circ=86.6\ \si{A/m}.
+\]
+法向条件 $B_{2n}=B_{1n}$ 给出
+\[
+\muz H_{2n}=\muz\mu_rH_{1n}
+\ \Longrightarrow\
+H_{2n}=\mu_rH_{1n}=2000\times50=1.0\times10^{5}\ \si{A/m}.
+\]
+切向条件 $H_{2t}=H_{1t}=86.6\ \si{A/m}$（无面电流）。于是
+\[
+H_2=\sqrt{(1.0\times10^5)^2+(86.6)^2}\approx1.0\times10^5\ \si{A/m},
+\]
+\[
+\tan\theta_2=\frac{H_{2t}}{H_{2n}}=\frac{86.6}{1.0\times10^5}=8.7\times10^{-4}
+\ \Longrightarrow\
+\theta_2\approx0.05^\circ .
+\]
+两侧磁感应强度：
+\[
+B_1=\muz\mu_rH_1=(4\pi\times10^{-7})(2000)(100)=0.251\ \si{T},
+\qquad
+B_2=\muz H_2=0.126\ \si{T}.
+\]
+
+\textbf{讨论：}
+
+铁磁体内部的 $\vecB$ 是空气侧的 2 倍（$B_1/B_2=\cos\theta_2/\cos\theta_1\approx2$），场强却小三个数量级：磁通主要"走"在铁里，这是磁路设计的基本动机。空气侧磁场几乎垂直于表面（偏离法向 $0.05^\circ$），所以铁磁体表面外的磁通线看起来像从表面"垂直发出"。\index{磁通折射}
+\end{example}
+
+\begin{warning}{边界条件的两个符号陷阱}{mag-bc-signs}
+第一，\eqref{eq:mag-bc-vector} 中的 $\unitvec{n}$ 必须由介质 1 指向介质 2，且 $\vect{K}_f$ 的流向与 $\unitvec{n}$ 按右手定则配套。写成标量式时，$H_{2t}-H_{1t}=K_f$ 只在 $\unitvec{n}\times\hat{t}$ 与 $\vect{K}_f$ 反平行时成立；随意取切向正方向就会差一个负号。第二，$\vect{H}$ 的切向条件数的是自由面电流，$\vect{M}$ 的"磁化面电流"不计入；把两者混在一起会对同一界面写出两个矛盾的方程。
+
+自检的方法：取真空--理想导体界面，内部 $\vecB=0$、无自由电流，得 $H_{1t}=H_{2t}=0$ 与 $B_{1n}=B_{2n}=0$，磁场只能平行于理想导体表面之外——与静电场中导体表面切向电场为零的结论对偶。符号正确的公式必须能通过这个极限检验。\index{理想导体}
+\end{warning}
+\section{磁路、气隙与磁屏蔽}\label{sec:mag-circuit-sec}
+
+把磁通约束在铁芯里，与把电流约束在导线里有一个关键差别：磁通没有现成的"绝缘"。铁芯的磁导率是空气的上千倍，磁通仍然会从铁芯侧面漏进空气，而且漏多少取决于几何。磁路理论的全部价值是把这个漏磁理想化掉，换取一个线性电路模型；模型的精度由"漏磁可忽略"这个假设担保，一旦铁芯饱和或气隙过大，假设就失效。
+
+\subsection{磁路与霍普金森定律}\label{sec:mag-hpath}
+
+对沿磁通方向的一条闭合路径取 \eqref{eq:mag-H-ampere}，把路径分段，每段内 $\vect{H}$ 与 $\vecB$ 各自均匀：
+\begin{equation}
+NI=\oint\vect{H}\cdot\diff\vect{l}=\sum_iH_il_i=\sum_i\frac{B_i}{\mu_i}l_i .
+\label{eq:mag-mmf}
+\end{equation}
+无漏磁时各段磁通相同，$B_i=\Phi/A_i$，代入并定义磁动势与磁阻：
+\begin{equation}
+\mathcal{F}=NI ,
+\qquad
+\mathcal{R}_i=\frac{l_i}{\mu_iA_i},
+\qquad
+\Phi=\frac{\mathcal{F}}{\sum_i\mathcal{R}_i}.
+\label{eq:mag-hopkinson}
+\end{equation}
+\eqref{eq:mag-hopkinson} 称为霍普金森定律，它与直流电路的欧姆定律同构：磁动势对应电动势，磁通对应电流，磁阻对应电阻。串联磁路的总磁阻是各段之和，并联磁路按磁导相加。\index{磁路}\index{磁动势}\index{磁阻}\index{霍普金森定律}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.2]
+  % 铁芯（灰色粗带表示中心线），左腿留出气隙
+  \draw[line width=10pt,draw=gray!40,line cap=butt,line join=miter]
+    (0,1.55) -- (0,2.45) -- (4,2.45) -- (4,0) -- (0,0) -- (0,0.85);
+  % 气隙端面
+  \draw[thick] (-0.22,1.55) -- (0.22,1.55);
+  \draw[thick] (-0.22,0.85) -- (0.22,0.85);
+  % 气隙尺寸与材料
+  \draw[<->] (-0.62,0.85) -- (-0.62,1.55);
+  \node[anchor=east] at (-0.7,1.2) {$l_g$};
+  \node[anchor=west,align=left] at (0.85,1.25) {\footnotesize 气隙\\[-1pt]$\mu_0,\,A_g$};
+  % 磁通方向
+  \draw[dashed,->,black!75] (1.15,2.45) -- (2.45,2.45);
+  \node[below] at (1.8,2.36) {$\Phi$};
+  % 线圈
+  \foreach \y in {0.30,0.62,0.94,1.26,1.58,1.90,2.16}
+    {\draw[thick] (4,\y) ellipse (0.42 and 0.115);}
+  \draw[->,thick] (4.42,0.62) arc (0:180:0.42 and 0.115);
+  \node[anchor=west] at (4.62,1.70) {线圈 $N$ 匝};
+  \node[anchor=west] at (4.62,1.32) {电流 $I$};
+  % 磁路长度与截面
+  \draw[<->] (0,2.95) -- (4,2.95);
+  \node[above] at (2,2.96) {$l_c$：铁芯磁路长度};
+  \node[anchor=north] at (2,-0.2) {\footnotesize 铁芯：$\mu=\mu_0\mu_r$，截面 $A_c$};
+\end{tikzpicture}
+\caption{带气隙的环形磁路。灰色粗带为铁芯，左腿断口为气隙 $l_g$，右腿绕有 $N$ 匝线圈，虚线箭头为磁通 $\Phi$ 的走向。磁阻由铁芯段 $l_c/(\mu A_c)$ 与气隙段 $l_g/(\muz A_g)$ 串联组成，气隙段通常占总磁阻的 90\% 以上。}
+\label{fig:mag-circuit}
+\end{figure}
+
+\eqref{eq:mag-hopkinson} 的用法是"先算磁阻、再算磁通"，但它的适用范围比电路窄。漏磁使各段磁通不同；铁芯饱和使 $\mu$ 依赖 $B$，磁阻不再是常数；气隙边缘的磁通扩散（边缘效应）使 $A_g$ 比几何截面积略大。工程上把后两项写成修正因子，本节只在理想假设下计算。\index{漏磁}
+
+\begin{example}{带气隙的磁路}{mag-circuit}
+\diffTag{提高}
+一环形铁芯，平均磁路长度 $l_c=0.50$ m，截面积 $A_c=4.0\ \si{cm^2}$，相对磁导率 $\mu_r=5000$，绕有 $N=500$ 匝、通电流 $I=1.0$ A。铁芯上开一个 $l_g=1.0$ mm 的气隙（忽略边缘扩散）。求气隙中的磁感应强度 $B$、气隙磁场 $H_g$、线圈电感 $L$ 与气隙中的磁场能量；若把气隙闭合，铁芯中的 $B$ 是多少？
+\tcblower
+\textbf{解：}
+
+磁动势 $\mathcal{F}=NI=500\times1.0=500$ A。两段磁阻：
+\[
+\mathcal{R}_c=\frac{l_c}{\mu_r\muz A_c}
+=\frac{0.50}{(5000)(4\pi\times10^{-7})(4.0\times10^{-4})}
+=1.99\times10^{5}\ \si{A/Wb},
+\]
+\[
+\mathcal{R}_g=\frac{l_g}{\muz A_c}
+=\frac{1.0\times10^{-3}}{(4\pi\times10^{-7})(4.0\times10^{-4})}
+=1.99\times10^{6}\ \si{A/Wb}.
+\]
+总磁阻 $\mathcal{R}=2.19\times10^{6}$ A/Wb，于是
+\[
+\Phi=\frac{\mathcal{F}}{\mathcal{R}}=\frac{500}{2.19\times10^{6}}
+=2.28\times10^{-4}\ \si{Wb},
+\qquad
+B=\frac{\Phi}{A_c}=0.571\ \si{T}.
+\]
+气隙内 $H_g=B/\muz=4.55\times10^{5}$ A/m。全磁路的磁势分配：
+\[
+H_gl_g=4.55\times10^{5}\times1.0\times10^{-3}=455\ \si{A},
+\qquad
+H_cl_c=\frac{B}{\mu_r\muz}l_c=45.5\ \si{A},
+\]
+合计 $500$ A，与 $NI$ 相符——气隙占了 91\% 的磁动势。
+
+电感与储能：
+\[
+L=\frac{N\Phi}{I}=\frac{500\times2.28\times10^{-4}}{1.0}=0.114\ \si{H},
+\]
+\[
+W_g=\frac{B^2}{2\muz}A_cl_g
+=\frac{(0.571)^2}{2(4\pi\times10^{-7})}(4.0\times10^{-4})(1.0\times10^{-3})
+=5.2\times10^{-2}\ \si{J}.
+\]
+核对：$\tfrac12LI^2=0.057$ J，其中铁芯储能 $B^2l_cA_c/(2\mu_r\muz)=5.2\times10^{-3}$ J，其余 $5.2\times10^{-2}$ J 全在气隙里。
+
+\textbf{若气隙闭合}：$H_c=NI/l_c=1000$ A/m，$B=\mu_r\muz H_c=6.3$ T，超过铁的饱和值 2.15 T，这个答案不可能实现。真实情况是铁芯饱和、$\mu_r$ 急剧下降，$\Phi$ 最多到 $B_sA_c\approx8.6\times10^{-4}$ Wb，且需要更大的磁动势。这就是电机与变压器必须留气隙的工程原因：气隙把工作点压在饱和以下，同时让磁通由气隙尺寸控制，而不是由 $\mu_r$ 这个几乎不受控的材料参数控制。\index{磁路}\index{气隙}
+\end{example}
+
+\subsection{气隙、储能与吸力}\label{sec:mag-gap}
+
+气隙有两个作用，一个是电磁的、一个是机械的。\cref{ex:mag-circuit} 已展示电磁作用：气隙磁阻 $l_g/(\muz A)$ 与铁芯磁阻之比是 $\mu_rl_g/l_c$，只要 $\mu_rl_g\gtrsim l_c$，气隙就主导整个磁路，磁通近似为
+\begin{equation}
+\Phi\approx\frac{NI\,\muz A_g}{l_g},
+\label{eq:mag-gap-flux}
+\end{equation}
+与材料的 $\mu_r$ 几乎无关。机械作用来自气隙储能：磁场能量密度 $B^2/2\muz$ 集中在气隙里，气隙的两壁互相吸引。把气隙厚度变化 $\diff x$，磁通近似不变（恒定磁动势下更准确），能量对位移的导数给出吸力
+\begin{equation}
+F=\frac{B^2A}{2\muz},
+\label{eq:mag-gap-force}
+\end{equation}
+方向使气隙变小。\cref{ex:mag-circuit} 的参数给出 $F=(0.571)^2(4.0\times10^{-4})/[2(4\pi\times10^{-7})]=51.9$ N，每平方厘米约 13 N。电磁铁、继电器、磁悬浮与电机转矩都可以从这个式子出发估算。\index{气隙}\index{电磁吸力}\index{磁场能量}
+
+气隙的代价是边缘效应：在气隙边缘，磁通会向两侧扩散，等效面积比几何面积大，扩散尺度约为 $l_g$。工程修正取 $A_g=(a+l_g)(b+l_g)$（矩形截面边长 $a,b$）。$l_g$ 小于毫米量级时修正可以忽略；毫米以上的气隙必须计入。
+
+\subsection{磁屏蔽}\label{sec:mag-shielding}
+
+高磁导率材料可以改变磁通的路径，这是静磁屏蔽的原理。把一块 μ 很大的球壳放进均匀外场，磁通优先走壳壁，空腔里的场被削弱。定量结果由三层磁标势匹配给出：壳外取 $\varphi_m=-H_0r\cos\theta+A\cos\theta/r^2$，壳内取 $\varphi_m=(-Br+C/r^2)\cos\theta$，空腔取 $\varphi_m=-Dr\cos\theta$；在 $r=b$ 与 $r=a$ 处用 $\varphi_m$ 连续、$\mu\,\partial\varphi_m/\partial r$ 连续定四个系数，解得\index{磁屏蔽}
+\begin{equation}
+\frac{H_{\text{in}}}{H_0}
+=\frac{9\mu_r}{(2\mu_r+1)(\mu_r+2)-2\left(a/b\right)^3(\mu_r-1)^2}.
+\label{eq:mag-shield-factor}
+\end{equation}
+薄壳（壁厚 $\delta=(b-a)/a\ll1$）且 $\mu_r\delta\gg1$ 时，\eqref{eq:mag-shield-factor} 化为
+\begin{equation}
+\frac{H_{\text{in}}}{H_0}\approx\frac{3}{2\mu_r\delta},
+\qquad
+\text{衰减}=20\log_{10}\frac{H_0}{H_{\text{in}}}\ \si{dB}.
+\label{eq:mag-shield-thin}
+\end{equation}
+薄壳的屏蔽系数只依赖 $\mu_r\delta$ 这个乘积：材料再好，壳太薄也没有用；壳够厚，普通的软铁也能把场压下去。\cref{fig:mag-shield} 画出磁通的绕行。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.15]
+  % 外场磁通线：水平入射，在球壳表面断开——磁通优先走壳壁
+  \foreach \y in {-0.8,0,0.8} {
+    \draw[->,thick] (-2.6,\y) -- ({-sqrt(1.74-\y*\y)},\y);
+    \draw[->,thick] ({sqrt(1.74-\y*\y)},\y) -- (2.6,\y);
+  }
+  % 球壳（壁厚在图中放大）
+  \fill[gray!25] (0,0) circle (1.32);
+  \fill[white] (0,0) circle (1.02);
+  \draw[thick] (0,0) circle (1.32);
+  \draw[thick] (0,0) circle (1.02);
+  \node[inner sep=1pt] at (0,0.30) {\footnotesize 空腔};
+  % 壳壁中的磁通
+  \draw[->,thick,gray!70!black] (0,1.17) arc (90:20:1.17);
+  \draw[->,thick,gray!70!black] (0,-1.17) arc (270:340:1.17);
+  % 半径
+  \draw[<->] (0,0) -- (1.02,0) node[midway,above,inner sep=1.5pt] {\footnotesize $a$};
+  \draw[<->] (0,0) -- (-35:1.32) node[pos=0.78,below right,inner sep=1pt] {\footnotesize $b$};
+  % 标注
+  \node[anchor=west,inner sep=1pt] at (1.44,1.02) {\footnotesize 壳：$\mu_r\gg1$};
+  \draw[<-] (1.40,0.98) -- (0.96,0.90);
+  \node[anchor=west,inner sep=1pt] at (1.44,-1.02) {\footnotesize 空腔内 $H_{\mathrm{in}}\ll H_0$};
+\end{tikzpicture}
+\caption{球壳磁屏蔽。外场磁通线绕过球壳、优先沿高磁导率壳壁绕行（壁厚在图中放大），空腔内只剩下 $H_0$ 的千分之一量级。内半径 $a$、外半径 $b$，薄壳近似下衰减系数为 $3/(2\mu_r\delta)$。}
+\label{fig:mag-shield}
+\end{figure}
+
+\begin{example}{球壳磁屏蔽的衰减}{mag-shield}
+\diffTag{基础}
+一坡莫合金球壳，内半径 $a=5.0$ cm，壁厚 $t=1.0$ mm，$\mu_r=8.0\times10^{4}$。把它放进 $B_0=50\ \si{\mu T}$ 的均匀静磁场中，求空腔内的磁感应强度与屏蔽衰减（dB）。
+\tcblower
+\textbf{解：}
+
+壁厚参数 $\delta=t/a=1.0/50=0.020$。先算 $\mu_r\delta=8.0\times10^{4}\times0.020=1600\gg1$，薄壳近似适用：
+\[
+\frac{H_{\text{in}}}{H_0}\approx\frac{3}{2\mu_r\delta}
+=\frac{3}{2\times8.0\times10^{4}\times0.020}=9.4\times10^{-4}.
+\]
+用完整式 \eqref{eq:mag-shield-factor} 核对：$a/b=50/51$，$(a/b)^3=0.942$，
+\[
+\frac{H_{\text{in}}}{H_0}
+=\frac{9(8.0\times10^4)}{(1.6\times10^5+1)(8.0\times10^4+2)-2(0.942)(8.0\times10^4-1)^2}
+=9.7\times10^{-4},
+\]
+两者相差 3\%，薄壳公式可信。
+
+空腔内磁场：$H_0=B_0/\muz=39.8$ A/m，$H_{\text{in}}=9.7\times10^{-4}\times39.8=3.9\times10^{-2}$ A/m，于是
+\[
+B_{\text{in}}=B_0\frac{H_{\text{in}}}{H_0}=50\ \si{\mu T}\times9.7\times10^{-4}=4.9\times10^{-2}\ \si{\mu T}=49\ \si{nT}.
+\]
+衰减：
+\[
+20\log_{10}\frac{H_0}{H_{\text{in}}}=20\log_{10}\frac{1}{9.7\times10^{-4}}=60\ \si{dB}.
+\]
+
+\textbf{讨论：}
+
+60 dB 相当于把外场压到千分之一，对 50 $\si{\mu T}$ 的地磁场足够把腔内场降到几十 nT，这是精密磁强计、电子显微镜和心磁测量需要的量级。若壁厚减半（$t=0.5$ mm），屏蔽系数翻倍到 $1.9\times10^{-3}$，衰减降到 54 dB；若换成普通低碳钢（$\mu_r\sim500$），同样的壳只有 27 dB。\index{磁屏蔽}
+\end{example}
+
+\begin{warning}{屏蔽不等于零场}{mag-shield-limit}
+磁屏蔽的公式有两个隐含前提：外场是静场，屏蔽材料没有饱和。实际使用中，三条失效路径比公式误差更要紧。
+
+第一，开口。屏蔽壳必须留出穿线、观察或通风的孔，孔洞让磁通直接进入空腔，尺寸超过壁厚几倍的孔几乎使屏蔽失效。第二，饱和。壳壁内的磁通密度约为 $B_0\cdot$(几何因子)$\times(1/\delta)$，强场下壳壁先饱和，$\mu_r$ 跌到几十，屏蔽比随之崩溃。第三，频率。\eqref{eq:mag-shield-factor} 是静磁结果；交变场中屏蔽依靠涡流，薄壳的屏蔽效能随频率上升而增加，但在低频（<1 Hz）几乎无效。
+
+因此"用高 μ 材料包起来就没有磁场"是一个错误的工作假设。正确做法是先估算空腔允许的残余场，再按 \eqref{eq:mag-shield-thin} 反推 $\mu_r\delta$ 与开孔尺寸，最后用实际场测量验收。\index{磁屏蔽}
+\end{warning}
+
+\begin{series}{等离子体物理}
+本书的姊妹卷《磁重联》从磁通量的演化出发，处理"磁通线能否改变连接关系"这个本书没有展开的问题。理想磁流体中，磁通量冻结定理保证磁通线随等离子体一起运动：把磁通线想成一束粘在流体上的丝线，任何改变拓扑的过程（磁岛形成、重联）都需要电阻或霍尔效应打破冻结。
+
+\cref{sec:mag-bc} 的边界条件在那里直接可用：$B_{1n}=B_{2n}$ 就是界面两侧对同一束丝线的计数，$H_{2t}-H_{1t}=K_f$ 则出现在重联电流片上，面电流的强集中正是冻结被打破的地方。永磁体的磁路与磁重联看似无关，两者共享的却是同一套"磁通守恒 + 电流片"语言。\index{磁通量冻结}
+\end{series}
+
+\section{磁畴、磁滞与永磁材料}\label{sec:mag-domain}
+
+\cref{sec:mag-ferro} 留下两个问题：铁磁体为什么在零场下不显磁性，磁化曲线为什么有滞回。两个问题的答案都在"磁畴"这个中间尺度上——比原子大、比样品小。磁畴把交换作用的自发磁化与静磁能的退磁场要求调和起来；磁滞则来自畴壁被材料缺陷钉扎。理解这两件事之后，软磁与硬磁的区分、永磁体的设计、变压器铁芯的损耗都可以从同一条磁滞回线上读出来。\index{磁畴}\index{磁滞}
+
+\subsection{磁畴与畴壁}\label{sec:mag-domains}
+
+一块退火纯铁在零场下几乎不显磁性，但每个畴内部都磁化到饱和。畴结构是四种能量竞争的结果：交换能希望磁矩处处平行，磁各向异性能希望磁矩沿易磁化轴，静磁（退磁）能希望磁通不穿出表面，外场能 $-\muz\vect{M}\cdot\vect{H}_0$ 希望磁矩转向外场。\cref{fig:mag-domains} 的闭合畴结构满足前三项：相邻畴反向平行（交换能代价为零）、磁矩沿易轴、畴内的磁通在样品表面闭合（退磁能最小）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,scale=1.0]
+  % 样品
+  \draw[thick] (0,0) rectangle (5.2,2.2);
+  % 左右主畴：磁化方向相反
+  \foreach \x in {1.35,2.05} \foreach \y in {0.75,1.45}
+    \draw[->,very thick,blue!55!black] (\x,\y-0.28) -- (\x,\y+0.28);
+  \foreach \x in {3.15,3.85} \foreach \y in {0.75,1.45}
+    \draw[->,very thick,blue!55!black] (\x,\y+0.28) -- (\x,\y-0.28);
+  % 180° 畴壁
+  \draw[dashed,thick,red!60!black] (2.6,0) -- (2.6,2.2);
+  \node[above,red!60!black,inner sep=2pt] at (2.6,2.2) {\footnotesize $180^\circ$ 畴壁};
+  % 四角闭合畴
+  \draw[thick,black!65] (0,2.2) -- (1.0,1.78) -- (0,1.36);
+  \draw[thick,black!65] (5.2,2.2) -- (4.2,1.78) -- (5.2,1.36);
+  \draw[thick,black!65] (0,0) -- (1.0,0.42) -- (0,0.84);
+  \draw[thick,black!65] (5.2,0) -- (4.2,0.42) -- (5.2,0.84);
+  % 闭合畴中的磁化：沿表面
+  \foreach \x in {0.24,4.96} {
+    \draw[->,thick,blue!55!black] (\x-0.16,1.78) -- (\x+0.16,1.78);
+    \draw[->,thick,blue!55!black] (\x+0.16,0.42) -- (\x-0.16,0.42);
+  }
+  % 磁化方向标注
+  \node[font=\footnotesize] at (1.70,0.26) {$\vect{M}=M_s\unitvec{z}$};
+  \node[font=\footnotesize] at (3.50,0.26) {$\vect{M}=-M_s\unitvec{z}$};
+  \node[anchor=west,align=left,inner sep=1pt] at (5.32,1.62) {\footnotesize 闭合畴：\\[-1pt] 磁通在\\[-1pt] 表面闭合};
+\end{tikzpicture}
+\caption{铁磁样品的闭合畴结构。左右两块主畴的磁化反向平行，中间为 $180^\circ$ 畴壁；上下边缘的三角形闭合畴让磁通在样品内部闭合，避免在表面产生退磁场。外场增加时，畴壁移动使与外场同向的畴长大，这是磁化的主要机制。}
+\label{fig:mag-domains}
+\end{figure}
+
+畴壁是两种磁化方向之间的过渡层，厚度由交换能与各向异性能的竞争决定。若壁厚为 $\delta$，交换能密度按 $\sim A/\delta^2$ 下降（$A$ 为交换劲度），各向异性能密度按 $K\delta$ 上升，对 $\delta$ 求极小得
+\begin{equation}
+\delta_w=\pi\sqrt{A/K},
+\qquad
+\gamma_w\approx4\sqrt{AK},
+\label{eq:mag-wall}
+\end{equation}
+$\gamma_w$ 是单位面积的畴壁能。铁的 $A=2.1\times10^{-11}$ J/m、$K=4.8\times10^{4}$ J/m$^3$，给出 $\delta_w\approx66$ nm、$\gamma_w\approx4$ mJ/m$^2$。畴壁有厚度，因此不能被一个原子尺度的缺陷完全钉住——但缺陷、晶界、夹杂物与内应力都会降低钉扎处的壁能，使畴壁移动需要额外的外场。\index{畴壁}\index{磁各向异性}
+
+磁化过程分三个阶段。低场时畴壁位移：与外场同向的畴长大，反向畴缩小；位移在弱钉扎处可逆，越过钉扎中心后不可逆，这一步表现为巴克豪森跳跃（磁化曲线上的小台阶）。中高场时畴壁位移完成，磁矩整体转向外场，这是可逆的转动过程。更高场下所有磁矩对齐，达到饱和 $M_s$，$\vecB$ 随 $H$ 的增加只剩真空项 $\muz H$。三个阶段的斜率不同，这就是磁化曲线初始段平坦、中段陡峭、末段趋零的原因。\index{巴克豪森效应}
+
+\subsection{磁滞回线与损耗}\label{sec:mag-hysteresis}
+
+把磁化从 $+H$ 扫到 $-H$ 再扫回来，$\vecB$ 与 $\vect{H}$ 的关系走出一条闭合曲线，这就是磁滞回线（\cref{fig:mag-hysteresis}）。回线的特征量有四个：饱和磁感应强度 $B_s$（整体对齐后的上限）、剩磁 $B_r$（$H=0$ 时的 $\vecB$）、矫顽力 $H_c$（使 $B=0$ 所需的反向场）、以及初始磁导率与最大磁导率。\index{磁滞回线}\index{剩磁}\index{矫顽力}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=10.4cm, height=6.4cm,
+  xlabel={$H$/(A$\cdot$m$^{-1}$)}, ylabel={$B$/T},
+  axis lines=middle, axis line style={-},
+  xmin=-200, xmax=200, ymin=-1.9, ymax=1.9,
+  xtick={-160,-80,80,160}, ytick={-1.5,0,1.5},
+  xticklabel style={font=\footnotesize}, yticklabel style={font=\footnotesize},
+  label style={font=\small}, grid=major, grid style={gray!20},
+  every axis plot/.append style={line width=0.9pt},
+]
+\addplot[thick,blue!60!black,domain=-192:192,samples=160] {1.5*tanh((x+40)/36)};
+\addplot[thick,red!65!black,domain=-192:192,samples=160] {1.5*tanh((x-40)/36)};
+\addplot[dashed,gray!60!black,domain=0:192,samples=100] {1.5*tanh(x/36)};
+\draw[dashed,gray!55] (axis cs:0,1.21) -- (axis cs:-192,1.21);
+\node[font=\footnotesize,anchor=south west,inner sep=1pt] at (axis cs:-170,1.21) {$B_r$};
+\draw[dashed,gray!55] (axis cs:40,0) -- (axis cs:40,-1.75);
+\draw[dashed,gray!55] (axis cs:-40,0) -- (axis cs:-40,1.75);
+\node[font=\footnotesize,anchor=north west,inner sep=2pt] at (axis cs:44,-0.05) {$H_c$};
+\node[font=\footnotesize,anchor=south east,inner sep=2pt] at (axis cs:-44,0.05) {$-H_c$};
+\node[font=\footnotesize,anchor=west,inner sep=1pt] at (axis cs:150,1.60) {$B_s$};
+\node[font=\footnotesize,anchor=west,blue!60!black] at (axis cs:34,0.80) {下降支};
+\node[font=\footnotesize,anchor=east,red!65!black] at (axis cs:-34,-0.80) {上升支};
+\end{axis}
+\end{tikzpicture}
+\caption{铁磁材料的磁滞回线（示意）。纵轴 $B$、横轴 $H$，蓝色为场从正到负的下降支，红色为反向的上升支，灰色虚线为从原点到饱和的起始磁化曲线。$B_s$ 为饱和磁感应强度，$B_r$ 为剩余磁感应强度，$\pm H_c$ 为矫顽力；回线包围的面积等于单位体积每周期的磁滞损耗。}
+\label{fig:mag-hysteresis}
+\end{figure}
+
+回线的面积有直接的物理意义。把磁化过程中单位体积的功写成 $\diff w=H\diff B$（\cref{ch:magnetostatics} 的磁场能量密度），绕回线一周的净功为
+\begin{equation}
+w_{\text{cycle}}=\oint H\diff B,
+\label{eq:mag-hysteresis-loss}
+\end{equation}
+它等于回线的面积，是不可逆过程的耗散：每一项 $\oint\vecB\cdot\diff\vect{H}$ 的负值都变成热。工作频率 $f$ 时的功率损耗密度是 $P=fw_{\text{cycle}}$，实际材料还要加上涡流损耗（$\propto f^2B^2d^2/\rho$，$d$ 为叠片厚度）与剩余损耗。工程上把总损耗写成 Steinmetz 经验式 $P=kf^{\alpha}B^{\beta}$，$\alpha\approx1.2$--$1.6$，$\beta\approx1.8$--$2.2$。\index{磁滞损耗}\index{涡流损耗}
+
+\begin{example}{磁滞回线的面积与损耗}{mag-loss}
+\diffTag{提高}
+一硅钢环形铁芯，平均磁路长 $0.30$ m，截面积 $4.0\ \si{cm^2}$，$B_r=1.2$ T，$H_c=40$ A/m，工作在 $50$ Hz。把回线近似为以 $(H_c,0)$、$(0,B_r)$、$(-H_c,0)$、$(0,-B_r)$ 为顶点的菱形，估算每周期单位体积的磁滞损耗、铁芯总损耗功率与比损耗（取硅钢密度 $7.65\times10^{3}\ \si{kg/m^3}$）。
+\tcblower
+\textbf{解：}
+
+菱形面积 $=\tfrac12|(H_cB_r)-(-H_cB_r)|\times2$，按顶点顺序算得
+\[
+w_{\text{cycle}}=2B_rH_c=2\times1.2\times40=96\ \si{J/m^3}.
+\]
+铁芯体积 $V=lA=0.30\times4.0\times10^{-4}=1.2\times10^{-4}\ \si{m^3}$，每周期损耗
+\[
+W=w_{\text{cycle}}V=96\times1.2\times10^{-4}=1.15\times10^{-2}\ \si{J}.
+\]
+功率：
+\[
+P=fW=50\times1.15\times10^{-2}=0.58\ \si{W},
+\qquad
+P/V=fw_{\text{cycle}}=4.8\ \si{kW/m^3}.
+\]
+比损耗 $P/(\rho V)=0.58/(7.65\times10^{3}\times1.2\times10^{-4})=0.63\ \si{W/kg}$。
+
+\textbf{讨论：}
+
+$0.63$ W/kg 与取向硅钢在 1.5 T、50 Hz 下的实测值（约 $1$ W/kg）同量级，偏差来自菱形假设：真实回线在第二象限更"方"，面积接近矩形上限 $4B_rH_c=192$ J/m$^3$，比损耗会翻倍。用菱形的目的是给出量级与上下界，不是精确值。
+
+若把频率提到 400 Hz（航空电机），磁滞损耗按 $f$ 线性增长到 4.6 W，涡流损耗按 $f^2$ 增长得更快，必须改用 $0.2$ mm 以下的薄叠片或铁氧体。\index{磁滞损耗}
+\end{example}
+
+\subsection{软磁、硬磁与永磁体}\label{sec:mag-hard}
+
+按回线形状，铁磁材料分成两类。软磁材料要求 $H_c$ 小、回线窄、$B_s$ 高、电阻率大，用于磁路、变压器、电感与电机；硬磁材料要求 $H_c$ 大、$B_r$ 高、回线"方"，用于永磁体。两者的微观判据是畴壁的钉扎强度，宏观判据是各向异性与缺陷密度：退火、净化的纯铁与硅钢的畴壁容易移动（软磁）；加入碳、钴、稀土元素形成强各向异性相后，畴壁被钉死（硬磁）。\index{软磁材料}\index{硬磁材料}\index{永磁体}
+
+\begin{table}[htbp]
+\centering
+\caption{典型磁性材料的参数。软磁材料给最大相对磁导率与饱和磁感应强度，永磁材料给剩磁 $B_r$、矫顽力 $H_c$ 与最大磁能积 $(BH)_{\max}$。}
+\label{tab:mag-materials}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+材料 & 类型 & $\mu_r$（最大） & $B_s$ 或 $B_r$（T） & $H_c$（kA/m） \\
+\midrule
+工业纯铁 & 软磁 & $1\times10^{5}$ & 2.15 & 0.1 \\
+取向硅钢 & 软磁 & $4\times10^{4}$ & 2.0 & 0.04 \\
+坡莫合金 & 软磁 & $2\times10^{5}$ & 0.8 & $<0.01$ \\
+MnZn 铁氧体 & 软磁 & $3\times10^{3}$ & 0.45 & 0.05 \\
+Nd$_2$Fe$_{14}$B & 永磁 & 1.05 & 1.3 & $1.0\times10^{3}$ \\
+SmCo$_5$ & 永磁 & 1.05 & 1.0 & $1.5\times10^{3}$ \\
+硬磁铁氧体 & 永磁 & 1.05 & 0.4 & $2.5\times10^{2}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+永磁体的工作点由退磁曲线与磁路共同决定。\cref{sec:mag-scalar-potential} 的退磁场 $\vect{H}_{\text{dem}}=-N_d\vect{M}$ 与材料自身的 $B(H)$ 关系联立，得到一个位于第二象限的工作点；磁路设计就是选择 $N_d$，使工作点落在 $(BH)$ 乘积最大的位置。\index{退磁曲线}
+
+\begin{insight}{磁能积为什么有上限}{mag-bh-max}
+永磁体的价值在于它在气隙里能维持多大的 $B$。能量密度 $B^2/2\muz$ 由气隙中的 $B$ 决定，而气隙的 $B$ 又受永磁体工作点 $(H,B)$ 限制；$(BH)_{\max}$ 就是单位体积永磁体最多能"贡献"的磁能，单位 kJ/m$^3$。
+
+把退磁曲线近似成从 $(0,B_r)$ 到 $(-H_c,0)$ 的直线 $B=B_r(1+H/H_c)$（$H<0$），求 $BH$ 的极大值：$BH=B_rH+B_rH^2/H_c$，对 $H$ 求导得 $H=-H_c/2$，于是 $(BH)_{\max}=B_rH_c/4$。代入 Nd$_2$Fe$_{14}$B 的 $B_r=1.3$ T、$H_c=1.0\times10^{6}$ A/m，得 $3.2\times10^{5}$ J/m$^3=320$ kJ/m$^3$；实测值约 400 kJ/m$^3$，高于直线估计，原因是实际退磁曲线向上凸，在第二象限更"方"。
+
+这个估计说明两件事：$(BH)_{\max}$ 同时受 $B_r$ 与 $H_c$ 限制，单提高一个没有用；要突破 $B_rH_c/4$，必须让曲线更方，这正是稀土永磁与纳米复合磁体的设计方向。\index{磁能积}
+\end{insight}
+
+\begin{history}{从磁石到磁畴}{mag-history}
+磁学是最古老的物理分支之一，却在 19 世纪才被纳入场论。吉尔伯特 1600 年的《论磁》区分了磁与静电；奥斯特 1820 年发现电流的磁效应，安培在几周内给出环路定理；法拉第 1831 年发现电磁感应，把"变化的磁"与"电"连起来。麦克斯韦 1865 年写出方程组时，介质的磁化还只是一个现象学参数。
+
+微观解释分三步到来。居里 1895 年发现顺磁磁化率与温度成反比（\eqref{eq:mag-curie}），外斯 1907 年引入分子场解释铁磁的居里温度（\eqref{eq:mag-weiss-field}）；朗道与栗弗席兹 1935 年建立磁畴理论，把交换能与静磁能的竞争写成自由能泛函；海森堡 1928 年指出分子场的本质是量子交换作用。1949 年内尔解释亚铁磁性，铁氧体磁芯从此成为高频电子的基础材料。
+
+今天，磁存储、电机与磁共振成像把这套 19 世纪的场论与 20 世纪的量子机制放在同一台设备里：$\vect{H}$ 与 $\vecB$ 的边界条件决定磁头的读写场，畴壁动力学决定存储介质的翻转速度。\index{磁学史}
+\end{history}
+
+\begin{summary}
+本章的主线是一条"从机制到工程"的链条：
+
+\textbf{机制}：抗磁性来自外场感应的拉莫尔环流（$\chi_m\sim-10^{-5}$），顺磁性来自永久磁矩的热取向（$\chi_m\sim10^{-4}$、$\chi\propto1/T$），铁磁性来自量子交换作用（$\mu_r\sim10^3$--$10^6$）。三者跨越十一个数量级，不能互相拼凑。
+
+\textbf{语言}：磁化强度 $\vect{M}$ 是单位体积的磁偶极矩；$\vecJ_M=\curl\vect{M}$ 与 $\vect{K}_M=\vect{M}\times\unitvec{n}$ 把介质响应折算成真实电流；$\vect{H}=\vecB/\muz-\vect{M}$ 使环路定理只数自由电流。磁多极展开没有单极项，这是 $\divg\vecB=0$ 的直接后果。
+
+\textbf{规则}：$B_{1n}=B_{2n}$ 与 $\unitvec{n}\times(\vect{H}_2-\vect{H}_1)=\vect{K}_f$ 分开处理 $\vecB$ 与 $\vect{H}$，由此得到折射定律 $\tan\theta_2/\tan\theta_1=\mu_1/\mu_2$。强磁介质把磁通"吸"进体内，铁磁体外磁场几乎垂直穿出表面。
+
+\textbf{应用}：磁路 $\Phi=NI/\sum\mathcal{R}$ 与气隙 $\Phi\approx\muz A NI/l_g$ 给出磁通与吸力；$\mu_r\delta$ 决定球壳屏蔽；磁滞回线的面积 $\oint H\diff B$ 给出损耗，$(BH)_{\max}$ 给出永磁体的价值。
+\end{summary}
+
+\begin{chapterreview}
+\begin{itemize}[nosep]
+\item \textbf{核心内容}：磁化的三个微观机制、磁化电流、$\vect{H}$ 的环路定理、磁学边界条件、磁路与气隙、磁畴与磁滞。
+\item \textbf{关键公式}：$\vecJ_M=\curl\vect{M}$、$\vect{K}_M=\vect{M}\times\unitvec{n}$、$\vect{H}=\vecB/\muz-\vect{M}$、$\Phi=NI/\mathcal{R}$、$\tan\theta_2/\tan\theta_1=\mu_1/\mu_2$、$w=\oint H\diff B$。
+\item \textbf{自检验}：能否由拉莫尔进动说明抗磁的负号？能否解释为什么 $\vect{H}$ 的切向条件只计自由电流？能否从磁滞回线读出软磁与硬磁的差别？能否用 $\mu_r\delta$ 估计屏蔽？
+\item \textbf{衔接}：第 7 章在 $\curl\vecB=\muz\vecJ+\muz\eps_0\partial\vecE/\partial t$ 中加入位移电流，使方程组对时变场自洽；磁介质的 $\vecB=\mu\vect{H}$ 就在那里进入波动方程，给出 $\vect{S}=\vecE\times\vecB/\mu$ 与介质中的光速。
+\end{itemize}
+\end{chapterreview}
+
+% ---------- 第6章随堂自测 ----------
+\section*{第6章随堂自测}
+
+\begin{miniquiz}
+\textbf{一、选择题}
+\begin{enumerate}[label=\arabic*.]
+\item 关于 $\vecB$ 与 $\vect{H}$ 的关系，下列说法正确的是：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 真空中若无自由电流，则 $\vect{H}=0$
+  \item $\vect{H}$ 的环路定理只含自由电流，故可用 $\vect{H}$ 直接求任意磁介质中的场
+  \item $\vecB$ 决定洛伦兹力，$\vect{H}$ 是只由自由电流定义的辅助场
+  \item 线性介质中 $\vect{H}$ 与 $\vecB$ 总是同向
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案6}{off}
+  \textit{答案：C。$\vecB$ 是决定受力的场，$\vect{H}$ 的环路定理只数自由电流，但 $\vect{H}$ 本身不是外场，其散度不为零。A 错：永磁体旁无自由电流，$\vect{H}\neq0$；D 错：各向异性介质中 $\vecB$ 与 $\vect{H}$ 可以不共线。}
+\end{ocg}
+\item 铁磁体（$\mu_r=1000$）与真空的分界面上无自由面电流，铁磁体内 $\vecB_1$ 与法向成 $60^\circ$。真空侧 $\vecB_2$ 与法向的夹角约为：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item $60^\circ$ \item $30^\circ$ \item $0.1^\circ$ \item $89.9^\circ$
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案6}{off}
+  \textit{答案：C。$\tan\theta_2=(\mu_1/\mu_2)\tan\theta_1=(1/1000)\tan60^\circ=1.7\times10^{-3}$，$\theta_2\approx0.099^\circ$。磁通线出射时几乎垂直于界面。}
+\end{ocg}
+\item 一块无自由电流的永久磁铁内部：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item $\vecB$ 与 $\vect{M}$ 同向，$\vect{H}$ 与 $\vect{M}$ 反向
+  \item $\vecB$、$\vect{H}$、$\vect{M}$ 三者同向
+  \item $\vecB=0$
+  \item $\vect{H}=0$
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案6}{off}
+  \textit{答案：A。$\vect{H}=\vecB/\muz-\vect{M}$，内部无自由电流时 $\vect{H}$ 取退磁场方向，与 $\vect{M}$ 反向；$\vecB$ 由 $\vect{M}$ 主导，与 $\vect{M}$ 同向。}
+\end{ocg}
+\end{enumerate}
+
+\vspace{0.5em}
+\textbf{二、判断题}
+\begin{enumerate}[label=\arabic*.,resume]
+\item 抗磁性只出现在某些特殊材料中，顺磁材料没有抗磁性。\hfill（\quad）
+\begin{ocg}{答案}{ocg答案6}{off}
+  \textit{答案：错。抗磁性来自外场感应的拉莫尔进动，所有物质都有；顺磁材料的净 $\chi_m>0$ 只说明顺磁效应大于抗磁效应。}
+\end{ocg}
+\item 磁化电流是束缚电流，因此它不产生磁场。\hfill（\quad）
+\begin{ocg}{答案}{ocg答案6}{off}
+  \textit{答案：错。磁化电流与自由电流产生磁场的方式完全相同，$\vecB$ 分不清两者的来源；"束缚"只是说它不参与 $\vect{H}$ 的环路积分。}
+\end{ocg}
+\end{enumerate}
+
+\vspace{0.5em}
+\textbf{三、填空题}
+\begin{enumerate}[label=\arabic*.,resume]
+\item 磁化强度与体磁化电流密度的关系是 $\vecJ_M=$ \underline{\hspace{2.6cm}}。
+\begin{ocg}{答案}{ocg答案6}{off}
+  \textit{答案：$\curl\vect{M}$。}
+\end{ocg}
+\item 长直螺线管单位长度 $n$ 匝、电流 $I$，充满 $\mu_r$ 的线性介质，则管内 $H=$ \underline{\hspace{1.6cm}}，$B=$ \underline{\hspace{2.2cm}}，磁化面电流密度 $K_M=$ \underline{\hspace{2.2cm}}。
+\begin{ocg}{答案}{ocg答案6}{off}
+  \textit{答案：$nI$；$\muz\mu_rnI$；$(\mu_r-1)nI$（与自由电流同向）。}
+\end{ocg}
+\end{enumerate}
+\end{miniquiz}
+\toggleButton{显示答案}{ocg答案6}
+
+% ---------- 第6章综合练习题 ----------
+\section*{第6章综合练习题}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=2pt]
+\item \diffTag{基础} 半径 $R$ 的磁介质球（$\mu_r=100$）置于均匀外场 $B_0=0.10$ T 的真空中，球内场均匀。求球内 $\vecB_{\text{in}}$、$\vect{H}_{\text{in}}$ 与磁化强度 $M$，并验证 $\vecB_{\text{in}}=\mu_0\mu_r\vect{H}_{\text{in}}$。
+\item \diffTag{基础} 铁磁体（$\mu_r=5000$）内部 $\vect{H}_1$ 与表面法向成 $30^\circ$，表面无自由电流。求空气侧 $\vect{H}_2$ 与法向的夹角，以及 $B_2/B_1$。
+\item \diffTag{提高} 均匀磁化球，$\vect{M}=M\unitvec{z}$，$M=8.0\times10^{5}$ A/m，半径 $R$。(a) 求表面磁化面电流分布；(b) 用毕奥--萨伐尔定律积分求球心磁场；(c) 用退磁因子求球心 $\vect{H}$，并验证 $\vecB=\muz(\vect{H}+\vect{M})$。
+\item \diffTag{提高} 磁路：铁芯 $l_c=0.40$ m、$A=6.0\ \si{cm^2}$、$\mu_r=2000$，气隙 $l_g=2.0$ mm，$N=800$ 匝、$I=0.50$ A，忽略边缘效应。求磁通 $\Phi$、气隙 $B$、气隙场 $H_g$、电感 $L$ 与气隙储能。
+\item \diffTag{提高} 同轴电缆内导体半径 $a$、外导体内半径 $b$，其间充满 $\mu_r$ 的介质，内导体载电流 $I$（沿轴）。求 $a<r<b$ 区域的 $\vect{H}$、$\vecB$、$\vect{M}$，求内外导体表面的磁化面电流密度，并验证单位长度上磁化电流总和为零。
+\item \diffTag{提高} 坡莫合金球壳 $\mu_r=1.5\times10^{5}$，内半径 $a=8.0$ cm、壁厚 $t=1.0$ mm，置于 $B_0=50\ \si{\mu T}$ 的均匀静磁场中。求空腔内 $B_{\text{in}}$ 与衰减（dB），并说明薄壳近似是否适用。
+\item \diffTag{提高} 长棒形永磁体 $M=8.0\times10^{5}$ A/m，轴向磁化，长径比 20（$N_d\approx0.0067$）。求棒中央的 $H$ 与 $B$；换成同样磁化强度的薄圆片（$N_d\approx0.9$），$H$ 与 $B$ 各为多少？说明退磁因子的作用。
+\item \diffTag{挑战} 证明稳恒电流分布的磁多极展开没有单极项：$\int\vecJ(\vecr')\diff^3r'=0$，并说明为什么磁多极展开从偶极项开始、而电多极展开从单极项开始。
+\item \diffTag{挑战} 设永磁体退磁曲线在第二象限为直线 $B=B_r\bigl(1+H/H_c\bigr)$（$H<0$）。证明 $(BH)_{\max}=B_rH_c/4$，并对 $B_r=1.3$ T、$H_c=1.0\times10^{6}$ A/m 求数值；与 Nd$_2$Fe$_{14}$B 实测的约 $400\ \si{kJ/m^3}$ 比较，解释差异。
+\end{enumerate}
+
+\newpage
+\enlargethispage{2\baselineskip}\section*{习题解答}
+
+\textbf{题1解析：}[分析] 用 \eqref{eq:mag-sphere-field} 的球体结果，注意法向条件两侧是同一介质球的内部场。
+
+[解答] 球内 $\vecB_{\text{in}}=\dfrac{3\mu_r}{\mu_r+2}\vecB_0=\dfrac{300}{102}(0.10)=0.294$ T，
+$\vect{H}_{\text{in}}=\dfrac{3}{\mu_r+2}\vect{H}_0=\dfrac{3}{102}\cdot\dfrac{0.10}{4\pi\times10^{-7}}=2340$ A/m，
+$M=\chi_mH_{\text{in}}=99\times2340=2.32\times10^{5}$ A/m。
+验证：$\muz\mu_rH_{\text{in}}=(4\pi\times10^{-7})(100)(2340)=0.294$ T，与 $\vecB_{\text{in}}$ 相符。\qedsymbol
+
+\textbf{题2解析：}[分析] 界面无自由面电流，用切向 $H$ 连续与法向 $B$ 连续。
+
+[解答] $\tan\theta_2=\dfrac{\mu_1}{\mu_2}\tan\theta_1=\dfrac{1}{5000}\tan30^\circ=1.15\times10^{-4}$，$\theta_2\approx0.0066^\circ$。
+$B_1=\muz\mu_rH_1$，$B_2=\muz H_2\approx\muz H_1\mu_r\cos30^\circ$（$H_{2n}\gg H_{2t}$），故
+$B_2/B_1=\cos30^\circ=0.87$。磁通线几乎垂直于界面，$B$ 只减小 13\%。\qedsymbol
+
+\textbf{题3解析：}[分析] 均匀磁化球的体电流为零，只有面电流；球心场由整个球面的面电流贡献。
+
+[解答] (a) $\vect{K}_M=\vect{M}\times\unitvec{n}=M\sin\theta\,\unitvec{\phi}$。
+(b) 球心场 $\vecB_{\text{c}}=\dfrac{\muz}{4\pi}\displaystyle\int\dfrac{\vect{K}_M\times(-\unitvec{r})}{R^2}\diff S$。由 $\unitvec{\phi}\times\unitvec{r}=\unitvec{\theta}$ 与 $\cos\theta$ 项在积分中相消，只剩 $z$ 分量
+\[
+B_{c,z}=\frac{\muz M}{4\pi R^2}\int\sin^2\theta\,\diff S
+=\frac{\muz M}{4\pi}\cdot\frac{8\pi R^2/3}{R^2}=\frac{2}{3}\muz M=0.67\ \si{T}.
+\]
+(c) 退磁因子 $N=1/3$，$\vect{H}_{\text{c}}=-\dfrac13\vect{M}=-2.67\times10^{5}$ A/m；$\muz(\vect{H}_{\text{c}}+\vect{M})=\muz\cdot\dfrac{2}{3}M=0.67$ T，与 (b) 一致。\qedsymbol
+
+\textbf{题4解析：}[分析] 磁路两段串联：铁芯与气隙，$\mathcal{R}_i=l_i/(\mu_iA_i)$。
+
+[解答] $\mathcal{R}_c=0.40/[(2000)(4\pi\times10^{-7})(6.0\times10^{-4})]=2.65\times10^{5}$ A/Wb，
+$\mathcal{R}_g=2.0\times10^{-3}/[(4\pi\times10^{-7})(6.0\times10^{-4})]=2.65\times10^{6}$ A/Wb，
+$\Phi=NI/(\mathcal{R}_c+\mathcal{R}_g)=400/2.92\times10^{6}=1.37\times10^{-4}$ Wb。
+$B=\Phi/A=0.228$ T，$H_g=B/\muz=1.82\times10^{5}$ A/m，$L=N\Phi/I=0.219$ H。
+气隙储能 $W_g=\dfrac{B^2}{2\muz}A l_g=\dfrac{(0.228)^2}{2(4\pi\times10^{-7})}(6.0\times10^{-4})(2.0\times10^{-3})=2.5\times10^{-2}$ J。\qedsymbol
+
+\textbf{题5解析：}[分析] 安培环路取同心圆，注意 $\vect{H}$ 与 $\vect{M}$ 的切向，面电流方向由 $\vect{M}\times\unitvec{n}$ 定。
+
+[解答] $H=\dfrac{I}{2\pi r}$（方位角方向），$B=\muz\mu_rH=\dfrac{\muz\mu_rI}{2\pi r}$，$M=(\mu_r-1)H$。
+内导体表面（介质侧法向 $-\unitvec{r}$）：$K_M(a)=+(\mu_r-1)I/(2\pi a)$，沿 $+\unitvec{z}$；外导体表面（法向 $+\unitvec{r}$）：$K_M(b)=-(\mu_r-1)I/(2\pi b)$，沿 $-\unitvec{z}$。单位长度总磁化电流 $(2\pi a)K_M(a)+(2\pi b)K_M(b)=0$。\qedsymbol
+
+\textbf{题6解析：}[分析] 先验证薄壳条件 $\mu_r\delta\gg1$，再用 \eqref{eq:mag-shield-thin} 与完整式核对。
+
+[解答] $\delta=1.0/80=0.0125$，$\mu_r\delta=1875\gg1$，薄壳近似适用：$H_{\text{in}}/H_0\approx3/(2\mu_r\delta)=8.0\times10^{-4}$，完整式 $8.2\times10^{-4}$，偏差 2.5\%。$B_{\text{in}}=8.2\times10^{-4}\times50\ \si{\mu T}=41$ nT，衰减 $20\log_{10}(1/8.2\times10^{-4})=61.7$ dB。\qedsymbol
+
+\textbf{题7解析：}[分析] 永磁体内部无自由电流，$\vect{H}$ 由退磁场给出，$\vecB=\muz(\vect{H}+\vect{M})$。
+
+[解答] 长棒：$H=-N_dM=-0.0067\times8.0\times10^{5}=-5.4\times10^{3}$ A/m，
+$B=\muz(H+M)=(4\pi\times10^{-7})(8.0\times10^{5}-5.4\times10^{3})=0.999$ T。
+薄片：$H=-0.9\times8.0\times10^{5}=-7.2\times10^{5}$ A/m，
+$B=\muz(8.0\times10^{5}-7.2\times10^{5})=(4\pi\times10^{-7})(8.0\times10^{4})=0.10$ T。
+退磁因子大 130 倍，内部场被压到十分之一：永磁体要做成长棒或闭合磁路才能"保住"磁化。\qedsymbol
+
+\textbf{题8解析：}[分析] 用稳恒条件 $\divg\vecJ=0$ 与矢量恒等式把体积分化成面积分，利用电流局域在有限区域。
+
+[解答] 由恒等式即得
+\[
+\int J_i\diff^3r'=\int\bigl[\grad'\cdot(x_i'\vecJ)-x_i'\divg'\vecJ\bigr]\diff^3r'=0 ,
+\]
+第二项为零（$\divg'\vecJ=0$），第一项经散度定理化为无穷远处的通量而消失。电多极的单极项 $\propto Q$ 一般不为零；磁场无磁荷，故最低阶为偶极。\qedsymbol
+
+\textbf{题9解析：}[分析] 在 $H<0$ 段对 $BH$ 求极值。
+
+[解答] $BH=B_rH\bigl(1+H/H_c\bigr)$，$\dfrac{\diff(BH)}{\diff H}=B_r\bigl(1+2H/H_c\bigr)=0$ 给出 $H=-H_c/2$，此时 $B=B_r/2$，
+\[
+(BH)_{\max}=\frac{B_rH_c}{4}=\frac{(1.3)(1.0\times10^{6})}{4}=3.25\times10^{5}\ \si{J/m^3}=325\ \si{kJ/m^3}.
+\]
+实测 Nd$_2$Fe$_{14}$B 约 $400\ \si{kJ/m^3}$，高于直线模型，原因是真实退磁曲线在第二象限向上凸（更"方"），直线模型是下界估计。\qedsymbol

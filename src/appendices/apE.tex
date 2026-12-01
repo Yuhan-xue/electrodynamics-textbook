@@ -1,0 +1,71 @@
+\chapter{全书高频易错点汇总}
+% ============================================================
+
+按章节排序，集中整理自学者最容易混淆的概念、符号和计算陷阱。建议复习时逐项核对。
+
+\section{第1章：数学预备}
+
+\begin{enumerate}
+\item \textbf{单位矢量求导陷阱}：球坐标和柱坐标中的单位矢量不是常矢量，$\partial\unitvec{r}/\partial\theta\neq 0$。只有在直角坐标系中单位矢量才是常量。
+\item \textbf{旋度的旋度}：$\nabla\times(\nabla\times\vecA)\neq 0$ 一般不为零，它等于 $\grad(\divg\vecA)-\lap\vecA$。
+\item \textbf{梯度为零 vs 标量场为零}：$\grad\phi=0$ 只说明 $\phi$ 是常数，不一定是零。电势的零点可以任意选取。
+\item \textbf{$\delta$函数的三维性}：$\delta^{(3)}(\vect{r})$ 是体密度，量纲是 $[\text{长度}]^{-3}$，不能直接与一维$\delta(x)$混用。
+\end{enumerate}
+
+\section{第2--4章：静电学}
+
+\begin{enumerate}
+\item \textbf{电势的零点}：$\phi$ 的绝对值没有物理意义，只有电势差有意义。通常取无穷远或接地为参考点。
+\item \textbf{D vs E}：$\vect{D}$ 只与自由电荷有关，但 $D=\eps E$ 仅在各向同性线性介质中成立。各向异性介质中 $D_i=\eps_{ij}E_j$ 是张量关系。
+\item \textbf{边界条件方向}：法向条件用 $D_\perp$（因 $\divg\vect{D}=\rho_f$），切向条件用 $E_\parallel$（因 $\curl\vecE=0$ 静场中）。$\vect{D}$ 的切向和 $\vecE$ 的法向一般不连续。
+\item \textbf{多极展开的收敛域}：展开式在 $r>a$（$a$为电荷分布最大尺度）外才收敛。在电荷分布内部不能直接使用。
+\item \textbf{镜像法的适用范围}：只适用于特定对称边界（无限平面、球面、圆柱面）。对于一般边界，必须使用分离变量或数值方法。
+\end{enumerate}
+
+\section{第5--6章：静磁学}
+
+\begin{enumerate}
+\item \textbf{磁矢势的规范自由度}：$\vecA$ 本身不可测量，只有 $\vecB=\curl\vecA$ 有物理意义。不同规范给出相同的磁场。
+\item \textbf{P标量 vs M矢量}：极化 $\vect{P}$ 产生标量束缚电荷 $\rho_b=-\nabla\cdot\vect{P}$；磁化 $\vect{M}$ 产生矢量束缚电流 $\vecJ_M=\nabla\times\vect{M}$。电磁不对称根源：无磁单极。
+\item \textbf{B与H的边界}：法向条件用 $B_\perp$（因 $\divg\vecB=0$），切向条件用 $H_\parallel$（因 $\curl\vect{H}=\vecJ_f$）。不要反过来用。
+\item \textbf{磁化电流方向}：$\vecJ_M$ 的方向由 $\nabla\times\vect{M}$ 的旋涡方向决定，与磁矩方向遵循右手定则。
+\end{enumerate}
+
+\section{第7章：麦克斯韦方程组}
+
+\begin{enumerate}
+\item \textbf{位移电流不是真实电流}：$\eps_0\partial\vecE/\partial t$（介质中为 $\partial\vect{D}/\partial t$）是磁场旋度的修正项，不是电荷的流动。它确保安培定律在时变情况下仍满足电荷守恒。\textbf{注意不要误写为 $\muz\eps_0\partial\vecE/\partial t$}——$\muz$ 属于安培定律右端的总系数，不属于位移电流密度本身。
+\item \textbf{感应电场的非保守性}：$\curl\vecE\neq 0$ 时，$\oint\vecE\cdot d\vect{l}\neq 0$，电势 $\phi$ 不再具有全局意义。时变场中应使用 $\vecE=-\nabla\phi-\partial\vecA/\partial t$。
+\item \textbf{坡印廷矢量的方向}：$\vect{S}$ 指向能量传播方向。在直流导线中，能量沿径向从导线表面流入，而非沿导线内部传播。
+\item \textbf{磁单极子的方程对称性}：如果磁单极存在，麦克斯韦方程可写为完全对称形式。但迄今实验未证实，故 $\divg\vecB=0$ 严格成立。
+\end{enumerate}
+
+\section{第8章：电磁波}
+
+\begin{enumerate}
+\item \textbf{E、B、k的右手关系}：平面波中 $\vecE\times\vecB$ 指向传播方向。记忆口诀：E-B-k 构成右手系。
+\item \textbf{反射相移}：从光疏到光密介质反射时，电场可能有$\pi$相移；磁场则相反。反射率公式中已自动包含此相位信息。
+\item \textbf{倏逝波不是传播波}：全反射时的透射波振幅随深度指数衰减，不携带净能量穿过界面。但它是真实的物理场，在光纤和近场光学中至关重要。
+\item \textbf{趋肤深度 vs 波长}：良导体中 $\delta\ll\lambda$，电磁波几乎不进入导体内部。这与介质中的传播完全不同。
+\end{enumerate}
+
+\section{第9章：辐射}
+
+\begin{enumerate}
+\item \textbf{推迟势的因果性}：$t_r=t-R/c$ 保证了电磁相互作用以光速传播，不存在超距作用。这是相对论的基本要求。
+\item \textbf{电偶极 vs 磁偶极辐射}：由本章公式 $P_E=\muz p_0^2\omega^4/(12\pi c)$、$P_M=\muz m_0^2\omega^4/(12\pi c^3)$ 得
+  $P_E\propto p_0^2\omega^4/c$、$P_M\propto m_0^2\omega^4/c^3$——\textbf{两者都含 $1/c$ 的幂，切勿漏写}。
+  对于相同尺度的源，磁偶极辐射远弱于电偶极（因子约 $(v/c)^2$）。
+\item \textbf{近场 vs 远场}：近场区（$r\ll\lambda$）中感应场主导，电场行为类似静电；远场区（$r\gg\lambda$）中辐射场主导，场 $\propto 1/r$。
+\item \textbf{拉莫尔公式的适用范围}：仅适用于非相对论粒子（$v\ll c$）。高速粒子的辐射需使用相对论\textbf{李纳--维谢尔势}（Liénard--Wiechert potentials，见 §9.2.4）。
+\end{enumerate}
+
+\section{第10章：相对论电动力学}
+
+\begin{enumerate}
+\item \textbf{号差的统一性}：本书采用 $(+,-,-,-)$。若使用 $(-,+,+,+)$，度规分量的正负号全部反转，所有降标/升标的结果也会改变。\textbf{必须全教材统一}。
+\item \textbf{协变与逆变}：上标逆变（如 $x^\mu$），下标协变（如 $x_\mu=\eta_{\mu\nu}x^\nu$）。时空分量的逆变/协变只差一个负号，但混合指标的张量运算规则不变。
+\item \textbf{E和B的相对性}：在某一参考系中纯静电场，换到另一参考系会出现磁场；反之亦然。$\vecE$ 和 $\vecB$ 是统一的电磁场张量 $F^{\mu\nu}$ 的不同分量。
+\item \textbf{四维势的规范}：洛伦兹规范 $\partial_\mu A^\mu=0$ 在协变形式中极其简洁，是\textbf{相对论协变}的规范选择；库仑规范 $\nabla\cdot\vecA=0$ 反而\textbf{不是}协变的（其标势由电荷瞬时确定），两者是并列的两种规范而非推广关系，详见 §7.1.5。
+\item \textbf{光速不可超越}：任何携带信息或能量的传播速度均不能超过 $c$。电磁场本身以 $c$ 传播，但相速度（$v_p=\omega/k$）可以超光速（如波导中），这不携带信息。
+\end{enumerate}

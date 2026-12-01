@@ -29,3 +29,8 @@ __pycache__/
 # OS文件
 .DS_Store
 Thumbs.db
+
+# v3 构建产物
+build/
+src/*.pdf
+src/test*

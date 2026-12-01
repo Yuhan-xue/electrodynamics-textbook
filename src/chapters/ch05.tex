@@ -1,0 +1,946 @@
+\chapter{静磁学：电流、矢势与磁偶极}\label{ch:magnetostatics}
+\epigraph{从人类历史的长远眼光看，19 世纪最重要的事件将被判定为麦克斯韦发现电动力学定律。}{—— 理查德·费曼《费曼物理学讲义》第二卷，1964}
+
+\chapterlead{1820 年，奥斯特的一根磁针把电与磁从两门独立学问并成一门。恒定电流的磁场由三件工具刻画：叠加积分（毕奥--萨伐尔）、对称性下的环路积分（安培定理）、以及三个分量的泊松方程（矢势）。三条路径给出同一个 $\vecB$，代价各不相同：积分要算得出，环路要对称得住，矢势要选得对规范。把 $\vecB$ 在远处展开，领头项不是磁单极而是磁偶极；磁矩 $\vect{m}$ 同时决定偶极场、外场中的力矩与能量。把磁场能量写成 $B^2/2\muz$ 的体积分，电感便成为纯几何量。本章把这些结论推到可复算的程度——直导线、圆环、螺线管、同轴电缆的数值都落在例题里，读者可以拿计算器逐项复核。}
+
+\begin{goal}
+\begin{enumerate}[label=(\arabic*),leftmargin=1.9em]
+\item 由电流分布的积分（毕奥--萨伐尔）或对称性（安培环路）求出 $\vecB$，并用极限（$r\to\infty$、$I\to0$）、量纲与数值量级三项检查结果；
+\item 说清安培环路定理的适用前提，能在给定电流分布时判断"能不能用、为什么能用"，并给出反例；
+\item 写出矢势 $\vecB=\curl\vecA$ 的规范变换与库仑规范下的泊松方程，由 $\vecA$ 求 $\vecB$ 与磁通量，说明为什么 $\vecA\ne\vect{0}$ 不一定有 $\vecB\ne\vect{0}$；
+\item 完成磁偶极的矢势多极展开，计算磁偶极在外场中的力矩、能量与力，并给出拉莫尔频率的数值；
+\item 由磁场能量 $W=\frac{1}{2\muz}\int B^2\diff V$ 求自感，独立复算同轴电缆与长直螺线管的 $L$ 与储能。
+\end{enumerate}
+\end{goal}
+
+\begin{route}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{最短路径}（约 6 页）：\cref{sec:steady-current} 的洛伦兹力与 $\divg\vecB=0$，\cref{sec:biot-savart} 的定律与直导线，\cref{sec:ampere-law} 的环路定理，\cref{sec:magnetic-dipole} 的偶极场与力矩。跳过规范与能量推导，直接读结论。
+\item \textbf{标准路径}（全章）：按节顺序读，五道新增例题（\ref{ex:helmholtz}、\ref{ex:ring-multipole}、\ref{ex:dipole-precession}、\ref{ex:coax-inductance}、\ref{ex:solenoid-inductance}）各做一遍。
+\item \textbf{深入路径}：\cref{sec:vector-potential} 的规范自由度配合 \cref{sec:magnetic-energy} 的能量泛函，思考"势"与"场"哪一个更基本；再读 \cref{sec:magnetic-image} 与章末 C 类习题。
+\end{itemize}
+\end{route}
+
+\begin{history}{静磁学的建立}{magnetostatics-history}
+磁石指南早于电学两千年，定量研究却晚于静电学。1820 年 7 月，奥斯特在课堂演示中发现通电导线使磁针偏转；同年 10 月，毕奥与萨伐尔用扭摆测出电流元磁场的定量规律；1820--1825 年，安培以四篇论文建立电流间作用力的完整理论，并提出"分子电流"假说解释磁性起源。1831 年法拉第发现电磁感应，1865 年麦克斯韦把恒定场与感应场统一为一组方程。
+\end{history}
+
+\begin{history}{亨利与电感的单位}{henry-history}
+1832 年，美国物理学家约瑟夫·亨利在研究电磁铁时独立发现了自感现象，并指出"电流建立时磁场的能量要经过一个过程才能储入"。电感单位亨利（H）以他命名：$1\,\si{H}=1\,\si{Wb/A}=1\,\si{V\cdot s/A}$。同一时期法拉第在英國报告了电磁感应，两人的工作几乎同时且彼此独立。
+\end{history}
+
+% ============================================================
+\section{恒定电流与磁场}\label{sec:steady-current}
+% ============================================================
+
+静磁学\index{静磁学}处理不随时间变化的电流分布所产生的磁场。\textbf{恒定}（steady）的准确含义是电荷密度不随时间改变，因而电流满足 $\divg\vecJ=0$：电流线不能有起点或终点，必须闭合。这一条约束贯穿全章——它既保证安培定理自洽，也是多极展开\index{多极展开!磁}中"单极项为零"的根源。
+
+\begin{definition}{电流密度}{current-density}
+电流密度\index{电流密度} $\vecJ(\vecr)$ 定义为单位时间穿过单位垂直截面的电荷量，方向取正电荷运动方向：
+\begin{equation}
+\vecJ = \rho_q\vect{v}, \qquad I = \int_S \vecJ\cdot\diff\vect{S},
+\label{eq:current-density}
+\end{equation}
+其中 $\rho_q$ 是电荷体密度，$\vect{v}$ 是载流子的漂移速度。对细导线，$I\diff\vect{l}$ 与 $\vecJ\diff V$ 等价，前者是后者的线状近似。$\vecJ$ 的单位是 \si{A/m^2}。
+\end{definition}
+
+电荷守恒给出连续性方程\index{连续性方程}
+\begin{equation}
+\frac{\partial\rho_q}{\partial t} + \divg\vecJ = 0
+\;\Longrightarrow\;
+\divg\vecJ = 0 \quad (\text{恒定电流}).
+\label{eq:continuity}
+\end{equation}
+铜导线中电子的漂移速度约 $10^{-4}\,\si{m/s}$，而电场信号以接近光速建立；这说明"电流处处相等"描述的是电荷输运的稳态，不是载流子的高速运动。
+
+\subsection{洛伦兹力与安培力}
+
+磁场通过它对运动电荷的作用力来定义\index{洛伦兹力}。这是操作定义：测量一个已知电荷以已知速度运动时受到的力，扣除电场力，余下部分就是 $q\vect{v}\times\vecB$。
+
+\begin{theorem}{洛伦兹力}{lorentz-force}
+电荷 $q$ 以速度 $\vect{v}$ 运动，处于电场 $\vecE$ 与磁场 $\vecB$ 中，所受合力为
+\begin{equation}
+\vecF = q\left(\vecE + \vect{v}\times\vecB\right).
+\label{eq:lorentz-force}
+\end{equation}
+第二项 $q\vect{v}\times\vecB$ 是磁场力，其方向同时垂直于 $\vect{v}$ 与 $\vecB$，大小 $|q|vB\sin\theta$。
+\end{theorem}
+
+由式~\eqref{eq:lorentz-force} 可直接读出两个结论。第一，磁场力 \textbf{不做功}：$\vecF_B\cdot\vect{v}=q(\vect{v}\times\vecB)\cdot\vect{v}=0$，磁场只改变速度方向，不改变动能。第二，对一段载流导线，把 $q\vect{v}$ 换成 $I\diff\vect{l}$，得安培力\index{安培力}
+\begin{equation}
+\diff\vecF = I\,\diff\vect{l}\times\vecB,
+\qquad
+\vect{f} = \vecJ\times\vecB \quad (\text{单位体积力}),
+\label{eq:ampere-force}
+\end{equation}
+后一式对体电流分布成立。磁场力不做功与电动机能输出机械功并不矛盾：做功的是维持电流的电源，磁场只负责把能量从电源转移到机械端。这个区别在 \cref{ch:maxwell} 讨论坡印廷矢量时会再次出现。
+
+\begin{insight}{磁场线为什么闭合}{closed-field-lines}
+$\divg\vecB=0$ 的积分形式是 $\oint_S\vecB\cdot\diff\vect{S}=0$：任意闭合面穿入的磁场线条数等于穿出的条数。把闭合面取成一根磁力管的两端截面，立刻得到"沿管道的磁通量守恒"；把闭合面缩到一点，则说明磁场线不能有端点。电场线可以起于正电荷、终于负电荷，磁场线没有这样的"源"，只能自己闭合。至今没有发现磁单极子\index{磁单极子}，粒子物理给出的磁单极通量上限极其严格，因此 $\divg\vecB=0$ 在可及能标上是一条精确的方程。
+\end{insight}
+
+\begin{equation}
+\divg\vecB = 0
+\label{eq:div-b-zero}
+\end{equation}
+式~\eqref{eq:div-b-zero} 与安培定理一起构成静磁学的全部方程。它的重要性不止于"没有磁单极"：正因为 $\vecB$ 无散，它才可以写成某个矢量场的旋度，这正是 \cref{sec:vector-potential} 引入矢势的出发点。
+
+% ============================================================
+\section{毕奥--萨伐尔定律}\label{sec:biot-savart}
+% ============================================================
+
+叠加原理把任意电流分布的磁场拆成电流元的贡献之和，每个电流元的贡献由毕奥--萨伐尔定律\index{毕奥--萨伐尔定律}给出。这是静磁学的"库仑定律"：它把源（电流元）与场（$\diff\vecB$）用一条 $1/R^2$ 的矢量关系连起来，方向由叉积决定。
+
+\begin{theorem}{毕奥--萨伐尔定律}{biot-savart}
+电流元 $I\diff\vect{l}'$ 在场点 $\vecr$ 产生的磁场为
+\begin{equation}
+\diff\vecB(\vecr) = \frac{\muz}{4\pi}\,\frac{I\diff\vect{l}'\times\unitvec{R}}{R^2},
+\qquad \vect{R}=\vecr-\vecr',
+\label{eq:biot-savart-dl}
+\end{equation}
+对体电流与面电流分布，
+\begin{equation}
+\vecB(\vecr) = \frac{\muz}{4\pi}\int \frac{\vecJ(\vecr')\times\unitvec{R}}{R^2}\diff^3r'
+= \frac{\muz}{4\pi}\int \frac{\vecK(\vecr')\times\unitvec{R}}{R^2}\diff S',
+\label{eq:biot-savart-J}
+\end{equation}
+其中 $\muz=4\pi\times10^{-7}\,\si{H/m}$ 是真空磁导率（2019 年 SI 重定义后为实验值，相对不确定度约 $10^{-10}$）。
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth,every node/.style={font=\small}]
+  % 电流回路
+  \draw[thick,warm] plot[smooth,tension=0.7] coordinates {(-0.2,-0.4) (0.2,0.6) (0.5,1.4) (1.2,1.9) (2.2,1.8)};
+  \draw[thick,warm,->] (1.9,1.78) -- (1.72,1.79);
+  % 源点与场点
+  \coordinate (S) at (0.5,1.4);
+  \coordinate (F) at (4.2,2.4);
+  \fill[ink] (S) circle (1.6pt) node[below left] {$\vecr'$};
+  \fill[ink] (F) circle (1.6pt) node[right] {$\vecr$};
+  % dl'
+  \draw[->,thick,warm] (S) -- ++(0.62,0.30) node[above right,inner sep=1pt] {$I\diff\vect{l}'$};
+  % R
+  \draw[->,thick,primary] (S) -- (F) node[midway,above left] {$\vect{R}$};
+  \draw[dashed,rulegray] (S) -- ++(0.95,-0.12);
+  \draw[dashed,rulegray] (F) -- ++(-0.55,0.55);
+  % dB：垂直于 dl' 与 R 张成的平面
+  \draw[->,very thick,crimson] (F) -- ++(0.15,1.05) node[above] {$\diff\vecB$};
+  \node[align=left,anchor=west] at (2.6,0.55) {$\diff\vecB\perp I\diff\vect{l}'$，$\diff\vecB\perp\vect{R}$\\右手定则：$\diff\vect{l}'\times\unitvec{R}$};
+\end{tikzpicture}
+\caption{毕奥--萨伐尔定律的几何。源点 $\vecr'$ 处取电流元 $I\diff\vect{l}'$，场点 $\vecr$ 处的磁场 $\diff\vecB$ 垂直于 $\diff\vect{l}'$ 与 $\vect{R}=\vecr-\vecr'$ 张成的平面，方向由右手定则确定；场强按 $1/R^2$ 衰减。图中矢量长度不代表数值比例。}
+\label{fig:bs-geometry}
+\end{figure}
+
+\cref{fig:bs-geometry} 给出三个矢量的几何关系。叉积决定了磁场线环绕电流：对任意闭合回路，磁力线是套住回路的闭合曲线，这与 $\divg\vecB=0$ 一致。与库仑定律相比，差别全部来自源的矢量性——电荷是标量，电流元有方向，所以磁场没有"径向"可言。
+
+\begin{example}{无限长直导线的磁场}{straight-wire}
+\diffTag{基础} 电流 $I$ 沿 $z$ 轴流过无限长直导线\index{无限长直导线}，求距轴线 $\rho$ 处的磁场，并给出 $I=10\,\si{A}$、$\rho=2.0\,\si{cm}$ 的数值。
+\tcblower
+\textbf{解：}取柱坐标，场点在 $\rho\unitvec{\rho}$，源点在 $z'\unitvec{z}$，则 $\vect{R}=\rho\unitvec{\rho}-z'\unitvec{z}$，$R=\sqrt{\rho^2+z'^2}$。电流元 $I\diff z'\unitvec{z}$ 的贡献为
+\[
+\diff\vecB = \frac{\muz I}{4\pi}\frac{\diff z'\,\unitvec{z}\times(\rho\unitvec{\rho}-z'\unitvec{z})}{(\rho^2+z'^2)^{3/2}}
+= \frac{\muz I}{4\pi}\frac{\rho\,\diff z'}{(\rho^2+z'^2)^{3/2}}\unitvec{\phi},
+\]
+因为 $\unitvec{z}\times\unitvec{\rho}=\unitvec{\phi}$。由对称性，磁场只有 $\phi$ 分量且只依赖 $\rho$，积分
+\[
+B_\phi = \frac{\muz I\rho}{4\pi}\int_{-\infty}^{\infty}\frac{\diff z'}{(\rho^2+z'^2)^{3/2}}
+= \frac{\muz I\rho}{4\pi}\cdot\frac{2}{\rho^2}
+= \frac{\muz I}{2\pi\rho}.
+\]
+代入数值：$B=\dfrac{4\pi\times10^{-7}\times10}{2\pi\times0.02}=1.0\times10^{-4}\,\si{T}=1.0\,\si{G}$，约为地磁场（$0.5\,\si{G}$）的两倍，方向沿 $\unitvec{\phi}$ 环绕导线。
+
+\textbf{讨论：}若导线只有长度 $2L$，同样的积分给出
+\begin{equation}
+B_\phi = \frac{\muz I}{4\pi\rho}\left(\sin\theta_1+\sin\theta_2\right),
+\label{eq:finite-wire}
+\end{equation}
+$\theta_{1,2}$ 是两端到场点的连线与垂线的夹角。$L\to\infty$ 时两个正弦都趋于 1，回到无限长结果。式~\eqref{eq:finite-wire} 在 \cref{sec:ampere-law} 会作为反例使用：它说明"有限长电流段"不能用安培定理求场。
+\end{example}
+
+\begin{example}{圆环电流轴线上的磁场}{loop-axis}
+\diffTag{基础} 半径 $R$ 的圆环\index{圆环电流}通电流 $I$，求轴线上距圆心 $z$ 处的磁场；取 $R=5.0\,\si{cm}$、$I=2.0\,\si{A}$，计算圆心处与 $z=0.50\,\si{m}$ 处的值。
+\tcblower
+\textbf{解：}取轴为 $z$ 轴，场点 $(0,0,z)$，源点在环上，$\vect{R}=z\unitvec{z}-R\unitvec{\rho}$，$|\vect{R}|=\sqrt{R^2+z^2}$。环上电流元沿 $\unitvec{\phi}$，与 $\vect{R}$ 垂直，故 $|\diff\vect{l}'\times\vect{R}|=\diff l'\sqrt{R^2+z^2}$。各电流元的 $\diff\vecB$ 绕轴一周后横向分量抵消，只剩 $z$ 分量，投影因子为 $R/\sqrt{R^2+z^2}$：
+\begin{equation}
+B_z = \frac{\muz I}{4\pi}\oint\frac{\diff l'\,R}{(R^2+z^2)^{3/2}}
+= \frac{\muz I R^2}{2(R^2+z^2)^{3/2}}.
+\label{eq:loop-axis}
+\end{equation}
+圆心处 $B_z(0)=\muz I/(2R)=1.26\times10^{-6}\times2/(2\times0.05)=2.5\times10^{-5}\,\si{T}=25\,\si{\mu T}$；$z=0.50\,\si{m}$ 处 $B_z=2.48\times10^{-8}\,\si{T}$。
+
+\textbf{讨论：}远处 $z\gg R$ 时 $B_z\to\muz I R^2/(2z^3)=\muz m/(2\pi z^3)$，其中 $m=I\pi R^2$ 是磁矩。这不是巧合：\cref{sec:magnetic-dipole} 会证明，任意闭合电流回路的远场领头项都是这个形式。数值上 $25\,\si{\mu T}$ 与地磁场同量级，说明实验室线圈很容易做到"超过地磁场"，难的是做得均匀。
+\end{example}
+
+\begin{example}{亥姆霍兹线圈中心的磁场}{helmholtz}
+\diffTag{提高} 两个相同的圆环（半径 $R$、$N$ 匝）共轴放置，间距 $d=R$，通同向电流 $I$。求中心处磁场；取 $N=100$、$R=0.20\,\si{m}$、$I=2.0\,\si{A}$ 计算数值，并说明为什么 $d=R$ 是"最均匀"的选择。
+\tcblower
+\textbf{解：}中心到每个环的距离为 $R/2$，每个环贡献
+\[
+B_1=\frac{\muz NI R^2}{2\left[R^2+(R/2)^2\right]^{3/2}}
+=\frac{\muz NI}{2R}\cdot\frac{1}{(5/4)^{3/2}},
+\]
+两环叠加
+\[
+B=\frac{\muz NI}{R}\cdot\frac{1}{(5/4)^{3/2}}
+=\left(\frac{4}{5}\right)^{3/2}\frac{\muz NI}{R}
+=0.7155\,\frac{\muz NI}{R}.
+\]
+代入 $N=100$、$I=2.0\,\si{A}$、$R=0.20\,\si{m}$：$B=0.7155\times1.257\times10^{-6}\times100\times2/0.20=9.0\times10^{-4}\,\si{T}=0.90\,\si{mT}$。
+
+\textbf{讨论：}把两环在轴上的场相加并对 $z$ 展开，中心处一次项因对称性为零；二次项系数正比于 $(d^2-R^2)$，取 $d=R$ 使其为零，于是中心附近 $B$ 在四阶以内不变。这解释了亥姆霍兹线圈\index{亥姆霍兹线圈}为什么被用作"均匀场源"。若两环相距很远，中心场反而变小（各自按 $1/z^3$ 衰减）；$d=R$ 是在"叠加增益"与"距离衰减"之间的最优折中。
+\end{example}
+
+% ============================================================
+\begin{review}{本节要点}{biot-savart-recap}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item 毕奥--萨伐尔定律 $\diff\vecB=\dfrac{\muz I}{4\pi}\dfrac{\diff\vect{l}\times\vect{R}}{R^{3}}$ 对任意闭合电流成立，是求场的出发点；它已包含 $\divg\vecB=0$。
+\item 积分前先定三件事：电流方向、场点位置、$\diff\vect{l}\times\vect{R}$ 的方向。方向判错是最常见的错误，大小往往反而算得对。
+\item 三个常用结果：无限长直导线 $B=\muz I/2\pi d$；圆环圆心 $B=\muz I/2R$；圆环轴线 $B=\muz IR^{2}/2(R^{2}+z^{2})^{3/2}$。
+\item 量级感：$10\,\si{A}$ 的导线在 $1\,\si{cm}$ 处给出 $2\times10^{-4}\,\si{T}$，是地磁场的数倍。
+\end{itemize}
+\end{review}
+
+\section{安培环路定理}\label{sec:ampere-law}
+% ============================================================
+
+当电流分布具有平移或旋转对称性时，不必做积分：沿一条精心选择的闭合回路求 $\vecB$ 的环流，可以把未知的 $\vecB$ 从积分号里提出来。安培环路定理\index{安培环路定理}正是把"环流"与"穿过回路的电流"联系起来的方程。
+
+\begin{theorem}{安培环路定理（积分形式）}{ampere-integral}
+对任意闭合回路 $C$（取定向），
+\begin{equation}
+\oint_C \vecB\cdot\diff\vect{l} = \muz I_{\text{enc}},
+\label{eq:ampere-integral}
+\end{equation}
+其中 $I_{\text{enc}}$ 是穿过以 $C$ 为边界的任意曲面的净电流。电流的正负按右手定则确定：右手四指沿 $C$ 的定向弯曲，拇指指向正电流的方向。
+\end{theorem}
+
+定理的证明依赖斯托克斯定理\index{斯托克斯定理}与 $\curl\vecB=\muz\vecJ$：
+\begin{equation}
+\oint_C\vecB\cdot\diff\vect{l}=\int_S(\curl\vecB)\cdot\diff\vect{S}
+=\muz\int_S\vecJ\cdot\diff\vect{S}=\muz I_{\text{enc}}.
+\label{eq:ampere-stokes}
+\end{equation}
+曲面 $S$ 的选取是任意的，只要边界是 $C$——这正是 $\divg\vecJ=0$ 的用处：若电流不恒定，穿过不同曲面的电流会不同，式~\eqref{eq:ampere-integral} 就不自洽。把式~\eqref{eq:ampere-stokes} 用于任意小的回路，得到微分形式
+\begin{equation}
+\curl\vecB = \muz\vecJ .
+\label{eq:ampere-diff}
+\end{equation}
+
+\begin{warning}{安培定理不是"万能求场公式"}{ampere-symmetry}
+常见错误：对有限长直导线取同心圆回路，由 $\oint\vecB\cdot\diff\vect{l}=\muz I$ 得 $2\pi\rho B=\muz I$，于是断言 $B=\muz I/(2\pi\rho)$。这对\textbf{无限长}导线成立，对有限长导线是错的：由式~\eqref{eq:finite-wire}，沿该圆的环流实际是 $\muz I\,L/\sqrt{L^2+\rho^2}$，并不等于 $\muz I$。取 $L=0.10\,\si{m}$、$\rho=0.05\,\si{m}$，误差达 $11\%$。
+
+错因有两层。其一，有限长电流段不闭合，$\divg\vecJ\ne0$，端点有电荷堆积，安培定理的前提不成立；其二，即使电流闭合，只有当 $\vecB$ 沿回路大小恒定且处处与 $\diff\vect{l}$ 平行时，才能把 $B$ 提出积分号。用安培定理之前必须先做对称性论证：$\vecB$ 的方向由电流分布决定，大小只能依赖回路参数。论证不出来的情形，回到毕奥--萨伐尔积分。
+\end{warning}
+
+\begin{example}{圆柱导线内外的磁场}{cylinder-field}
+\diffTag{基础} 半径 $R$ 的无限长圆柱导体通电流 $I$，电流均匀分布。求柱内外的 $\vecB$，取 $R=1.0\,\si{mm}$、$I=10\,\si{A}$ 计算表面处的值。
+\tcblower
+\textbf{解：}由柱对称性，$\vecB=B(\rho)\unitvec{\phi}$。取半径 $\rho$ 的同心圆为回路，$\oint\vecB\cdot\diff\vect{l}=2\pi\rho B$。
+
+柱外（$\rho>R$）：$I_{\text{enc}}=I$，故 $B=\muz I/(2\pi\rho)$。
+
+柱内（$\rho<R$）：电流密度 $j=I/(\pi R^2)$，$I_{\text{enc}}=j\pi\rho^2=I\rho^2/R^2$，故
+\begin{equation}
+B(\rho)=\frac{\muz I\rho}{2\pi R^2}\quad(\rho<R),
+\qquad
+B(\rho)=\frac{\muz I}{2\pi\rho}\quad(\rho>R).
+\label{eq:cylinder-b}
+\end{equation}
+表面处 $B=\muz I/(2\pi R)=2\times10^{-7}\times10/10^{-3}=2.0\times10^{-3}\,\si{T}$，约 $20\,\si{G}$。
+
+\textbf{讨论：}两段在 $\rho=R$ 处连续，这是 $\vecB\) 切向分量连续性（无面电流时）的体现。场在轴线上为零、线性增长到表面、再按 $1/\rho$ 衰减；最大值出现在导体表面。把 $R\to0$ 而 $I$ 固定，内部段消失，只剩线电流结果。
+\end{example}
+
+\subsection{螺线管与环形螺线管}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth,every node/.style={font=\small}]
+  % 绕组
+  \draw[thick,warm] (0,0) -- (5.0,0);
+  \draw[thick,warm] (0,1.2) -- (5.0,1.2);
+  \foreach \x in {0.15,0.45,...,4.95} {
+    \draw[warm,thick] (\x,1.2) arc (90:-90:0.10 and 0.60);
+  }
+  % 内部磁场
+  \foreach \y in {0.28,0.60,0.92} {
+    \foreach \x in {0.45,1.45,2.45,3.45} {
+      \draw[->,primary,thick] (\x,\y) -- ++(0.55,0);
+    }
+  }
+  % 安培回路
+  \draw[dashed,crimson,thick] (1.2,-0.45) rectangle (4.0,1.65);
+  \draw[crimson,thick,->] (2.5,1.65) -- (2.72,1.65);
+  \draw[crimson,thick,->] (2.5,-0.45) -- (2.28,-0.45);
+  \draw[<->,slate] (1.2,-0.78) -- (4.0,-0.78) node[midway,below] {$l$};
+  \node[primary,anchor=west] at (2.0,1.95) {内部 $B=\muz nI$};
+  \node[slate,anchor=west] at (2.0,-1.15) {外部 $B\approx0$};
+\end{tikzpicture}
+\caption{长直螺线管的截面与安培回路。绕组每米 $n$ 匝，电流 $I$；内部磁场沿轴均匀，外部近似为零。取虚线矩形回路：两条长边平行于轴（长 $l$），两条短边垂直于轴。环流只剩内部长边的贡献，等于 $\muz\,nlI$。图中共画了三条代表性磁力线。}
+\label{fig:solenoid}
+\end{figure}
+
+对长直螺线管（长度远大于半径），取 \cref{fig:solenoid} 中的矩形回路：内部长边与 $\vecB$ 平行，外部磁场近似为零，短边与 $\vecB$ 垂直，于是
+\begin{equation}
+B\,l = \muz\,nlI \;\Longrightarrow\; B=\muz nI \quad(\text{管内}).
+\label{eq:solenoid-b}
+\end{equation}
+管内磁场均匀且平行于轴，与 $\rho$ 无关——这是"长"（$l\gg R$）这一近似的直接结果。端部磁场降为管内的一半，可用两个半无限长螺线管\index{螺线管}叠加证明（章末习题~9）。
+
+对环形螺线管\index{环形螺线管}（$N$ 匝绕在截面积为 $S$ 的环芯上，平均半径 $r$ 远大于截面线度），取与环同心的圆为回路，只有环内磁场非零：
+\begin{equation}
+B(r)=\frac{\muz NI}{2\pi r},
+\label{eq:toroid-b}
+\end{equation}
+环外 $B=0$。与直螺线管的差别在于 $B$ 随半径变化，但若截面很小，可近似为均匀。
+
+高斯定理与安培环路定理\index{高斯定理}\index{安培环路定理}的差别集中在源的张量阶上：\cref{tab:gauss-ampere} 把两者逐项对照。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{高斯定理} & \textbf{安培环路定理} \\
+\midrule
+方程 & $\oint\vecE\cdot\diff\vect{S}=Q_{\text{enc}}/\eps_0$ & $\oint\vecB\cdot\diff\vect{l}=\muz I_{\text{enc}}$ \\
+源 & 电荷（标量） & 电流（矢量） \\
+积分 & 面积分 & 线积分 \\
+对称性 & 球、柱、平面对称 & 柱、平面对称（轴向平移/旋转） \\
+能求出 & 场的大小 & 场的\emph{环流}；对称时才给出场本身 \\
+失败原因 & 电荷分布不对称 & 电流不闭合，或 $\vecB$ 不沿回路 \\
+微分形式 & $\divg\vecE=\rho_q/\eps_0$ & $\curl\vecB=\muz\vecJ$ \\
+\bottomrule
+\end{tabular}
+\caption{高斯定理与安培环路定理的对照。两者都是"把通量/环流与源联系起来"的积分定理，但源的张量阶不同，导致对称性要求不同。最后一列提醒：安培定理给出的是环流，不是场；把 $B$ 提出积分号需要额外的对称性论证。}
+\label{tab:gauss-ampere}
+\end{table}
+
+% ============================================================
+\section{磁矢势与规范}\label{sec:vector-potential}
+% ============================================================
+
+$\divg\vecB=0$ 保证存在矢量场 $\vecA$ 使 $\vecB=\curl\vecA$。引入 $\vecA$ 的收益是把两个方程合并成一个：$\divg\vecB=0$ 自动满足，剩下的方程在库仑规范\index{库仑规范}下与静电泊松方程同形。代价是 $\vecA$ 不唯一，需要一条规范条件把它固定下来。
+
+\begin{definition}{磁矢势}{vector-potential}
+若矢量场 $\vecA(\vecr)$ 满足
+\begin{equation}
+\vecB = \curl\vecA,
+\label{eq:b-curl-a}
+\end{equation}
+则称 $\vecA$ 为\textbf{磁矢势\index{磁矢势}}（magnetic vector potential），单位 \si{T\cdot m}=\si{Wb/m}。由恒等式 $\divg(\curl\vecA)=0$，式~\eqref{eq:b-curl-a} 自动满足 $\divg\vecB=0$。
+\end{definition}
+
+\index{规范变换!定义}\begin{theorem}{规范变换}{gauge}
+对任意标量函数 $\chi(\vecr)$，变换
+\begin{equation}
+\vecA' = \vecA + \grad\chi
+\label{eq:gauge-transform}
+\end{equation}
+不改变磁场：$\curl\vecA'=\curl\vecA$。$\chi$ 称为规范函数，这种不唯一性称为\textbf{规范自由度\index{规范!自由度}}。
+\end{theorem}
+
+\textbf{库仑规范。}总可以选 $\chi$ 使 $\divg\vecA'=0$：要求 $\lap\chi=-\divg\vecA$，这是泊松方程，在无界空间总有解。固定之后，
+\[
+\curl(\curl\vecA)=\grad(\divg\vecA)-\lap\vecA=-\lap\vecA=\muz\vecJ,
+\]
+即
+\begin{equation}
+\lap\vecA = -\muz\vecJ
+\qquad(\text{库仑规范 } \divg\vecA=0).
+\label{eq:a-poisson}
+\end{equation}
+三个分量各自满足与静电泊松方程同形的方程，解为
+\begin{equation}
+\vecA(\vecr)=\frac{\muz}{4\pi}\int\frac{\vecJ(\vecr')}{|\vecr-\vecr'|}\diff^3r'.
+\label{eq:a-integral}
+\end{equation}
+磁通量\index{磁通量}也可以直接用 $\vecA$ 表示：由斯托克斯定理，
+\begin{equation}
+\Phi=\int_S\vecB\cdot\diff\vect{S}=\oint_{\partial S}\vecA\cdot\diff\vect{l}.
+\label{eq:flux-a}
+\end{equation}
+式~\eqref{eq:flux-a} 在计算对称回路的磁通时比积分 $\vecB$ 方便，\cref{sec:magnetic-energy} 求电感时反复使用。
+
+\begin{example}{无限长直导线的矢势}{wire-potential}
+\diffTag{提高} 电流 $I$ 沿 $z$ 轴流过无限长直导线。取 $\vecA=A_z(\rho)\unitvec{z}$，求 $A_z$，验证 $\vecB=\curl\vecA$ 重现导线外的场 \eqref{eq:cylinder-b}，并讨论规范自由度。
+\tcblower
+\textbf{解：}设 $A_z=-\dfrac{\muz I}{2\pi}\ln\dfrac{\rho}{\rho_0}$，$\rho_0$ 是任意常数。柱坐标下旋度只有一个分量：
+\[
+(\curl\vecA)_\phi=-\frac{\partial A_z}{\partial\rho}=\frac{\muz I}{2\pi\rho},
+\]
+正是直导线的磁场。
+
+\textbf{讨论：}三处细节需要说明。(i) $\vecA$ 沿 $z$ 而非沿 $\phi$，与 $\vecB$ 的方向垂直——矢势的方向没有"跟着磁场走"的义务。(ii) $\rho_0$ 的选取是规范自由度的体现：改变 $\rho_0$ 相当于 $A_z\to A_z+\text{常数}$，对应 $\chi=$ 常数，不改变 $\vecB$。(iii) $\rho\to\infty$ 时 $A_z$ 对数发散，这不是物理困难，而是"无限长导线"这一理想化的产物；实际回路中电流必须闭合，发散会被回程电流抵消。
+\end{example}
+
+\textbf{均匀磁场的两种规范。}取 $\vecB=B\unitvec{z}$。下面两个矢势给出同一个磁场：
+\begin{equation}
+\vecA_{\text{sym}}=\frac{1}{2}\vecB\times\vecr=\frac{B}{2}\left(-y\unitvec{x}+x\unitvec{y}\right),
+\qquad
+\vecA_{\text{L}}=Bx\,\unitvec{y}.
+\label{eq:uniform-a}
+\end{equation}
+前者绕 $z$ 轴旋转对称（"对称规范"\index{对称规范}），后者沿 $x$ 平移不变（"朗道规范"\index{朗道规范}）。两者的差为 $\vecA_{\text{sym}}-\vecA_{\text{L}}=\grad\!\left(-\frac{B}{2}xy\right)$，确是一个梯度。对半径 $a$ 的圆回路，用对称规范算通量：
+\[
+\Phi=\oint\vecA_{\text{sym}}\cdot\diff\vect{l}
+=\frac{B}{2}\oint(-y\diff x+x\diff y)=\frac{B}{2}\cdot2\pi a^2=B\pi a^2,
+\]
+与 $\Phi=BS$ 一致。规范不同，中间量不同，可观测的 $\Phi$ 相同。
+
+\textbf{螺线管的矢势。}半径 $a$ 的长直螺线管\index{螺线管!长直}（每米 $n$ 匝、电流 $I$）内部 $B=\muz nI$，外部 $B=0$。取轴对称的 $\vecA=A_\phi(\rho)\unitvec{\phi}$，由 $\oint\vecA\cdot\diff\vect{l}=\Phi$ 得
+\begin{equation}
+A_\phi=\frac{\muz nI}{2}\rho\ (\rho<a),
+\qquad
+A_\phi=\frac{\muz nI a^2}{2\rho}\ (\rho>a).
+\label{eq:solenoid-a}
+\end{equation}
+管外 $\vecB=0$ 而 $\vecA\ne\vect{0}$，这不是矛盾：$\vecA$ 是可观测的（阿哈罗诺夫--玻姆效应\index{阿哈罗诺夫--玻姆效应}），$\vecB=0$ 只说明经典洛伦兹力为零。
+
+\textbf{库仑规范还是洛伦兹规范？}磁静力学取库仑规范 $\divg\vecA=0$ 最省事：矢势的泊松方程 \eqref{eq:a-poisson} 立刻可解，$\vecA$ 只依赖同一时刻的电流。含时问题则改用洛伦兹规范\index{洛伦兹规范}
+\begin{equation}
+\divg\vecA+\frac{1}{c^{2}}\frac{\partial\phi}{\partial t}=0,
+\label{eq:lorenz-gauge-mag}
+\end{equation}
+它把 $\vecA$ 与标势 $\phi$ 装进同一组波动方程，两者以相同的速度 $c$ 传播（\cref{ch:maxwell}）。两种规范给出的 $\vecB$、$\vecE$ 完全相同，差别只在 $\vecA$ 与 $\phi$ 如何分工：库仑规范把 $\vecE$ 的纵向部分全部交给 $\phi$，洛伦兹规范让两者对称地进入推迟解。选规范是计算是否方便的问题，不是物理问题。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\begin{scope}
+\foreach \r/\a in {0.45/115,0.85/85,1.25/55,1.65/25}{
+  \draw[primary,thick] (0,0) circle (\r);
+  \draw[primary,thick,->] (\a-7:\r) arc (\a-7:\a+7:\r);}
+\fill[primary] (0,0) circle (1.4pt);
+\node[primary,inner sep=1pt,anchor=north west] at (0.02,-0.06) {\scriptsize$z$};
+\node[inner sep=1pt] at (-1.95,1.55) {\small$\odot$};
+\node at (0,-2.15) {(a) 对称规范};
+\end{scope}
+\begin{scope}[xshift=5.0cm]
+\foreach \x in {-1.5,-1.0,-0.5,0.5,1.0,1.5}{
+  \draw[accent,thick,->] (\x,{-\x}) -- (\x,{\x});}
+\node[inner sep=1pt] at (-1.95,1.55) {\small$\odot$};
+\node at (0,-2.15) {(b) 朗道规范};
+\end{scope}
+\end{tikzpicture}
+\caption{同一均匀磁场 $\vecB=B\unitvec{z}$ 的两种矢势。(a) 对称规范 $\vecA_{\text{sym}}=\frac{1}{2}\vecB\times\vecr$：场线是以 $z$ 轴为心的同心圆，$|\vecA|\propto\rho$，箭头示环流方向。(b) 朗道规范 $\vecA_{\text{L}}=Bx\unitvec{y}$：场线平行于 $y$ 轴，长度正比于 $|x|$，在 $x=0$ 处为零。$\odot$ 表示 $\vecB$ 垂直纸面向外；两图的 $\vecA$ 相差一个梯度，旋度与沿任意闭合回路的环量都相同。}
+\label{fig:gauge-two}
+\end{figure}
+
+\begin{warning}{关于矢势的三个误解}{vector-potential-misconceptions}
+\textbf{误解一：}$\vecA=\vect{0}$ 处才有 $\vecB=\vect{0}$。反例就是螺线管外部：$B=0$ 而 $A_\phi\propto1/\rho$。正确的说法是 $\vecB=\curl\vecA$，$\vecA$ 的整体存在与 $\vecB$ 是否为零没有一一对应。
+
+\textbf{误解二：}$\vecA$ 唯一确定，可以像电势一样取一个"零点"。标量势只有加减常数的自由度，矢势的自由度是加减任意梯度 $\grad\chi$，大得多；不同规范下的 $\vecA$ 甚至可以有完全不同的方向和函数形式，如式~\eqref{eq:uniform-a}。
+
+\textbf{误解三：}$\vecA$ 只是数学工具，没有物理意义。经典力学中它确实只作为中间量出现，但在量子力学中，闭合回路上的相位 $\frac{q}{\hbar}\oint\vecA\cdot\diff\vect{l}$ 直接进入干涉条纹；阿哈罗诺夫--玻姆实验测到的条纹移动，只能由 $\vecA$ 解释。这一点的完整讨论在 \cref{ch:maxwell}。
+\end{warning}
+
+% ============================================================
+\section{磁偶极子：多极展开}\label{sec:magnetic-dipole}
+% ============================================================
+
+任意局域电流分布在远处的磁场，可以按 $R/r$ 的幂次展开。与静电多极展开不同，磁多极展开的领头项总是偶极项：单极项因 $\divg\vecJ=0$ 恒为零。这不是近似，而是"没有磁单极"的直接推论。
+
+\begin{definition}{磁偶极矩}{magnetic-moment}
+对平面载流回路，磁偶极矩\index{磁偶极矩}定义为
+\begin{equation}
+\vect{m}=I\vect{S},
+\label{eq:m-def}
+\end{equation}
+$\vect{S}$ 是回路面积矢量，方向由右手定则确定，单位 \si{A\cdot m^2}。对一般电流分布，
+\begin{equation}
+\vect{m}=\frac{1}{2}\int\vecr'\times\vecJ(\vecr')\diff^3r'.
+\label{eq:m-volume}
+\end{equation}
+\end{definition}
+
+把式~\eqref{eq:a-integral} 中的 $1/|\vecr-\vecr'|$ 按 $r'\ll r$ 展开：
+\begin{equation}
+\frac{1}{|\vecr-\vecr'|}=\frac{1}{r}+\frac{\vecr\cdot\vecr'}{r^3}+O\!\left(\frac{r'^2}{r^3}\right).
+\label{eq:multipole-expansion}
+\end{equation}
+代入后，零阶项是
+\[
+\vecA_0=\frac{\muz}{4\pi r}\int\vecJ(\vecr')\diff^3r'=\vect{0}.
+\]
+它为零可用分部积分证明：$0=\int\partial_k(x_i'J_k)\diff^3r'=\int J_i\diff^3r'$，表面项因电流局域而消失。一阶项为
+\begin{equation}
+\vecA_1=\frac{\muz}{4\pi r^3}\int\vecJ(\vecr')\,(\vecr\cdot\vecr')\diff^3r'.
+\label{eq:a-first-order}
+\end{equation}
+计算它需要两个恒等式。第一个是 $\int J_i x_j'\diff^3r'=-\int J_j x_i'\diff^3r'$（对 $\partial_k(x_i'x_j'J_k)$ 积分，用 $\divg\vecJ=0$）；第二个是：由上式，$A_{ij}\equiv\int x_i'J_j\diff^3r'$ 是反对称张量，而任何反对称二阶张量都可写成 $A_{ij}=\epsilon_{ijk}m_k$，其中 $m_k=\frac{1}{2}\epsilon_{kij}A_{ij}$ 正是式~\eqref{eq:m-volume} 定义的磁矩\index{磁矩}。合起来，
+\[
+\int J_i x_j'\diff^3r'=-\epsilon_{ijk}m_k .
+\]
+于是 $\vecA_1$ 的第 $i$ 个分量为
+\[
+(\vecA_1)_i=\frac{\muz}{4\pi r^3}\,r_j\int J_i x_j'\diff^3r'
+=\frac{\muz}{4\pi r^3}\,r_j(-\epsilon_{ijk}m_k)
+=\frac{\muz}{4\pi}\frac{(\vect{m}\times\vecr)_i}{r^3},
+\]
+即
+\begin{equation}
+\vecA_{\text{dip}}=\frac{\muz}{4\pi}\frac{\vect{m}\times\unitvec{r}}{r^2}.
+\label{eq:a-dip}
+\end{equation}
+取旋度得偶极场\index{磁偶极场}
+\begin{equation}
+\vecB_{\text{dip}}=\frac{\muz}{4\pi}\frac{3(\vect{m}\cdot\unitvec{r})\unitvec{r}-\vect{m}}{r^3}.
+\label{eq:b-dip}
+\end{equation}
+式~\eqref{eq:b-dip} 与电偶极子的电场公式形式完全相同，只要把 $\vect{p}/\eps_0$ 换成 $\muz\vect{m}$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth,every node/.style={font=\small}]
+  \draw[dashed,rulegray] (-2.6,0) -- (2.6,0);
+  \draw[dashed,rulegray] (0,-2.3) -- (0,2.3);
+  \foreach \a in {0.65,1.1,1.6,2.2} {
+    \draw[primary,thick,domain=4:176,samples=120,smooth,variable=\t]
+      plot ({\a*(sin(\t))^3},{\a*(sin(\t))^2*cos(\t)});
+    % 方向箭头：沿场线由北向南（θ 增大方向）
+    \draw[->,primary,thick]
+      ({\a*(sin(74))^3},{\a*(sin(74))^2*cos(74)})
+      -- ({\a*(sin(79))^3},{\a*(sin(79))^2*cos(79)});
+  }
+  \fill[ink] (0,0) circle (1.8pt);
+  \draw[->,very thick,accent] (0,0.1) -- (0,0.75) node[right] {$\vect{m}$};
+  \node[anchor=west] at (1.9,1.9) {$\vecB$ 沿场线};
+  \node[anchor=west,slate] at (-2.5,-2.0) {场线方程 $r=r_0\sin^2\theta$};
+\end{tikzpicture}
+\caption{磁偶极的磁场线（$xz$ 平面，$z$ 轴沿 $\vect{m}$）。四条曲线为 $r_0=0.65,1.1,1.6,2.2$（任意长度单位）的场线，箭头表示 $\vecB$ 的方向：从"北极"出发，绕到赤道外侧，再回到"南极"。$|\vecB|\propto1/r^3$，越靠近原点场线越密。理想偶极的所有场线都通过原点——这是点偶极近似在 $r\to0$ 失效的标志。}
+\label{fig:dipole-lines}
+\end{figure}
+
+\begin{example}{圆环的偶极近似与误差}{ring-multipole}
+\diffTag{提高} 半径 $R=5.0\,\si{cm}$、电流 $I=2.0\,\si{A}$ 的圆环，比较轴线上 $r=0.50\,\si{m}$ 与 $r=0.15\,\si{m}$ 处偶极公式与精确公式的差别。
+\tcblower
+\textbf{解：}磁矩 $m=I\pi R^2=2.0\times\pi\times2.5\times10^{-3}=1.57\times10^{-2}\,\si{A\cdot m^2}$。轴线上偶极公式给出 $B_{\text{dip}}=\muz m/(2\pi r^3)$；精确值为式~\eqref{eq:loop-axis} 的 $B=\muz IR^2/[2(R^2+z^2)^{3/2}]$。
+
+$r=0.50\,\si{m}$：$B_{\text{dip}}=4\pi\times10^{-7}\times1.57\times10^{-2}/(2\pi\times0.125)=2.51\times10^{-8}\,\si{T}$，精确值 $2.48\times10^{-8}\,\si{T}$，相差 $1.5\%$。
+
+$r=0.15\,\si{m}$：$B_{\text{dip}}=9.3\times10^{-7}\,\si{T}$，精确值 $7.9\times10^{-7}\,\si{T}$，相差 $17\%$。
+
+\textbf{讨论：}误差按 $(R/r)^2$ 量级下降：$r=10R$ 时约 $1\%$，$r=3R$ 时已近 $20\%$。判据 $r\gtrsim5R$ 可作为"偶极近似可用"的经验界线。真正需要精确场的地方（如近场探头、磁力显微镜）必须回到积分公式。
+\end{example}
+
+\subsection{力矩、能量与力}
+
+把载流回路置于外场 $\vecB$ 中，各电流元受安培力 $\diff\vecF=I\diff\vect{l}\times\vecB$。力矩\index{磁力矩}可以先在矩形回路上算出。取边长 $a,b$ 的矩形，平面位于 $xy$ 平面内、电流沿逆时针方向，则 $\vect{m}=Iab\,\unitvec{z}=IS\,\unitvec{z}$（$S=ab$）。设外场在 $xz$ 平面内、与 $z$ 轴成 $\theta$ 角：
+\[
+\vecB=B\left(\sin\theta\,\unitvec{x}+\cos\theta\,\unitvec{z}\right).
+\]
+四条边逐一分析。平行于 $x$ 的两条边（$y=0$ 与 $y=b$）受力
+$\pm IabB\cos\theta\,\unitvec{y}$，二者等大反向、作用线重合，既无净力也无净力矩。平行于 $y$ 的两条边（$x=0$ 处电流沿 $-\unitvec{y}$，$x=a$ 处沿 $+\unitvec{y}$）各受
+\[
+\vecF_{x=0}=IbB\left(\sin\theta\,\unitvec{z}-\cos\theta\,\unitvec{x}\right),\qquad
+\vecF_{x=a}=IbB\left(-\sin\theta\,\unitvec{z}+\cos\theta\,\unitvec{x}\right).
+\]
+两条边的 $x$ 分量等大反向、沿同一直线，彼此抵消且不产生力矩；$\unitvec{z}$ 分量却相距 $a$，构成一个力偶，臂长为 $a$，于是
+\[
+\tau=a\cdot IbB\sin\theta=ISB\sin\theta=\left|\vect{m}\times\vecB\right|.
+\]
+方向沿 $y$ 轴，正是 $\vect{m}\times\vecB$ 的方向。任意平面回路都可切成许多细长矩形条再叠加；一般电流分布由 $\vect{m}=\frac{1}{2}\int\vect{r}\times\vecJ\diff V$ 定义偶极矩，结论不变：
+\begin{equation}
+\vect{\tau}=\vect{m}\times\vecB,
+\label{eq:torque}
+\end{equation}
+$N$ 匝线圈的最大力矩 $NISB$，就是电动机与检流计转矩的来源。它使 $\vect{m}$ 转向 $\vecB$。相应的势能为
+\begin{equation}
+U=-\vect{m}\cdot\vecB,
+\label{eq:dipole-energy}
+\end{equation}
+$\vect{m}\parallel\vecB$ 时能量最低，$\vect{m}\perp\vecB$ 时力矩最大。外场不均匀时还有合力
+\begin{equation}
+\vecF=\grad(\vect{m}\cdot\vecB),
+\label{eq:dipole-force}
+\end{equation}
+它指向磁场增强的方向。式~\eqref{eq:dipole-force} 成立的条件是 $\vect{m}$ 保持恒定（永磁体，或由恒流源维持电流的线圈）；若回路的磁矩随位置改变（如超导回路，磁通冻结），力的表达式要改用能量对位移的导数。
+
+\begin{example}{磁矩的进动与磁共振频率}{dipole-precession}
+\diffTag{提高} 质子磁矩 $m=1.41\times10^{-26}\,\si{A\cdot m^2}$，旋磁比 $\gamma/2\pi=42.58\,\si{MHz/T}$。求质子在 $B=1.5\,\si{T}$ 的磁场中的进动频率、势能，以及能级间隔对应的光子能量。
+\tcblower
+\textbf{解：}磁矩与角动量满足 $\vect{m}=\gamma\vect{L}$，转动方程为
+\[
+\diff\vect{L}{t}=\vect{\tau}=\vect{m}\times\vecB=\gamma\vect{L}\times\vecB
+\;\Longrightarrow\;
+\diff\vect{m}{t}=\gamma\,\vect{m}\times\vecB .
+\]
+这是绕 $\vecB$ 的进动，角频率 $\omega=\gamma B$（拉莫尔频率\index{拉莫尔频率}）：
+\[
+f=\frac{\gamma}{2\pi}B=42.58\times1.5=63.9\,\si{MHz}.
+\]
+势能 $U=-mB=-1.41\times10^{-26}\times1.5=-2.1\times10^{-26}\,\si{J}$。两个取向的能差 $\Delta E=2mB=4.2\times10^{-26}\,\si{J}$，对应光子能量 $\hbar\omega=1.055\times10^{-34}\times2\pi\times63.9\times10^{6}=4.2\times10^{-26}\,\si{J}=2.6\times10^{-7}\,\si{eV}$，与 $\Delta E$ 一致。
+
+\textbf{讨论：}$2.6\times10^{-7}\,\si{eV}$ 落在射频波段，这就是核磁共振\index{磁共振}（NMR）与磁共振成像（MRI）的工作频率：$1.5\,\si{T}$ 的临床机器对应 $64\,\si{MHz}$。能量差极小，但 $10^{23}$ 个质子的集体响应足以成像；信噪比的来源是统计，不是单粒子。电子自旋的 $\gamma$ 大约大 $658$ 倍，同样磁场下频率在微波波段，这是电子顺磁共振（EPR）的位置。
+\end{example}
+
+\begin{example}{非均匀场中的力：从磁矩到斯特恩--格拉赫实验}{dipole-gradient-force}
+\diffTag{提高} 银原子束以 $v=500\,\si{m/s}$ 沿 $y$ 方向飞过长 $L=0.10\,\si{m}$ 的磁场区，场沿 $z$ 方向，梯度 $\partial B_z/\partial z=10\,\si{T/m}$。银原子磁矩取一个玻尔磁子 $\mu_{\text{B}}=9.27\times10^{-24}\,\si{A\cdot m^2}$，原子质量 $1.79\times10^{-25}\,\si{kg}$。求偏转量。
+\tcblower
+\textbf{解：}式~\eqref{eq:dipole-force} 给出 $F_z=m\,\partial B_z/\partial z$：
+\[
+F_z=9.27\times10^{-24}\times10=9.3\times10^{-23}\,\si{N},
+\qquad
+a_z=\frac{F_z}{m_{\text{Ag}}}=\frac{9.3\times10^{-23}}{1.79\times10^{-25}}=5.2\times10^{2}\,\si{m/s^2}.
+\]
+飞行时间 $t=L/v=2.0\times10^{-4}\,\si{s}$，偏转
+\[
+z=\frac{1}{2}a_zt^{2}=\frac{1}{2}\times5.2\times10^{2}\times\left(2.0\times10^{-4}\right)^{2}=1.0\times10^{-5}\,\si{m}=10\,\si{\mu m}.
+\]
+
+\textbf{讨论：}$10\,\si{\mu m}$ 要靠显微镜或探测器才能分辨，却足以把磁矩取向不同的原子分成两束，这正是 1922 年斯特恩--格拉赫实验\index{斯特恩--格拉赫实验}的核心。经典偶极子在场中可取任意取向，加热后方向随机，屏上应是一片模糊；实验看到的却是分离的两条斑，说明磁矩的空间取向是量子化的。力公式 \eqref{eq:dipole-force} 本身仍是经典的，它只提供"不同取向受不同力"的机制，量子化要由量子力学给出。
+\end{example}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{电偶极} & \textbf{磁偶极} \\
+\midrule
+矩 & $\vect{p}=q\vect{d}$（\si{C\cdot m}） & $\vect{m}=I\vect{S}$（\si{A\cdot m^2}） \\
+场（远场） & $\vecE=\dfrac{1}{4\pi\eps_0}\dfrac{3(\vect{p}\cdot\unitvec{r})\unitvec{r}-\vect{p}}{r^3}$ & $\vecB=\dfrac{\muz}{4\pi}\dfrac{3(\vect{m}\cdot\unitvec{r})\unitvec{r}-\vect{m}}{r^3}$ \\
+矢势/标量势 & $\phi=\dfrac{1}{4\pi\eps_0}\dfrac{\vect{p}\cdot\unitvec{r}}{r^2}$ & $\vecA=\dfrac{\muz}{4\pi}\dfrac{\vect{m}\times\unitvec{r}}{r^2}$ \\
+力矩 & $\vect{\tau}=\vect{p}\times\vecE$ & $\vect{\tau}=\vect{m}\times\vecB$ \\
+能量 & $U=-\vect{p}\cdot\vecE$ & $U=-\vect{m}\cdot\vecB$ \\
+源的构成 & 两个异号电荷，可分离 & 闭合电流环，\emph{不可}分离成两个磁荷 \\
+近场 & $r\to0$ 时 $E\to\infty$ & 环内场与偶极场方向相反，偶极近似失效 \\
+\bottomrule
+\end{tabular}
+\caption{电偶极与磁偶极的对照。远场公式形式相同（$\vect{p}/\eps_0\leftrightarrow\muz\vect{m}$），但源的物理构成不同：电偶极可以拆成两个电荷，磁偶极不能拆成两个磁荷。最后一行提醒：在回路尺度 $r\sim R$ 以内，偶极公式与真实场定性不同。}
+\label{tab:dipole-compare}
+\end{table}
+
+\begin{insight}{自旋磁矩与 $g$ 因子}{spin-g-factor}
+把磁性归因于"电荷转动"，会得到 $\vect{m}=\frac{q}{2m_e}\vect{L}$，即 $\gamma=q/2m_e$。电子自旋的实测值却是这个值的 $2.0023$ 倍，多出的部分来自狄拉克方程与量子电动力学。于是回旋磁比写成
+\[
+\vect{m}=g\,\frac{q}{2m}\vect{L},\qquad g_e\approx2.0023,\quad g_p\approx5.586 .
+\]
+$g\approx2$ 不是小修正，它把"自旋"与"轨道运动"区分开来：自旋没有经典对应，磁矩与角动量的比例也因此不同于任何转动电荷分布。宏观磁体、核磁共振与磁存储的定量计算都要带着这个因子。
+\end{insight}
+
+% ============================================================
+\begin{review}{本节要点}{dipole-recap}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item 多极展开把 $\vecA$ 按 $R_0/R$ 的幂次展开；磁单极项为零，首项是偶极项 \eqref{eq:a-dip}。判据不是"距离远"，而是 $R_0\ll R$。
+\item 偶极场 \eqref{eq:b-dip} 与电偶极场形式相同（$\vect{p}/\eps_0\leftrightarrow\muz\vect{m}$），但源的构成不同：磁偶极不能拆成两个磁荷。
+\item 三件套：力矩 $\vect{\tau}=\vect{m}\times\vecB$、能量 $U=-\vect{m}\cdot\vecB$、均匀场中合力为零；非均匀场中 $\vecF=\grad(\vect{m}\cdot\vecB)$，条件是 $\vect{m}$ 恒定。
+\item 磁矩是"面电流 $\times$ 面积"的宏观抽象，微观上来自轨道运动与自旋，后者带 $g\approx2$ 的因子。
+\end{itemize}
+\end{review}
+
+\section{磁能与电感}\label{sec:magnetic-energy}
+% ============================================================
+
+磁场储存能量。把电流从零建立起来，电源必须克服感应电动势做功，这份功最终存成磁场能量\index{磁场能量}；对线性系统，它等于 $\frac{1}{2}\int\vecJ\cdot\vecA\diff V$，也可以写成 $B^2/2\muz$ 的体积分。后一形式说明：能量储存在场里，不在导线里。电感就是这份能量的"几何系数"。
+
+\textbf{建立电流所做的功。}设回路电流从 $0$ 增到 $I$，磁通量随之从 $0$ 增到 $\Phi=LI$。电源克服感应电动势做功
+\[
+W=\int_0^I \mathcal{E}\,i\,\diff t=\int_0^I i\,\diff\Phi=\int_0^I L i\,\diff i=\frac{1}{2}LI^2=\frac{1}{2}I\Phi .
+\]
+对 $n$ 个回路，把每个回路的 $\frac{1}{2}I_k\Phi_k$ 相加，并用 $\Phi_k=\oint\vecA\cdot\diff\vect{l}$ 与 $I\diff\vect{l}\leftrightarrow\vecJ\diff V$ 的对应，得到
+\begin{equation}
+W=\frac{1}{2}\int\vecJ\cdot\vecA\diff V .
+\label{eq:magnetic-energy-JA}
+\end{equation}
+再用 $\muz\vecJ=\curl\vecB$ 与矢量恒等式 $\divg(\vecB\times\vecA)=\vecA\cdot\curl\vecB-\vecB\cdot\curl\vecA$：
+\begin{equation}
+\int\vecJ\cdot\vecA\diff V=\frac{1}{\muz}\int\vecB\cdot\curl\vecA\diff V
+=\frac{1}{\muz}\oint_S(\vecB\times\vecA)\cdot\diff\vect{S}
++\frac{1}{\muz}\int B^2\diff V .
+\label{eq:energy-transform}
+\end{equation}
+电流局域在有限区域，取 $S\to\infty$ 时 $\vecA\sim1/r$、$\vecB\sim1/r^3$（偶极场），面积元 $\sim r^2$，面积分按 $1/r^3$ 衰减而趋于零。于是
+\begin{equation}
+W=\frac{1}{2\muz}\int B^2\diff V,
+\qquad
+w=\frac{B^2}{2\muz}.
+\label{eq:mag-energy-density}
+\end{equation}
+
+\begin{warning}{能量公式里的 $1/2$}{energy-half-factor}
+把 $W=\int\vecJ\cdot\vecA\diff V$ 当作磁能，会得到正确值的两倍。原因：$\vecA$ 本身正比于电流，积分 $\int\vecJ\cdot\vecA\diff V$ 相当于把"电流从零建立"的过程重复计入了两次——一次来自 $\vecJ$，一次来自 $\vecA$。用 $W=\frac{1}{2}LI^2$ 检验最直接：单匝线圈的 $\Phi=LI$，若用 $I\Phi$ 就得到 $LI^2$，正好差一个因子 2。
+
+同样的陷阱出现在"磁场能量密度\index{能量密度!磁}"上：$B^2/\muz$ 是错误写法，正确值是 $B^2/(2\muz)$。$1/2$ 不是约定的记号，它来自线性系统的 $\int i\,\diff\Phi$ 积分。
+\end{warning}
+
+\begin{example}{同轴电缆的自感与磁能}{coax-inductance}
+\diffTag{提高} 同轴电缆\index{同轴电缆}内导体半径 $a=1.0\,\si{mm}$、外导体半径 $b=5.0\,\si{mm}$，内导体载电流 $I$、外导体为薄回流壳。求磁场分布、单位长度自感与 $I=10\,\si{A}$ 时单位长度的储能，并估计内导体内部电流均匀分布带来的修正。
+\tcblower
+\textbf{解：}由轴对称与安培定理，$a<\rho<b$ 时 $B_\phi=\muz I/(2\pi\rho)$；$\rho>b$ 时内外电流相消，$B=0$；$\rho<a$ 时（内导体均匀载流）$B_\phi=\muz I\rho/(2\pi a^2)$。
+
+单位长度磁能
+\[
+\frac{W}{l}=\frac{1}{2\muz}\int_a^b\left(\frac{\muz I}{2\pi\rho}\right)^2 2\pi\rho\,\diff\rho
+=\frac{\muz I^2}{4\pi}\ln\frac{b}{a}.
+\]
+由 $W/l=\frac{1}{2}L'I^2$ 得
+\begin{equation}
+L'=\frac{\muz}{2\pi}\ln\frac{b}{a}
+=2.0\times10^{-7}\times\ln5
+=3.2\times10^{-7}\,\si{H/m}=0.32\,\si{\mu H/m}.
+\label{eq:coax-L}
+\end{equation}
+$I=10\,\si{A}$ 时 $W/l=\frac{1}{2}\times3.2\times10^{-7}\times100=1.6\times10^{-5}\,\si{J/m}$。
+
+内导体内部的磁场贡献（$\rho<a$）为 $\muz I^2/(16\pi)$，对应 $L'_{\text{int}}=\muz/(8\pi)=5.0\times10^{-8}\,\si{H/m}=0.05\,\si{\mu H/m}$，约为外部值的 $16\%$。总自感\index{自感} $L'=\frac{\muz}{2\pi}\left(\ln\frac{b}{a}+\frac{1}{4}\right)=0.37\,\si{\mu H/m}$。
+
+\textbf{讨论：}高频时趋肤效应\index{趋肤效应}把电流挤到导体表面，内部贡献消失，$L'$ 回落到式~\eqref{eq:coax-L} 的值；这也是射频电缆手册给"单位长度电感"时通常只写对数项的原因。表面磁场 $B(a)=\muz I/(2\pi a)=2.0\times10^{-3}\,\si{T}$，磁压 $B^2/2\muz=1.6\,\si{Pa}$，对绝缘层几乎无影响；但在 $B=10\,\si{T}$ 的超导磁体里，同样的公式给出 $4\times10^{7}\,\si{Pa}$（约 $400$ 个大气压），机械结构必须按这个量级设计。
+\end{example}
+
+\begin{example}{长直螺线管的自感}{solenoid-inductance}
+\diffTag{基础} 长直螺线管每米 $n=1000$ 匝、半径 $a=2.0\,\si{cm}$、长 $l=0.50\,\si{m}$，通电流 $I=2.0\,\si{A}$。用磁能和磁通链两种方法求自感，并计算管内磁能密度。
+\tcblower
+\textbf{解：}管内 $B=\muz nI=4\pi\times10^{-7}\times10^{3}\times2.0=2.5\times10^{-3}\,\si{T}$。体积 $V=\pi a^2l=\pi\times4.0\times10^{-4}\times0.50=6.3\times10^{-4}\,\si{m^3}$。
+
+能量法：
+\[
+W=\frac{B^2}{2\muz}V=\frac{(2.5\times10^{-3})^2}{2\times4\pi\times10^{-7}}\times6.3\times10^{-4}
+=2.5\times6.3\times10^{-4}=1.6\times10^{-3}\,\si{J},
+\]
+\[
+L=\frac{2W}{I^2}=\frac{2\times1.6\times10^{-3}}{4}=7.9\times10^{-4}\,\si{H}=0.79\,\si{mH}.
+\]
+磁通链法：每匝磁通 $\Phi_1=B\pi a^2=2.5\times10^{-3}\times1.26\times10^{-3}=3.2\times10^{-6}\,\si{Wb}$，总匝数 $N=nl=500$，磁通链 $N\Phi_1=1.6\times10^{-3}\,\si{Wb}$，故 $L=N\Phi_1/I=7.9\times10^{-4}\,\si{H}$，与能量法一致。
+
+\textbf{讨论：}两种方法的一致性不是巧合：$W=\frac{1}{2}I(N\Phi_1)$ 与 $L=N\Phi_1/I$ 是同一关系的两种写法。若管内插入相对磁导率 $\mu_r$ 的磁芯，$B$、$L$ 都乘以 $\mu_r$——直到磁芯饱和，$\mu_r$ 不再是常数，$L$ 随 $I$ 下降。这是"电感\index{电感}只由几何决定"这一说法的边界：它只对线性介质成立。
+\end{example}
+
+\begin{definition}{自感与互感}{inductance}
+对线性系统，回路 $k$ 的磁通量与各回路电流成线性关系：
+\begin{equation}
+\Phi_k=\sum_j M_{kj}I_j,\qquad M_{kk}\equiv L_k,
+\label{eq:inductance}
+\end{equation}
+$L_k$ 称\textbf{自感}，$M_{kj}$（$k\ne j$）称\textbf{互感\index{互感}}，单位都是亨利（\si{H}=\si{Wb/A}）。互感对称：
+\begin{equation}
+M_{12}=M_{21}.
+\label{eq:mutual}
+\end{equation}
+系统的磁能为 $W=\frac{1}{2}\sum_{k,j}M_{kj}I_kI_j$，对两个回路即
+\begin{equation}
+W=\frac{1}{2}L_1I_1^2+\frac{1}{2}L_2I_2^2+M I_1I_2 .
+\label{eq:two-circuit-energy}
+\end{equation}
+\end{definition}
+
+式~\eqref{eq:mutual} 的证明可以用能量：把 $I_1$ 从零建立、再建立 $I_2$，与反过来做，两种次序的最终磁能必须相同，交叉项因而对称。也可以直接用矢势：$M_{12}=\frac{1}{I_1I_2}\int\vecJ_2\cdot\vecA_1\diff V$，交换指标后用 $\vecA$ 的积分表达式即得对称性。
+
+\subsection{磁力与虚功原理}
+
+电感的用处不止于"储能系数"：磁力可以从能量对位移的导数得到\index{虚功原理}。设回路的一部分在磁力作用下移动 $\diff x$，电路所受的约束不同，答案也不同。
+
+\textbf{恒流源。}电流保持 $I$，磁通量变化 $\diff\Phi=I\,\diff L$ 时电源要多做功 $I\,\diff\Phi=I^{2}\diff L$；磁能增加 $\diff W=\frac{1}{2}I^{2}\diff L$；余下的一半变成机械功 $F\diff x$。于是
+\begin{equation}
+F=\left.\frac{\partial W}{\partial x}\right|_{I}=\frac{1}{2}I^{2}\frac{\diff L}{\diff x}\qquad(\text{恒流}).
+\label{eq:force-const-I}
+\end{equation}
+
+\textbf{恒磁通。}超导回路没有电源，磁通冻结，$W=\Phi^{2}/(2L)$，$\diff W=-\frac{\Phi^{2}}{2L^{2}}\diff L$。磁能减少多少，机械功就是多少：
+\begin{equation}
+F=-\left.\frac{\partial W}{\partial x}\right|_{\Phi}=\frac{\Phi^{2}}{2L^{2}}\frac{\diff L}{\diff x}\qquad(\text{恒磁通}).
+\label{eq:force-const-flux}
+\end{equation}
+两式在同一几何下给出相同的力的方向；恒流情形的数值更大，因为电源补入了能量。判断用哪一式，看的是电流被维持还是磁通被冻结。
+
+\textbf{螺线管吸棒。}把截面积 $A=1.0\times10^{-4}\,\si{m^2}$ 的铁芯插入 $n=1000\,\si{m^{-1}}$ 的长螺线管，电流 $I=2.0\,\si{A}$ 恒定。插入长度为 $x$ 的那段贡献电感 $L=\muz n^{2}Ax$，故
+\[
+\frac{\diff L}{\diff x}=\muz n^{2}A=1.257\times10^{-6}\times10^{6}\times10^{-4}=1.257\times10^{-4}\,\si{H/m},
+\]
+\[
+F=\frac{1}{2}I^{2}\frac{\diff L}{\diff x}=\frac{1}{2}\times4.0\times1.257\times10^{-4}=2.5\times10^{-4}\,\si{N}.
+\]
+力约 $0.25\,\si{mN}$，方向把铁芯往管内拉。铁芯使磁通集中在管内，$\diff L/\diff x>0$，磁场总是把高磁导率材料拉向场强更大的区域——电磁继电器与螺线管阀门的吸力都由这个机制产生。同样的逻辑可用于磁悬浮：把"能量随位移的变化"算清楚，力就确定了。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{结构} & \textbf{自感} & \textbf{备注} \\
+\midrule
+同轴电缆（单位长度） & $\dfrac{\muz}{2\pi}\ln\dfrac{b}{a}$ & 薄回流壳；内部修正 $+\muz/8\pi$ \\
+长直螺线管 & $\muz n^2V=\muz N^2S/l$ & $l\gg a$；端部效应忽略 \\
+环形螺线管 & $\dfrac{\muz N^2h}{2\pi}\ln\dfrac{b}{a}$ & 矩形截面，内半径 $a$、外半径 $b$、高 $h$ \\
+平行双导线（单位长度） & $\dfrac{\muz}{\pi}\ln\dfrac{d}{a}$ & $d\gg a$，忽略内部 \\
+两个共轴圆环 & $\dfrac{\muz\pi a_1^2a_2^2}{2(a_1^2+d^2)^{3/2}}$ & 互感；接收环较小且 $d\gg a_2$ \\
+\bottomrule
+\end{tabular}
+\caption{常见结构的电感公式（真空或线性介质）。表中 $n=N/l$ 为每米匝数，$S$ 为截面积，$d$ 为导线间距或环间距。这些公式都由 $L=2W/I^2$ 或 $L=N\Phi/I$ 推出，量纲统一为 \si{H}。}
+\label{tab:inductance}
+\end{table}
+
+\begin{example}{两个共轴圆环的互感与作用力}{mutual-rings}
+\diffTag{基础} 半径 $a_1=5.0\,\si{cm}$ 的圆环通电流 $I_1=1.0\,\si{A}$；与它共轴、相距 $d=10\,\si{cm}$ 处放一个半径 $a_2=2.0\,\si{cm}$ 的单匝小环，也通同向电流 $I_2=1.0\,\si{A}$。求互感与两环之间的作用力。
+\tcblower
+\textbf{解：}大环轴线上的场由式~\eqref{eq:loop-axis} 在 $z=d$ 处给出，$B_1=\muz I_1a_1^{2}/[2(a_1^{2}+d^{2})^{3/2}]$；小环的线度远小于场的变化尺度，穿过它的磁通 $\Phi_2\approx B_1\pi a_2^{2}$。于是
+\[
+M=\frac{\Phi_2}{I_1}=\frac{\muz\pi a_1^{2}a_2^{2}}{2\left(a_1^{2}+d^{2}\right)^{3/2}}
+=\frac{4\pi\times10^{-7}\times\pi\times2.5\times10^{-3}\times4.0\times10^{-4}}{2\times\left(1.25\times10^{-2}\right)^{3/2}}
+=1.4\times10^{-9}\,\si{H}.
+\]
+分子 $=3.95\times10^{-12}$，分母 $2\times1.40\times10^{-3}=2.80\times10^{-3}$，故 $M=1.41\times10^{-9}\,\si{H}=1.4\,\si{nH}$。对 $d$ 求导：
+\[
+\frac{\diff M}{\diff d}=-\frac{3\muz\pi a_1^{2}a_2^{2}d}{2\left(a_1^{2}+d^{2}\right)^{5/2}}=-3.4\times10^{-8}\,\si{H/m}.
+\]
+恒流下两环之间的力 $F_d=I_1I_2\,\diff M/\diff d=-3.4\times10^{-8}\,\si{N}$，负号表示沿 $d$ 减小的方向——同向电流相吸。
+
+\textbf{讨论：}若把 $B_1$ 再换成远场偶极场 $\muz I_1a_1^{2}/(2d^{3})$，得到 $M=2.0\times10^{-9}\,\si{H}$，比上式高 $40\%$——远场条件 $d\gg a_1$ 在这里只是勉强成立（$d=2a_1$）。相对偏差的量级由 $1.5(a_1/d)^{2}=0.38$ 给出，与实算的 $40\%$ 相符。这与例题~\ref{ex:ring-multipole} 中 $z=10R$ 处误差仅 $1.5\%$ 形成对照：偶极近似的误差按 $(a_1/d)^{2}$ 下降，不能只看"距离大于源尺度"就放心使用。
+\end{example}
+
+\begin{series}{空间物理}
+地球磁场在磁层尺度上近似为偶极场，式~\eqref{eq:b-dip} 是描述它的最低阶模型；磁层顶的 Chapman--Ferraro 电流、环电流与场向电流（Birkeland 电流）都可以看成"电流片 + 偶极场"的叠加。《空间物理》第 6 章用本章的安培环路定理估计电流片两侧的磁场跃变，用磁偶极矩的扰动解释 $D_{st}$ 指数：环电流增强时，地面赤道磁场按 $\Delta B=\muz\Delta m/(4\pi r^3)$ 下降。借的是三件工具——偶极场公式、安培环路、磁能密度；用它们把卫星测到的磁场与电流体系连起来。
+\end{series}
+
+% ============================================================
+\section{静磁镜像法}\label{sec:magnetic-image}
+% ============================================================
+
+高磁导率介质或超导体\index{超导体}表面的边界条件，可以用镜像电流等效\index{镜像法!静磁}。做法与静电镜像相同：把边界换成一个虚拟电流，使真空侧的场满足边界条件。区别在于镜像电流的方向——铁磁体"吸引"磁力线，超导体"排斥"磁力线，两者的镜像符号相反。
+
+设电流 $I$ 平行于平面边界，距边界 $d$。
+
+\textbf{理想铁磁体\index{铁磁体}}（$\mu\to\infty$）：体内 $\vect{H}\to\vect{0}$，边界上 $\vect{H}$ 只有法向分量，等价于 $\vecB$ 垂直入射。镜像电流位于对称位置、与源电流\textbf{同向}，$I'=+I$。两同向电流相吸，故铁磁体吸引载流导线，单位长度力
+\[
+\frac{F}{l}=\frac{\muz I^2}{2\pi(2d)}=\frac{\muz I^2}{4\pi d}.
+\]
+
+\textbf{超导体}（迈斯纳态，$\vecB=0$ 于体内）：边界上 $B_\perp=0$，等价于磁场线\index{磁场线}平行于表面。镜像电流与源电流\textbf{反向}，$I'=-I$，导线受排斥力，大小同为 $\muz I^2/(4\pi d)$。
+
+\begin{example}{铁磁平面上方导线的受力}{image-wire-force}
+\diffTag{基础} 一根长直导线平行于一块理想铁磁平板，距板面 $h=1.0\,\si{cm}$，载电流 $I=10\,\si{A}$。求导线单位长度受力，以及板面正下方处的磁感应强度。
+\tcblower
+\textbf{解：}镜像电流 $I'=+I$ 位于板面下方 $h$ 处，导线单位长度受力为两同向电流的吸引力
+\[
+\frac{F}{l}=\frac{\muz I^{2}}{2\pi(2h)}=\frac{\muz I^{2}}{4\pi h}
+=\frac{4\pi\times10^{-7}\times10^{2}}{4\pi\times1.0\times10^{-2}}=1.0\times10^{-3}\,\si{N/m},
+\]
+方向指向板面。板面正下方（距导线 $h$）处，源电流与镜像电流的场同向叠加：
+\[
+B=\frac{\muz I}{\pi h}=4.0\times10^{-4}\,\si{T}=4\,\si{G},
+\]
+比地磁场（约 $0.5\,\si{G}$）大近一个量级。
+
+\textbf{讨论：}同一几何下把铁磁板换成超导板，镜像反号，$1.0\times10^{-3}\,\si{N/m}$ 由吸引变为排斥，这是超导磁悬浮\index{磁悬浮}的二维定量版本。真实铁磁体的 $\mu$ 有限，镜像电流略小于 $I$，实际力比上式小；$\mu$ 越大、距离越近，近似越好。
+\end{example}
+\begin{checkpoint}
+\begin{enumerate}[label=(\arabic*),nosep,leftmargin=1.6em]
+\item 把铁磁平面的 $\mu\to\infty$ 条件与导体静电镜像的"表面等势"条件对照，说明为什么一个是同向像、一个是异号像。
+\item 若导线垂直于铁磁平面（而不是平行），镜像电流应取什么方向？提示：先写出边界上 $\vecB$ 的对称性。
+\end{enumerate}
+\end{checkpoint}
+
+% ============================================================
+\begin{summary}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item 恒定电流的磁场满足 $\divg\vecB=0$ 与 $\curl\vecB=\muz\vecJ$；前者给出矢势，后者给出安培环路定理。
+\item 毕奥--萨伐尔积分是普适的求场公式；安培环路定理只在对称性允许把 $B$ 提出积分号时才好用，前提是电流闭合且对称。
+\item $\vecB=\curl\vecA$ 把两个方程合成一个泊松方程；$\vecA$ 有规范自由度 $\vecA\to\vecA+\grad\chi$，库仑规范 $\divg\vecA=0$ 使其与静电问题同形。
+\item 磁多极展开的领头项是偶极：$\vecB=\frac{\muz}{4\pi}[3(\vect{m}\cdot\unitvec{r})\unitvec{r}-\vect{m}]/r^3$；力矩 $\vect{\tau}=\vect{m}\times\vecB$，能量 $U=-\vect{m}\cdot\vecB$，力 $\vecF=\grad(\vect{m}\cdot\vecB)$。
+\item 磁能 $W=\frac{1}{2}\int\vecJ\cdot\vecA\diff V=\frac{1}{2\muz}\int B^2\diff V$，电感 $L=2W/I^2$ 是纯几何量；同轴电缆 $L'=\frac{\muz}{2\pi}\ln(b/a)$，螺线管 $L=\muz n^2V$。
+\end{itemize}
+\end{summary}
+
+\begin{chapterreview}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{三条求场路径}：叠加积分（任意分布）、安培环路（对称分布）、矢势泊松方程（需要通量或规范讨论时）。三者给出的 $\vecB$ 必须一致，可以用例题互相校验。
+\item \textbf{两个"零"的区别}：$\divg\vecB=0$ 说的是磁场无源，不表示 $\vecB=0$；$\vecB=0$ 也不表示 $\vecA=\vect{0}$（螺线管外部）。
+\item \textbf{量级锚点}：$1\,\si{A}$ 直导线在 $1\,\si{cm}$ 处约 $2\times10^{-5}\,\si{T}$；地磁场约 $5\times10^{-5}\,\si{T}$；$1\,\si{T}$ 磁场的能量密度约 $4\times10^{5}\,\si{J/m^3}$。
+\item \textbf{自检}：能否不看书复现直导线、圆环轴线、螺线管、同轴电缆四个结果？能否说清每个结果用了哪条假设？
+\end{itemize}
+\end{chapterreview}
+
+% ---------- 随堂自测 ----------
+\begin{miniquiz}
+\begin{flushright}\toggleButton{显示/隐藏答案}{ocgch5quiz}\end{flushright}
+\textbf{一、选择题}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
+\item 安培环路定理 $\oint\vecB\cdot\diff\vect{l}=\muz I_{\text{enc}}$ 的适用条件是：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 任意电流分布 \quad (B) 恒定闭合电流 \quad (C) 仅高对称分布 \quad (D) 仅真空电流
+  \end{enumerate}
+  \begin{ocg}{答案}{ocgch5quiz}{off}
+  \textit{答案：B。定理要求 $\divg\vecJ=0$；对称性只决定能否把 $B$ 提出积分号，不是定理本身的条件。}
+  \end{ocg}
+\item 长直螺线管内部的磁场为：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 零 \quad (B) $\muz nI$ 均匀平行于轴 \quad (C) $\muz nI/2$ \quad (D) 随 $\rho$ 线性增大
+  \end{enumerate}
+  \begin{ocg}{答案}{ocgch5quiz}{off}
+  \textit{答案：B。端部才是 $\muz nI/2$（见习题 9）。}
+  \end{ocg}
+\item 关于磁矢势 $\vecA$，正确的是：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 唯一确定 \quad (B) 与 $\vecB$ 一一对应 \quad (C) 可加任意梯度 $\grad\chi$ \quad (D) 必须与 $\vecB$ 同向
+  \end{enumerate}
+  \begin{ocg}{答案}{ocgch5quiz}{off}
+  \textit{答案：C。$\vecA'=\vecA+\grad\chi$ 给出同一个 $\vecB$；$\vecA$ 的方向与 $\vecB$ 无关。}
+  \end{ocg}
+\end{enumerate}
+
+\textbf{二、判断题}
+\begin{enumerate}[label=\arabic*.,resume,leftmargin=1.6em]
+\item $\divg\vecB=0$ 意味着不存在磁单极子。
+\begin{ocg}{答案}{ocgch5quiz}{off}
+  \textit{答案：正确。它是"磁荷密度为零"的微分表述；实验上至今未发现磁单极子。}
+\end{ocg}
+\item 磁场力对运动电荷不做功，所以磁场不能传递能量。
+\begin{ocg}{答案}{ocgch5quiz}{off}
+  \textit{答案：错误。磁场力不做功，但磁场储存能量并可通过感应电场传递能量（见第 7 章坡印廷矢量）。}
+\end{ocg}
+\end{enumerate}
+
+\textbf{三、填空题}
+\begin{enumerate}[label=\arabic*.,resume,leftmargin=1.6em]
+\item 半径 $R$、电流 $I$ 的圆环，圆心处磁场大小为 \underline{\hspace{4.5em}}。
+\begin{ocg}{答案}{ocgch5quiz}{off}
+  \textit{答案：$\muz I/(2R)$。}
+\end{ocg}
+\item 同轴电缆（内半径 $a$、外半径 $b$）单位长度自感为 \underline{\hspace{4.5em}}。
+\begin{ocg}{答案}{ocgch5quiz}{off}
+  \textit{答案：$\dfrac{\muz}{2\pi}\ln\dfrac{b}{a}$（薄回流壳，忽略内导体内部）。}
+\end{ocg}
+\end{enumerate}
+\end{miniquiz}
+
+% ---------- 综合练习题 ----------
+\section*{第 5 章综合练习题}
+\addcontentsline{toc}{section}{第 5 章综合练习题}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em]
+\item \diffTag{B} 两根平行长直导线相距 $d=10\,\si{cm}$，电流各为 $I=10\,\si{A}$、方向相反。求两导线中点处的 $\vecB$，以及单位长度上的作用力（大小与方向）。
+\item \diffTag{B} 边长 $a=10\,\si{cm}$ 的正方形回路通电流 $I=5.0\,\si{A}$。求中心处的磁场，并说明方向。
+\item \diffTag{B} 电子以 $v=1.0\times10^{7}\,\si{m/s}$ 垂直进入 $B=0.010\,\si{T}$ 的均匀磁场。求回旋半径\index{回旋半径}与回旋频率。
+\item \diffTag{B} 螺线管 $n=2000$ 匝/米、半径 $a=1.0\,\si{cm}$、长 $l=0.20\,\si{m}$。求自感与 $I=1.0\,\si{A}$ 时的储能。
+\item \diffTag{A} 用安培环路定理求环形螺线管（$N$ 匝、平均半径 $r$、矩形截面内半径 $a$、外半径 $b$、高 $h$）内外的磁场，并导出自感公式。
+\item \diffTag{A} 两根半径 $a$、相距 $d\ (d\gg a)$ 的平行长直导线构成回路。求单位长度的自感，并说明为什么不能简单地把两根单导线自感相加。
+\item \diffTag{A} 证明互感对称 $M_{12}=M_{21}$，要求给出两种独立论证（能量法与矢势法）。
+\item \diffTag{A} 均匀磁场 $\vecB=B\unitvec{z}$ 有两种矢势：$\vecA_1=\frac{1}{2}\vecB\times\vecr$ 与 $\vecA_2=Bx\unitvec{y}$。验证两者给出同一 $\vecB$，求出连接两者的规范函数，并各自计算半径 $a$ 圆回路的磁通。
+\item \diffTag{C} 半无限长螺线管（$z<0$ 有绕组，$z>0$ 无）端面中心处的磁场为 $\muz nI/2$。用叠加原理\index{叠加原理}与对称性给出论证，并说明为什么不能用安培环路定理直接求。
+\item \diffTag{C} 证明磁偶极在外场中的合力为 $\vecF=\grad(\vect{m}\cdot\vecB)$，并讨论"$\vect{m}$ 恒定"这一条件在永磁体与超导回路两种情形下分别意味着什么。
+\end{enumerate}
+
+\newpage
+\section*{习题解答}
+\addcontentsline{toc}{section}{习题解答}
+
+\textbf{5-1}\quad 中点处两导线各产生同向磁场（反向电流使两场叠加）：$B=2\cdot\dfrac{\muz I}{2\pi(d/2)}=\dfrac{2\muz I}{\pi d}=8.0\times10^{-5}\,\si{T}$。单位长度力 $F/l=\dfrac{\muz I^2}{2\pi d}=2.0\times10^{-4}\,\si{N/m}$，方向相斥。
+
+\textbf{5-2}\quad 每条边到中心的距离 $a/2$，由式~\eqref{eq:finite-wire}，一边贡献 $B_1=\dfrac{\muz I}{4\pi(a/2)}(\sin45^\circ+\sin45^\circ)=\dfrac{\sqrt2\,\muz I}{2\pi a}$。四边同向叠加：$B=\dfrac{2\sqrt2\,\muz I}{\pi a}=5.7\times10^{-5}\,\si{T}$，方向垂直于回路平面，由右手定则确定。
+
+\textbf{5-3}\quad 回旋半径 $r=\dfrac{mv}{eB}=\dfrac{9.11\times10^{-31}\times10^{7}}{1.60\times10^{-19}\times0.010}=5.7\times10^{-3}\,\si{m}=5.7\,\si{mm}$；频率 $f=\dfrac{eB}{2\pi m}=2.8\times10^{8}\,\si{Hz}=280\,\si{MHz}$。磁场力充当向心力，速率不变。
+
+\textbf{5-4}\quad $L=\muz n^2V=\muz n^2\pi a^2l=4\pi\times10^{-7}\times4.0\times10^{6}\times\pi\times10^{-4}\times0.20=3.2\times10^{-4}\,\si{H}$；$W=\frac{1}{2}LI^2=1.6\times10^{-4}\,\si{J}$。
+
+\textbf{5-5}\quad 取与环同心、半径 $r$ 的圆为回路，由对称性 $B$ 沿圆周恒定：$B\cdot2\pi r=\muz NI$，故环内 $B=\muz NI/(2\pi r)$，环外为零（闭合圆不包围净电流）。磁通 $\Phi=\int_a^b B\,h\,\diff r=\dfrac{\muz NIh}{2\pi}\ln\dfrac{b}{a}$，故 $L=\dfrac{N\Phi}{I}=\dfrac{\muz N^2h}{2\pi}\ln\dfrac{b}{a}$。
+
+\textbf{5-6}\quad 两导线间磁场为两根长直导线场的叠加，$B(x)=\dfrac{\muz I}{2\pi}\left(\dfrac{1}{x}+\dfrac{1}{d-x}\right)$。单位长度磁通 $\Phi'=\int_a^{d-a}B\,\diff x=\dfrac{\muz I}{\pi}\ln\dfrac{d-a}{a}$，故 $L'=\dfrac{\muz}{\pi}\ln\dfrac{d}{a}$（$d\gg a$）。不能相加的原因：单根无限长导线的"自感"本身发散（回程电流在无穷远），磁通必须在由两根导线构成的回路中定义。
+
+\textbf{5-7}\quad 能量法：先建立 $I_1$ 再建立 $I_2$ 的磁能为 $W=\frac{1}{2}L_1I_1^2+\frac{1}{2}L_2I_2^2+M_{12}I_1I_2$；交换次序得同式而 $M_{21}$ 出现，两种次序的终态相同，故 $M_{12}=M_{21}$。矢势法：$M_{12}=\dfrac{1}{I_1I_2}\int\vecJ_2\cdot\vecA_1\diff V=\dfrac{\muz}{4\pi I_1I_2}\iint\dfrac{\vecJ_1\cdot\vecJ_2}{|\vecr_1-\vecr_2|}\diff V_1\diff V_2$，被积函数对 $1\leftrightarrow2$ 对称。
+
+\textbf{5-8}\quad 两式旋度都等于 $B\unitvec{z}$（直接求旋度验证）。规范函数满足 $\grad\chi=\vecA_1-\vecA_2=\left(-\frac{B}{2}y,\frac{B}{2}x-Bx,0\right)=\left(-\frac{B}{2}y,-\frac{B}{2}x,0\right)$，故 $\chi=-\frac{B}{2}xy$（可加常数）。通量：$\vecA_1$ 给出 $\oint\vecA_1\cdot\diff\vect{l}=B\pi a^2$；$\vecA_2$ 沿圆回路积分 $\oint Bx\,\diff y=B\pi a^2$，两者相同。
+
+\textbf{5-9}\quad 把无限长螺线管看成两个半无限长螺线管对接，管内 $B=\muz nI$ 是两个半无限管端面场的叠加。由对称性，两个半无限管在对接面上贡献相同，故每个贡献 $\muz nI/2$。不能用安培环路定理直接求：端面附近 $\vecB$ 既有轴向又有径向分量，不存在使 $B$ 沿回路恒定且与 $\diff\vect{l}$ 平行的回路。
+
+\textbf{5-10}\quad 由 $\vecF=\oint I\diff\vect{l}\times\vecB$ 与斯托克斯定理，可把环路积分化为面积分，得到 $F_i=\partial_i(m_jB_j)$，即式~\eqref{eq:dipole-force}。永磁体的 $\vect{m}$ 由材料内部交换作用锁定，移动时不变，$\vecF=\grad(\vect{m}\cdot\vecB)$ 直接适用；超导回路的磁通冻结，$\vect{m}$ 随外场改变（$m\propto$ 外场），此时力应由 $W=\frac{1}{2}LI^2$ 对位移求导得到，与式~\eqref{eq:dipole-force} 差一个符号/因子，需按"磁通恒定"而不是"电流恒定"的约束处理。

@@ -1,0 +1,166 @@
+\chapter*{全书高频公式速查表}
+\addcontentsline{toc}{chapter}{全书高频公式速查表}
+\markboth{全书高频公式速查表}{}
+% ============================================================
+
+按章节分块，方便快速查阅与复习。所有公式均采用SI单位制。
+
+\begin{tip}{使用说明}{quickref-tip}
+本表置于全书最前，供复习时\textbf{快速翻阅}使用；各公式的推导与物理意义在对应章节。外文教材（Griffiths、Jackson）部分公式采用高斯单位制，转换方法见附录"单位制转换手册"。
+\end{tip}
+
+\section{第1章：矢量分析}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{公式} & \textbf{说明} \\
+\midrule
+$\grad\phi = \unitvec{x}\partial\phi/\partial x + \cdots$ & 直角坐标梯度 \\
+$\divg\vecA = \partial A_x/\partial x + \cdots$ & 直角坐标散度 \\
+$\curl\vecA = \begin{vmatrix}\unitvec{x}&\unitvec{y}&\unitvec{z}\\\partial_x&\partial_y&\partial_z\\A_x&A_y&A_z\end{vmatrix}$ & 直角坐标旋度 \\
+$\lap\phi = \divg\grad\phi$ & 拉普拉斯算子 \\
+$\nabla\times(\nabla\times\vecA) = \grad(\divg\vecA) - \lap\vecA$ & 矢量三重积展开（BAC-CAB）应用于 $\nabla$ 算子 \\
+$\int_V \divg\vecA\,dV = \oint_S \vecA\cdot d\vect{S}$ & 高斯散度定理 \\
+$\int_S (\curl\vecA)\cdot d\vect{S} = \oint_C \vecA\cdot d\vect{l}$ & 斯托克斯定理 \\
+$\delta^{(3)}(\vect{r}) = \frac{1}{(2\pi)^3}\int e^{i\vecK\cdot\vect{r}}d^3k$ & $\delta$函数傅里叶表示 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{第2--4章：静电学}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{公式} & \textbf{说明} \\
+\midrule
+$\vecE=\frac{1}{4\pi\eps_0}\frac{q\unitvec{r}}{r^2}$ & 点电荷电场（库仑） \\
+$\divg\vecE=\rho/\eps_0$ & 高斯定律微分形式 \\
+$\oint\vecE\cdot d\vect{S}=Q/\eps_0$ & 高斯定律积分形式 \\
+$\vecE=-\grad\phi$ & 电场与电势关系 \\
+$\lap\phi=-\rho/\eps_0$ & 泊松方程 \\
+$\lap\phi=0$ & 拉普拉斯方程（无源区） \\
+$\phi_P=\frac{1}{4\pi\eps_0}\frac{\vect{p}\cdot\unitvec{r}}{r^2}$ & 偶极子电势 \\
+$\phi(\vect{r})=\frac{1}{4\pi\eps_0}\left[\frac{Q}{r}+\frac{\vect{p}\cdot\unitvec{r}}{r^2}+\cdots\right]$ & 多极展开 \\
+$\vect{D}=\eps_0\vecE+\vect{P}=\eps\vecE$ & 各向同性介质 \\
+$D_{1\perp}-D_{2\perp}=\sigma_f$ & 法向边界条件 \\
+$E_{1\parallel}=E_{2\parallel}$ & 切向边界条件 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{第5--6章：静磁学}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{公式} & \textbf{说明} \\
+\midrule
+$d\vecB=\frac{\muz}{4\pi}\frac{I d\vect{l}\times\unitvec{r}}{r^2}$ & 毕奥-萨伐尔定律 \\
+$\oint\vecB\cdot d\vect{l}=\muz I_{\text{enc}}$ & 安培环路定理 \\
+$\vecB=\curl\vecA$ & 磁矢势定义 \\
+$\vecA'=\vecA+\grad\chi$ & 规范变换 \\
+$\nabla\cdot\vecA=0$ & 库仑规范 \\
+$\vecB=\muz(\vect{H}+\vect{M})=\muz\mu_r\vect{H}$ & 线性介质 \\
+$\vecJ_M=\nabla\times\vect{M}$ & 磁化电流 \\
+$B_{1\perp}=B_{2\perp}$ & 法向边界条件 \\
+$H_{1\parallel}-H_{2\parallel}=(\vect{K}_f\times\unitvec{n})$ & 切向边界条件（详见下方注） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent{\small\textbf{注}：磁学边界条件中 $\unitvec{n}$ 由区域 2 指向区域 1，
+$\vect{K}_f$ 为自由面电流密度（A/m），与电学边界条件 $D_{1\perp}-D_{2\perp}=\sigma_f$ 配对使用。}
+
+\section{第7章：麦克斯韦方程组}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{公式} & \textbf{说明} \\
+\midrule
+$\divg\vecE=\rho/\eps_0$ & 高斯定律（电场有源） \\
+$\divg\vecB=0$ & 磁场无源（无磁单极） \\
+$\curl\vecE=-\partial\vecB/\partial t$ & 法拉第电磁感应定律 \\
+$\curl\vecB=\muz\vecJ+\muz\eps_0\partial\vecE/\partial t$ & 安培-麦克斯韦定律 \\
+$\vecE=-\grad\phi-\partial\vecA/\partial t$ & 时变电磁势 \\
+$\lap\phi-\muz\eps_0\partial^2\phi/\partial t^2=-\rho/\eps_0$（即 $\Box\phi=-\rho/\eps_0$） & 标势达朗贝尔方程 \\
+$\lap\vecA-\muz\eps_0\partial^2\vecA/\partial t^2=-\muz\vecJ$（即 $\Box\vecA=-\muz\vecJ$） & 矢势达朗贝尔方程 \\
+$\vect{S}=\vecE\times\vect{H}$ & 坡印廷矢量 \\
+$-\oint\vect{S}\cdot d\vecA=\int_V \vecJ\cdot\vecE\,dV+\frac{d}{dt}\int_V w\,dV$ & 坡印廷定理 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{第8章：电磁波}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{公式} & \textbf{说明} \\
+\midrule
+$\vecE=\vecE_0 e^{i(\vecK\cdot\vect{r}-\omega t)}$ & 平面波一般形式 \\
+$k=\omega\sqrt{\muz\eps}=n\omega/c$ & 介质中波数 \\
+$\vecB=\frac{1}{\omega}\vecK\times\vecE$ & 平面波 E-B 矢量关系 \\
+$|\vecB|=\frac{k}{\omega}|\vecE|=\frac{1}{v}|\vecE|$ & 平面波 E-B 模长关系（$v$ 为相速） \\
+$R=\left|\frac{n_1-n_2}{n_1+n_2}\right|^2$ & 正入射反射率 \\
+$T=\frac{4n_1 n_2}{(n_1+n_2)^2}$ & 正入射透射率 \\
+$\delta=\sqrt{\frac{2}{\mu\sigma\omega}}$ & 趋肤深度（详见下方注） \\
+$\omega_c=v\pi\sqrt{(m/a)^2+(n/b)^2}$ & 矩形波导截止角频率（详见下方注） \\
+$\theta_c=\arcsin(n_2/n_1)$ & 全反射临界角 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent{\small\textbf{本表适用条件注}：除注明外均为 SI 单位制。\textbf{(1)} 涉及介质的公式中 $c$ 指真空光速，
+介质中须以相速 $v=1/\sqrt{\mu\eps}$（或 $v=c/n$）替代；平面波 E-B 关系中 $|\vecB|=|\vecE|/v$，
+仅真空时才有 $|\vecB|=|\vecE|/c$。\textbf{(2)} 趋肤深度 $\delta=\sqrt{2/(\mu\sigma\omega)}$ 取材料磁导率
+$\mu=\muz\mu_r$（非磁性材料 $\mu=\muz$），前提为良导体近似 $\sigma\gg\omega\eps$。
+\textbf{(3)} 波导截止角频率中 $v$ 为介质中光速，真空填充时 $v=c$；TE$_{10}$ 模（$m=1,n=0$）化为 $f_c=v/2a$。}
+
+\section{第9章：辐射}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{公式} & \textbf{说明} \\
+\midrule
+$\phi(\vect{r},t)=\frac{1}{4\pi\eps_0}\int\frac{\rho(\vect{r}',t_r)}{|\vect{r}-\vect{r}'|}d^3r'$ & 推迟标势 \\
+$\vecA(\vect{r},t)=\frac{\muz}{4\pi}\int\frac{\vecJ(\vect{r}',t_r)}{|\vect{r}-\vect{r}'|}d^3r'$ & 推迟矢势 \\
+$t_r=t-\frac{|\vect{r}-\vect{r}'|}{c}$ & 推迟时间 \\
+$\vecE=\frac{\muz\omega^2 p_0}{4\pi r}\sin\theta\,\unitvec{\theta}\,e^{i(kr-\omega t)}$ & 电偶极辐射远场 \\
+$P=\frac{\muz p_0^2\omega^4}{12\pi c}$ & 电偶极辐射功率 \\
+$P=\frac{\muz m_0^2\omega^4}{12\pi c^3}$ & 磁偶极辐射功率 \\
+$P=\frac{q^2 a^2}{6\pi\eps_0 c^3}$ & 拉莫尔公式 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{第10章：相对论电动力学}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{公式} & \textbf{说明} \\
+\midrule
+$x^\mu=(ct,x,y,z)$ & 四维逆变坐标 \\
+$\eta_{\mu\nu}=\text{diag}(1,-1,-1,-1)$ & 闵氏度规（本书采用） \\
+$x_\mu=\eta_{\mu\nu}x^\nu$ & 协变坐标 \\
+$A^\mu=(\phi/c,\vecA)$ & 四维电磁势 \\
+$j^\mu=(c\rho,\vecJ)$ & 四维电流 \\
+$F^{\mu\nu}=\partial^\mu A^\nu-\partial^\nu A^\mu$ & 电磁场张量 \\
+$\partial_\mu F^{\mu\nu}=\muz j^\nu$ & 协变麦克斯韦方程（含源） \\
+$\partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}=0$ & 协变麦克斯韦方程（齐次） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+
+% ============================================================
+
+
+
+
+% ============ 前言 ============

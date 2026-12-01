@@ -1,0 +1,504 @@
+\chapter{特殊函数}
+\label{ap:special}
+
+\chapterlead{柱坐标与球坐标下的分离变量，最后都落在同一类方程上：二阶常微分方程的本征值问题。
+它的解是两族函数——柱坐标的贝塞尔函数与球坐标的勒让德函数——加上它们在虚宗量与半整数阶下的变体。
+本附录给出这四族函数的定义、递推、正交性、零点与渐近式，再用四个场景说明每个公式在何处生效：
+圆波导的截止、理想导体圆柱的散射、球谐多极展开、球面边界条件的逐阶匹配。}
+
+全篇只用无量纲宗量 $x$；柱坐标的方位角指标记 $m$，球坐标的极角指标记 $l$，二者都取整数。
+单位取 SI，时间约定仍为 $\ee^{-\ii\omega t}$。
+
+\section{一个方程，四族函数}\label{sec:sf-framework}
+
+分离变量把三维边值问题拆成三个一维本征值问题。只要方程能写成自伴形式，解就自带正交与完备两条性质，这是后面一切级数展开的合法性来源。施图姆--刘维尔理论\index{施图姆-刘维尔理论}把这条性质一次讲完，自伴形式写成
+\begin{equation}
+\frac{\dd}{\dd x}\left[p(x)\frac{\dd y}{\dd x}\right]+\left[q(x)+\lambda w(x)\right]y=0 ,
+\label{eq:sf-sl}
+\end{equation}
+其中 $p>0$、$w>0$，$\lambda$ 是本征值。$w$ 决定内积的权重，这一点在柱坐标里会以 $\rho\dd\rho$ 的形式出现。
+
+\begin{theorem}{施图姆--刘维尔正交性}{sf-orthogonality}
+设 $y_n,y_m$ 是 \cref{eq:sf-sl} 对应不同本征值 $\lambda_n\ne\lambda_m$ 的解，且在区间端点满足使 $p\,(y_ny_m'-y_n'y_m)$ 消失的边界条件。
+则 $\int_a^b w\,y_ny_m\,\dd x=0$；若本征值离散，$\{y_n\}$ 完备，任意分段光滑函数可按 $\{y_n\}$ 展开、系数由同一内积投影得到。正交性把偏微分方程降成一列互不耦合的代数方程。
+\end{theorem}
+
+柱坐标下取 $\phi=R(\rho)\Phi(\varphi)Z(z)$，$\Phi=\ee^{\ii m\varphi}$，$Z=\ee^{\pm\ii k_zz}$，径向部分满足
+\begin{equation}
+\rho^2R''+\rho R'+\left(k^2\rho^2-m^2\right)R=0 ,
+\label{eq:apj-bessel-eq}
+\end{equation}
+这里 $k^2=\omega^2/c^2-k_z^2$ 是横向波数。$k^2>0$ 给振荡解 $J_m,Y_m$；$k^2<0$（记 $k=\ii\kappa$）给指数解 $I_m,K_m$。
+$k$ 本身不是自由的：$\rho=a$ 上的导体边界条件把它锁成一列离散值，这正是 \cref{sec:sf-scenes} 里截止频率的来源。
+
+球坐标下取 $\phi=R(r)\Theta(\theta)\Phi(\varphi)$，令 $x=\cos\theta$，角向部分满足
+\begin{equation}
+\frac{\dd}{\dd x}\left[\left(1-x^2\right)\frac{\dd P}{\dd x}\right]+\left[l(l+1)-\frac{m^2}{1-x^2}\right]P=0 .
+\label{eq:apj-legendre-eq}
+\end{equation}
+$x=\pm1$（极轴）有界的要求把 $l(l+1)$ 锁成 $l(l+1)$，$l$ 为非负整数；$m=0$ 时解是勒让德多项式 $P_l$，
+$m\ne0$ 时是连带勒让德函数 $P_l^m$。柱坐标里同一个机制由 $\rho=0$ 与 $\rho=a$ 共同完成。
+
+\begin{series}{数学基础}
+《数学基础》的特殊函数一章给出正交性定理（\cref{sec:sf-framework}）的完整证明、$J_m$ 的围道积分表示与 $P_l$ 的生成函数推导。
+本附录只取结论与用法；若要自己重推级数收敛半径或围道变形，从那一章读起。
+\end{series}
+
+\section{贝塞尔函数}\label{sec:sf-bessel}
+
+柱坐标的径向方程在 $k^2>0$ 时有两个独立解。$J_m$ 在 $\rho=0$ 有界，$Y_m$ 在 $\rho=0$ 对数发散，
+所以含轴区域只保留 $J_m$，环形区域两个都要保留。这个“谁在原点有界”的分工，与球坐标里“谁在极轴有界”完全平行。
+
+第一类贝塞尔函数\index{贝塞尔函数}（Bessel function of the first kind）由级数定义
+\begin{equation}
+J_m(x)=\sum_{k=0}^{\infty}\frac{(-1)^k}{k!\,(k+m)!}\left(\frac{x}{2}\right)^{2k+m},
+\label{eq:sf-bessel-series}
+\end{equation}
+级数在 $x>0$ 上绝对收敛。整数阶的第二类解（诺依曼函数\index{诺依曼函数}）取整数阶极限
+\begin{equation}
+Y_m(x)=\lim_{\nu\to m}\frac{J_\nu(x)\cos\nu\pi-J_{-\nu}(x)}{\sin\nu\pi},
+\label{eq:sf-neumann}
+\end{equation}
+它在 $x=0$ 对数发散。两者的线性组合给出汉克尔函数\index{汉克尔函数}
+\begin{equation}
+H_m^{(1)}(x)=J_m(x)+\ii Y_m(x),\qquad H_m^{(2)}(x)=J_m(x)-\ii Y_m(x).
+\label{eq:sf-hankel}
+\end{equation}
+\cref{eq:sf-hankel} 的意义在大宗量时才显出来：$J_m,Y_m$ 是驻波，$H_m^{(1)}$ 外向、$H_m^{(2)}$ 内向；辐射与散射问题一律用 $H_m^{(1)}$ 作出射波。
+
+% ---------- J_0 与 J_1 ----------
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=3.7cm,
+  xmin=0, xmax=15, ymin=-0.55, ymax=1.08,
+  xlabel={$x$}, ylabel={$J_m(x)$},
+  xtick={0,3,6,9,12,15}, ytick={-0.5,0,0.5,1},
+  tick label style={font=\small}, label style={font=\small},
+  grid=major, grid style={rulegray!45},
+  legend columns=2,
+  legend style={font=\small, draw=none, fill=none, at={(0.985,0.97)}, anchor=north east},
+]
+\addplot[primary, thick] coordinates {
+(0,1.000000) (0.25,0.984436) (0.5,0.938470) (0.75,0.864242) (1,0.765198) (1.25,0.645906)
+(1.5,0.511828) (1.75,0.369033) (2,0.223891) (2.25,0.082750) (2.5,-0.048384) (2.75,-0.164141)
+(3,-0.260052) (3.25,-0.332751) (3.5,-0.380128) (3.75,-0.401406) (4,-0.397150) (4.25,-0.369200)
+(4.5,-0.320543) (4.75,-0.255121) (5,-0.177597) (5.25,-0.093081) (5.5,-0.006844) (5.75,0.075975)
+(6,0.150645) (6.25,0.213090) (6.5,0.260095) (6.75,0.289457) (7,0.300079) (7.25,0.291997)
+(7.5,0.266340) (7.75,0.225234) (8,0.171651) (8.25,0.109207) (8.5,0.041939) (8.75,-0.025949)
+(9,-0.090334) (9.25,-0.147414) (9.5,-0.193929) (9.75,-0.227333) (10,-0.245936) (10.25,-0.248976)
+(10.5,-0.236648) (10.75,-0.210069) (11,-0.171190) (11.25,-0.122660) (11.5,-0.067654) (11.75,-0.009669)
+(12,0.047689) (12.25,0.100931) (12.5,0.146884) (12.75,0.182885) (13,0.206926) (13.25,0.217766)
+(13.5,0.214989) (13.75,0.199019) (14,0.171073) (14.25,0.133080) (14.5,0.087545) (14.75,0.037391)
+(15,-0.014224)};
+\addlegendentry{$J_0$}
+\addplot[warm, thick] coordinates {
+(0.25,0.124026) (0.5,0.242268) (0.75,0.349244) (1,0.440051) (1.25,0.510623) (1.5,0.557937)
+(1.75,0.580156) (2,0.576725) (2.25,0.548378) (2.5,0.497094) (2.75,0.425972) (3,0.339059)
+(3.25,0.241120) (3.5,0.137378) (3.75,0.033229) (4,-0.066043) (4.25,-0.155553) (4.5,-0.231060)
+(4.75,-0.289187) (5,-0.327579) (5.25,-0.345014) (5.5,-0.341438) (5.75,-0.317945) (6,-0.276684)
+(6.25,-0.220721) (6.5,-0.153841) (6.75,-0.080323) (7,-0.004683) (7.25,0.068582) (7.5,0.135248)
+(7.75,0.191603) (8,0.234636) (8.25,0.262204) (8.5,0.273122) (8.75,0.267218) (9,0.245312)
+(9.25,0.209147) (9.5,0.161264) (9.75,0.104839) (10,0.043473) (10.25,-0.019020) (10.5,-0.078850)
+(10.75,-0.132470) (11,-0.176785) (11.25,-0.209325) (11.5,-0.228379) (11.75,-0.233081) (12,-0.223447)
+(12.25,-0.200357) (12.5,-0.165484) (12.75,-0.121179) (13,-0.070318) (13.25,-0.016121) (13.5,0.038049)
+(13.75,0.088895) (14,0.133375) (14.25,0.168891) (14.5,0.193429) (14.75,0.205681) (15,0.205104)};
+\addlegendentry{$J_1$}
+\addplot[only marks, primary!60!black, mark=*, mark size=1.6pt] coordinates {
+(2.4048,0) (5.5201,0) (8.6537,0)};
+\addplot[only marks, warm!75!black, mark=*, mark size=1.6pt] coordinates {
+(3.8317,0) (7.0156,0) (10.1735,0)};
+\addplot[draw=none, forget plot, domain=0:15, samples=2] {0};
+\end{axis}
+\end{tikzpicture}
+\caption{零阶与一阶贝塞尔函数（横轴 $x=k\rho$，纵轴 $J_m(x)$）。实心点是前三个零点：$J_0$ 为 2.4048、5.5201、8.6537，
+$J_1$ 为 3.8317、7.0156、10.1735。两条曲线按 $\sqrt{2/(\pi x)}$ 的包络衰减，大 $x$ 处已接近余弦，振幅按 $x^{-1/2}$ 缓慢下降，零点间距趋于 $\pi$。}
+\label{fig:sf-bessel}
+\end{figure}
+
+阶数越高，$J_m$ 离开原点时越“贴地”，因为 $J_m\sim(x/2)^m/m!$。把 \cref{eq:sf-bessel-series} 逐项求导，得到把不同阶数联系起来的递推关系\index{贝塞尔函数的递推关系}：
+\begin{equation}
+\begin{aligned}
+\frac{\dd}{\dd x}\left[x^mJ_m(x)\right]&=x^mJ_{m-1}(x), &
+\frac{\dd}{\dd x}\left[x^{-m}J_m(x)\right]&=-x^{-m}J_{m+1}(x),\\
+J_{m-1}(x)+J_{m+1}(x)&=\frac{2m}{x}J_m(x), &
+J_{m-1}(x)-J_{m+1}(x)&=2J_m'(x).
+\end{aligned}
+\label{eq:sf-bessel-recur}
+\end{equation}
+\cref{eq:sf-bessel-recur} 的用途是“升降阶”：已知 $J_0,J_1$ 就能生成所有整数阶函数，$\int x^mJ_m\dd x$ 也能化成初等函数。
+
+零点\index{贝塞尔函数的零点} $j_{mn}$（$J_m$ 的第 $n$ 个正零点）与 $j'_{mn}$（$J'_m$ 的第 $n$ 个正零点）没有解析表达式，
+但数值稳定、表也短。\cref{tab:sf-zeros} 给出低阶的前三个零点。
+
+\begin{table}[htbp]
+\centering\small
+\caption{贝塞尔函数及其导数的前三个正零点。$j'_{0n}=j_{1n}$ 是恒等式 $J_0'=-J_1$ 的直接结果，可用来核对表的读数。}
+\label{tab:sf-zeros}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+& \multicolumn{3}{c}{$J_m$ 的零点 $j_{mn}$} & \multicolumn{3}{c}{$J'_m$ 的零点 $j'_{mn}$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$m$ & $n=1$ & $n=2$ & $n=3$ & $n=1$ & $n=2$ & $n=3$ \\
+\midrule
+0 & 2.4048 & 5.5201 & 8.6537 & 3.8317 & 7.0156 & 10.1735 \\
+1 & 3.8317 & 7.0156 & 10.1735 & 1.8412 & 5.3314 & 8.5363 \\
+2 & 5.1356 & 8.4172 & 11.6198 & 3.0542 & 6.7061 & 9.9695 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+小宗量与大宗量的极限把 \cref{fig:sf-bessel} 的两端写成公式\index{贝塞尔函数的渐近式}。$x\ll1$ 时
+\begin{equation}
+\begin{aligned}
+J_0(x)&\simeq1-\frac{x^2}{4}, &
+J_m(x)&\simeq\frac{1}{m!}\left(\frac{x}{2}\right)^{m},\\
+Y_0(x)&\simeq\frac{2}{\pi}\left[\ln\frac{x}{2}+\gamma\right], &
+Y_m(x)&\simeq-\frac{(m-1)!}{\pi}\left(\frac{2}{x}\right)^{m},
+\end{aligned}
+\label{eq:sf-bessel-small}
+\end{equation}
+其中 $\gamma=0.5772$ 是欧拉常数。$x\gg1$ 时
+\begin{equation}
+\begin{aligned}
+J_m(x)&\simeq\sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{m\pi}{2}-\frac{\pi}{4}\right),\\
+Y_m(x)&\simeq\sqrt{\frac{2}{\pi x}}\sin\left(x-\frac{m\pi}{2}-\frac{\pi}{4}\right).
+\end{aligned}
+\label{eq:sf-bessel-large}
+\end{equation}
+\cref{eq:sf-bessel-large} 说明远场是“柱面波 + 相位滞后 $m\pi/2+\pi/4$”；
+\cref{eq:sf-bessel-small} 说明近轴处只有 $m=0$ 与 $m=1$ 有可观的量——小圆柱只对低阶分波有响应。
+
+最后是正交性\index{贝塞尔函数的正交性}。取 $k_n=j_{mn}/a$，则 $J_m(k_n\rho)$ 在 $[0,a]$ 上按权重 $\rho$ 正交：
+\begin{equation}
+\int_0^a J_m\left(j_{mn}\frac{\rho}{a}\right)J_m\left(j_{mn'}\frac{\rho}{a}\right)\rho\,\dd\rho
+=\frac{a^2}{2}J_{m+1}^2\left(j_{mn}\right)\delta_{nn'} .
+\label{eq:sf-bessel-orth}
+\end{equation}
+权重 $\rho$ 来自柱坐标体元 $\rho\,\dd\rho\,\dd\varphi\,\dd z$；归一化因子含 $J_{m+1}^2$，因为 $J_m$ 与 $J_{m+1}$ 由 \cref{eq:sf-bessel-recur} 相联系。
+\cref{eq:sf-bessel-orth} 是把边界数据 $f(\rho)$ 展开成 $\sum_nc_nJ_m(j_{mn}\rho/a)$ 的唯一依据。
+
+\begin{warning}{贝塞尔展开最常漏的两项}{sf-weight}
+把 $\int_0^aJ_mJ_m'\dd\rho$ 当成零，是柱坐标里最常见的错误。
+原因：\cref{eq:sf-bessel-orth} 的权是 $\rho$ 而不是 $1$，漏掉它积分不为零，系数会整体错。
+第二个错误是漏掉归一化因子 $a^2J_{m+1}^2(j_{mn})/2$，导致级数在边界上不收敛到给定数据。
+正确做法是先用边界条件把 $k$ 定成 $j_{mn}/a$，再照 \cref{eq:sf-bessel-orth} 逐项投影。
+\end{warning}
+
+\section{修正贝塞尔函数}\label{sec:sf-modified}
+
+分离常数取负时，径向方程变成虚宗量形式 $x^2R''+xR'-\left(x^2+m^2\right)R=0$。它的两个实解是修正贝塞尔函数\index{修正贝塞尔函数}
+\begin{equation}
+I_m(x)=\ii^{-m}J_m(\ii x),\qquad
+K_m(x)=\frac{\pi}{2}\ii^{m+1}H_m^{(1)}(\ii x).
+\label{eq:sf-mod-def}
+\end{equation}
+$I_m$ 在原点有界、单调增长，$K_m$ 在原点对数发散、单调衰减；两者都没有实零点。大宗量行为是一对指数
+\begin{equation}
+I_m(x)\simeq\frac{\ee^{x}}{\sqrt{2\pi x}},\qquad
+K_m(x)\simeq\sqrt{\frac{\pi}{2x}}\,\ee^{-x},\qquad
+K_0(x)\simeq-\ln\frac{x}{2}-\gamma ,
+\label{eq:sf-mod-asym}
+\end{equation}
+小宗量一行 $K_0$ 与 \cref{eq:sf-bessel-small} 的 $Y_0$ 同形，只差一个 $\pi/2$ 的系数。
+
+物理上，$I_m$ 与 $K_m$ 出现的场合都是“沿该方向不振荡、只指数变化”：圆波导截止频率以下横向场由 $I_m$ 描述；柱导体趋肤层内场按 $K_0$ 衰减；等离子体中线电荷的屏蔽势（德拜屏蔽\index{德拜屏蔽}）为
+\begin{equation}
+\phi(\rho)=\frac{\lambda_l}{2\pi\eps_0}K_0\left(\frac{\rho}{\lambda_D}\right),
+\label{eq:sf-debye}
+\end{equation}
+其中 $\lambda_l$ 是线电荷密度、$\lambda_D$ 是德拜长度。$\rho\gg\lambda_D$ 时 \cref{eq:sf-debye} 按 $\ee^{-\rho/\lambda_D}/\sqrt{\rho}$ 衰减，
+$\rho\ll\lambda_D$ 时回到 $-\ln\rho$ 的裸线电荷势——两个极限都能从 \cref{eq:sf-mod-asym} 直接读出。
+
+\section{勒让德函数与球谐函数}\label{sec:sf-legendre}
+
+球坐标的角向方程只依赖 $x=\cos\theta$。$x=\pm1$ 对应极轴，物理量在那里必须有界；
+这条要求把连续的本征值 $l(l+1)$ 换成一列离散值 $l=0,1,2,\dots$。$m=0$ 时 \cref{eq:apj-legendre-eq} 退化为
+\begin{equation}
+\left(1-x^2\right)P''-2xP'+l(l+1)P=0 ,
+\label{eq:sf-p-eq}
+\end{equation}
+它在 $[-1,1]$ 上的有界解是勒让德多项式\index{勒让德多项式}（Legendre polynomial），可由罗德里格斯公式\index{罗德里格斯公式}一次写出：
+\begin{equation}
+P_l(x)=\frac{1}{2^ll!}\frac{\dd^l}{\dd x^l}\left(x^2-1\right)^l .
+\label{eq:sf-rodrigues}
+\end{equation}
+前四阶为 $P_0=1$、$P_1=x$、$P_2=(3x^2-1)/2$、$P_3=(5x^3-3x)/2$。
+$P_l(1)=1$ 对一切 $l$ 成立，$P_l$ 的奇偶性与 $l$ 一致，在 $(-1,1)$ 内恰有 $l$ 个零点。
+
+% ---------- P_0 至 P_3 ----------
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=3.7cm,
+  xmin=-1, xmax=1, ymin=-1.15, ymax=1.15,
+  xlabel={$x=\cos\theta$}, ylabel={$P_l(x)$},
+  xtick={-1,-0.5,0,0.5,1}, ytick={-1,-0.5,0,0.5,1},
+  tick label style={font=\small}, label style={font=\small},
+  grid=major, grid style={rulegray!45},
+  legend columns=2,
+  legend style={font=\small, draw=none, fill=none, at={(0.99,0.02)}, anchor=south east},
+]
+\addplot[primary, thick, domain=-1:1, samples=2] {1};
+\addlegendentry{$P_0$}
+\addplot[warm, thick, domain=-1:1, samples=2] {x};
+\addlegendentry{$P_1$}
+\addplot[accent, thick, domain=-1:1, samples=81] {(3*x^2-1)/2};
+\addlegendentry{$P_2$}
+\addplot[crimson, thick, domain=-1:1, samples=81] {(5*x^3-3*x)/2};
+\addlegendentry{$P_3$}
+\addplot[draw=none, forget plot, domain=-1:1, samples=2] {0};
+\end{axis}
+\end{tikzpicture}
+\caption{前四个勒让德多项式（横轴 $x=\cos\theta\in[-1,1]$）。四条曲线在 $x=1$ 处都取 $1$，$P_1,P_3$ 为奇函数、$P_0,P_2$ 为偶函数。
+阶数越高，极轴附近越陡：$P_l$ 在 $x=\pm1$ 的斜率按 $l(l+1)/2$ 增长，这是球谐多极在极轴方向变化最快的原因。}
+\label{fig:sf-legendre}
+\end{figure}
+
+把 $P_l$ 打包成一个母函数，是处理 $1/|\vecr-\vecr'|$ 的捷径：
+\begin{equation}
+\frac{1}{\sqrt{1-2xt+t^2}}=\sum_{l=0}^{\infty}P_l(x)\,t^l,\qquad |t|<1 .
+\label{eq:sf-generating}
+\end{equation}
+取 $t=r_</r_>$、$x=\cos\gamma$（$\gamma$ 是 $\vecr$ 与 $\vecr'$ 的夹角），\cref{eq:sf-generating} 立刻给出库仑势的球谐展开
+\begin{equation}
+\frac{1}{|\vecr-\vecr'|}=\sum_{l=0}^{\infty}\frac{r_<^{\,l}}{r_>^{\,l+1}}P_l(\cos\gamma),
+\label{eq:sf-coulomb}
+\end{equation}
+它是多极展开、格林函数球谐展开与 \cref{eq:apj-legendre-eq} 的物理出身。$l=0$ 项是单极、$l=1$ 项是偶极、$l=2$ 项是四极。
+
+相邻阶之间由递推联系：
+\begin{equation}
+(l+1)P_{l+1}(x)=(2l+1)xP_l(x)-lP_{l-1}(x),\qquad
+\left(1-x^2\right)P_l'(x)=l\left[P_{l-1}(x)-xP_l(x)\right].
+\label{eq:sf-p-recur}
+\end{equation}
+第一式逐阶生成，第二式把导数换成函数值——计算表面电荷或法向场时省掉一次求导。正交性\index{勒让德多项式的正交性}给出展开系数的分母：
+\begin{equation}
+\int_{-1}^{1}P_l(x)P_{l'}(x)\,\dd x=\frac{2}{2l+1}\delta_{ll'} .
+\label{eq:sf-p-orth}
+\end{equation}
+权重是 $1$，与 \cref{eq:sf-bessel-orth} 的 $\rho$ 形成对照；二者的差别只来自坐标的雅可比因子。
+
+$m\ne0$ 时角向方程的解是连带勒让德函数\index{连带勒让德函数}
+\begin{equation}
+P_l^m(x)=(-1)^m\left(1-x^2\right)^{m/2}\frac{\dd^m}{\dd x^m}P_l(x),\qquad 0\le m\le l,
+\label{eq:sf-assoc-def}
+\end{equation}
+因子 $(-1)^m$ 是 Condon--Shortley 相位约定，取它与否会改变球谐的符号。连带勒让德函数的正交关系带上 $(l+m)!/(l-m)!$：
+\begin{equation}
+\int_{-1}^{1}P_l^m(x)P_{l'}^m(x)\,\dd x=\frac{2}{2l+1}\frac{(l+m)!}{(l-m)!}\delta_{ll'} .
+\label{eq:sf-assoc-orth}
+\end{equation}
+
+把 \cref{eq:sf-assoc-def} 与方位因子组合，得到球谐函数\index{球谐函数}
+\begin{equation}
+Y_{lm}(\theta,\varphi)=\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\,\ee^{\ii m\varphi},
+\label{eq:sf-ylm}
+\end{equation}
+它在单位球面上正交归一：
+\begin{equation}
+\int Y_{l'm'}^{*}(\theta,\varphi)\,Y_{lm}(\theta,\varphi)\,\dd\Omega=\delta_{ll'}\delta_{mm'} .
+\label{eq:sf-ylm-orth}
+\end{equation}
+球谐的加法公式\index{球谐函数的加法公式}把“两个方向上的球谐求和”压回一个 $P_l$：
+\begin{equation}
+\sum_{m=-l}^{l}Y_{lm}^{*}(\theta',\varphi')\,Y_{lm}(\theta,\varphi)=\frac{2l+1}{4\pi}P_l(\cos\gamma),
+\label{eq:sf-addition}
+\end{equation}
+其中 $\cos\gamma=\unitvec{r}\cdot\unitvec{r}'$。\cref{eq:sf-addition} 与 \cref{eq:sf-coulomb} 是同一条式子的两种写法：前者按球谐展开（角动量指标清楚），后者按 $P_l$ 展开（$P_l$ 好算）；多极辐射用前者，边值问题用后者。
+
+\begin{warning}{球谐有三套归一化}{sf-norm}
+$Y_{lm}$ 的归一化有 $4\pi$、$1$ 与实球谐三套约定，$P_l^m$ 的相位也有带 $(-1)^m$ 与不带两套。
+混用的后果不是“差一个常数”，而是加法公式 \cref{eq:sf-addition} 多出 $(-1)^m$ 或 $4\pi/(2l+1)$，
+多极系数与势的乘积对不上。本附录统一用 \cref{eq:sf-ylm} 的约定：$P_l^m$ 带 Condon--Shortley 相位、
+$Y_{lm}$ 归一化为 $1$；引用别人的公式前先核对这两处。
+\end{warning}
+
+\section{球贝塞尔函数}\label{sec:sf-sphbessel}
+
+球坐标的径向方程是 $r^2R''+2rR'+\left[k^2r^2-l(l+1)\right]R=0$。它的解可以由半整数阶贝塞尔函数直接读出：
+\begin{equation}
+j_l(x)=\sqrt{\frac{\pi}{2x}}\,J_{l+1/2}(x),\qquad
+n_l(x)=\sqrt{\frac{\pi}{2x}}\,Y_{l+1/2}(x),\qquad
+h_l^{(1)}(x)=j_l(x)+\ii n_l(x).
+\label{eq:sf-sph-def}
+\end{equation}
+$j_l$ 在原点有界，$n_l$ 在原点发散，$h_l^{(1)}$ 是出射球面波。低阶解是初等函数：$j_0=\sin x/x$、$n_0=-\cos x/x$、
+$j_1=\sin x/x^2-\cos x/x$、$n_1=-\cos x/x^2-\sin x/x$。两个极限一读即得：
+\begin{equation}
+\begin{aligned}
+j_l(x)&\simeq\frac{x^l}{(2l+1)!!},\quad
+n_l(x)\simeq-\frac{(2l-1)!!}{x^{l+1}}\quad (x\ll1);\\
+j_l&\simeq\frac{1}{x}\sin\left(x-\frac{l\pi}{2}\right),\quad
+n_l\simeq-\frac{1}{x}\cos\left(x-\frac{l\pi}{2}\right)\quad (x\gg1).
+\end{aligned}
+\label{eq:sf-sph-asym}
+\end{equation}
+远场一行给出 $h_l^{(1)}\simeq(-\ii)^{l+1}\ee^{\ii x}/x$：振幅只按 $1/r$ 衰减，每升一阶多一个 $(-\ii)$ 的相位。相邻阶之间有递推
+\begin{equation}
+\frac{2l+1}{x}f_l(x)=f_{l-1}(x)+f_{l+1}(x),\qquad f=j,n,h^{(1)},
+\label{eq:sf-sph-recur}
+\end{equation}
+球贝塞尔函数\index{球贝塞尔函数} $j_l,n_l$ 把 $j_0,n_0$ 生成到任意阶，是球面波展开与 Mie 级数计算的起点。$l=1$ 的角向部分 $\sin\theta$ 正是偶极辐射的图样，更高阶对应四极以上，这一对应在 \cref{ch:radiation} 的多极展开里反复使用。
+
+\section{四个场景}\label{sec:sf-scenes}
+
+四族函数各自对应一类边界几何。下面四个场景按“柱—柱散射—球多极—球边界”排列，每个都给一个可复算的数值结果。
+
+\subsection{圆波导的截止频率}\label{subsec:sf-waveguide}
+
+半径 $a$ 的理想导体圆波导，内壁切向电场为零。对 TE 模（$E_z=0$），壁面条件 $\partial B_z/\partial\rho=0$ 给出
+\begin{equation}
+J_m'(k_ca)=0\ \Rightarrow\ k_c=\frac{j'_{mn}}{a}\ (\text{TE}_{mn}),\qquad
+J_m(k_ca)=0\ \Rightarrow\ k_c=\frac{j_{mn}}{a}\ (\text{TM}_{mn}),
+\label{eq:sf-waveguide-bc}
+\end{equation}
+截止频率由 $k_c$ 直接给出：
+\begin{equation}
+f_{c,mn}=\frac{c\,k_c}{2\pi}=\frac{c}{2\pi a}
+\begin{cases}
+j'_{mn}, & \text{TE}_{mn},\\
+j_{mn}, & \text{TM}_{mn}.
+\end{cases}
+\label{eq:sf-waveguide-fc}
+\end{equation}
+\cref{eq:sf-waveguide-fc} 把波导设计变成查 \cref{tab:sf-zeros}：最低零点决定主模\index{圆波导!截止频率}，次低零点决定单模带宽的上边界。
+
+\begin{example}{圆波导的单模带宽}{waveguide-circular}
+半径 $a=\SI{2}{\cm}$ 的理想导体圆波导。求 $\mathrm{TE}_{11}$、$\mathrm{TM}_{01}$、$\mathrm{TE}_{21}$ 的截止频率，
+并给出只传 $\mathrm{TE}_{11}$ 的频段。
+
+\textbf{解}：公共因子 $c/(2\pi a)=2.998\times10^{8}/(2\pi\times0.02)=\SI{2.386}{GHz}$。
+查 \cref{tab:sf-zeros}：$j'_{11}=1.8412$，$j_{01}=2.4048$，$j'_{21}=3.0542$。代入 \cref{eq:sf-waveguide-fc} 得
+\[
+f_{c}(\mathrm{TE}_{11})=\SI{4.39}{GHz},\qquad
+f_{c}(\mathrm{TM}_{01})=\SI{5.74}{GHz},\qquad
+f_{c}(\mathrm{TE}_{21})=\SI{7.29}{GHz}.
+\]
+单模频段为 \SI{4.39}{GHz} 到 \SI{5.74}{GHz}，带宽比 $5.74/4.39=1.31$。
+
+\textbf{讨论}：$\mathrm{TE}_{11}$ 是主模，因为 $j'_{11}=1.8412$ 是所有 $j_{mn}$ 与 $j'_{mn}$ 中最小的正零点；
+次低的是 $j_{01}=2.4048$（$\mathrm{TM}_{01}$），两者之比 $1.306$ 就是圆波导单模带宽的上限。
+矩形波导的单模带宽可达 $2:1$（\cref{ch:waves}），圆波导只有 $1.31:1$——角向简并的代价。
+\end{example}
+
+\subsection{理想导体圆柱的散射}\label{subsec:sf-cylinder}
+
+平面波垂直入射到半径 $a$ 的理想导体圆柱，电场沿柱轴（TM 极化）。入射场按柱坐标展开，这一步只用 $J_m$：
+\begin{equation}
+\ee^{\ii kx}=\ee^{\ii k\rho\cos\varphi}=\sum_{m=-\infty}^{\infty}\ii^mJ_m(k\rho)\,\ee^{\ii m\varphi}.
+\label{eq:sf-jacobi}
+\end{equation}
+\cref{eq:sf-jacobi} 称为雅可比--安格尔展开，它说明“一束平面波”在柱坐标里就是无穷多个 $J_m$ 分波的叠加。
+散射场必须满足出射条件，因此只能用 $H_m^{(1)}$：
+\begin{equation}
+E_z=E_0\sum_{m=-\infty}^{\infty}\left[\ii^mJ_m(k\rho)+A_mH_m^{(1)}(k\rho)\right]\ee^{\ii m\varphi}.
+\label{eq:sf-cyl-expansion}
+\end{equation}
+理想导体表面 $E_z(a,\varphi)=0$ 对每个 $m$ 独立成立，于是
+\begin{equation}
+A_m=-\ii^m\frac{J_m(ka)}{H_m^{(1)}(ka)} .
+\label{eq:sf-cyl-amp}
+\end{equation}
+\cref{eq:sf-cyl-amp} 是“边界条件逐分波匹配”的最简范例：$m$ 之间没有耦合，一个比值定一个系数。
+散射宽度（单位长度的散射截面）由远场能流得到
+\begin{equation}
+\sigma=\frac{4}{k}\sum_{m=-\infty}^{\infty}\left|A_m\right|^2 ,
+\label{eq:sf-cyl-sigma}
+\end{equation}
+推导只用到 $\left|H_m^{(1)}(k\rho)\right|^2\simeq2/(\pi k\rho)$ 与 $\int_0^{2\pi}\ee^{\ii(m-m')\varphi}\dd\varphi=2\pi\delta_{mm'}$。
+
+\begin{example}{圆柱散射宽度：两个极限之间}{cyl-scatter}
+半径 $a=\SI{5}{\cm}$ 的理想导体圆柱，频率 \SI{3}{GHz}，电场沿柱轴。求 $ka$，并用 \cref{eq:sf-cyl-sigma} 判断
+“$\sigma\simeq2a$”是否可用。
+
+\textbf{解}：$k=2\pi f/c=\SI{62.8}{m^{-1}}$，故 $ka=62.8\times0.05=\pi$。
+按 \cref{eq:sf-cyl-amp} 逐项求和，$|m|\le10$ 即收敛，得 $\sigma=2.457\times(2a)=\SI{24.6}{cm}$。
+
+\textbf{讨论}：$ka\gg1$ 时各分波 $|A_m|\to1/2$，求和给出 $\sigma\to4a$，即几何阴影宽度 $2a$ 的两倍——
+大不透明体的消光截面是几何截面的两倍，这一结论对球、柱、圆盘都成立。本例 $ka=\pi$ 处
+$\sigma=24.6$ cm 比 $4a=20$ cm 高 23\%；$ka=4\pi$（$a=\SI{20}{cm}$）高 9\%；$ka=10\pi$ 高 5\%。
+另一头 $ka\ll1$ 时 $m=0$ 分波的对数项主导（$|A_0|^2\propto1/\ln^2ka$），$\sigma$ 随频率降低而缓慢增大，不服从 Rayleigh 的 $(ka)^3$ 律——那条律只属于 TE 极化。中间区逐项求和是唯一可靠做法。
+\end{example}
+
+\subsection{球谐多极展开}\label{subsec:sf-multipole}
+
+任意局域电荷分布\index{球谐多极展开}在球外的势按 $Y_{lm}$ 展开，系数由 \cref{eq:sf-ylm-orth} 投影得到：
+\begin{equation}
+q_{lm}=\int\rho(\vecr')\,r'^{\,l}\,Y_{lm}^{*}(\theta',\varphi')\,\dd V' ,
+\label{eq:sf-qlm}
+\end{equation}
+\begin{equation}
+\phi(\vecr)=\frac{1}{4\pi\eps_0}\sum_{l=0}^{\infty}\frac{4\pi}{2l+1}\frac{1}{r^{l+1}}
+\sum_{m=-l}^{l}q_{lm}Y_{lm}(\theta,\varphi).
+\label{eq:sf-multipole}
+\end{equation}
+\cref{eq:sf-qlm} 的 $r'^{\,l}$ 与 \cref{eq:sf-multipole} 的 $r^{-(l+1)}$ 是 \cref{eq:sf-coulomb} 中 $r_<^{\,l}/r_>^{\,l+1}$ 的两半：
+源在内部取 $r_<$，场点在外部取 $r_>$。$l=0$ 项只认总电荷，$l=1$ 项只认偶极矩，$l=2$ 项只认四极矩。
+
+两个相距 $d$ 的同号电荷 $q$ 给出 $q_{00}=2q/\sqrt{4\pi}$、$q_{20}=(qd^2/2)\sqrt{5/(4\pi)}$，
+$l=1$ 项严格为零——对称性直接删掉一半系数；$r\gg d$ 时四极项与单极项之比约为 $(d/r)^2$ 量级。
+
+
+\subsection{球面边界条件：逐阶匹配}\label{subsec:sf-sphere-bc}
+
+球外无源区域的通解是 \cref{eq:apj-legendre-eq} 的两个径向幂次乘以 $P_l$：
+\begin{equation}
+\phi(r,\theta)=\sum_{l=0}^{\infty}\left(A_lr^l+B_lr^{-(l+1)}\right)P_l(\cos\theta).
+\label{eq:sf-sph-ansatz}
+\end{equation}
+在 $r=a$ 上给定边界数据 $\phi(a,\theta)$，用 \cref{eq:sf-p-orth} 把两边逐阶投影\index{逐阶匹配}：
+\begin{equation}
+A_la^l+B_la^{-(l+1)}=\frac{2l+1}{2}\int_0^{\pi}\phi(a,\theta)\,P_l(\cos\theta)\sin\theta\,\dd\theta .
+\label{eq:sf-projection}
+\end{equation}
+\cref{eq:sf-projection} 是勒让德正交性在边值问题里的全部作用：边界数据的每个角向分量独立决定一对系数，
+$l$ 之间不耦合。这正是“逐阶匹配”四个字的含义。
+
+\begin{example}{导体球在均匀电场中}{sphere-uniform-field}
+半径 $a=\SI{1}{cm}$ 的接地导体球置于均匀外场 $E_0=\SI{1}{kV/cm}$ 中。求球外电势、表面电荷密度与感生偶极矩。
+
+\textbf{解}：外场写作 $\phi_0=-E_0r\cos\theta=-E_0rP_1(\cos\theta)$，只有 $l=1$ 分量。
+由 \cref{eq:sf-sph-ansatz} 与 $r\to\infty$ 的条件，$A_1=-E_0$、其余 $A_l=0$；由 \cref{eq:sf-projection} 与 $\phi(a,\theta)=0$，
+$B_1=E_0a^3$，其余 $B_l=0$。于是
+\begin{equation}
+\phi_{\text{out}}=-E_0r\cos\theta+E_0\frac{a^3}{r^2}\cos\theta ,
+\label{eq:sf-sphere-phi}
+\end{equation}
+表面电荷密度由法向场给出：
+\begin{equation}
+\sigma(\theta)=-\eps_0\left.\frac{\partial\phi}{\partial r}\right|_{r=a}=3\eps_0E_0\cos\theta ,
+\label{eq:sf-sphere-sigma}
+\end{equation}
+等效偶极矩为
+\begin{equation}
+\vecp=4\pi\eps_0a^3\vecE_0 .
+\label{eq:sf-sphere-p}
+\end{equation}
+代入 $a=\SI{1}{cm}$、$E_0=10^{5}\,\mathrm{V/m}$：$p=1.11\times10^{-11}\,\mathrm{C}\cdot\mathrm{m}$，
+$\sigma_{\max}=2.66\times10^{-6}\,\mathrm{C/m^2}$，球面最大场强 $3E_0=3\times10^{5}\,\mathrm{V/m}$（约为空气击穿场强的十分之一）。
+
+\textbf{讨论}：三项结果都只用到 $l=1$ 一对系数，因为外场本身只含 $l=1$；换成 $\propto r^2P_2$ 的四极场就只动 $l=2$ 一对系数——“边界数据的角向谱决定系数的阶数”是逐阶匹配的一般结论。球外解在 $r=a$ 处严格等势，可作为 \cref{eq:sf-sphere-phi} 的两项自检。
+\end{example}
+
+\section{把边界数据变成系数}\label{sec:sf-projection}
+
+\cref{sec:sf-scenes} 的四个例子用了同一套动作：按几何选基函数，用齐次边界条件定本征值，投影求系数\index{正交展开}，回代后检查极限。柱坐标下的这类级数叫傅里叶--贝塞尔级数\index{傅里叶-贝塞尔级数}。轴对称的球面数据用
+\begin{equation}
+\begin{aligned}
+c_l&=\frac{2l+1}{2}\int_{-1}^{1}f(x)P_l(x)\,\dd x,\\
+c_n&=\frac{2}{a^2J_{m+1}^2(j_{mn})}\int_0^{a}f(\rho)J_m\left(j_{mn}\frac{\rho}{a}\right)\rho\,\dd\rho .
+\end{aligned}
+\label{eq:sf-coef}
+\end{equation}
+第二式用于柱面数据。
+收敛性有三条判据：系数随阶数衰减，衰减越快级数越短；区域内部一致收敛、可逐项求导；
+边界数据有跳跃时出现 Gibbs 振荡，幅度不随阶数消失，只把过冲压到跳跃点附近；求导一次损失一阶收敛速度，
+所以先算势再算场时，场比势更难算准。
+基函数必须与边界几何匹配：\cref{eq:sf-bessel-orth} 只对 $k=j_{mn}/a$ 成立，取别的 $k$ 积分不为零；
+环形域或半圆柱要换成 $J_m$ 与 $Y_m$ 的组合，球面同理，$\theta$ 的积分区间必须是 $[0,\pi]$。
+
+四族函数的分工压成一句话：$J_m,Y_m$ 管柱面振荡，$I_m,K_m$ 管柱面衰减，$P_l,P_l^m,Y_{lm}$ 管球面角向分层，$j_l,n_l$ 管球面径向传播。

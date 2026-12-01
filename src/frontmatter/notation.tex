@@ -1,0 +1,53 @@
+% ============ 符号说明 ============
+\chapter*{符号说明}
+\addcontentsline{toc}{chapter}{符号说明}
+\markboth{符号说明}{}
+
+\begin{center}
+\footnotesize\renewcommand{\arraystretch}{0.96}
+\begin{tabular}{@{}llp{0.38\textwidth}@{}}
+\toprule
+\textbf{符号} & \textbf{含义} & \textbf{说明} \\
+\midrule
+\hypertarget{symA}{$\vecA, \bm{A}$} & 一般矢量 / 磁矢势（上下文区分） & 粗体或带箭头；磁矢势时 $\vecB = \curl\vecA$，单位 \si{T.m} = \si{Wb/m} \\
+\hypertarget{symScalarA}{$A$} & 标量 & 斜体 \\
+\hypertarget{symnhat}{$\hat{\vect{n}}, \unitvec{n}$} & 单位矢量 & 模长为1 \\
+\hypertarget{symr}{$\vect{r}$} & 场点位置矢量 & 观察点的坐标 \\
+\hypertarget{symrprime}{$\vect{r}'$} & 源点位置矢量 & 电荷/电流所在位置 \\
+\hypertarget{symR}{$R = |\vect{r}-\vect{r}'|$} & 源点到场点距离 & 推迟势中用 \\
+\hypertarget{symgrad}{$\grad, \nabla$} & 梯度算子 & 第1章\S1.3 \\
+\hypertarget{symdivg}{$\divg$} & 散度 & $\nabla\cdot$ \\
+\hypertarget{symcurl}{$\curl$} & 旋度 & $\nabla\times$ \\
+\hypertarget{symlap}{$\lap$} & 拉普拉斯算子 & $\nabla^2$ \\
+\hypertarget{symdiff}{$\diff$} & 微分符号 & 正体$\mathrm{d}$ \\
+\hypertarget{symii}{$\ii$} & 虚数单位 & $\mathrm{i}=\sqrt{-1}$ \\
+\hypertarget{symee}{$\ee$} & 自然对数底 & $\mathrm{e}$ \\
+\hypertarget{symeps0}{$\eps_0$} & 真空介电常数 & $\approx 8.854\times 10^{-12}\,\mathrm{F/m}$ \\
+\hypertarget{symmuz0}{$\mu_0$} & 真空磁导率 & $4\pi\times 10^{-7}\,\mathrm{H/m}$ \\
+\hypertarget{symc}{$c$} & 光速 & $1/\sqrt{\mu_0\eps_0}\approx 3\times 10^8\,\mathrm{m/s}$ \\
+\midrule
+\multicolumn{3}{l}{\textit{—— 电磁场量（第 3、6 章引入）——}} \\
+\hypertarget{symE}{$\vecE$} & 电场强度 & 基本场，单位 \si{V/m}，红色标注 \\
+\hypertarget{symD}{$\vect{D}$} & 电位移矢量 & $\eps_0\vecE + \vect{P}$，单位 \si{C/m^2} \\
+\hypertarget{symP}{$\vect{P}$} & 极化强度 & 偶极矩密度，单位 \si{C/m^2} \\
+\hypertarget{symB}{$\vecB$} & 磁感应强度 & 基本场，单位 \si{T}，蓝色标注 \\
+\hypertarget{symH}{$\vect{H}$} & 磁场强度 & $\vecB/\mu_0 - \vect{M}$，单位 \si{A/m} \\
+\hypertarget{symM}{$\vect{M}$} & 磁化强度 & 偶极矩密度，单位 \si{A/m} \\
+\midrule
+\multicolumn{3}{l}{\textit{—— 势与能量（第 2、5、7 章引入）——}} \\
+\hypertarget{symphi}{$\phi$} & 标量电势 & $\vecE = -\grad\phi - \partial\vecA/\partial t$，单位 \si{V} \\
+\hypertarget{symu}{$u$} & 电磁场能量密度 & $u = \frac{1}{2}(\eps_0 E^2 + B^2/\mu_0)$，单位 \si{J/m^3} \\
+\hypertarget{symS}{$\vect{S}$} & 坡印廷矢量（能流密度） & $\vecE \times \vect{H}$，单位 \si{W/m^2} \\
+\hypertarget{symchi}{$\chi_e,\ \chi_m$} & 电极化率 / 磁化率 & 无量纲，$\eps_r = 1+\chi_e$，$\mu_r = 1+\chi_m$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.6em}
+\noindent\textbf{约定}：
+\begin{itemize}[nosep]
+\item 三维空间矢量用粗体（$\vecE$），四维时空矢量用上标（$A^\mu$）
+\item 源点坐标带撇（$\vect{r}'$），场点坐标不带撇（$\vect{r}$）
+\item 偏导数记号：$\partial_x = \partial/\partial x$，$\partial_t = \partial/\partial t$
+\item 重复指标默认求和（爱因斯坦求和约定，第1章起使用）
+\end{itemize}

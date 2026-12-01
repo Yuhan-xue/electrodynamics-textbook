@@ -1,0 +1,1074 @@
+% =====================================================================
+%  第7章  时变电磁场与麦克斯韦方程组
+%  重写版（v3 规范）：章首 epigraph + chapterlead + goal + route
+%  主线：电荷守恒 → 法拉第 → 位移电流 → 麦克斯韦 → 能量 → 动量 → 规范
+% =====================================================================
+\chapter{时变电磁场与麦克斯韦方程组}
+\label{ch:maxwell}
+
+\epigraph{从实验事实到统一理论，往往只差一小块拼图；补上它，整个图像立刻自洽。}{——关于麦克斯韦 1865 年那篇论文的一个注记}
+
+\chapterlead{静止电荷产生电场，恒定电流产生磁场，两者互不相干。可是当电流随时间变化时，安培环路定理不再自洽，电场与磁场之间开始互相激发。本章要解决的问题是：如何修改方程使理论自洽，修改后的方程组又给出怎样的物理图像。工具是法拉第定律、位移电流和势的规范自由度。路线是：先由电荷守恒给出连续性方程，再用法拉第定律描述磁生电，用位移电流补全电生磁，合成麦克斯韦方程组，最后从方程读出能量、动量和规范三条推论。结果是四个方程统一了电、磁与光，并且严格保证电荷守恒。}
+
+\begin{goal}
+\begin{itemize}
+  \item 写出电荷守恒的连续性方程 $\partial\rho/\partial t+\divg\vecJ=0$，并能由它判断一个给定的电流分布是否物理上可能。
+  \item 陈述法拉第定律与楞次定律，说明“感应电动势来自磁通量变化”这一表述在导体静止与导体运动两种情形下的差别。
+  \item 说出位移电流的定义与量级，说明没有它时安培环路定理会得出什么矛盾、为什么必须补上它。
+  \item 默写麦克斯韦方程组的微分形式与积分形式，并说明每个方程的物理含义与适用条件。
+  \item 由坡印廷定理计算能流与能量密度；由麦克斯韦应力张量计算辐射压力或极板间的作用力；写出 $\vecA$、$\phi$ 的洛伦兹规范与库仑规范。
+\end{itemize}
+\end{goal}
+
+\begin{route}
+\begin{itemize}
+  \item 想先建立物理图像：读 \cref{sec:charge-conservation} 与 \cref{sec:faraday}，抓住“通量变化激发环流”这一条线索。
+  \item 想做计算题：\cref{sec:displacement}、\cref{sec:energy} 与 \cref{sec:momentum} 的例题覆盖了位移电流、能流与辐射压力三类典型计算。
+  \item 想理解结构：\cref{sec:maxwell-eqs} 与 \cref{sec:gauge} 把四个方程与势的规范自由度放在一起，是进入第 8 章波动理论的入口。
+\end{itemize}
+\end{route}
+
+% =====================================================================
+\section{电荷、电流与电荷守恒}
+\label{sec:charge-conservation}
+
+十九世纪六十年代之前，电学与磁学被看作两门独立的学科：库仑定律描述静止电荷之间的作用，安培定律描述恒定电流之间的作用。把两者联系起来的第一个线索并不是方程，而是一条会计原则：电荷不会凭空产生，也不会凭空消失。这条原则在静场情形下是隐含的（静电场中电流为零，电荷分布不变），一旦电流随时间变化，它就变成对场方程的一个硬性约束，并且最终迫使电场与磁场互相激发。
+
+\subsection{电流密度与连续性方程}
+
+设电荷体密度为 $\rho(\vecr,t)$，电流密度为 $\vecJ(\vecr,t)$，后者定义为单位时间穿过单位面积的电荷量，单位是 \si{A/m^2}。考虑空间中的一个固定闭合曲面 $S$，它包围体积 $V$。单位时间内流出 $S$ 的电荷量为 $\oint_S \vecJ\cdot\diff\vect{S}$，而 $V$ 内电荷的减少率为 $-\diff{}t\int_V\rho\diff V$。电荷守恒要求二者相等：
+\begin{equation}
+\oint_S \vecJ\cdot\diff\vect{S} = -\frac{\diff}{\diff t}\int_V \rho\diff V .
+\label{eq:charge-conservation-integral}
+\end{equation}
+利用散度定理把面积分化为体积分，并注意到积分区域 $V$ 固定不动，可以把时间导数移入积分号内：
+\begin{equation}
+\int_V\left(\divg\vecJ+\frac{\partial\rho}{\partial t}\right)\diff V = 0 .
+\label{eq:charge-conservation-volume}
+\end{equation}
+由于 $V$ 任意，被积函数必须处处为零，于是得到连续性方程的微分形式：
+\begin{equation}
+\boxed{\;\divg\vecJ+\frac{\partial\rho}{\partial t}=0\;}
+\label{eq:continuity-equation}
+\end{equation}
+\begin{impEqbox}{连续性方程}
+连续性方程 \cref{eq:continuity-equation} 是电荷守恒的局域表述：某点电流密度的散度等于该点电荷密度减少的速率。它与麦克斯韦方程组并列，是电磁理论中唯一一条不依赖场的具体形式、只依赖守恒律的方程。\index{连续性方程}\index{电荷守恒}
+\end{impEqbox}
+
+把 \cref{eq:continuity-equation} 与高斯定律 $\divg\vecE=\rho/\eps_0$ 联立，立刻得到一个有用的推论。对高斯定律求时间偏导，再代入连续性方程：
+\begin{equation}
+\frac{\partial\rho}{\partial t}=\eps_0\frac{\partial}{\partial t}\divg\vecE
+=-\divg\vecJ
+\quad\Longrightarrow\quad
+\divg\left(\eps_0\frac{\partial\vecE}{\partial t}+\vecJ\right)=0 .
+\label{eq:div-j-plus-de}
+\end{equation}
+括号内的量散度为零，这正是 \cref{sec:displacement} 中位移电流的出发点。换句话说，位移电流并不是为了“凑”出一个漂亮的方程而硬加进去的，它是电荷守恒与高斯定律的直接推论：既然 $\vecJ$ 的散度不为零，就必须有一个同样量纲的项来补偿。
+
+\begin{warning}{磁通量不等于电动势}{flux-not-emf}
+一个常见的混淆是把“穿过回路的磁通量 $\Phi_B$”与“感应电动势 $\varepsilon$”当作同一个量。$\Phi_B$ 的单位是 \si{Wb}，$\varepsilon$ 的单位是 \si{V}，两者相差一个时间导数：只有磁通量\emph{变化}时才产生电动势，磁通量很大但恒定（例如把一个超导线圈放在强磁场中并保持不动）时电动势为零。另一种混淆是认为“磁通量越大电动势越大”：感应电动势取决于磁通量的变化率，与磁通量本身的大小无关。判断感应电流方向时，应先写出 $\Phi_B(t)$ 的表达式再求导，而不是凭直觉比较“磁通量变大还是变小”。
+\end{warning}
+
+\subsection{电荷守恒对场方程的约束}
+
+连续性方程看似只是一个会计等式，它对场方程的结构却有很强的约束力。以安培环路定理为例，静磁学中的形式是 $\curl\vecB=\muz\vecJ$。对它取散度，左端恒为零（任意旋度的散度为零，见第~\ref{ch:math}~章的矢量恒等式），于是要求 $\divg\vecJ=0$。这在恒定电流情形下成立，因为电荷不会在任何地方堆积。但当电流随时间变化时，$\partial\rho/\partial t\neq0$，$\divg\vecJ$ 一般不为零，等式两端立刻矛盾。
+
+这个矛盾可以用一个具体例子看清楚。给平行板电容器充电时，导线中有电流 $I$，极板上的电荷以 $\diff Q/\diff t=I$ 增加；可是极板之间的真空中并没有电荷流动，若在极板之间取一个闭合曲面把一块极板包住，穿过该曲面的传导电流为零，而包围的电荷却在增加。若坚持 $\curl\vecB=\muz\vecJ$，由斯托克斯定理得到的环路积分只由穿过回路的传导电流决定，那么取不同的回路（一个被导线穿过、一个在极板之间）会得到相互矛盾的磁场。矛盾只能靠修改安培定律来消除，修改的方式正是下一节要讨论的位移电流。
+
+\begin{example}{球对称电荷云衰减：位移电流从哪里来}{sphere-decay-ex}
+真空中有一团球对称电荷云，电荷密度随时间按 $\rho(t)=\rho_0\ee^{-t/\tau}$ 衰减，其中 $\rho_0=\SI{1.0\times10^{-6}}{C/m^3}$、$\tau=\SI{1}{ms}$。求电流密度，并由高斯定律算出 $\partial\vecE/\partial t$；再讨论：若只用传导电流去套安培环路定理，会得到什么矛盾？
+\end{example}
+
+\par\smallskip\noindent\textbf{解：}\hspace{0.3em}\ignorespaces
+\textbf{第一步，用连续性方程求电流密度。} 由球对称性设 $\vecJ=J(r,t)\unitvec{r}$。取半径为 $r$ 的球面，\cref{eq:charge-conservation-integral} 给出
+\[
+4\pi r^2J(r,t)=-\frac{\diff}{\diff t}\left(\frac{4}{3}\pi r^3\rho\right)=\frac{4}{3}\pi r^3\frac{\rho}{\tau},
+\]
+故 $J(r,t)=\rho r/(3\tau)$，方向沿径向向外。代回 \cref{eq:continuity-equation} 检验：$\divg\vecJ=\frac{1}{r^2}\frac{\partial}{\partial r}(r^2J)=\rho/\tau=-\partial\rho/\partial t$，守恒律满足。在 $r=\SI{5}{cm}$ 处，$J=\dfrac{10^{-6}\times0.05}{3\times10^{-3}}=\SI{1.7\times10^{-5}}{A/m^2}$。
+
+\textbf{第二步，用高斯定律求 $\vecE$ 及其变化率。} 由球对称性，$r$ 处的电场只由 $r$ 内的电荷决定：$4\pi r^2E=\rho\cdot\frac{4}{3}\pi r^3/\eps_0$，故
+\[
+\vecE=\frac{\rho r}{3\eps_0}\unitvec{r},
+\qquad
+\frac{\partial\vecE}{\partial t}=\frac{\dot\rho\, r}{3\eps_0}\unitvec{r}
+=-\frac{\rho r}{3\tau\eps_0}\unitvec{r}.
+\]
+于是 $\eps_0\partial\vecE/\partial t=-\rho r/(3\tau)\unitvec{r}=-\vecJ$，两者处处精确抵消。
+
+\textbf{第三步，只用传导电流的矛盾。} 设安培环路定理仍取 $\curl\vecB=\muz\vecJ$，取一条半径为 $r$、法向为 $\unitvec{z}$ 的圆环。以平直圆盘 $S_1$ 张成该圆环时，穿过它的传导电流为
+\[
+I_1=\int_{S_1}\vecJ\cdot\diff\vect{S}=\frac{\rho}{3\tau}\int_0^r s\cdot2\pi s\,\diff s=\frac{2\pi\rho r^3}{9\tau},
+\]
+按 $\oint\vecB\cdot\diff\vect{l}=\muz I_1$ 得 $B=\muz\rho r^2/(9\tau)$，在 $r=\SI{5}{cm}$ 处为 \SI{2.1\times10^{-12}}{T}。但若改用向外鼓出、绕过整个电荷云的球冠 $S_2$ 张成同一条圆环，穿过的传导电流为零，于是 $B=0$。同一条圆环、两个曲面，给出两个答案，这就是缺项的证据。
+
+\textbf{第四步，补上位移电流。} 把 $\eps_0\partial\vecE/\partial t$ 加进安培定律后，$S_1$ 上的总电流为 $I_1+\eps_0\int_{S_1}\partial\vecE/\partial t\cdot\diff\vect{S}=I_1-I_1=0$，$S_2$ 上的传导电流与位移电流也各自为零，两个曲面终于给出同一个结果 $B=0$。这个结果与球对称性一致：球对称分布不可能支撑一个环向磁场。
+\par
+
+\par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
+本例的价值在于暴露一个方法论问题：安培环路定理的“包围电流”必须对\emph{任何}以回路为边界的曲面都相同，而在非恒定情形下这个要求自动筛选出位移电流项。很多教材先承认位移电流、再验证它管用；反过来做一遍——先用两个曲面制造矛盾、再被迫补项——更能看清这一项的必然性。极限检查：$\tau\to\infty$ 时 $\vecJ\to\vec0$、$\partial\vecE/\partial t\to\vec0$，回到静电场，B 仍为零；$\tau\to0$ 时电流与位移电流同时发散而相互抵消，B 保持为零，但此时 $\partial\vecE/\partial t$ 极大，准静态近似失效，必须求解完整的波动方程。
+\par
+
+% =====================================================================
+\section{法拉第电磁感应定律}
+\label{sec:faraday}
+
+电流的磁效应被发现之后，人们自然追问：磁能否生电？1831 年，法拉第用实验给出了肯定回答，而且答案比“能”更精确：不是磁场本身，而是\emph{磁通量的变化}在闭合回路中产生电动势。这条定律后来被推广到没有导体的真空：变化的磁场直接激发涡旋电场。
+
+\subsection{磁通量变化与感应电动势}
+
+取一个由导体构成的闭合回路 $C$，以它为边界的任意曲面记为 $S$。定义磁通量
+\begin{equation}
+\Phi_B=\int_S \vecB\cdot\diff\vect{S} .
+\label{eq:magnetic-flux}
+\end{equation}
+法拉第的实验结果可以概括为：回路中感应电动势的大小等于磁通量变化率的绝对值，
+\begin{equation}
+\varepsilon=-\frac{\diff\Phi_B}{\diff t}.
+\label{eq:faraday-emf}
+\end{equation}
+负号是楞次定律的数学表述：感应电流的磁场总是反抗引起它的磁通量变化。\index{法拉第定律}\index{楞次定律}\index{感应电动势}
+
+如果回路是由 $N$ 匝线圈绕成的，每一匝都包围相同的磁通量，则总电动势为 $\varepsilon=-N\diff\Phi_B/\diff t$。在电工计算中常把 $N\Phi_B$ 称为磁链，用 $\Psi$ 表示。
+
+把 \cref{eq:faraday-emf} 写成场的形式，需要用到“电动势等于电场沿回路的线积分”这一关系。对静止回路，$\varepsilon=\oint_C\vecE\cdot\diff\vect{l}$，于是
+\begin{equation}
+\oint_C\vecE\cdot\diff\vect{l}=-\frac{\diff}{\diff t}\int_S\vecB\cdot\diff\vect{S} .
+\label{eq:faraday-integral}
+\end{equation}
+这里有一个细节需要交代：严格地说，回路静止时才能直接对上式右端求导并把导数移入积分号。若回路在磁场中运动，\cref{eq:faraday-emf} 仍然成立（磁通量随位置改变而变化），但线积分 $\oint_C\vecE\cdot\diff\vect{l}$ 只给出电场力做的功，回路中还会有洛伦兹力 $\vecv\times\vecB$ 贡献的“动生电动势”。两种贡献合起来才等于 $-\diff\Phi_B/\diff t$。这个区别对理解电机、发电机的工作原理至关重要，也是狭义相对论中电场与磁场互相转化的实验依据之一。
+
+对静止回路，把 \cref{eq:faraday-integral} 的右端写成面积分并对时间求导，再利用斯托克斯定理把左端化为面积分：
+\begin{equation}
+\int_S\left(\curl\vecE+\frac{\partial\vecB}{\partial t}\right)\cdot\diff\vect{S}=0 ,
+\label{eq:faraday-surface}
+\end{equation}
+由于 $S$ 任意，被积函数为零，得到法拉第定律的微分形式：
+\begin{equation}
+\boxed{\;\curl\vecE=-\frac{\partial\vecB}{\partial t}\;}
+\label{eq:faraday-differential}
+\end{equation}
+\Cref{eq:faraday-differential} 的物理内容比积分形式更强：它不仅说“回路中有电动势”，而且说空间中每一点的电场都有涡旋，涡旋的源就是该点磁场的时间变化率。即使没有导体、没有回路，只要有变化的磁场，就存在涡旋电场。这一点在第~\ref{ch:waves}~章中会反复用到：电磁波之所以能脱离电荷独立传播，正是因为 $\partial\vecB/\partial t$ 能激发 $\vecE$、$\partial\vecE/\partial t$ 能激发 $\vecB$。
+
+\subsection{楞次定律与能量}
+
+\Cref{eq:faraday-emf} 中的负号保证了能量守恒。设想感应电流的方向与磁通量变化“同向”（即不加负号），那么感应电流产生的磁场会加强原有的变化，磁通量进一步增大，电动势进一步增大，形成正反馈，能量凭空产生。负号掐断了这条链条：感应电流反抗变化，外界必须做功才能维持磁通量的改变，所做的功恰好转化为焦耳热。\index{楞次定律}
+
+\Cref{fig:lenz} 用两种最典型的情形说明了这一点。回路处于指向纸面内的均匀磁场中：磁场增大时，感应电流逆时针，它在回路内部产生的磁场指向纸面外，反抗增大；磁场减小时，感应电流顺时针，产生的磁场指向纸面内，反抗减小。判断方向时有一个常用的口诀：“增反减同”，即磁通量增加时感应磁场与原来反向，减少时同向。这个口诀是楞次定律的简写，用的时候要记住它只对“回路内的感应磁场方向”成立，不能直接套到导线中电流的方向上（还差一个右手定则）。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.92,>=Stealth,font=\small]
+  % ------------------------- (a) 磁通量增大 -------------------------
+  \begin{scope}[shift={(-3.9,0)}]
+    \draw[thick,primary] (0,0) circle (1.30);
+    \foreach \x/\y in {-0.62/0.62,0/0.74,0.62/0.62,-0.75/0,0/0,0.75/0,-0.62/-0.62,0/-0.74,0.62/-0.62}
+      \node[slate,font=\footnotesize] at (\x,\y) {$\otimes$};
+    \foreach \aa/\bb in {16/44,106/134,196/224,286/314}
+      \draw[->,line width=1.6pt,accent] (\aa:1.34) arc (\aa:\bb:1.34);
+    \node[align=center,font=\footnotesize] at (0,-1.92) {(a) $\vecB$ 入纸面且增大};
+    \node[align=center,font=\footnotesize,accent] at (0,1.78) {感应电流逆时针，$\vecB'$ 出纸面};
+  \end{scope}
+  % ------------------------- (b) 磁通量减小 -------------------------
+  \begin{scope}[shift={(3.9,0)}]
+    \draw[thick,primary] (0,0) circle (1.30);
+    \foreach \x/\y in {-0.62/0.62,0/0.74,0.62/0.62,-0.75/0,0/0,0.75/0,-0.62/-0.62,0/-0.74,0.62/-0.62}
+      \node[slate,font=\footnotesize] at (\x,\y) {$\otimes$};
+    \foreach \aa/\bb in {44/16,134/106,224/196,314/286}
+      \draw[->,line width=1.6pt,accent] (\aa:1.34) arc (\aa:\bb:1.34);
+    \node[align=center,font=\footnotesize] at (0,-1.92) {(b) $\vecB$ 入纸面且减小};
+    \node[align=center,font=\footnotesize,accent] at (0,1.78) {感应电流顺时针，$\vecB'$ 入纸面};
+  \end{scope}
+\end{tikzpicture}
+\caption{楞次定律的两种情形（示意图，纸面内半径为示意图单位的圆形回路，$\otimes$ 表示外场 $\vecB$ 垂直纸面向里）。(a) 磁通量增大：感应电流逆时针，它在回路内产生的磁场 $\vecB'$ 指向纸面外，与原磁场反向；(b) 磁通量减小：感应电流顺时针，$\vecB'$ 指向纸面内，与原磁场同向。两种情形下 $\vecB'$ 都反抗磁通量的变化，故回路中感应电动势的符号始终由 $-\diff\Phi_B/\diff t$ 决定。}
+\label{fig:lenz}
+\end{figure}
+
+\begin{history}{从法拉第的实验到麦克斯韦的方程}{faraday-maxwell-history}
+1831 年 8 月，法拉第在实验笔记中记下：把一根磁棒突然插入线圈时，接在线圈上的电流计指针发生偏转，抽出时指针反向偏转。他随即意识到，起作用的不是磁场本身，而是磁场的\emph{变化}。1845 年，法拉第发现了磁致旋光效应并首次使用“场”这个词。1861--1862 年，麦克斯韦发表《论物理力线》，引入位移电流的概念；1865 年，他在《电磁场的动力学理论》中写出包含二十个变量的方程组，并指出光是电磁波。1888 年，赫兹用火花间隙实验证实了电磁波的存在。1884 年，赫维赛德把麦克斯韦的二十个方程整理为今天熟悉的四个矢量方程。四十年间，从一根磁棒到一组方程，物理学的面貌彻底改变。
+\end{history}
+
+\begin{series}{力学}
+\Cref{eq:continuity-equation} 与\cref{sec:momentum} 中的动量流有着相同的数学结构。《力学》第 7 章用连续性方程描述连续介质的质量守恒，用柯西应力张量描述通过界面的动量流；把“质量密度”换成“电荷密度”、“质量流”换成“电流密度”，得到的就是本节的连续性方程；把“动量密度”换成“电磁动量密度”、“柯西应力张量”换成“麦克斯韦应力张量”，得到的就是 \cref{sec:momentum} 的动量平衡方程。读《力学》时留意这一点：守恒律的形式与守恒的量无关，只与“流”的结构有关。
+\end{series}
+
+\begin{example}{旋转线圈中的感应电动势}{rotating-coil-ex}
+一个面积为 $A=\SI{1.0\times10^{-2}}{m^2}$ 的方形线圈（$N=200$ 匝）在均匀磁场 $B=\SI{0.5}{T}$ 中以角速度 $\omega=2\pi\times50\,\si{rad/s}$ 绕垂直于磁场的轴匀速转动。求电动势的瞬时值、峰值与有效值；若线圈接上 $R=100\,\Omega$ 的电阻，求平均功率。
+\end{example}
+
+\par\smallskip\noindent\textbf{解：}\hspace{0.3em}\ignorespaces
+\textbf{第一步，写出磁通量。} 设 $t=0$ 时线圈平面垂直于 $\vecB$（磁通量最大）。线圈法线 $\vecn$ 与 $\vecB$ 的夹角为 $\theta=\omega t$，于是
+\[
+\Phi_B=NAB\cos\omega t .
+\]
+\textbf{第二步，求电动势。} 由 \cref{eq:faraday-emf}，
+\[
+\varepsilon=-\frac{\diff\Phi_B}{\diff t}=NAB\omega\sin\omega t .
+\]
+峰值 $\varepsilon_0=NAB\omega=200\times1.0\times10^{-2}\times0.5\times314=\SI{314}{V}$。
+余弦型磁通量配上正弦型电动势，峰值出现在磁通量为零的时刻，这正是“电动势取决于变化率而不取决于磁通量本身”的直接体现。
+\textbf{第三步，求有效值与功率。} 有效值 $\varepsilon_{\rm rms}=\varepsilon_0/\sqrt2=\SI{222}{V}$，平均功率
+\[
+\bar P=\frac{\varepsilon_0^2}{2R}=\frac{(314)^2}{2\times100}=\SI{493}{W}.
+\]
+\par
+
+\par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
+若线圈自感不可忽略，实际电流会落后于电动势，功率因数 $\cos\varphi<1$，上述结果应改为 $P=\varepsilon_0^2\cos\varphi/(2R)$。本例的数值与家用市电（\SI{220}{V} 有效值、\SI{50}{Hz}）同一量级，这不是巧合：发电机的基本参数就是由 $\varepsilon_0=NAB\omega$ 决定的，提高 $\omega$ 或增大 $N$、$B$ 都能提高电压，但 $\omega$ 受机械强度限制，$B$ 受铁芯饱和限制。极限检查：$\omega\to0$ 时 $\varepsilon\to0$，直流磁场不产生电动势；$\omega\to\infty$ 时电动势发散，因为忽略了自感与辐射，实际线圈的高频阻抗会限制电流。
+\par
+
+% =====================================================================
+
+\subsection{自感与互感}
+
+感应定律不仅适用于外加磁场，也适用于回路\emph{自身}电流产生的磁场。设回路 1 中的电流 $I_1$ 在回路 2 所围面积上产生的磁通量为 $\Phi_{21}$。对线性介质，$\Phi_{21}$ 与 $I_1$ 成正比，比例系数称为互感系数：
+\begin{equation}
+\Phi_{21}=M_{21}I_1,\qquad M_{21}=M_{12}\equiv M ,
+\label{eq:mutual-inductance}
+\end{equation}
+$M$ 的单位是 \si{H}（亨，\si{Wb/A}）。对称性 $M_{21}=M_{12}$ 可以严格证明（诺伊曼公式），它与楞次定律共同保证耦合电路的能量守恒。\index{互感}\index{自感}
+
+当两个回路是同一个回路时，$\Phi=LI$，$L$ 称为自感系数，感应电动势为
+\begin{equation}
+\varepsilon_L=-L\frac{\diff I}{\diff t}.
+\label{eq:self-inductance}
+\end{equation}
+自感的物理意义是“电路的惯性”：电流不能突变，因为突变会要求无穷大的电动势。这一点在断开电感电路时表现为触点打火，在接通时表现为电流的指数式上升。
+
+自感与磁场能量直接相关。把 \cref{eq:self-inductance} 代入功率表达式 $P=-\varepsilon_L I=LI\diff I/\diff t$，从零电流充到 $I$ 时电源做的功为
+\begin{equation}
+U_L=\frac{1}{2}LI^2 .
+\label{eq:inductance-energy}
+\end{equation}
+这份能量储存在回路的磁场中，可以用 \cref{eq:energy-density} 独立验证：$U_L=\int\frac{B^2}{2\muz}\diff V$。对长直螺线管（单位长度 $n$ 匝、截面 $A$、长 $l$），内部 $B=\muz nI$，故
+\[
+U=\frac{B^2}{2\muz}Al=\frac{\muz n^2I^2}{2}Al=\frac{1}{2}\left(\muz n^2Al\right)I^2
+\quad\Longrightarrow\quad L=\muz n^2Al ,
+\]
+即单位长度的自感为 $\muz n^2A$。取 $n=\SI{1.0\times10^{3}}{m^{-1}}$、$A=\SI{2.0\times10^{-3}}{m^2}$、$I=\SI{2.0}{A}$，得 $L'=\muz n^2A=\SI{2.5\times10^{-3}}{H/m}$，储能 $U'=\frac{1}{2}L'I^2=\SI{5.0\times10^{-3}}{J/m}$；直接用 $\frac{B^2}{2\muz}A$ 算得 $2.5\times2.0\times10^{-3}=\SI{5.0\times10^{-3}}{J/m}$，两种算法一致。
+
+\begin{tip}{自感与互感的常见符号错误}{inductance-sign-tip}
+计算感应电动势时，符号取决于所选的正方向，与“电动势阻碍变化”的文字表述无关。稳妥的做法是：先规定回路的绕行正方向与面积法线方向（按右手定则配套），再统一用 $\varepsilon=-\diff\Phi/\diff t$ 计算，让负号自己出现。求互感时，若两个回路的法线方向取反，$M$ 的符号也变；而自感 $L$ 恒为正，因为 $\Phi$ 与 $I$ 的定义方向天然一致。
+\end{tip}
+
+\section{位移电流与安培--麦克斯韦定律}
+\label{sec:displacement}
+
+\Cref{sec:charge-conservation} 已经指出，$\curl\vecB=\muz\vecJ$ 与电荷守恒不相容。修补的方式不是修改电荷守恒，而是给安培定律的右端补上一项，使新的右端散度恒为零。这一项就是麦克斯韦 1861 年引入的位移电流。它只比传导电流多出一个时间导数，却让电磁理论从“准静态”跨进了“波动”。
+
+\subsection{从自洽性要求到位移电流}
+
+\Cref{eq:div-j-plus-de} 已经给出一个散度为零的组合：$\vecJ+\eps_0\partial\vecE/\partial t$。它正好可以充当安培定律右端的电流密度。把这个组合记作总电流密度
+\begin{equation}
+\vecJ_{\rm tot}=\vecJ+\vecJ_D,\qquad \vecJ_D\equiv\eps_0\frac{\partial\vecE}{\partial t},
+\label{eq:displacement-current}
+\end{equation}
+其中 $\vecJ_D$ 称为\textbf{位移电流密度}，单位与传导电流密度相同，都是 \si{A/m^2}。\index{位移电流}\index{位移电流!密度}
+
+把 $\vecJ_{\rm tot}$ 代进安培定律，得到安培--麦克斯韦定律的微分形式：
+\begin{equation}
+\boxed{\;\curl\vecB=\muz\left(\vecJ+\eps_0\frac{\partial\vecE}{\partial t}\right)\;}
+\label{eq:ampere-maxwell-differential}
+\end{equation}
+对应的积分形式为
+\begin{equation}
+\oint_C\vecB\cdot\diff\vect{l}
+=\muz\int_S\vecJ\cdot\diff\vect{S}+\muz\eps_0\frac{\diff}{\diff t}\int_S\vecE\cdot\diff\vect{S}
+=\muz I_{\rm enc}+\muz\eps_0\frac{\diff\Phi_E}{\diff t},
+\label{eq:ampere-maxwell-integral}
+\end{equation}
+其中 $\Phi_E=\int_S\vecE\cdot\diff\vect{S}$ 是电通量。注意 \cref{eq:ampere-maxwell-integral} 右端第二项写成电通量的时间变化率，和法拉第定律写成磁通量的时间变化率完全对称。
+
+\begin{impEqbox}{位移电流}
+位移电流 $\vecJ_D=\eps_0\partial\vecE/\partial t$ 不是电荷的真实流动，而是电场变化在磁场方程中扮演的角色。它保证 $\divg(\vecJ+\vecJ_D)=0$，从而保证 $\curl\vecB$ 的散度恒为零；在真空中它由 $\partial\vecE/\partial t$ 直接给出，在介质中则要换成 $\partial\vect{D}/\partial t$。\index{安培--麦克斯韦定律}
+\end{impEqbox}
+
+一个自然的问题是：位移电流能被测量吗？能，但只能通过它产生的磁场间接测量。若把一段真空区域突然加上电场（例如让电磁波通过、或快速改变电容器极板上的电压），该区域的 $\partial\vecE/\partial t$ 会激发磁场，这个磁场可以用磁探头检出。\Cref{ch:waves} 将看到，正是 $\partial\vecE/\partial t$ 与 $\partial\vecB/\partial t$ 互相激发，电磁波才能在没有电荷的真空中传播。
+
+\begin{warning}{介质中不要写 $\eps_0\partial\vecE/\partial t$}{displacement-in-media}
+在有电介质的区域，安培--麦克斯韦定律的正确形式是 $\curl\vect{H}=\vecJ_f+\partial\vect{D}/\partial t$，其中 $\vecJ_f$ 是自由电流密度，$\vect{D}=\eps_0\vecE+\vect{P}$ 是电位移矢量。初学者常把 \cref{eq:ampere-maxwell-differential} 直接套用到介质中，写成 $\curl\vecB=\muz(\vecJ_f+\eps_0\partial\vecE/\partial t)$，这会漏掉介质的\emph{束缚电流}：极化强度随时间变化 $\partial\vect{P}/\partial t$ 对应一部分等效的极化电流，它与传导电流一样激发磁场。正确的做法是先写出 $\curl\vect{H}$ 的形式，再用 $\vecB=\mu\vect{H}$ 换算成 $\vecB$；只有在真空中（或可以忽略极化的近似下）才可以用 $\eps_0\partial\vecE/\partial t$ 代替 $\partial\vect{D}/\partial t$。
+\end{warning}
+
+\subsection{平行板电容器：位移电流的定量图像}
+
+\Cref{fig:displacement-capacitor} 给出最直观的例子：一个正在充电的平行板电容器。导线中的电流 $I$ 把电荷送上极板，极板之间没有电荷流动，但极板间的电场在增强。若把安培环路定理的曲面选在导线穿过处，包围的传导电流为 $I$；若把曲面选成穿过极板之间的鼓形面，包围的传导电流为零。两个曲面必须给出相同的环流，差别只能由 $\eps_0\partial\vecE/\partial t$ 补上。
+
+设极板面积为 $A$，间距为 $d$，极板上的面电荷密度为 $\sigma(t)$，极板间的电场 $E=\sigma/\eps_0$。极板间的总位移电流为
+\begin{equation}
+I_D=\eps_0\frac{\diff\Phi_E}{\diff t}
+=\eps_0 A\frac{\diff E}{\diff t}
+=A\frac{\diff\sigma}{\diff t}.
+\label{eq:capacitor-displacement-current}
+\end{equation}
+而 $\diff(A\sigma)/\diff t=\diff Q/\diff t$ 正是给极板充电的传导电流 $I$，所以 $I_D=I$：在所有包围导线的曲面与穿过间隙的曲面之间，位移电流精确补平了传导电流。这个关系与频率无关，也与电容器的几何形状无关，只要求极板间隙中可以忽略边缘效应。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
+  % ================= 面板 (a)：平直曲面 S1 =================
+  \begin{scope}
+    % 极板
+    \draw[line width=2.6pt,slate] (-2.2,1.5) -- (2.2,1.5);
+    \draw[line width=2.6pt,slate] (-2.2,-1.5) -- (2.2,-1.5);
+    % 平直曲面 S1（先填充）
+    \fill[primary!18] (0,2.75) ellipse (1.30 and 0.36);
+    % 导线与电流
+    \draw[thick,slate] (0,1.5) -- (0,3.75);
+    \draw[->,line width=1.5pt,warm] (0,3.60) -- (0,2.95);
+    \node[warm,font=\footnotesize,anchor=west] at (0.14,3.38) {$I$};
+    \draw[thick,slate] (0,-1.5) -- (0,-3.10);
+    % 环路 C
+    \draw[very thick,primary] (0,2.75) ellipse (1.30 and 0.36);
+    \node[primary,font=\footnotesize,anchor=west] at (1.38,2.98) {$C$};
+    \node[primary,font=\footnotesize] at (0,2.75) {$S_1$};
+    % 间隙内电场（上极板带正电、下极板带负电，E 向下）
+    \foreach \x in {-1.65,-0.83,0,0.83,1.65}
+      \draw[->,crimson] (\x,1.38) -- (\x,-1.00);
+    \node[crimson,font=\footnotesize,anchor=west] at (1.80,0.30) {$\vecE$};
+    \node[font=\footnotesize] at (0,-3.45) {(a)};
+  \end{scope}
+  % ================= 面板 (b)：鼓形曲面 S2 =================
+  \begin{scope}[xshift=6.3cm]
+    \draw[line width=2.6pt,slate] (-2.2,1.5) -- (2.2,1.5);
+    \draw[line width=2.6pt,slate] (-2.2,-1.5) -- (2.2,-1.5);
+    \draw[thick,slate] (0,1.5) -- (0,3.75);
+    \draw[->,line width=1.5pt,warm] (0,3.60) -- (0,2.95);
+    \node[warm,font=\footnotesize,anchor=west] at (0.14,3.38) {$I$};
+    \draw[thick,slate] (0,-1.5) -- (0,-3.10);
+    % 鼓形曲面 S2（从极板间隙中鼓过，只被 E 穿过）
+    \draw[dashed,thick,warm]
+      (-1.30,2.75) to[out=205,in=95] (-2.55,1.15)
+      -- (-2.55,-1.10) -- (2.55,-1.10)
+      -- (2.55,1.15) to[out=85,in=-25] (1.30,2.75);
+    % 环路 C
+    \draw[very thick,primary] (0,2.75) ellipse (1.30 and 0.36);
+    \node[primary,font=\footnotesize,anchor=west] at (1.38,2.98) {$C$};
+    \node[text=warm,font=\footnotesize] at (-2.02,0.35) {$S_2$};
+    % 间隙内电场
+    \foreach \x in {-1.65,-0.83,0,0.83,1.65}
+      \draw[->,crimson] (\x,1.38) -- (\x,-0.55);
+    \node[font=\footnotesize,text=warm] at (0,-0.82) {$I_{\mathrm{cond}}=0$};
+    \node[font=\footnotesize] at (0,-3.45) {(b)};
+  \end{scope}
+\end{tikzpicture}
+\caption{安培环路定理的两个张成曲面（示意图，圆形极板与导线位于同一竖直平面内）。(a) 平直圆盘 $S_1$ 被导线穿过，穿过它的传导电流为 $I$；(b) 虚线曲面 $S_2$ 从极板间隙中鼓过，穿过的传导电流为零，只有位移电流 $I_D=\eps_0\diff\Phi_E/\diff t$ 贡献环流。两个曲面以同一条环路 $C$ 为边界，必须给出相同的环流，故 $I_D=I$；若安培定律不含位移电流项，两个曲面将给出相互矛盾的磁场。图中 $\vecE$ 由上极板（正）指向下极板（负），与充电时极板间电场增强的方向一致。}
+\label{fig:displacement-capacitor}
+\end{figure}
+
+\begin{example}{圆形电容器极板间的位移电流与磁场}{capacitor-displacement-ex}
+半径 $R=\SI{5.0}{cm}$、间距 $d=\SI{5.0}{cm}$ 的圆形平行板电容器正在充电，导线中的电流为 $I=\SI{2.0}{A}$，充电速率恒定。忽略边缘效应，求极板间的位移电流密度与 $\partial E/\partial t$，以及极板之间距轴线 $r=\SI{2.0}{cm}$ 处和极板边缘 $r=R$ 处的磁感应强度。
+\end{example}
+
+\par\smallskip\noindent\textbf{解：}\hspace{0.3em}\ignorespaces
+\textbf{第一步，位移电流密度。} 边缘效应可忽略时，极板间的电场均匀，$\diff\Phi_E/\diff t=(\diff E/\diff t)\pi R^2$。由 \cref{eq:capacitor-displacement-current}，位移电流等于传导电流，故
+\[
+j_D=\frac{I_D}{\pi R^2}=\frac{I}{\pi R^2}=\frac{2.0}{\pi(0.050)^2}=\SI{2.5\times10^{2}}{A/m^2}.
+\]
+\textbf{第二步，电场的增长率。} 由 $\vecJ_D=\eps_0\partial\vecE/\partial t$ 得
+\[
+\frac{\partial E}{\partial t}=\frac{j_D}{\eps_0}=\frac{2.5\times10^{2}}{8.85\times10^{-12}}=\SI{2.9\times10^{13}}{V/(m\cdot s)}.
+\]
+\SI{5.0}{cm} 的极板间距上总电压以 $0.05\times2.9\times10^{13}\approx\SI{1.4\times10^{12}}{V/s}$ 的速率上升，这是充电电流很大时的真实量级。
+
+\textbf{第三步，求磁场。} 由轴对称性，$\vecB$ 沿环向，取半径为 $r$ 的圆形环路。穿过该环路的位移电流为 $j_D\pi r^2$（当 $r<R$），故
+\[
+B\cdot2\pi r=\muz j_D\pi r^2\quad\Longrightarrow\quad B(r)=\frac{\muz j_D r}{2},
+\]
+与长直载流导线的公式形式相同，只是把 $j$ 换成了 $j_D$。代入 $r=\SI{2.0}{cm}$：
+\[
+B=\frac{4\pi\times10^{-7}\times2.5\times10^{2}\times0.020}{2}=\SI{3.1\times10^{-6}}{T}.
+\]
+在边缘 $r=R$ 处，$B=\frac{\muz j_DR}{2}=\frac{\muz I}{2\pi R}=\SI{8.0\times10^{-6}}{T}$，与用传导电流算出的导线表面磁场一致。
+\par
+
+\par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
+结果中 $B\propto r$（极板间）与长直导线外部的 $B\propto1/r$ 形成对照：极板间的磁场由均匀的位移电流产生，而导线外的磁场由集中在轴线上的传导电流产生。两者在 $r=R$ 处衔接，这正是“同一环流对应同一曲面”的体现。数量级上，$3\times10^{-6}\,\si{T}$ 只有地磁场（约 \SI{5\times10^{-5}}{T}）的百分之几，说明位移电流产生的磁场通常很弱，只有在高频或强场情形下才显著。极限检查：充电停止（$I\to0$）时 $j_D\to0$、$B\to0$，回到静电场；若把极板换成介质电容器，则 $j_D$ 应换为 $\partial D/\partial t$，见前面的 warning。
+\par
+
+
+\subsection{位移电流与传导电流的相对大小}
+
+位移电流是否重要，取决于它与传导电流的比值。设场按 $e^{-\ii\omega t}$ 变化，在电导率为 $\sigma_c$、介电常数为 $\eps=\eps_0\eps_r$ 的介质中，传导电流与位移电流的振幅之比为
+\begin{equation}
+\frac{|\vecJ_D|}{|\vecJ|}=\frac{\omega\eps}{\sigma_c}=\omega\tau_{\eps},
+\qquad
+\tau_{\eps}\equiv\frac{\eps}{\sigma_c},
+\label{eq:current-ratio}
+\end{equation}
+其中 $\tau_{\eps}$ 称为电荷弛豫时间：介质中自由电荷的分布以 $e^{-t/\tau_{\eps}}$ 衰减。\index{电荷弛豫时间}\index{位移电流!与传导电流比较}
+
+对铜，$\sigma_c=\SI{5.8\times10^{7}}{S/m}$，$\tau_{\eps}=8.85\times10^{-12}/5.8\times10^{7}=\SI{1.5\times10^{-19}}{s}$。在 \SI{50}{Hz} 的工频下 $\omega\tau_{\eps}\approx5\times10^{-17}$，位移电流比传导电流小十七个数量级，完全可以忽略——这就是为什么电路理论中线性的欧姆定律与基尔霍夫定律在低频下足够精确。转折发生在 $\omega\sim1/\tau_{\eps}$，即 $f\sim\SI{1e18}{Hz}$，远在可见光之上：在光频段，金属中的位移电流与传导电流同量级，金属不再表现为良导体，而表现出等离子体般的介电响应（这是金属在紫外波段变得“透明”的原因）。
+
+对绝缘体情况相反。玻璃的 $\sigma_c\sim\SI{1e-12}{S/m}$、$\eps_r\approx3$，$\tau_{\eps}\approx\SI{27}{s}$，工频下 $\omega\tau_{\eps}\sim10^{4}\gg1$，位移电流占主导，这正是“绝缘体不能导通”的定量表述：不是没有电流，而是传导电流小到可以忽略。\Cref{eq:current-ratio} 给出了一个统一的判据：同一个材料在不同频率下可以表现得像导体，也可以表现得像介质，分界由 $\omega\tau_{\eps}$ 决定。
+
+\subsection{电与磁的相互激发}
+
+把法拉第定律与安培--麦克斯韦定律并排写出，可以看到一种结构上的对称：
+\begin{equation}
+\curl\vecE=-\frac{\partial\vecB}{\partial t},
+\qquad
+\curl\vecB=\muz\eps_0\frac{\partial\vecE}{\partial t}\quad(\vecJ=\vec0).
+\label{eq:mutual-excitation}
+\end{equation}
+第一个方程说：磁场随时间变化的地方，电场有旋；第二个方程说：电场随时间变化的地方，磁场有旋。两者合起来允许一种“自持”的扰动：一个变化的电场产生变化的磁场，变化的磁场又产生变化的电场，如此循环，不需要任何电荷或电流维持。\index{电磁波!起源}\index{涡旋电场}
+
+这种自持扰动的传播速度可以由两个系数猜出。由 \cref{eq:mutual-excitation} 消去 $\vecB$ 或 $\vecE$，会得到波动方程，波速为 $1/\sqrt{\muz\eps_0}$。代入数值：
+\[
+c=\frac{1}{\sqrt{\muz\eps_0}}=\frac{1}{\sqrt{4\pi\times10^{-7}\times8.85\times10^{-12}}}=\SI{3.0\times10^{8}}{m/s},
+\]
+与当时已测得的光速相符。麦克斯韦正是从这一数值相等得出“光是电磁波”的结论的，这成为十九世纪物理学最成功的预言之一。\Cref{ch:waves} 将从 \cref{eq:mutual-excitation} 出发严格导出波动方程，这里只需记住：位移电流是波动解的代数前提，没有它，真空中的 $\curl\vecB=\vec0$，任何扰动都会立刻衰减，不可能传播。
+
+% =====================================================================
+\section{麦克斯韦方程组}
+\label{sec:maxwell-eqs}
+
+把前几节的结果汇总，就得到真空中的麦克斯韦方程组。它的重要性不在于“把四个公式放在一起”，而在于这四个方程互相约束、共同保证电荷守恒，并且在取不同的近似时自动退化为静电场与静磁学的方程。
+
+\subsection{四个方程}
+
+\Cref{tab:maxwell-equations} 给出四个方程的微分形式与积分形式。微分形式描述每一点的局域关系，适合推导与求解；积分形式描述有限区域内的整体关系，适合计算对称问题与理解通量、环流的物理含义。两者由散度定理与斯托克斯定理互相转换，在函数足够光滑时完全等价。\index{麦克斯韦方程组}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l l l >{\raggedright\arraybackslash}p{4.2cm}@{}}
+\toprule
+\textbf{方程} & \textbf{微分形式} & \textbf{积分形式} & \textbf{物理含义} \\
+\midrule
+高斯定律 & $\divg\vecE=\frac{\rho}{\eps_0}$ & $\oint\vecE\cdot\diff\vect{S}=\frac{Q_{\rm enc}}{\eps_0}$ & 电荷是电场的源；电场线起于正电荷、止于负电荷 \\
+磁场高斯定律 & $\divg\vecB=0$ & $\oint\vecB\cdot\diff\vect{S}=0$ & 不存在磁单极子；磁场线闭合，无始无终 \\
+法拉第定律 & $\curl\vecE=-\frac{\partial\vecB}{\partial t}$ & $\oint\vecE\cdot\diff\vect{l}=-\frac{\diff\Phi_B}{\diff t}$ & 变化的磁场激发涡旋电场 \\
+安培--麦克斯韦定律 & $\curl\vecB=\muz\vecJ+\muz\eps_0\frac{\partial\vecE}{\partial t}$ & $\oint\vecB\cdot\diff\vect{l}=\muz I_{\rm enc}+\muz\eps_0\frac{\diff\Phi_E}{\diff t}$ & 电流与变化的电场激发涡旋磁场 \\
+\bottomrule
+\end{tabular}
+\caption{真空中的麦克斯韦方程组（SI 单位制）。$\vecE$ 的单位为 \si{V/m}，$\vecB$ 的单位为 \si{T}，$\rho$ 的单位为 \si{C/m^3}，$\vecJ$ 的单位为 \si{A/m^2}，$\Phi_B$、$\Phi_E$ 分别为磁通量与电通量。四个方程中只有两个是“演化方程”（含时间导数），另外两个是“约束方程”，约束在任意时刻都必须满足。}
+\label{tab:maxwell-equations}
+\end{table}
+
+\begin{impEqbox}{麦克斯韦方程组（真空）}
+\begin{equation}
+\divg\vecE=\frac{\rho}{\eps_0},\qquad
+\divg\vecB=0,\qquad
+\curl\vecE=-\frac{\partial\vecB}{\partial t},\qquad
+\curl\vecB=\muz\vecJ+\muz\eps_0\frac{\partial\vecE}{\partial t}.
+\label{eq:M1-M4}
+\end{equation}
+这四个方程加上洛伦兹力公式 $\vecF=q(\vecE+\vecv\times\vecB)$，构成经典电动力学的全部基础。\index{麦克斯韦方程组!微分形式}
+\end{impEqbox}
+
+\subsection{自洽性：电荷守恒不是假设}
+
+麦克斯韦方程组的一个漂亮性质是：连续性方程可以从方程组推出，而不需要额外假设。对安培--麦克斯韦定律 \cref{eq:ampere-maxwell-differential} 取散度，左端 $\divg(\curl\vecB)\equiv0$，故
+\[
+0=\muz\divg\vecJ+\muz\eps_0\frac{\partial}{\partial t}\divg\vecE
+=\muz\left(\divg\vecJ+\frac{\partial\rho}{\partial t}\right),
+\]
+即 $\divg\vecJ+\partial\rho/\partial t=0$，正是 \cref{eq:continuity-equation}。这里用到了高斯定律 $\divg\vecE=\rho/\eps_0$ 以及“时间导数与空间导数可以交换”这一光滑性假设。反过来，如果安培定律中没有位移电流项，上式将给出 $\divg\vecJ=0$，与一般的电荷分布矛盾。\index{电荷守恒!与麦克斯韦方程组}
+
+同样的检验可以施加于另外两个方程。对法拉第定律取散度，得 $\partial(\divg\vecB)/\partial t=0$：只要初始时刻 $\divg\vecB=0$，它就永远为零。这解释了为什么“磁场无源”这条约束只需要在初始时刻成立一次。对高斯定律，$\partial(\divg\vecE)/\partial t=\dot\rho/\eps_0$，与连续性方程一致。于是四个方程中只有 \cref{eq:ampere-maxwell-differential} 与 \cref{eq:faraday-differential} 真正决定场的演化，另外两个方程是对初值的约束。
+
+这个结构在数值求解中很重要：若初值不满足 $\divg\vecB=0$，有限差分格式会在演化中积累“磁单极”，必须用散度清理技术修正。\Cref{ch:waves} 的平面波解自动满足所有约束，因为它是从方程组直接解出的。
+
+\subsection{介质中的形式}
+
+在介质中，把束缚电荷与束缚电流并入 $\vect{D}$ 与 $\vect{H}$，麦克斯韦方程组取更紧凑的形式：
+\begin{equation}
+\divg\vect{D}=\rho_f,\qquad
+\divg\vecB=0,\qquad
+\curl\vecE=-\frac{\partial\vecB}{\partial t},\qquad
+\curl\vect{H}=\vecJ_f+\frac{\partial\vect{D}}{\partial t},
+\label{eq:maxwell-media}
+\end{equation}
+其中 $\vect{D}=\eps_0\vecE+\vect{P}$、$\vect{H}=\vecB/\muz-\vect{M}$，下标 $f$ 表示自由电荷与自由电流。这组方程与 \cref{eq:M1-M4} 完全等价，只是把“总源”拆成了“自由源 + 束缚源”。在线性各向同性介质中再补上本构关系 $\vect{D}=\eps\vecE$、$\vecB=\mu\vect{H}$、$\vecJ_f=\sigma_c\vecE$，方程组才封闭。\index{介质!麦克斯韦方程组}\index{本构关系}
+
+\begin{insight}{方程组的对称与不对称}{maxwell-duality}
+真空中的麦克斯韦方程组在变换 $\vecE\to c\vecB$、$c\vecB\to-\vecE$ 下形式不变（把 $\muz$ 与 $\eps_0$ 通过 $c=1/\sqrt{\muz\eps_0}$ 联系），这种对称称为电磁对偶。它之所以不完美，是因为方程中出现了电荷与电流，却没有相应的“磁荷”与“磁流”：$\divg\vecB=0$ 与 $\curl\vecE=-\partial\vecB/\partial t$ 的右端缺少磁荷项。如果存在磁单极子，方程组会完全对称，电荷与磁荷都可以量子化（狄拉克 1931 年指出，磁单极子的存在会解释电荷为什么是量子化的）。至今实验没有发现磁单极子，因此 $\divg\vecB=0$ 在可观测精度内严格成立。
+\end{insight}
+
+% =====================================================================
+
+\subsection{从麦克斯韦方程组到波动方程}
+
+\Cref{eq:mutual-excitation} 已经预告了电磁波的存在，这里把它严格化。对法拉第定律取旋度，并用安培--麦克斯韦定律替换右端的 $\curl\vecB$：
+\begin{equation}
+\curl(\curl\vecE)=-\frac{\partial}{\partial t}\curl\vecB
+=-\muz\frac{\partial\vecJ}{\partial t}-\frac{1}{c^2}\frac{\partial^2\vecE}{\partial t^2},
+\label{eq:wave-deriv-1}
+\end{equation}
+其中用了 $c^{-2}=\muz\eps_0$。左端用矢量恒等式 $\curl(\curl\vecE)=\grad(\divg\vecE)-\lap\vecE$ 展开，在无源区域（$\rho=0$、$\vecJ=0$）得
+\begin{equation}
+\lap\vecE-\frac{1}{c^2}\frac{\partial^2\vecE}{\partial t^2}=0 .
+\label{eq:wave-equation-E}
+\end{equation}
+对磁场重复同样的步骤（取安培--麦克斯韦定律的旋度并代入法拉第定律），得到形式完全相同的方程：
+\begin{equation}
+\lap\vecB-\frac{1}{c^2}\frac{\partial^2\vecB}{\partial t^2}=0 .
+\label{eq:wave-equation-B}
+\end{equation}
+\Cref{eq:wave-equation-E,eq:wave-equation-B} 就是真空中的波动方程，波速为 $c=1/\sqrt{\muz\eps_0}$。\index{波动方程}\index{电磁波!真空}
+
+把 \cref{eq:M1-M4} 的约束条件代入平面波解，可以读出电磁波的两个结构特征。设 $\vecE=\vecE_0\ee^{\ii(\veck\cdot\vecr-\omega t)}$，由 $\divg\vecE=0$ 得 $\veck\cdot\vecE_0=0$：电场垂直于传播方向，电磁波是横波。由法拉第定律得 $\veck\times\vecE_0=\omega\vecB_0$，即 $\vecB_0$ 同时垂直于 $\veck$ 与 $\vecE_0$，且 $|\vecB_0|=|\vecE_0|/c$。三个矢量 $(\veck,\vecE_0,\vecB_0)$ 构成右手正交系，这正是第~\ref{ch:waves}~章讨论偏振的出发点。
+
+在均匀线性介质中，把 $\eps_0$ 换成 $\eps$、$\muz$ 换成 $\mu$，同样的推导给出 $v=1/\sqrt{\mu\eps}=c/n$，其中折射率 $n=\sqrt{\eps_r\mu_r}$。对玻璃（$\eps_r\approx2.25$、$\mu_r\approx1$），$n=1.5$、$v=\SI{2.0\times10^{8}}{m/s}$，比真空慢三分之一；这一减速正是透镜能够汇聚光线的原因，第~\ref{ch:waves}~章将详细讨论。
+
+\begin{insight}{为什么 $c$ 是一个“方程常数”}{c-as-constant}
+\Cref{eq:wave-equation-E} 中的波速不含任何关于电荷、质量的参数，只由真空的电磁性质 $\eps_0$、$\muz$ 决定。1887 年迈克尔逊--莫雷实验发现光速与地球运动方向无关，1905 年爱因斯坦把这一点上升为原理：$c$ 不是“光的速度”，而是时空结构的常数，任何无质量粒子的传播速度都是 $c$。这个视角的转变在第~\ref{ch:relativity}~章中展开；就本章而言，只需注意 \cref{eq:wave-equation-E} 的推导只用到了麦克斯韦方程组，没有引入任何关于光的假设——光速是由电学常数算出来的预言。
+\end{insight}
+
+\section{电磁场的能量与能流}
+\label{sec:energy}
+
+麦克斯韦方程组不仅描述场的空间分布，还携带一个守恒定律：电荷在电磁场中运动时，场对电荷做功，这份功来自场能量；能量从一个地方转移到另一个地方，转移的方式由坡印廷矢量描述。本节先由方程组推出能量守恒的局域形式，再用两个例子说明它的用法：能流如何沿导线输运，能量方法如何求力。
+
+\subsection{坡印廷定理}
+
+考虑电荷分布 $\rho$、电流分布 $\vecJ$ 在场中运动，单位时间、单位体积内场对电荷做的功为 $\vecJ\cdot\vecE$（洛伦兹力中 $\vecv\times\vecB$ 不做功）。把 $\vecJ$ 与 $\rho$ 用麦克斯韦方程组消去，可以把这个功写成“能量密度的时间导数 + 某个矢量的散度”。具体地，由安培--麦克斯韦定律解出 $\vecJ$：
+\[
+\vecJ=\frac{1}{\muz}\curl\vecB-\eps_0\frac{\partial\vecE}{\partial t},
+\]
+两边点乘 $\vecE$，并利用矢量恒等式 $\divg(\vecE\times\vecB)=\vecB\cdot(\curl\vecE)-\vecE\cdot(\curl\vecB)$：
+\begin{equation}
+\vecE\cdot\vecJ
+=\frac{1}{\muz}\vecE\cdot(\curl\vecB)-\eps_0\vecE\cdot\frac{\partial\vecE}{\partial t}
+=-\frac{1}{\muz}\vecB\cdot(\curl\vecE)-\frac{1}{\muz}\divg(\vecE\times\vecB)-\eps_0\vecE\cdot\frac{\partial\vecE}{\partial t}.
+\label{eq:poynting-derivation}
+\end{equation}
+再用法拉第定律 $\curl\vecE=-\partial\vecB/\partial t$ 把第一项化为 $-\frac{1}{\muz}\vecB\cdot\partial\vecB/\partial t$，整理得
+\begin{equation}
+\boxed{\;\frac{\partial u}{\partial t}+\divg\vect{S}=-\vecJ\cdot\vecE\;}
+\label{eq:poynting-theorem}
+\end{equation}
+其中
+\begin{equation}
+u=\frac{1}{2}\left(\eps_0E^2+\frac{B^2}{\muz}\right),
+\qquad
+\vect{S}=\frac{1}{\muz}\vecE\times\vecB .
+\label{eq:energy-density}
+\end{equation}
+\Cref{eq:poynting-theorem} 称为\textbf{坡印廷定理}，$u$ 是电磁场的能量密度（单位 \si{J/m^3}），$\vect{S}$ 是\textbf{坡印廷矢量}（单位 \si{W/m^2}），表示单位时间穿过单位面积的能量。\index{坡印廷定理}\index{坡印廷矢量}\index{能量密度!电磁场}
+
+把 \cref{eq:poynting-theorem} 在一个固定体积 $V$ 上积分，用散度定理处理 $\vect{S}$ 项：
+\begin{equation}
+-\frac{\diff}{\diff t}\int_V u\diff V=\oint_{\partial V}\vect{S}\cdot\diff\vect{S}+\int_V\vecJ\cdot\vecE\diff V ,
+\label{eq:poynting-theorem-integral}
+\end{equation}
+读法是：体积内场能量的减少率，等于从边界流出的能流加上场对体积内电荷做功的功率。这就是能量守恒的局域表述，它把“场能”当作与机械能并列的一种能量形式，而不是把场看作力的传递媒介。
+
+\begin{impEqbox}{坡印廷定理}
+电磁场能量密度与能流分别为 $u=\frac{1}{2}(\eps_0E^2+B^2/\muz)$ 与 $\vect{S}=\vecE\times\vecB/\muz$。它们满足 $\partial u/\partial t+\divg\vect{S}=-\vecJ\cdot\vecE$：场对电荷做功时，能量从场流向电荷，能流的散度与能量密度的时间变化率精确平衡。\index{坡印廷定理!微分形式}
+\end{impEqbox}
+
+\subsection{能量存放在哪里}
+
+坡印廷定理给出的是局域守恒律，它的形式允许我们给“能量密度”一个位置指派：能量分布在 $u\neq0$ 的空间每一点上。这个图像在静场情形下带有约定性：若在 $u$ 上叠加一个满足 $\partial u'/\partial t+\divg\vect{S}'=0$ 的“循环流”，方程仍然成立。例如对静电场，若取 $\vect{S}=\vecE\times\vecB/\muz=\vec0$，坡印廷定理退化为 $\partial u/\partial t=-\vecJ\cdot\vecE$，不再涉及能流；但也可以人为地构造一个非零的、无源无汇的 $\vect{S}'$，物理结果不变。\index{能量密度!电磁场}
+
+这种约定性并不削弱理论：可测量的是能量密度的变化与能流通过某个面的通量，而不是“某一点上放了多少能量”。在有辐射的时变情形下，$\vect{S}$ 的通量是可以直接测量的（例如用吸收腔测量激光功率），此时“能流沿 $\vecE\times\vecB$ 方向”就不再是约定，而是实验事实。
+
+\begin{warning}{静场中坡印廷矢量不为零不代表能量在流动}{static-poynting}
+一个常见的误判是：在两个带电体附近（例如永久磁铁旁边的带电球、或通有稳定电流的导线外）计算 $\vecE\times\vecB$，发现 $\vect{S}\neq\vec0$，于是认为“能量正在空间中循环流动”。对静场，$\partial u/\partial t=0$ 且 $\vecJ\cdot\vecE=0$（无电流或良导体内部场为零），坡印廷定理只要求 $\divg\vect{S}=0$：这样的 $\vect{S}$ 描述的是无源无汇的闭合环流，不输运净能量，也不可观测。判断“有没有能量流动”不能只看 $\vect{S}$ 是否为零，还要看它通过某个闭合面是否有净通量、以及能量密度是否随之变化。反过来说，只有在能量确实从一处转移到另一处（例如电容器放电、电磁波传播）时，$\vect{S}$ 的物理含义才与“能流”完全对应。
+\end{warning}
+
+\subsection{同轴电缆：能量沿导线外的空间输运}
+
+直流电路常被画成“电池把能量沿导线送到电阻”的图像，坡印廷定理给出另一幅图景：导线内部 $\vecE$ 很小，能量主要沿导线\emph{外部}的空间输送。同轴电缆是最清楚的例子。
+
+设内导体半径为 $a$、外导体半径为 $b$，内导体带正电、单位长度电荷为 $\lambda$，内外导体之间加电压 $V$，电流 $I$ 沿内导体流出、沿外导体返回。在 $a<r<b$ 的介质中
+\[
+\vecE=\frac{\lambda}{2\pi\eps_0 r}\unitvec{r},
+\qquad
+\vecB=\frac{\muz I}{2\pi r}\unitvec{\phi},
+\qquad
+\vect{S}=\frac{1}{\muz}\vecE\times\vecB=\frac{\lambda I}{4\pi^2\eps_0 r^2}\unitvec{z},
+\]
+能流沿 $+z$ 方向（与电流在内导体中的方向一致），与 $r^2$ 成反比。\index{同轴电缆}\index{能流}
+
+\begin{example}{同轴电缆中的能流与焦耳损耗}{coaxial-poynting-ex}
+同轴电缆内导体半径 $a=\SI{1.0}{mm}$，外导体内半径 $b=\SI{5.0}{mm}$，内外导体间电压 $V=\SI{100}{V}$，电流 $I=\SI{2.0}{A}$，导体电阻率 $\rho_c=1.7\times10^{-8}\,\Omega\cdot\mathrm{m}$。求电缆传输的功率；求 $r=\SI{2.0}{mm}$ 处的坡印廷矢量；求内导体表面的能流方向与大小，并解释它和焦耳损耗的关系。
+\end{example}
+
+\par\smallskip\noindent\textbf{解：}\hspace{0.3em}\ignorespaces
+\textbf{第一步，总功率。} 由电路关系 $P=VI=\SI{2.0\times10^{2}}{W}$。这一功率也可以用坡印廷矢量在间隙截面上的积分得到。把 $\vect{S}$ 沿截面 $a<r<b$ 积分（$2\pi r\,\diff r$ 为面积元），并用电压与电荷的关系消去 $\lambda$：由 $V=\int_a^bE\,\diff r=\frac{\lambda}{2\pi\eps_0}\ln(b/a)$ 得 $\frac{\lambda}{2\pi\eps_0}=\frac{V}{\ln(b/a)}$，于是
+\[
+P=\int_a^b\frac{\lambda I}{4\pi^2\eps_0 r^2}\,2\pi r\,\diff r
+=\frac{\lambda I}{2\pi\eps_0}\ln\frac{b}{a}=VI ,
+\]
+与电路公式一致。
+
+\textbf{第二步，$r=\SI{2.0}{mm}$ 处的能流。} 先求 $\lambda$：$\lambda=\dfrac{2\pi\eps_0V}{\ln(b/a)}$。$\ln(5)=1.609$，
+\[
+\lambda=\frac{2\pi\times8.85\times10^{-12}\times100}{1.609}=\SI{3.46\times10^{-9}}{C/m}.
+\]
+代入
+\[
+S=\frac{\lambda I}{4\pi^2\eps_0 r^2}
+=\frac{3.46\times10^{-9}\times2.0}{4\pi^2\times8.85\times10^{-12}\times(2.0\times10^{-3})^2}
+=\SI{4.9\times10^{6}}{W/m^2}.
+\]
+\textbf{第三步，内导体表面。} 在 $r=a$ 处，$S(a)=\lambda I/(4\pi^2\eps_0a^2)=\SI{2.0\times10^{7}}{W/m^2}$，方向沿 $+z$；在导体内部，$\vecE=\rho_c\vecJ_c$ 与 $\vecB$ 的叉积给出指向轴线的能流，大小为
+\[
+S_{\rm in}=\frac{1}{\muz}E_{\rm in}B_{\rm in}
+=\frac{1}{\muz}\cdot\rho_c\frac{I}{\pi a^2}\cdot\frac{\muz I}{2\pi a}
+=\frac{\rho_cI^2}{2\pi^2a^3}
+=\SI{3.4}{W/m^2},
+\]
+方向向内（指向轴线）。这部分能流进入导体后被焦耳热消耗，单位长度的损耗功率为 $P'=I^2\rho_c/(\pi a^2)=\SI{2.2\times10^{-2}}{W/m}$，恰好等于 $S_{\rm in}$ 乘以内导体单位长度的表面积 $2\pi a$。
+\par
+
+\par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
+这个例子给出两个反直觉但重要的结论。第一，能量并不“在导线里”传输：间隙中的能流密度高达 $10^6\,\si{W/m^2}$，而导体内部的能流只有几 $\si{W/m^2}$，且方向指向轴线——它的作用是抵消导体中的焦耳损耗。第二，能流与电压、电流的乘积直接对应：$P=VI$ 不是一个“电路公式”，而是坡印廷矢量在间隙截面上积分的结果。把电池与电阻用导线连接起来时，能量实际上沿导线外部的空间从电池流向电阻，导线只起引导场的作用。极限检查：$b\to a$（间隙趋于零）时 $V$ 固定要求 $\lambda\to0$，$S$ 趋于零，因为间隙截面趋于零而功率仍为 $VI$——此时 $\lambda$ 与间隙宽度的比值保持有限，$P$ 不变。
+\par
+
+\subsection{用能量方法求力}
+
+坡印廷定理把场能写成了可积的量，于是“力”可以通过虚功原理求：把导体沿某个方向虚拟移动 $\diff x$，若电源不做功（孤立系统），则机械功等于场能的减少，
+\begin{equation}
+F_x=-\left.\frac{\partial U}{\partial x}\right|_{Q=\text{常数}} .
+\label{eq:force-virtual-work}
+\end{equation}
+若导体接在恒压电源上（$V$ 固定），移动过程中电源要补充能量，结论变为 $F_x=+\partial U/\partial x|_V$。两种结果在数值上相同（对线性系统），只是把“电源做的功”计入了不同的项。\index{虚功原理}\index{静电力}
+
+\begin{example}{平行板电容器极板间的吸引力}{plate-attraction-ex}
+面积 $A=\SI{1.0\times10^{-2}}{m^2}$、间距 $d=\SI{1.0}{mm}$ 的平行板电容器接在 $V=\SI{500}{V}$ 的电源上（电压保持不变）。求极板间的电场强度、场能密度、总场能与极板间的吸引力；并与极板重力比较（极板质量约为 \SI{10}{g}）。
+\end{example}
+
+\par\smallskip\noindent\textbf{解：}\hspace{0.3em}\ignorespaces
+\textbf{第一步，场强与场能。} 忽略边缘效应，$E=V/d=500/1.0\times10^{-3}=\SI{5.0\times10^{5}}{V/m}$，
+\[
+u=\frac{1}{2}\eps_0E^2=\frac{1}{2}\times8.85\times10^{-12}\times(5.0\times10^{5})^2=\SI{1.1}{J/m^3}.
+\]
+总场能 $U=uAd=1.1\times1.0\times10^{-2}\times1.0\times10^{-3}=\SI{1.1\times10^{-5}}{J}$。
+
+\textbf{第二步，求力。} 恒压情形下 $F=\partial U/\partial d|_V$。但 $U=\frac{1}{2}\eps_0V^2A/d$，对 $d$ 求导得 $-\frac{1}{2}\eps_0V^2A/d^2$，符号为负说明力使 $d$ 减小（吸引）。用正号约定后
+\[
+F=\frac{1}{2}\eps_0E^2A=uA=1.1\times1.0\times10^{-2}=\SI{1.1\times10^{-2}}{N}.
+\]
+\textbf{第三步，与重力比较。} 极板重力 $mg=1.0\times10^{-2}\times9.8=\SI{9.8\times10^{-2}}{N}$，吸引力约为其 $1/9$。若把电压提高到 \SI{1.5}{kV}（$E$ 增至三倍），吸引力增至九倍，足以吸起极板。
+\par
+
+\par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
+结果 $F=uA=\frac{1}{2}\eps_0E^2A$ 说明：极板受到的力等于“极板外侧的场能密度”乘以面积，与极板间距无关（固定 $V$ 时需要调整电荷，固定 $Q$ 时 $E$ 随 $d$ 变化，力的表达式仍可写成 $\frac{1}{2}\eps_0E^2A$）。这与 \cref{sec:momentum} 的应力张量结果一致：作用在导体表面的单位面积力恰好等于 $\frac{1}{2}\eps_0E^2$（导体内部场为零，故只需考虑外侧）。极限检查：$d\to0$ 时 $E$ 固定则力不变，但场能与电容趋于无穷，因为忽略了击穿；实际电介质在 $E\sim10^{7}\,\si{V/m}$ 量级会击穿。
+\par
+
+% =====================================================================
+\section{电磁动量与麦克斯韦应力张量}
+\label{sec:momentum}
+
+场携带能量，也携带动量。这一点在静场中不容易察觉，因为静场的动量与机械动量相互抵消，总量为零；但当场发生变化（例如电磁波通过、或电流被切断）时，场的动量会转化为机械动量，表现为可测量的压强或角动量转移。本节由洛伦兹力密度出发，把“场对电荷的力”改写成“动量密度的变化 + 动量流的散度”，得到麦克斯韦应力张量。
+
+\subsection{动量密度与动量流}
+
+把 \cref{eq:poynting-theorem} 的推导原样搬到动量上，只是不再点乘 $\vecE$ 而是直接处理力密度 $\vect{f}=\rho\vecE+\vecJ\times\vecB$。用高斯定律与安培--麦克斯韦定律替换 $\rho$ 与 $\vecJ$：
+\[
+\vect{f}=\eps_0(\divg\vecE)\vecE+\left(\frac{1}{\muz}\curl\vecB-\eps_0\frac{\partial\vecE}{\partial t}\right)\times\vecB .
+\]
+利用恒等式 $(\curl\vecB)\times\vecB=(\vecB\cdot\grad)\vecB-\frac{1}{2}\grad B^2$ 与 $\vecE\times(\curl\vecE)=\frac{1}{2}\grad E^2-(\vecE\cdot\grad)\vecE$，可以把右端整理成一个张量的散度减去一个时间导数：
+\begin{equation}
+f_i=\partial_jT_{ij}-\frac{\partial g_i}{\partial t},
+\qquad
+\vect{g}=\eps_0\vecE\times\vecB=\frac{\vect{S}}{c^2},
+\label{eq:momentum-balance}
+\end{equation}
+其中 $T_{ij}$ 是麦克斯韦应力张量，
+\begin{equation}
+T_{ij}=\eps_0\left(E_iE_j-\frac{1}{2}\delta_{ij}E^2\right)+\frac{1}{\muz}\left(B_iB_j-\frac{1}{2}\delta_{ij}B^2\right).
+\label{eq:maxwell-stress}
+\end{equation}
+\Cref{eq:momentum-balance} 的含义与连续性方程 \cref{eq:continuity-equation} 完全平行：$g_i$ 是电磁动量密度（单位 \si{kg/(m^2\cdot s)}），$\partial_jT_{ij}$ 是通过界面流出的动量流的散度，$\vect{f}$ 是场动量转化为机械动量的速率。把 \cref{eq:momentum-balance} 对体积 $V$ 积分，
+\begin{equation}
+\frac{\diff}{\diff t}\left(\vect{P}_{\rm mech}+\vect{G}_{\rm em}\right)=\oint_{\partial V}T_{ij}\,n_j\,\diff S ,
+\label{eq:momentum-conservation}
+\end{equation}
+其中 $\vect{G}_{\rm em}=\int_V\vect{g}\diff V$ 是体积内的电磁动量。\index{电磁动量}\index{动量密度}\index{麦克斯韦应力张量}
+
+\begin{impEqbox}{麦克斯韦应力张量}
+$T_{ij}=\eps_0(E_iE_j-\frac{1}{2}\delta_{ij}E^2)+\frac{1}{\muz}(B_iB_j-\frac{1}{2}\delta_{ij}B^2)$ 描述电磁动量如何穿过界面。作用在包围体积 $V$ 的界面上的力为 $F_i=\oint_{\partial V}T_{ij}n_j\,\diff S$，它与场的机械动量变化率一起满足 \cref{eq:momentum-conservation}。\index{麦克斯韦应力张量!定义}
+\end{impEqbox}
+
+作为对比，$T_{ij}$ 与流体力学中的应力张量有相同的代数结构：在各向同性压强 $p$ 的流体中 $-p\delta_{ij}$ 是应力张量，而真空中均匀电磁场的“压强”为 $\frac{1}{2}(\eps_0E^2+B^2/\muz)$（沿场方向为张力）。电磁场因此可以被看作一种特殊的弹性介质：\Cref{fig:coax-fields} 标出了同轴电缆中 $\vecE$、$\vecB$ 与 $\vect{S}$ 的方向，读者可以用 $T_{ij}$ 验证间隙介质受到径向的张力。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+  % 坐标轴
+  \draw[->,slate] (-3.0,0) -- (3.0,0) node[right,font=\footnotesize] {$z$};
+  % 内导体
+  \fill[slate!30] (-2.6,-0.42) rectangle (2.6,0.42);
+  \draw[thick,slate] (-2.6,0.42) -- (2.6,0.42);
+  \draw[thick,slate] (-2.6,-0.42) -- (2.6,-0.42);
+  \node[font=\footnotesize,slate] at (0,0) {内导体 $I$};
+  % 外导体
+  \foreach \y in {1.30,-1.30}
+    \draw[thick,slate] (-2.6,\y) -- (2.6,\y);
+  \draw[thick,slate,dashed] (-2.6,1.30) -- (-2.6,-1.30);
+  \draw[thick,slate,dashed] (2.6,1.30) -- (2.6,-1.30);
+  \node[font=\footnotesize,slate] at (0,1.62) {外导体（回路）};
+  % 电场（径向）
+  \foreach \z in {-2.2,-1.1,0,1.1,2.2}
+    \draw[->,crimson] (\z,0.45) -- (\z,1.22);
+  \node[crimson,font=\footnotesize,anchor=west] at (2.25,1.05) {$\vecE$};
+  % 磁场（环向，用 ⊙ 表示，与 E 箭头错开分布）
+  \foreach \z in {-1.65,-0.55,0.55,1.65}
+    \node[primary,font=\scriptsize] at (\z,0.86) {$\odot$};
+  \node[primary,font=\footnotesize,anchor=east] at (-2.72,0.86) {$\vecB$ 环向};
+  % 坡印廷矢量
+  \draw[->,line width=1.8pt,warm] (0.85,-0.76) -- (1.85,-0.76);
+  \node[warm,font=\footnotesize,anchor=north] at (1.35,-0.84) {$\vect{S}=\vecE\times\vecB/\muz$};
+\end{tikzpicture}
+\caption{同轴电缆纵剖面上的场（示意图：水平方向为电缆轴向 $z$，竖直方向为径向；内导体半径 $a$，外导体半径 $b$）。介质间隙中 $\vecE$ 沿径向由内导体指向外导体（红色箭头），$\vecB$ 沿环向（$\odot$ 表示穿出纸面的部分），二者叉乘得到沿 $+z$ 的坡印廷矢量 $\vect{S}$（橙色箭头，画在下侧间隙中）。若内导体带正电、电流沿 $+z$ 流出，则 $|\vecE|=|\lambda|/(2\pi\eps_0r)$、$|\vecB|=\muz|I|/(2\pi r)$、$|\vect{S}|=\lambda I/(4\pi^2\eps_0r^2)$，能量沿导线外部的间隙传输。}
+\label{fig:coax-fields}
+\end{figure}
+
+\begin{warning}{用应力张量求力时的两个前提}{stress-force}
+把 $F_i=\oint T_{ij}n_j\,\diff S$ 当作“某表面上的力”直接使用，需要两个前提。第一，界面所包围的体积内若还有\emph{随时间变化的场}，则 $\oint T\cdot\diff\vect{S}$ 等于机械动量与电磁动量之和的变化率，而不单纯是机械力；只有当场变化可以忽略（静场或周期平均）时才能把它当作静力。第二，把立体角上的积分化为导体表面上的积分时，必须保证所取界面完整包围目标物体，且界面上没有其他受力物体穿过；例如求极板间的力时，若选取的封闭面把电源与整个电路都包进去，则作用力为零（内力），只有把面取在两块极板之间才得到极板受到的净力。
+\end{warning}
+
+\subsection{平面波的辐射压强}
+
+对电磁波，应力张量的分量有直接的物理意义：$\vect{S}$ 沿传播方向，$T_{ij}$ 在该方向上给出负的压强。设沿 $+z$ 传播的平面波 $\vecE=E_0\cos(kz-\omega t)\unitvec{x}$、$\vecB=(E_0/c)\cos(kz-\omega t)\unitvec{y}$。
+
+\begin{example}{平面波的平均应力张量}{plane-wave-stress-ex}
+沿 $+z$ 方向传播的平面电磁波，振幅 $E_0=\SI{1.0\times10^{4}}{V/m}$。求能量密度与坡印廷矢量的周期平均值，求应力张量的 $zz$ 分量，并解释负号的含义；若这束波垂直入射到完全吸收面上，求辐射压强。
+\end{example}
+
+\par\smallskip\noindent\textbf{解：}\hspace{0.3em}\ignorespaces
+\textbf{第一步，能量密度与能流。} $\langle u\rangle=\frac{1}{2}\eps_0E_0^2+\frac{1}{2}\frac{B_0^2}{\muz}$，由 $B_0=E_0/c$ 与 $c^2=1/(\muz\eps_0)$ 得 $\frac{1}{2}B_0^2/\muz=\frac{1}{2}\eps_0E_0^2$，故
+\[
+\langle u\rangle=\eps_0E_0^2=8.85\times10^{-12}\times10^{8}=\SI{8.9\times10^{-4}}{J/m^3},
+\]
+\[
+\langle S\rangle=\frac{\langle E^2\rangle}{\muz c}=\eps_0cE_0^2\approx3.0\times10^{8}\times8.9\times10^{-4}=\SI{2.7\times10^{5}}{W/m^2}.
+\]
+\textbf{第二步，应力张量。} $E_z=B_z=0$，$E^2=E_0^2\cos^2$、$B^2=B_0^2\cos^2$，于是
+\[
+T_{zz}=-\frac{1}{2}\eps_0E^2-\frac{1}{2}\frac{B^2}{\muz}=-(u_E+u_B)=-u ,
+\]
+周期平均后 $\langle T_{zz}\rangle=-\langle u\rangle=-\SI{8.9\times10^{-4}}{Pa}$。负号表示“拉力”：场把包围它的界面沿 $-z$ 方向拉，或者说，场沿 $+z$ 方向对前方物体施加压力。
+\textbf{第三步，辐射压强。} 完全吸收面上，单位面积受到的力为 $|\langle T_{zz}\rangle|$，故
+\[
+p_{\rm abs}=\langle u\rangle=\frac{\langle S\rangle}{c}=\SI{8.9\times10^{-4}}{Pa}.
+\]
+若面是理想反射面，入射与反射的动量流都会反转，压强加倍：$p_{\rm refl}=2\langle u\rangle=\SI{1.8\times10^{-3}}{Pa}$。
+\par
+
+\par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
+$\langle T_{zz}\rangle=-\langle u\rangle$ 与“光子气体”的物态方程 $p=u/3$ 不同：平面波是单向的，动量只沿一个方向输运，故沿传播方向的应力为 $-u$ 而非 $-u/3$；只有各向同性的辐射场（黑体辐射）才有 $p=u/3$。数值上，$10^{4}\,\si{V/m}$ 对应约 $2.7\times10^{5}\,\si{W/m^2}$，比太阳常数（\SI{1.36}{kW/m^2}）大两个量级，这样的光压仍只有 \SI{1e-3}{Pa} 量级，这就是为什么光压实验必须用极轻的反射膜或扭秤。极限检查：$E_0\to0$ 时压强趋于零；若波斜入射，应把 $\vect{S}$ 的垂直分量乘以 $\cos\theta$，压强降为 $u\cos^2\theta$。
+\par
+
+\subsection{静场中的隐藏角动量}
+
+\Cref{eq:momentum-balance} 对静场同样成立：$\vect{g}=\eps_0\vecE\times\vecB$ 可以非零，只要 $\vecE$ 与 $\vecB$ 不平行。此时 $\partial\vect{g}/\partial t=0$，场动量守恒，但它会与机械角动量交换。这一点在“费曼圆盘”一类的装置中最清楚：一个带电的圆柱电容器处于轴向磁场中，场中储存着角动量；当磁场被切断、场消失时，这份角动量必须转化为装置本身的机械角动量。
+
+\begin{example}{同轴电缆中储存的电磁角动量}{coax-angular-momentum-ex}
+接 \cref{fig:coax-fields} 的同轴电缆：内导体单位长度电荷 $\lambda=\SI{1.0\times10^{-8}}{C/m}$，电流 $I=\SI{2.0}{A}$，内导体半径 $a=\SI{1.0}{mm}$，外导体内半径 $b=\SI{1.0}{cm}$。求间隙中单位长度的电磁角动量；若突然切断电流，装置会受到多大的角冲量？
+\end{example}
+
+\par\smallskip\noindent\textbf{解：}\hspace{0.3em}\ignorespaces
+\textbf{第一步，动量密度。} 由 \cref{eq:momentum-balance}，$\vect{g}=\eps_0\vecE\times\vecB$。间隙中 $|\vecE|=\lambda/(2\pi\eps_0r)$，$|\vecB|=\muz I/(2\pi r)$，二者垂直，故
+\[
+|\vect{g}|=\eps_0\frac{\lambda}{2\pi\eps_0r}\cdot\frac{\muz I}{2\pi r}=\frac{\lambda\muz I}{4\pi^2r^2},
+\]
+方向沿 $+z$（与 $\vect{S}$ 相同）。
+\textbf{第二步，角动量密度。} 角动量密度 $\vect{l}=\vecr\times\vect{g}$，取 $\vecr=r\unitvec{r}$，则 $\vect{l}=r\unitvec{r}\times g\unitvec{z}=-rg\unitvec{\phi}$，大小为
+\[
+l=r|\vect{g}|=\frac{\lambda\muz I}{4\pi^2r}.
+\]
+\textbf{第三步，单位长度的总角动量。} 对截面 $a<r<b$ 积分：
+\[
+L'=\int_a^b l\cdot2\pi r\,\diff r=\frac{\lambda\muz I}{2\pi}(b-a)
+=\frac{\lambda\muz I}{2\pi}\times9.0\times10^{-3}=\SI{3.6\times10^{-17}}{J\cdot s/m}.
+\]
+\textbf{第四步，角冲量。} 切断电流后，场角动量在 $\sim b/c$ 的时间尺度内（可忽略）消失，它必须转化为电缆的机械角冲量，大小相等、方向相反：$\SI{3.6\times10^{-17}}{N\cdot m\cdot s}$ 每米。这个量极小，宏观上无法察觉。
+\par
+
+\par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
+为什么这么小？因为 $L'\propto\lambda\muz I$：$\muz$ 是 $10^{-6}$ 量级，$I$ 只有几安培，$\lambda$ 只有 $10^{-8}\,\si{C/m}$。若把电缆换成一个带电量大得多的圆柱电容器（$\lambda\sim10^{-6}\,\si{C/m}$）并施加轴向磁场 $B\sim0.1\,\si{T}$，则同样几何下 $L'\sim\frac{1}{2}\lambda B(b^2-a^2)\sim10^{-12}\,\si{J\cdot s/m}$，仍小于一个光子的角动量乘上宏观数目的量级。正是这个“小”掩盖了电磁角动量的存在，使它直到二十世纪五十年代才被费曼与同事作为教学悖论提出。极限检查：$I\to0$ 或 $\lambda\to0$ 时 $L'\to0$；若内外导体互换电位，$\vecE$ 反向，$L'$ 反号。
+\par
+
+% =====================================================================
+\section{电磁势与规范变换}
+\label{sec:gauge}
+
+麦克斯韦方程组用 $\vecE$ 与 $\vecB$ 描述场，但 $\vecE$ 与 $\vecB$ 各有三个分量，共六个自由度，而方程组只提供两个矢量方程（等价于六个标量方程的约束）。引入势可以把冗余的、由约束条件自动满足的部分分离出去，使方程的求解变为对四个标量函数（$\phi$ 与 $\vecA$ 的三个分量）的求解；代价是势不唯一，同一个场可以对应无穷多组势。这种不唯一性不是缺陷，而是现代场论中“规范对称性”的原型。
+
+\subsection{势的引入与规范自由度}
+
+先看 $\vecB$。磁场高斯定律 $\divg\vecB=0$ 说明 $\vecB$ 是无源场，在单连通区域内必然可以写成某个矢量场的旋度：
+\begin{equation}
+\vecB=\curl\vecA .
+\label{eq:vector-potential}
+\end{equation}
+把 \cref{eq:vector-potential} 代入法拉第定律 $\curl\vecE=-\partial\vecB/\partial t$，得
+$\curl\left(\vecE+\partial\vecA/\partial t\right)=\vec0$。括号内的矢量无旋，必然可以写成某个标量函数的梯度，于是
+\begin{equation}
+\vecE=-\grad\phi-\frac{\partial\vecA}{\partial t},
+\label{eq:scalar-potential}
+\end{equation}
+其中 $\phi$ 称为标量势，$\vecA$ 称为矢量势。\index{矢量势}\index{标量势}\index{电磁势}
+
+$\vecA$ 与 $\phi$ 有一个显然的自由度：若把 $\vecA$ 换成 $\vecA+\grad\Lambda$（$\Lambda$ 为任意标量函数），则 $\curl(\vecA+\grad\Lambda)=\curl\vecA$，$\vecB$ 不变；但 \cref{eq:scalar-potential} 中的 $\vecE$ 会多出一项 $-\partial(\grad\Lambda)/\partial t$，只要同时把 $\phi$ 换成 $\phi-\partial\Lambda/\partial t$ 就能抵消。于是得到规范变换：
+\begin{equation}
+\boxed{\;\vecA\;\longrightarrow\;\vecA+\grad\Lambda,\qquad
+\phi\;\longrightarrow\;\phi-\frac{\partial\Lambda}{\partial t}\;}
+\label{eq:gauge-transformation}
+\end{equation}
+\Cref{eq:gauge-transformation} 保持 $\vecE$ 与 $\vecB$ 不变，因此不改变任何物理观测量。\index{规范变换}\index{规范自由度}
+
+\begin{impEqbox}{规范变换}
+势 $(\phi,\vecA)$ 与 $(\phi',\vecA')$ 描述同一个电磁场，当且仅当存在标量函数 $\Lambda$ 使 \cref{eq:gauge-transformation} 成立。物理量（$\vecE$、$\vecB$、能量、动量）都是规范不变的；选择一个\emph{规范条件}相当于从这一族等价的势中挑出计算最方便的一个代表。\index{规范条件}
+\end{impEqbox}
+
+由于 $\vecA$ 有四个分量而 $\Lambda$ 只有一个自由度，规范条件只能减少一个自由度：原本 $\vecA$、$\phi$ 共四个函数，规范变换用掉一个任意函数，剩下三个物理自由度，恰好对应电磁场的两个横波偏振加一个纵向（可被规范消去）的模式。这个计数在量子场论中会再次出现，并决定了光子只有两个偏振态。
+
+\subsection{洛伦兹规范与库仑规范}
+
+把 \cref{eq:vector-potential}、\cref{eq:scalar-potential} 代入麦克斯韦方程组，可以得到关于势的方程。代入安培--麦克斯韦定律与高斯定律，并利用 $\curl(\curl\vecA)=\grad(\divg\vecA)-\lap\vecA$，得
+\begin{equation}
+\lap\vecA-\muz\eps_0\frac{\partial^2\vecA}{\partial t^2}
+-\grad\left(\divg\vecA+\muz\eps_0\frac{\partial\phi}{\partial t}\right)=-\muz\vecJ ,
+\label{eq:potential-wave-A}
+\end{equation}
+\begin{equation}
+\lap\phi+\frac{\partial}{\partial t}\divg\vecA=-\frac{\rho}{\eps_0}.
+\label{eq:potential-wave-phi}
+\end{equation}
+两式中的 $\grad(\divg\vecA+\muz\eps_0\partial\phi/\partial t)$ 与 $\partial(\divg\vecA)/\partial t$ 都是规范依赖的项：选择不同的 $\Lambda$ 会改变它们。若取
+\begin{equation}
+\divg\vecA+\frac{1}{c^2}\frac{\partial\phi}{\partial t}=0 ,
+\label{eq:lorenz-gauge}
+\end{equation}
+则 \cref{eq:potential-wave-A} 与 \cref{eq:potential-wave-phi} 同时化为标准的波动方程：
+\begin{equation}
+\lap\vecA-\frac{1}{c^2}\frac{\partial^2\vecA}{\partial t^2}=-\muz\vecJ,
+\qquad
+\lap\phi-\frac{1}{c^2}\frac{\partial^2\phi}{\partial t^2}=-\frac{\rho}{\eps_0},
+\label{eq:d-alembert}
+\end{equation}
+这两个方程左右对称，源（$\vecJ$、$\rho$）与场（$\vecA$、$\phi$）一一对应，是相对论协变形式 $\partial_\mu\partial^\mu A^\nu=\muz J^\nu$ 的分量写法。\Cref{eq:lorenz-gauge} 称为\textbf{洛伦兹规范}。\index{洛伦兹规范}\index{波动方程!势的形式}
+
+另一个常用选择是\textbf{库仑规范} $\divg\vecA=0$。此时 \cref{eq:potential-wave-phi} 化为泊松方程
+\begin{equation}
+\lap\phi=-\frac{\rho}{\eps_0},
+\label{eq:coulomb-gauge-poisson}
+\end{equation}
+标量势立刻由瞬时电荷分布决定（与静电学形式相同），而 $\vecA$ 满足
+\begin{equation}
+\lap\vecA-\frac{1}{c^2}\frac{\partial^2\vecA}{\partial t^2}
+=-\muz\vecJ+\frac{1}{c^2}\grad\frac{\partial\phi}{\partial t}
+=-\muz\vecJ_{\perp},
+\label{eq:coulomb-gauge-A}
+\end{equation}
+其中 $\vecJ_{\perp}$ 是电流密度的横向（无散）部分。库仑规范的优点是 $\phi$ 与静电势同形，便于处理原子、分子这类“电荷分布给定、辐射可忽略”的问题；缺点是方程中出现非局域的横向电流投影，破坏了显式的相对论协变性。\index{库仑规范}
+
+\begin{history}{Lorenz 与 Lorentz}{lorenz-lorentz-history}
+\Cref{eq:lorenz-gauge} 常被写作“洛伦兹规范”，但其原始形式属于丹麦物理学家路德维希·洛伦兹（Ludvig Lorenz，1829--1891）：他 1867 年独立于麦克斯韦提出势的波动方程并选定了这一条件。荷兰物理学家亨德里克·洛伦兹（Hendrik Lorentz，1853--1928）建立了电子论与洛伦兹变换。两人姓氏英文只差一个字母，中文译名完全相同，“洛伦兹规范”沿用了后者的拼写，来源却是前者。
+\end{history}
+
+
+\subsection{推迟势}
+
+\Cref{eq:d-alembert} 的波动方程有标准解。在洛伦兹规范下，标量势与矢量势的解为
+\begin{equation}
+\phi(\vecr,t)=\frac{1}{4\pi\eps_0}\int\frac{\rho(\vecr',\,t_r)}{|\vecr-\vecr'|}\diff V',
+\qquad
+\vecA(\vecr,t)=\frac{\muz}{4\pi}\int\frac{\vecJ(\vecr',\,t_r)}{|\vecr-\vecr'|}\diff V',
+\label{eq:retarded-potentials}
+\end{equation}
+其中
+\begin{equation}
+t_r=t-\frac{|\vecr-\vecr'|}{c}
+\label{eq:retarded-time}
+\end{equation}
+称为推迟时刻。\Cref{eq:retarded-potentials} 称为\textbf{推迟势}：$\vecr$ 处在时刻 $t$ 感受到的势，由源在时刻 $t_r$ 的状态决定，而 $t_r$ 比 $t$ 早了光从源传到观察点所需的时间。\index{推迟势}\index{推迟时间}
+
+推迟势把因果性写进了场方程。源的变化不能瞬时传到远处，必须先“发出”一个扰动，再以光速传播；因此 \cref{eq:retarded-potentials} 中的时间不是 $t$ 而是 $t_r$。这一点在库仑规范下看起来被破坏了：\cref{eq:coulomb-gauge-poisson} 的 $\phi$ 由瞬时电荷分布决定，似乎超光速。但 $\phi$ 本身不是可观测量，$\vecE=-\grad\phi-\partial\vecA/\partial t$ 中的第二项恰好补偿了瞬时变化，最终的 $\vecE$ 仍然严格因果。这个例子说明：判断因果性要看物理量（$\vecE$、$\vecB$），不能看势。
+
+数量级上，\SI{1}{m} 的距离对应 $t-t_r=3.3\times10^{-9}\,\si{s}$，日地距离（\SI{1.5\times10^{11}}{m}）对应 \SI{8.3}{min}。对电路问题，推迟效应在 \SI{1}{m} 尺度上只有纳秒量级，因此准静态近似（把 $t_r$ 换成 $t$）在工频下完全够用；而当电路尺寸与波长可比时（例如 \SI{1}{GHz} 对应 \SI{30}{cm}），推迟效应必须计入，否则会得到错误的相位——这是高速数字电路与天线设计的核心难点。
+
+\begin{example}{同一个磁场的两种矢量势}{gauge-function-ex}
+均匀磁场 $\vecB=B_0\unitvec{z}$（$B_0=\SI{0.50}{T}$）可以用两种矢量势描述：
+\[
+\vecA_1=-B_0y\,\unitvec{x},
+\qquad
+\vecA_2=\frac{B_0}{2}\left(-y\,\unitvec{x}+x\,\unitvec{y}\right).
+\]
+验证两者给出同一个 $\vecB$；求出联系它们的规范函数 $\Lambda$；在点 $(x,y)=\SI{(2,3)}{cm}$ 处比较两者的数值；并验证沿以原点为圆心、半径 $a=\SI{5.0}{cm}$ 的圆周的环流都等于该圆的磁通量。
+\end{example}
+
+\par\smallskip\noindent\textbf{解：}\hspace{0.3em}\ignorespaces
+\textbf{第一步，验证 $\vecB$。} 由 $\curl\vecA$ 的分量式，$\vecA_1$ 给出 $(\curl\vecA_1)_z=\partial_xA_{1y}-\partial_yA_{1x}=0-(-B_0)=B_0$，其余分量为零；$\vecA_2$ 给出 $(\curl\vecA_2)_z=\partial_x\left(\frac{B_0x}{2}\right)-\partial_y\left(-\frac{B_0y}{2}\right)=\frac{B_0}{2}+\frac{B_0}{2}=B_0$。两者都给出 $\vecB=B_0\unitvec{z}$。
+
+\textbf{第二步，求规范函数。} 要求 $\vecA_2-\vecA_1=\grad\Lambda$：
+\[
+\vecA_2-\vecA_1=\left(\frac{B_0}{2}(-y)+B_0y,\;\frac{B_0}{2}x,\;0\right)
+=\left(\frac{B_0y}{2},\;\frac{B_0x}{2},\;0\right).
+\]
+这正是 $\Lambda=\frac{B_0}{2}xy$ 的梯度，故可取 $\Lambda=B_0xy/2$。检验：$\grad\Lambda=\frac{B_0}{2}(y\unitvec{x}+x\unitvec{y})$ ✓。由于 $\lap\Lambda=0$（$\Lambda$ 是调和函数），这一变换同时保持 $\divg\vecA_1=\divg\vecA_2=0$，即两种势都在库仑规范内。
+
+\textbf{第三步，数值比较。} 在 $(x,y)=\SI{(2,3)}{cm}$ 处，$B_0=0.50\,\si{T}$：
+\[
+\vecA_1=(-B_0y,\,0,\,0)=(-\SI{1.5\times10^{-2}}{T\cdot m},\,0,\,0),
+\]
+\[
+\vecA_2=\frac{0.50}{2}(-0.03,\,0.02,\,0)=(-\SI{7.5\times10^{-3}}{T\cdot m},\,\SI{5.0\times10^{-3}}{T\cdot m},\,0),
+\]
+\[
+\Lambda=\frac{0.50}{2}\times0.02\times0.03=\SI{1.5\times10^{-4}}{Wb}.
+\]
+两者的数值相差一个 $\grad\Lambda$，这个差值本身没有物理意义。
+
+\textbf{第四步，环流等于磁通量。} 对 $\vecA_2$，在圆周上 $\vecA_2=\frac{B_0a}{2}\unitvec{\phi}$，故
+\[
+\oint\vecA_2\cdot\diff\vect{l}=\frac{B_0a}{2}\cdot2\pi a=B_0\pi a^2=\Phi_B ;
+\]
+对 $\vecA_1$，$\oint\vecA_1\cdot\diff\vect{l}=-\oint B_0y\,\diff x=B_0\oint y\,\diff x$ 的绝对值恰为 $B_0\pi a^2$（用格林公式 $\oint y\,\diff x=-\int\!\!\int\diff x\,\diff y$ 即得）。代入 $a=\SI{5.0}{cm}$：$\Phi_B=B_0\pi a^2=0.50\times\pi\times2.5\times10^{-3}=\SI{3.9\times10^{-3}}{Wb}$，与直接计算磁通量一致。
+\par
+
+\par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
+本例说明三件事。第一，$\vecA$ 不是“唯一的场”，而是“场的等价表示”：$\vecA_1$ 沿 $x$ 方向、$\vecA_2$ 绕 $z$ 轴旋转，几何图像完全不同，却能描述同一个均匀磁场。第二，规范函数的梯度就是两种表示的差，而 $\Lambda$ 的数值（如 $1.5\times10^{-4}\,\si{Wb}$）只在两势之间比较时有意义。第三，$\oint\vecA\cdot\diff\vect{l}=\Phi_B$ 在任何规范下都成立，这是阿哈罗诺夫--玻姆效应的数学基础：即使 $\vecB=0$ 的区域，只要 $\oint\vecA\cdot\diff\vect{l}\neq0$，电子波函数的相位就会改变。极限检查：$B_0\to0$ 时两种势都趋于零，$\Lambda\to0$；若把 $\vecA_1$ 沿 $x$ 平移常数，$\vecB$ 不变而规范函数多一个线性项，说明规范自由度确实包含任意函数。
+\par
+
+% =====================================================================
+\begin{summary}
+\begin{itemize}
+  \item 电荷守恒写成局域的连续性方程 $\divg\vecJ+\partial\rho/\partial t=0$，它是麦克斯韦方程组的推论而不是独立假设；安培定律缺少的项正是由它确定的。
+  \item 法拉第定律 $\curl\vecE=-\partial\vecB/\partial t$ 说明变化的磁场激发涡旋电场；楞次定律的负号保证能量守恒。回路运动时还要计入洛伦兹力贡献的动生电动势。
+  \item 位移电流 $\vecJ_D=\eps_0\partial\vecE/\partial t$ 补全安培定律，使 $\curl\vecB$ 的散度恒为零；它与传导电流一起保证不同曲面给出同一环流，是电磁波能够自持传播的前提。
+  \item 麦克斯韦方程组 \cref{eq:M1-M4} 的四个方程中，两个决定演化、两个约束初值；介质中改用 $\vect{D}$、$\vect{H}$ 并补充本构关系。
+  \item 能量与动量由 $u$、$\vect{S}=\vecE\times\vecB/\muz$、$\vect{g}=\vect{S}/c^2$ 与应力张量 $T_{ij}$ 描述，分别满足坡印廷定理与动量平衡方程；静场中 $\vect{S}\neq0$ 只对应闭合环流，不输运净能量。
+\end{itemize}
+\end{summary}
+
+\begin{chapterreview}
+\begin{itemize}
+  \item \textbf{核心概念}：电荷守恒、位移电流、涡旋电场、能流、电磁动量、规范自由度。
+  \item \textbf{核心方程}：连续性方程、法拉第定律、安培--麦克斯韦定律、坡印廷定理、动量平衡方程、洛伦兹规范。
+  \item \textbf{常见错误}：把磁通量当作电动势；介质中误用 $\eps_0\partial\vecE/\partial t$；认为静场的 $\vect{S}$ 就是能流；用应力张量求力时忘记封闭面。
+  \item \textbf{衔接预告}：第~\ref{ch:waves}~章把 \cref{eq:M1-M4} 化为波动方程，讨论平面波、偏振与介质中的传播；第~\ref{ch:relativity}~章把势写成四维矢量，规范变换成为 $\partial_\mu\Lambda$ 的变换。
+\end{itemize}
+\end{chapterreview}
+
+% ---------- 章末随堂自测 ----------
+\begin{miniquiz}
+\textbf{一、选择题}
+\begin{enumerate}[label=\arabic*.]
+\item 关于位移电流，下列说法正确的是：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 它由电荷的真实流动产生
+  \item 它由变化的电场产生，并且能够激发磁场
+  \item 它只在电介质中存在，真空中没有
+  \item 它的方向总是与传导电流相反
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案7}{off}
+  \textit{答案：B。位移电流 $\vecJ_D=\eps_0\partial\vecE/\partial t$ 由电场变化产生，主要作用是使 $\curl\vecB$ 的散度为零，并在真空中也能激发磁场。}
+\end{ocg}
+
+\item 真空麦克斯韦方程组中，直接说明“不存在磁单极子”的方程是：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 高斯定律 $\divg\vecE=\rho/\eps_0$
+  \item 磁场高斯定律 $\divg\vecB=0$
+  \item 法拉第定律 $\curl\vecE=-\partial\vecB/\partial t$
+  \item 安培--麦克斯韦定律 $\curl\vecB=\muz\vecJ+\muz\eps_0\partial\vecE/\partial t$
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案7}{off}
+  \textit{答案：B。$\divg\vecB=0$ 表示磁场线无始无终；若存在磁荷，右端应出现 $\rho_m$。}
+\end{ocg}
+
+\item 坡印廷矢量 $\vect{S}=\vecE\times\vecB/\muz$ 的物理意义是：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 作用在单位体积电荷上的电磁力
+  \item 单位时间穿过单位面积的电磁能量
+  \item 单位体积的电磁动量
+  \item 穿过某面积的磁通量
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案7}{off}
+  \textit{答案：B。$|\vect{S}|$ 的单位 \si{W/m^2} 即“单位面积功率”；动量密度应写成 $\vect{g}=\vect{S}/c^2$。}
+\end{ocg}
+\end{enumerate}
+
+\vspace{0.4em}
+\textbf{二、判断题}
+\begin{enumerate}[label=\arabic*.,resume]
+\item 只要空间中 $\vecE\times\vecB\neq0$，就一定有能量持续地从一个地方流向另一个地方。
+\begin{ocg}{答案}{ocg答案7}{off}
+  \textit{答案：错误。静场中 $\vecE\times\vecB$ 可以非零，但 $\divg\vect{S}=0$，描述的是无源无汇的闭合环流，不输运净能量。}
+\end{ocg}
+
+\item 用规范变换把 $\vecA$ 换成 $\vecA+\grad\Lambda$ 后，$\vecE$、$\vecB$ 都不变，因此这是同一物理状态的不同描述。
+\begin{ocg}{答案}{ocg答案7}{off}
+  \textit{答案：正确。$\vecB=\curl\vecA$ 与 $\vecE=-\grad\phi-\partial\vecA/\partial t$ 在 \cref{eq:gauge-transformation} 下都不变。}
+\end{ocg}
+
+\item 平面电磁波垂直入射到完全吸收面上时，辐射压强等于波的平均能量密度。
+\begin{ocg}{答案}{ocg答案7}{off}
+  \textit{答案：正确。$p=\langle S\rangle/c=\langle u\rangle$；若为完全反射面，压强加倍为 $2\langle u\rangle$。}
+\end{ocg}
+\end{enumerate}
+
+\vspace{0.4em}
+\textbf{三、填空题}
+\begin{enumerate}[label=\arabic*.,resume]
+\item 电荷守恒的微分形式（连续性方程）是 \rule{4.5cm}{0.4pt}。
+\begin{ocg}{答案}{ocg答案7}{off}
+  \textit{答案：$\divg\vecJ+\partial\rho/\partial t=0$（或 $\partial\rho/\partial t+\divg\vecJ=0$）。}
+\end{ocg}
+
+\item 洛伦兹规范的条件是 \rule{5.5cm}{0.4pt}。
+\begin{ocg}{答案}{ocg答案7}{off}
+  \textit{答案：$\divg\vecA+\frac{1}{c^2}\frac{\partial\phi}{\partial t}=0$（等价写法 $\divg\vecA+\muz\eps_0\partial\phi/\partial t=0$）。}
+\end{ocg}
+\end{enumerate}
+\end{miniquiz}
+\toggleButton{显示答案}{ocg答案7}
+
+% ---------- 第7章综合练习题 ----------
+\section*{第7章综合练习题}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \diffTag{基础} 边长 \SI{0.20}{m} 的正方形线圈置于均匀磁场中，磁场垂直于线圈平面并以 \SI{0.10}{T/s} 的速率减小。求线圈中的感应电动势；若线圈电阻为 $2.0\,\Omega$，求感应电流与消耗的功率。
+
+\item \diffTag{基础} 平行板电容器极板面积 \SI{2.0\times10^{-2}}{m^2}，间距 \SI{2.0}{mm}，两极板间的电压以 \SI{1.0\times10^{6}}{V/s} 的速率上升。求极板间的位移电流。
+
+\item \diffTag{基础} 某区域的电流密度为 $\vecJ=(kx,\,0,\,0)$（$k$ 为常数），电荷密度随时间按 $\rho=\rho_0-kt$ 变化。检验这两个表达式是否满足连续性方程；若不满足，指出应如何修改。
+
+\item \diffTag{基础} 太阳常数（大气层外垂直于阳光的单位面积功率）为 \SI{1.36}{kW/m^2}。把阳光近似为平面电磁波，求其电场振幅与磁场振幅。
+
+\item \diffTag{提高} 半径 \SI{10}{cm}、共 20 匝的圆形线圈置于均匀磁场中，线圈平面与磁场垂直，$B=0.20\sin(100\pi t)\,\si{T}$。求感应电动势的峰值、频率与 $t=\SI{5}{ms}$ 时的瞬时电动势。
+
+\item \diffTag{提高} 半径 \SI{10}{cm} 的圆形平行板电容器正在充电，导线中电流为 \SI{1.0}{A}。求极板间 $r=\SI{5.0}{cm}$ 处的位移电流密度与磁感应强度，并与 $r=\SI{10}{cm}$ 处比较。
+
+\item \diffTag{提高} 用麦克斯韦应力张量重新计算平行板电容器两极板之间的吸引力，设极板面积 $A$、间距 $d$、电压 $V$，验证 $F=\frac{1}{2}\eps_0E^2A$，并说明为什么取包围一块极板的封闭面时，只有极板外侧的场对面积分有贡献。
+
+\item \diffTag{提高} 均匀磁场 $\vecB=B_0\unitvec{z}$ 可以用 $\vecA_1=(0,\,B_0x,\,0)$ 与 $\vecA_2=(-B_0y,\,0,\,0)$ 描述。求联系两者的规范函数，并说明两者是否都在库仑规范内。
+
+\item \diffTag{挑战} 太阳帆面积 \SI{1.0\times10^{3}}{m^2}、总质量 \SI{10}{kg}，表面完全反射，位于距太阳 1 AU 处（太阳常数 \SI{1.36}{kW/m^2}）。求光压产生的加速度，并与该处的太阳引力加速度（\SI{5.9\times10^{-3}}{m/s^2}）比较；要使光压超过引力，面质比至少应为多少？
+
+\item \diffTag{挑战} 半径 $a=\SI{1.0}{mm}$、外半径 $b=\SI{1.0}{cm}$ 的长圆柱电容器，内导体单位长度电荷 $\lambda=\SI{1.0\times10^{-6}}{C/m}$，空间中存在沿轴向的均匀磁场 $B=\SI{0.10}{T}$。求间隙中单位长度储存的电磁角动量；若磁场被缓慢撤去，装置会获得多大的角冲量？
+\end{enumerate}
+
+% ---------- 解答 ----------
+\subsection*{综合练习题解答}
+
+\textbf{1.} 磁通量 $\Phi_B=BA$，$\varepsilon=-A\diff B/\diff t=-(0.20)^2\times0.10=\SI{4.0\times10^{-3}}{V}$。$I=\varepsilon/R=\SI{2.0\times10^{-3}}{A}$，$P=\varepsilon I=\SI{8.0\times10^{-6}}{W}$。
+
+\textbf{2.} $I_D=\eps_0A\diff E/\diff t=\eps_0A(\diff V/\diff t)/d$。代入得 $I_D=8.85\times10^{-12}\times2.0\times10^{-2}\times1.0\times10^{6}/2.0\times10^{-3}=\SI{8.9\times10^{-5}}{A}$。也可以先算 $C=\eps_0A/d=\SI{8.9\times10^{-11}}{F}$，再算 $I_D=C\diff V/\diff t$，结果相同。
+
+\textbf{3.} $\divg\vecJ=\partial_x(kx)=k$，而 $-\partial\rho/\partial t=k$，故 $\divg\vecJ+\partial\rho/\partial t=2k\neq0$（$k\neq0$ 时）。这是因为题目所给 $\vecJ$ 与 $\rho$ 各自独立给出，没有耦合。若把 $\rho$ 改为 $\rho=\rho_0-kt/2$ 与 $\vecJ=(kx/2,0,0)$，则 $\divg\vecJ=k/2=-\partial\rho/\partial t$，满足连续性方程。
+
+{\sloppy \textbf{4.} 平均能流 $\langle S\rangle=\frac{1}{2}\eps_0cE_0^2$，故 $E_0=\sqrt{2\langle S\rangle/(\eps_0c)}=\sqrt{2\times1360/(8.85\times10^{-12}\times3.0\times10^{8})}=\SI{1.0\times10^{3}}{V/m}$，$B_0=E_0/c=\SI{3.4\times10^{-6}}{T}$。\par}
+
+\textbf{5.} $\varepsilon=-N\diff\Phi_B/\diff t=NAB_0\omega\cos\omega t$，峰值 $\varepsilon_0=20\times\pi\times(0.10)^2\times0.20\times100\pi=\SI{40}{V}$，频率 $f=\omega/2\pi=\SI{50}{Hz}$。$t=\SI{5}{ms}$ 时 $\omega t=\pi/2$，$\cos(\pi/2)=0$，故 $\varepsilon=0$。
+
+\textbf{6.} 位移电流密度 $j_D=I/(\pi R^2)=1.0/(\pi\times0.10^2)=\SI{31.8}{A/m^2}$。由 $B(r)=\muz j_Dr/2$ 得 $B(\SI{5}{cm})=\SI{1.0\times10^{-6}}{T}$；$B(\SI{10}{cm})=\SI{2.0\times10^{-6}}{T}$，恰为二倍。注意边缘处 $B$ 也可用 $\muz I/(2\pi R)=\SI{2.0\times10^{-6}}{T}$ 验证。
+
+\textbf{7.} 取包围上极板、界面取在极板间与极板上方的封闭面：极板内部 $\vecE=0$，法向朝外的面上 $T_{zz}=\frac{1}{2}\eps_0E^2$（沿 $-z$），极板间隙一侧贡献 $-T_{zz}A$，故 $F=\frac{1}{2}\eps_0E^2A$，方向使极板间距减小（吸引）。只有当封闭面只包围一块极板时，两块极板之间的作用力才是“外力”；若把两块极板都包进去，积分给零，因为它们是内力。
+
+\textbf{8.} 要求 $\vecA_2-\vecA_1=(-B_0y,\,-B_0x,\,0)=\grad\Lambda$，故 $\partial_x\Lambda=-B_0y$、$\partial_y\Lambda=-B_0x$，得 $\Lambda=-B_0xy$。两者散度：$\divg\vecA_1=\partial_y(B_0x)=0$，$\divg\vecA_2=\partial_x(-B_0y)=0$，故都在库仑规范内。$\Lambda=-B_0xy$ 满足 $\lap\Lambda=0$，这正说明库仑规范内仍有残余自由度（相差一个调和函数的梯度）。
+
+\textbf{9.} 完全反射面上 $p=2\langle S\rangle/c=2\times1360/(3.0\times10^{8})=\SI{9.1\times10^{-6}}{Pa}$，$F=pA=9.1\times10^{-6}\times1.0\times10^{3}=\SI{9.1\times10^{-3}}{N}$，$a=F/m=\SI{9.1\times10^{-4}}{m/s^2}$。与太阳引力加速度之比为 $9.1\times10^{-4}/5.9\times10^{-3}=0.15$，光压只有引力的 $15\%$。要超过引力需 $2\langle S\rangle(A/m)/c>g_\odot$，即 $A/m>g_\odot c/(2\langle S\rangle)=5.9\times10^{-3}\times3.0\times10^{8}/(2\times1360)=\SI{6.5\times10^{2}}{m^2/kg}$。实际太阳帆的面质比已达 $10^{4}\,\si{m^2/kg}$ 量级，故可以借光压加速。
+
+\textbf{10.} 间隙中 $\vecE=\frac{\lambda}{2\pi\eps_0r}\unitvec{r}$、$\vecB=B\unitvec{z}$，动量密度 $\vect{g}=\eps_0\vecE\times\vecB=-\frac{\lambda B}{2\pi r}\unitvec{\phi}$，角动量密度 $\vect{l}=\vecr\times\vect{g}=-\frac{\lambda B}{2\pi}\unitvec{z}$（与 $r$ 无关）。单位长度总角动量
+\[
+L'=\int_a^b\left(-\frac{\lambda B}{2\pi}\right)2\pi r\,\diff r=-\frac{\lambda B}{2}(b^2-a^2)
+=-\frac{10^{-7}}{2}\times9.9\times10^{-5}=\SI{-5.0\times10^{-12}}{J\cdot s/m}.
+\]
+磁场撤去时，这份角动量必须转化为装置的机械角动量，故装置获得的角冲量大小为 \SI{5.0\times10^{-12}}{N\cdot m\cdot s} 每米，方向与场角动量相反。

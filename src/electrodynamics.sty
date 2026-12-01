@@ -1,0 +1,379 @@
+% ============================================================
+%  electrodynamics.sty —— 《电动力学》第三版版式与语义环境
+%  2026-12 / v3.0.0
+%  设计目标：单栏 A4 学术读本；语义盒克制、可打印；公式与索引可交叉引用。
+% ============================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{electrodynamics}[2026/12/01 v3.0.0 Electrodynamics book style]
+
+% ---------- 版本真值源（README / STATUS / 站点均引用这里） ----------
+\newcommand{\booktitle}{电动力学}
+\newcommand{\booksubtitle}{从矢量分析到相对论协变}
+\newcommand{\bookedition}{第三版}
+\newcommand{\bookversion}{3.0.0}
+\newcommand{\bookdate}{2026 年 12 月}
+\newcommand{\bookseries}{物理自学丛书}
+\newcommand{\bookauthor}{Han}
+
+% ---------- 页面 ----------
+\RequirePackage{geometry}
+\geometry{left=2.3cm,right=2.7cm,top=2.45cm,bottom=2.55cm,headsep=13pt,footskip=27pt}
+\setlength{\headheight}{23pt}
+\raggedbottom
+\setlength{\emergencystretch}{2.5em}
+\clubpenalty=150
+\widowpenalty=150
+\displaywidowpenalty=100
+
+% ---------- 字体 ----------
+% 正文中文用思源宋体，标题与盒子用思源黑体；西文用 Palatino 系。
+\setCJKmainfont{Noto Serif CJK SC}[
+  BoldFont={Noto Serif CJK SC Bold},
+  ItalicFont={Noto Serif CJK SC},
+  ItalicFeatures={FakeSlant=0.18}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{DejaVu Sans Mono}[Scale=0.86]
+\linespread{1.18}
+\setlength{\parskip}{1pt plus 0.6pt}
+\setlength{\parindent}{2em}
+
+% ---------- 数学与图表 ----------
+\RequirePackage{amsmath,amssymb,amsthm}
+\RequirePackage{mathtools}
+\RequirePackage{bm}
+\RequirePackage{esint}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{longtable}
+\RequirePackage{float}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt,partopsep=0pt}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,patterns,calc,positioning,
+  shapes.geometric,shapes.misc,fadings,backgrounds}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{chapter}
+
+% ---------- 单位（宽松排版：本书单位写法自由，不依赖 siunitx 解析） ----------
+\newcommand{\SI}[2]{\ensuremath{#1\,\mathrm{#2}}}
+\newcommand{\si}[1]{\ensuremath{\mathrm{#1}}}
+\newcommand{\cm}{cm}
+\newcommand{\mm}{mm}
+\newcommand{\m}{m}
+\newcommand{\GHz}{GHz}
+\newcommand{\MHz}{MHz}
+\newcommand{\eV}{eV}
+
+% ---------- 颜色 ----------
+\RequirePackage{xcolor}
+\definecolor{ink}{HTML}{1C2430}
+\definecolor{primary}{HTML}{1F4E79}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{warm}{HTML}{B45309}
+\definecolor{crimson}{HTML}{9F1239}
+\definecolor{moss}{HTML}{3F6212}
+\definecolor{slate}{HTML}{475569}
+\definecolor{mist}{HTML}{F5F7FA}
+\definecolor{rulegray}{HTML}{D6DCE5}
+% 兼容 v2 旧色名
+\definecolor{cororange}{HTML}{B45309}
+
+% ---------- 页眉页脚 ----------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}\leftmark}
+\fancyhead[R]{\small\sffamily\bfseries\color{primary}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\sffamily\color{slate}\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\quad #1}{}}
+
+% ---------- 标题 ----------
+\newcommand{\edyn@restorepar}{\leftskip=0pt \rightskip=0pt \parfillskip=0pt plus 1fil\relax}
+\RequirePackage{titlesec}
+\renewcommand{\thepart}{\chinese{part}}
+\titleformat{\part}[display]
+  {\normalfont\centering}
+  {\color{primary!22}\fontsize{62}{64}\selectfont\bfseries 第\,\thepart\,编}
+  {10pt}
+  {\color{ink}\fontsize{26}{32}\selectfont\bfseries}
+  [\vspace{10pt}{\color{accent}\rule{0.38\textwidth}{0.8pt}}\edyn@restorepar]
+\titlespacing*{\part}{0pt}{70pt}{34pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\raggedright}
+  {\color{accent}\sffamily\bfseries\small 第\,\thechapter\,章}
+  {3pt}
+  {\color{ink}\fontsize{24}{30}\selectfont\bfseries}
+  [\vspace{8pt}{\color{rulegray}\rule{\textwidth}{0.6pt}}\edyn@restorepar]
+\titlespacing*{\chapter}{0pt}{-4pt}{26pt}
+
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\raggedright}
+  {}
+  {0pt}
+  {\color{ink}\fontsize{24}{30}\selectfont\bfseries}
+  [\vspace{8pt}{\color{rulegray}\rule{\textwidth}{0.6pt}}\edyn@restorepar]
+
+\titleformat{\section}[hang]
+  {\normalfont\sffamily\large\bfseries\color{ink}\raggedright}
+  {\color{accent}\thesection}{0.7em}{}[\edyn@restorepar]
+\titleformat{\subsection}[hang]
+  {\normalfont\sffamily\normalsize\bfseries\color{ink}\raggedright}
+  {\color{accent}\thesubsection}{0.6em}{}[\edyn@restorepar]
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 1pt minus 1pt}{4pt}
+
+% 章首页的引导段：首字不放大，保持版面安静
+\newcommand{\chapterlead}[1]{\begin{quote}\small\color{slate}#1\end{quote}}
+\newcommand{\partintro}[1]{%
+  \begin{center}
+  \begin{minipage}{0.80\textwidth}
+  \centering\small\color{slate}#1
+  \end{minipage}
+  \end{center}
+  \vspace{1.4em}}
+
+% ---------- 编（自定义：空白编首页 + 中文目录项 + 无页眉） ----------
+\newcommand{\bookpart}[2]{%
+  \clearpage
+  \refstepcounter{part}%
+  \addcontentsline{toc}{part}{\texorpdfstring{第\chinese{part}编\quad #1}{第\chinese{part}编 #1}}%
+  \markboth{第\chinese{part}编\quad #1}{}%
+  \thispagestyle{empty}%
+  \begin{center}
+  \vspace*{0.20\textheight}
+  {\color{primary!45}\fontsize{56}{58}\selectfont\bfseries 第\chinese{part}编}\par
+  \vspace{14pt}
+  {\color{ink}\fontsize{26}{32}\selectfont\bfseries #1}\par
+  \vspace{14pt}
+  {\color{accent}\rule{0.36\textwidth}{0.8pt}}\par
+  \vspace{16pt}
+  \begin{minipage}{0.78\textwidth}\centering\small\color{slate}#2\end{minipage}
+  \end{center}
+  \clearpage
+}
+
+% ---------- 题辞 ----------
+\RequirePackage{epigraph}
+\setlength{\epigraphwidth}{0.68\textwidth}
+\setlength{\epigraphrule}{0pt}
+\renewcommand{\epigraphflush}{flushright}
+\renewcommand{\sourceflush}{flushright}
+\setlength{\beforeepigraphskip}{10pt}
+\setlength{\afterepigraphskip}{16pt}
+
+% ---------- 图注与表注 ----------
+\captionsetup{font=small,labelfont={bf,sf},labelsep=quad,skip=6pt}
+\captionsetup[table]{position=top}
+\renewcommand{\arraystretch}{1.12}
+
+% ---------- 语义盒 ----------
+\RequirePackage{tcolorbox}
+\tcbuselibrary{theorems,skins,breakable}
+\tcbset{
+  edynbase/.style={
+    enhanced, breakable,
+    boxrule=0pt, leftrule=2.2pt,
+    arc=0.6mm, outer arc=0.6mm,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=8pt plus 2pt, after skip=8pt plus 2pt,
+    fonttitle=\sffamily\bfseries\small,
+    toptitle=1.4pt, bottomtitle=1.4pt,
+  }
+}
+
+\newtcbtheorem[number within=chapter]{theorem}{定理}{edynbase,
+  colback=primary!4!white,colframe=primary!70!black,
+  colbacktitle=primary!8!white,coltitle=primary!88!black}{thm}
+\newtcbtheorem[number within=chapter]{definition}{定义}{edynbase,
+  colback=accent!4!white,colframe=accent!70!black,
+  colbacktitle=accent!8!white,coltitle=accent!88!black}{def}
+\newtcbtheorem[number within=chapter]{corollary}{推论}{edynbase,
+  colback=primary!3!white,colframe=primary!55!black,
+  colbacktitle=primary!6!white,coltitle=primary!88!black}{cor}
+\newtcbtheorem[number within=chapter]{example}{例题}{edynbase,
+  colback=warm!4!white,colframe=warm!70!black,
+  colbacktitle=warm!8!white,coltitle=warm!88!black}{ex}
+\newtcbtheorem[number within=chapter]{insight}{物理洞见}{edynbase,
+  colback=crimson!3!white,colframe=crimson!65!black,
+  colbacktitle=crimson!7!white,coltitle=crimson!88!black}{ins}
+\newtcbtheorem[number within=chapter]{warning}{常见误区}{edynbase,
+  colback=warm!6!white,colframe=warm!85!black,
+  colbacktitle=warm!12!white,coltitle=warm!92!black}{warn}
+\newtcbtheorem[number within=chapter]{history}{物理史话}{edynbase,
+  colback=slate!3!white,colframe=slate!55!black,
+  colbacktitle=slate!6!white,coltitle=slate!88!black}{hist}
+\newtcbtheorem[number within=chapter]{review}{本节要点}{edynbase,
+  colback=accent!3!white,colframe=accent!55!black,
+  colbacktitle=accent!6!white,coltitle=accent!88!black}{rev}
+\newtcbtheorem[number within=chapter]{tip}{学习提示}{edynbase,
+  colback=moss!3!white,colframe=moss!55!black,
+  colbacktitle=moss!6!white,coltitle=moss!88!black}{tip}
+
+\newtcolorbox{miniquiz}[1][]{edynbase,
+  colback=primary!3!white,colframe=primary!55!black,
+  colbacktitle=primary!7!white,coltitle=primary!88!black,
+  title={随堂自测},#1}
+\newtcolorbox{chapterreview}[1][]{edynbase,
+  colback=accent!4!white,colframe=accent!65!black,
+  colbacktitle=accent!9!white,coltitle=accent!88!black,
+  title={本章要点回顾},#1}
+\newtcolorbox{impEqbox}[2][]{edynbase,
+  colback=warm!4!white,colframe=warm!75!black,
+  colbacktitle=warm!9!white,coltitle=warm!90!black,
+  title={#2},#1}
+% 新语义盒：目标 / 路线 / 丛书接口 / 小结 / 即时检验
+\newtcolorbox{goal}[1][]{edynbase,
+  colback=primary!4!white,colframe=primary!70!black,
+  colbacktitle=primary!8!white,coltitle=primary!88!black,
+  title={本章目标},#1}
+\newtcolorbox{route}[1][]{edynbase,
+  colback=slate!3!white,colframe=slate!55!black,
+  colbacktitle=slate!6!white,coltitle=slate!88!black,
+  title={阅读路线},#1}
+\newtcolorbox{series}[2][]{edynbase,
+  colback=slate!3!white,colframe=slate!60!black,
+  colbacktitle=slate!7!white,coltitle=slate!90!black,
+  title={丛书接口 · #2},#1}
+\newtcolorbox{summary}[1][]{edynbase,
+  colback=accent!4!white,colframe=accent!70!black,
+  colbacktitle=accent!8!white,coltitle=accent!88!black,
+  title={本章小结},#1}
+\newtcolorbox{checkpoint}[1][]{edynbase,
+  colback=primary!3!white,colframe=primary!50!black,
+  colbacktitle=primary!6!white,coltitle=primary!88!black,
+  title={即时检验},#1}
+
+% ---------- 折叠答案（电子版交互；打印版始终输出） ----------
+\RequirePackage[printocg=always]{ocgx2}
+\newcommand{\toggleButton}[2]{%
+  \actionsocg{#2}{}{#2}{\fcolorbox{rulegray}{mist}{\small\sffamily #1}}%
+}
+\newenvironment{foldable}[1]{%
+  \begin{ocg}{#1}{#1}{off}%
+}{%
+  \end{ocg}%
+}
+
+% ---------- 数学记号 ----------
+\newcommand{\diff}{\mathrm{d}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vac}{\varepsilon_0}
+\newcommand{\muz}{\mu_0}
+\newcommand{\vect}[1]{\bm{#1}}
+\newcommand{\unitvec}[1]{\hat{\vect{#1}}}
+\newcommand{\grad}{\nabla}
+\newcommand{\curl}{\nabla\times}
+\newcommand{\divg}{\nabla\cdot}
+\newcommand{\lap}{\nabla^2}
+\newcommand{\vecE}{\textcolor{crimson}{\vect{E}}}
+\newcommand{\vecB}{\textcolor{primary}{\vect{B}}}
+\newcommand{\vecK}{\textcolor{accent}{\vect{k}}}
+\newcommand{\vecJ}{\textcolor{warm}{\vect{j}}}
+\newcommand{\vecA}{\textcolor{slate}{\vect{A}}}
+\newcommand{\vecr}{\textcolor{ink}{\vect{r}}}
+\newcommand{\veck}{\textcolor{ink}{\vect{k}}}
+\newcommand{\vecp}{\textcolor{ink}{\vect{p}}}
+\newcommand{\vecm}{\textcolor{ink}{\vect{m}}}
+\newcommand{\vecn}{\textcolor{ink}{\vect{n}}}
+\newcommand{\vecv}{\textcolor{ink}{\vect{v}}}
+\newcommand{\vecF}{\textcolor{ink}{\vect{F}}}
+\newcommand{\vecD}{\textcolor{accent}{\vect{D}}}
+\newcommand{\vecH}{\textcolor{primary}{\vect{H}}}
+\newcommand{\vecM}{\textcolor{warm}{\vect{M}}}
+\newcommand{\vecP}{\textcolor{crimson}{\vect{P}}}
+\newcommand{\vecS}{\textcolor{crimson}{\vect{S}}}
+\newcommand{\difficulty}[1]{\marginnote{\textcolor{crimson}{\textbf{[#1]}}}}
+\newcommand{\diffTag}[1]{\textbf{[#1]}}
+
+
+% ---------- 交叉引用 ----------
+\RequirePackage{hyperref}
+\hypersetup{
+  pdftitle={\booktitle\ · \booksubtitle},
+  pdfauthor={\bookauthor},
+  pdfsubject={电动力学自学教材（\bookedition）},
+  pdfkeywords={电动力学,电磁场,麦克斯韦方程组,电磁波,相对论,自学教材},
+  pdfcreator={XeLaTeX},
+  pdfproducer={TeX Live 2026 / xdvipdfmx},
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=accent,
+  urlcolor=accent,
+  pdfdisplaydoctitle=true,
+  pdflang={zh-CN},
+  pdfstartview=FitH,
+}
+\urlstyle{same}
+\RequirePackage{cleveref}
+\crefname{chapter}{章}{章}
+\crefname{section}{节}{节}
+\crefname{subsection}{小节}{小节}
+\crefname{equation}{式}{式}
+\crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+\crefname{thm}{定理}{定理}
+\crefname{def}{定义}{定义}
+\crefname{cor}{推论}{推论}
+\crefname{ex}{例题}{例题}
+\crefname{ins}{洞见}{洞见}
+\crefname{warn}{误区}{误区}
+\crefname{hist}{史话}{史话}
+\crefname{rev}{要点}{要点}
+\crefname{tip}{提示}{提示}
+\crefname{tcb@cnt@theorem}{定理}{定理}
+\crefname{tcb@cnt@definition}{定义}{定义}
+\crefname{tcb@cnt@corollary}{推论}{推论}
+\crefname{tcb@cnt@example}{例题}{例题}
+\crefname{tcb@cnt@insight}{洞见}{洞见}
+\crefname{tcb@cnt@warning}{误区}{误区}
+\crefname{tcb@cnt@history}{史话}{史话}
+\crefname{tcb@cnt@review}{要点}{要点}
+\crefname{tcb@cnt@tip}{提示}{提示}
+
+% ---------- 索引 ----------
+\RequirePackage{makeidx}
+\RequirePackage{multicol}
+\makeindex
+% 索引排版：两栏
+\renewenvironment{theindex}
+  {\chapter*{\indexname}%
+   \markboth{\indexname}{\indexname}%
+   \begin{multicols}{2}\small
+   \parindent\z@ \parskip\z@ \@plus .3\p@\relax
+   \let\item\@idxitem}
+  {\end{multicols}}
+\renewcommand{\indexname}{索引}
+
+% ---------- 常用排版微调 ----------
+\RequirePackage{marginnote}
+\setlength{\marginparwidth}{1.15cm}
+\setlength{\marginparsep}{0.35cm}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+
+\endinput

@@ -1,0 +1,15 @@
+\chapter{常用矢量恒等式}
+
+\begin{align}
+\vecA \cdot (\vecB \times \vect{C}) &= \vecB \cdot (\vect{C} \times \vecA) = \vect{C} \cdot (\vecA \times \vecB) \\
+\vecA \times (\vecB \times \vect{C}) &= \vecB(\vecA\cdot\vect{C}) - \vect{C}(\vecA\cdot\vecB) \\
+(\vecA \times \vecB) \cdot (\vect{C} \times \vect{D}) &= (\vecA\cdot\vect{C})(\vecB\cdot\vect{D}) - (\vecA\cdot\vect{D})(\vecB\cdot\vect{C}) \\
+\grad(fg) &= f\grad g + g\grad f \\
+\divg(f\vecA) &= f\divg\vecA + \vecA\cdot\grad f \\
+\curl(f\vecA) &= f\curl\vecA + \grad f \times \vecA \\
+\divg(\vecA \times \vecB) &= \vecB\cdot\curl\vecA - \vecA\cdot\curl\vecB \\
+\curl(\vecA \times \vecB) &= \vecA(\divg\vecB) - \vecB(\divg\vecA) + (\vecB\cdot\grad)\vecA - (\vecA\cdot\grad)\vecB \\
+\curl(\curl\vecA) &= \grad(\divg\vecA) - \lap\vecA \\
+\oint_S \vecA\cdot\diff\vect{S} &= \int_V \divg\vecA\,\diff V \\
+\oint_C \vecA\cdot\diff\vect{l} &= \int_S \curl\vecA\cdot\diff\vect{S}
+\end{align}

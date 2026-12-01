@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# 构建《电动力学》第三版：src/main.tex -> pdf/electrodynamics_v3.0.0.pdf
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PATH="$ROOT/../.tools/texlive/2026/bin/x86_64-linux:$PATH"
+export FONTCONFIG_FILE="$ROOT/../.tools/fontconfig/fonts.conf"
+cd "$ROOT/src"
+
+echo "[build] pass 1"
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+if [[ -f main.idx ]]; then
+  echo "[build] makeindex"
+  makeindex -q main.idx || true
+fi
+echo "[build] pass 2"
+latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
+
+mkdir -p "$ROOT/pdf" "$ROOT/build"
+cp main.pdf "$ROOT/pdf/electrodynamics_v3.0.0.pdf"
+python3 "$ROOT/scripts/stats.py" "$ROOT/src/main.pdf" "$ROOT/build/report.json"
+echo "[build] done: $ROOT/pdf/electrodynamics_v3.0.0.pdf"

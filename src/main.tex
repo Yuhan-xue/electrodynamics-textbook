@@ -1,0 +1,64 @@
+% ============================================================
+%  《电动力学》第三版 —— 主文件
+%  编译：latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
+%  版本真值源：src/electrodynamics.sty 中的 \bookversion
+% ============================================================
+\documentclass[11pt,a4paper,openany,oneside]{book}
+\usepackage[UTF8,fontset=none]{ctex}
+\usepackage{electrodynamics}
+
+\begin{document}
+
+% ---------------- 前置部分 ----------------
+\frontmatter
+\pagestyle{empty}
+\input{frontmatter/cover}
+\input{frontmatter/titlepage}
+\input{frontmatter/colophon}
+\pagestyle{fancy}
+\input{frontmatter/preface}
+\input{frontmatter/series-map}
+\input{frontmatter/reading-routes}
+\input{frontmatter/notation}
+\input{frontmatter/formula-map}
+\clearpage
+\tableofcontents
+
+% ---------------- 正文 ----------------
+\mainmatter
+\input{parts/part1}
+\input{chapters/ch01}
+
+\input{parts/part2}
+\input{chapters/ch02}
+\input{chapters/ch03}
+\input{chapters/ch04}
+\input{chapters/ch05}
+\input{chapters/ch06}
+
+\input{parts/part3}
+\input{chapters/ch07}
+\input{chapters/ch08}
+
+\input{parts/part4}
+\input{chapters/ch09}
+\input{chapters/ch10}
+
+% ---------------- 附录 ----------------
+\appendix
+\input{appendices/apA}
+\input{appendices/apB}
+\input{appendices/apC}
+\input{appendices/apD}
+\input{appendices/apE}
+\input{appendices/apF}
+\input{appendices/apG}
+\input{appendices/apH}
+\input{appendices/apI}
+\input{appendices/apJ}
+
+% ---------------- 后置部分 ----------------
+\backmatter
+\printindex
+
+\end{document}

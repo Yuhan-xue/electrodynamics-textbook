@@ -1,0 +1,919 @@
+\chapter{静电学基础}\label{ch:electrostatics}
+% 正文段落参数重置：上一章末尾遗留 \leftskip/\rightskip = 0pt plus 1fil、
+% \parfillskip = 0pt，会让本章正文变成居中排版（整行齐边、末行居中）。
+\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\setlength{\parfillskip}{0pt plus 1fil}\relax
+
+\epigraph{当你能测量你所谈论的东西，并用数字表达它时，你对它才算有所了解。}{—— 开尔文勋爵}
+
+\chapterlead{静止电荷之间的作用力只依赖电荷量与距离。这条经验规律一旦写成场的语言，就展开为一整套边值问题理论：库仑定律给出场的源，高斯定理把源的局部密度与场的通量联系成一条守恒式，环路定理保证标量势存在，泊松方程把前两条合成一个二阶方程。导体把抽象的边界条件变成可操作的电极、电容与静电屏蔽，静电能则把“电荷之间的相互作用”改写成“场在空间中存储的能量”。顺着这条线走到最后，唯一性定理说明：边界条件给全，解就只有一个，找到它就算完成。}
+
+\begin{goal}
+\begin{enumerate}[label=\arabic*.,nosep]
+\item 由库仑定律与叠加原理写出任意电荷分布的 $\vecE$ 与 $\phi$，并对球、柱、面三类对称用高斯定理求场。
+\item 写出静电学的四个基本关系并逐处核对符号：$\divg\vecE=\rho/\eps_0$、$\curl\vecE=\vect{0}$、$\vecE=-\grad\phi$、$\lap\phi=-\rho/\eps_0$。
+\item 分析导体的静电平衡，计算平行板、球形、圆柱三类电容器的电容与场分布，并估算其储能与表面场压。
+\item 陈述并证明唯一性定理，说明它为什么是镜像法与分离变量法能够“猜解”的前提。
+\end{enumerate}
+\end{goal}
+
+\begin{route}
+\begin{description}[leftmargin=3.6em,style=nextline,nosep]
+\item[最短路径] \cref{sec:ch2-coulomb} $\to$ \cref{sec:ch2-gauss} $\to$ \cref{sec:ch2-potential} $\to$ \cref{sec:ch2-poisson} $\to$ \cref{sec:ch2-uniqueness}：只取基本方程与定解条件，约 11 页。
+\item[标准路径] 顺序读到 \cref{sec:ch2-pressure}：导体、电容、静电能、场压是器件与实验的语言，跳过会导致后面“只会解方程、不会估数”。
+\item[深入路径] \cref{sec:ch2-energy} 的场能推导 + \cref{sec:ch2-uniqueness} 的证明 + 综合练习第 8、9 题：为第 3 章的介质能量与第 4 章的边值问题做铺垫。
+\end{description}
+% 语义盒会沿用开盒时的段落参数，盒后再重置一次，保证正文全程左齐。
+\end{route}
+\setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\setlength{\parfillskip}{0pt plus 1fil}\relax
+
+静电学的适用条件是“电荷分布不随时间变化”。这条限制比字面宽松：只要系统尺度 $L$ 远小于电磁波波长 $\lambda=c/f$，推迟效应可以忽略，时变电荷分布也按静电处理。50 Hz 市电的波长是 \SI{6000}{km}，实验室电路满足 $L\ll\lambda$；\SI{1}{GHz} 微波的波长是 \SI{30}{cm}，同一块电路板就不再满足，必须回到\cref{ch:maxwell}的麦克斯韦方程组。
+
+\section{库仑定律与电场}\label{sec:ch2-coulomb}
+
+静电学的全部内容可以从一条实验规律长出来：两个静止点电荷之间的作用力与电荷量成正比、与距离平方成反比，方向沿连线。把这条规律改写成“电荷在周围空间产生场、别的电荷感受场”的语言，就得到电场的定义；电荷分布连续时，叠加原理把所有电荷元的贡献加起来。这一节给出这两步，并用偶极子的远场说明叠加结果在什么条件下会大幅简化。
+
+\subsection{库仑定律}
+
+\begin{theorem}{库仑定律}{ch2-coulomb}
+真空中两个静止点电荷 $q_1$、$q_2$ 之间的作用力为
+\begin{equation}
+\vect{F}_{12}=\frac{1}{4\pi\eps_0}\frac{q_1q_2}{r_{12}^{2}}\,\unitvec{r}_{12},
+\qquad
+\unitvec{r}_{12}=\frac{\vect{r}_1-\vect{r}_2}{|\vect{r}_1-\vect{r}_2|},
+\label{eq:ch2-coulomb}
+\end{equation}
+其中 $\eps_0=\SI{8.854\times10^{-12}}{F/m}$ 是真空介电常数，$1/(4\pi\eps_0)=\SI{8.988\times10^{9}}{N\cdot m^{2}/C^{2}}$。同号电荷相斥，异号电荷相吸。\index{库仑定律}
+\end{theorem}
+
+这个常数大到不合日常直觉：两个各带 \SI{1}{C} 的电荷相距 \SI{1}{m}，斥力为 \SI{8.99\times10^{9}}{N}，相当于 \SI{9.2\times10^{8}}{kg} 的重物压在地面上。日常带电体只有 \si{\mu C} 到 \si{nC} 量级——塑料尺摩擦后约 $10^{-8}\ \si{C}$，雷雨云底部的电荷约 \SI{40}{C}，后者正是闪电电流可达 \SI{e4}{A} 的原因。平方反比的指数偏差被扭秤与微波腔实验压到 $10^{-16}$ 以下，这条定律在原子尺度到行星尺度上都成立。
+
+\subsection{电场与叠加原理}
+
+\begin{definition}{电场}{ch2-field}
+电场 $\vecE(\vecr)$ 定义为单位正试探电荷在 $\vecr$ 处所受的力：
+\begin{equation}
+\vecE(\vecr)=\frac{\vect{F}}{q_0},
+\qquad
+\vecE(\vecr)=\frac{1}{4\pi\eps_0}\frac{q}{|\vecr-\vecr'|^{2}}\,\unitvec{R},
+\qquad \vect{R}=\vecr-\vecr'.
+\label{eq:ch2-field}
+\end{equation}
+试探电荷的电荷量必须足够小，才不扰动原有的电荷分布；$\vecE$ 的单位是 \si{V/m}，与 \si{N/C} 等价。\index{电场}
+\end{definition}
+
+\begin{theorem}{叠加原理}{ch2-superposition}
+电荷分布为 $\rho(\vecr')$ 时，空间任一点的电场是各电荷元电场的矢量和：
+\begin{equation}
+\vecE(\vecr)=\frac{1}{4\pi\eps_0}\int_V \frac{\rho(\vecr')\,\unitvec{R}}{R^{2}}\,\diff^{3}r'
+=\frac{1}{4\pi\eps_0}\int_V \frac{\rho(\vecr')\,\vect{R}}{R^{3}}\,\diff^{3}r',
+\label{eq:ch2-superposition}
+\end{equation}
+其中 $\vect{R}=\vecr-\vecr'$。面电荷与线电荷把 $\rho\,\diff^{3}r'$ 换成 $\sigma\,\diff S'$ 与 $\lambda\,\diff l'$。\index{叠加原理}
+\end{theorem}
+
+叠加原理来自麦克斯韦方程的线性性，它使任意电荷分布的场原则上都能写成积分。积分能不能算出来是另一回事：只有高对称分布才化简为初等函数，其余要靠数值积分或多极展开（\cref{ch:boundary}）。
+
+电场线给出场的直观图像：线上每点的切线方向是 $\vecE$ 的方向，线密度正比于场强。三条性质在后面反复用到：场线始于正电荷、终于负电荷（或伸向无穷远），不会凭空出现；静止电荷的场线不会闭合，否则沿闭合场线的环量非零，与\cref{sec:ch2-potential}的 $\curl\vecE=\vect{0}$ 矛盾；场线不能相交，否则交点处场的方向不唯一。\index{电场线}
+
+\begin{example}{电偶极子的远场}{ch2-dipole}
+\diffTag{提高}
+两个等量异号电荷 $+q$、$-q$ 相距 $d$，构成电偶极子，偶极矩 $\vecp=q\vect{d}$，方向从 $-q$ 指向 $+q$。求 $r\gg d$ 处的电场，并估算水分子（$p=\SI{6.2\times10^{-30}}{C\cdot m}$）在 $r=\SI{1.0}{nm}$ 处的场强。
+\tcblower
+\textbf{解}\quad 取原点在偶极子中心，$+q$ 位于 $\vect{d}/2$。把\cref{eq:ch2-superposition}的两项合并：
+\[
+\vecE(\vecr)=\frac{q}{4\pi\eps_0}\left[\frac{\vecr-\vect{d}/2}{|\vecr-\vect{d}/2|^{3}}-\frac{\vecr+\vect{d}/2}{|\vecr+\vect{d}/2|^{3}}\right].
+\]
+对 $d/r$ 展开到一阶，$|\vecr\mp\vect{d}/2|^{-3}\simeq r^{-3}\left(1\pm 3\vecr\cdot\vect{d}/(2r^{2})\right)$，代入得
+\begin{equation}
+\vecE(\vecr)=\frac{1}{4\pi\eps_0 r^{3}}\left[3(\vecp\cdot\unitvec{r})\unitvec{r}-\vecp\right],
+\label{eq:ch2-dipole}
+\end{equation}
+球坐标下 $E_r=2p\cos\theta/(4\pi\eps_0 r^{3})$，$E_\theta=p\sin\theta/(4\pi\eps_0 r^{3})$，$E_\phi=0$。取 $\theta=0$、$r=\SI{1.0}{nm}$：
+\[
+E=\frac{2p}{4\pi\eps_0r^{3}}
+=\frac{2\times8.99\times10^{9}\times6.2\times10^{-30}}{(10^{-9})^{3}}
+=\SI{1.1\times10^{8}}{V/m}.
+\]
+\textbf{讨论}\quad 分子内部场强约 \SI{e10}{V/m}，偶极子的远场比它低两个数量级，仍远高于空气击穿场强 \SI{3e6}{V/m}——这是极性分子间作用力主导凝聚态结构的原因。场按 $1/r^{3}$ 衰减，比点电荷的 $1/r^{2}$ 快一个幂次：$r$ 增大十倍，场降到 \SI{1.1e5}{V/m}。$\theta=\pi/2$ 时 $E=p/(4\pi\eps_0r^{3})$，恰为轴线值的一半。\index{电偶极子}\index{电偶极矩}
+\end{example}
+
+\section{高斯定理}\label{sec:ch2-gauss}
+
+库仑定律的平方反比有一个直接后果：任意闭合曲面对电场的通量只由内部净电荷决定，与曲面形状、电荷在内部的位置都无关。这条整体性质把“逐点叠加”换成“整体计数”，对球、柱、面三类对称能把面积分化为一个代数方程。本节从立体角推出它，再回到三个标准例子。
+
+\subsection{电通量与立体角}
+
+\begin{definition}{电通量}{ch2-flux}
+电场穿过曲面 $S$ 的通量定义为
+\begin{equation}
+\Phi_E=\int_S \vecE\cdot\diff\vect{S},
+\label{eq:ch2-flux}
+\end{equation}
+$\diff\vect{S}=\unitvec{n}\,\diff S$。对闭合曲面约定 $\unitvec{n}$ 指向外侧，$\Phi_E$ 是净流出曲面的电通量。\index{电通量}
+\end{definition}
+
+点电荷 $q$ 位于原点时，半径 $r$ 的球面上 $\vecE\cdot\diff\vect{S}=q\,\diff S/(4\pi\eps_0r^{2})$。把 $\diff S/r^{2}$ 记作立体角元 $\diff\Omega$，整个球面对应 $4\pi$，积分给出 $q/\eps_0$。对任意闭合曲面，电荷元所在锥体被曲面截出的面积不同，但 $\diff S\cos\theta/r^{2}=\diff\Omega$ 只依赖方向、不依赖距离：曲面把电荷包在里面，积分仍是 $4\pi$；电荷在曲面外时，进入与穿出的立体角相互抵消，通量为零。\index{立体角}
+
+\subsection{积分形式与微分形式}
+
+\begin{theorem}{高斯定理（积分形式）}{ch2-gauss-integral}
+任意闭合曲面 $S$ 的电通量等于它所围体积 $V$ 内净电荷与 $\eps_0$ 之比：
+\begin{equation}
+\oint_S \vecE\cdot\diff\vect{S}=\frac{Q_{\text{enc}}}{\eps_0}
+=\frac{1}{\eps_0}\int_V \rho\,\diff V.
+\label{eq:ch2-gauss-integral}
+\end{equation}
+\index{高斯定理}
+\end{theorem}
+
+对任意闭合曲面用散度定理 $\oint_S\vecE\cdot\diff\vect{S}=\int_V\divg\vecE\,\diff V$，与\cref{eq:ch2-gauss-integral}对任意体积都成立，被积函数必须相等：
+\begin{theorem}{高斯定理（微分形式）}{ch2-gauss-diff}
+\begin{equation}
+\divg\vecE=\frac{\rho}{\eps_0},
+\label{eq:ch2-gauss-diff}
+\end{equation}
+这是麦克斯韦方程组的第一式在静电极限下的形式。\index{散度定理}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,scale=0.98]
+  % (a) 球对称
+  \begin{scope}
+    \draw[dashed,slate,thick] (0,0) circle (0.95);
+    \fill[crimson] (0,0) circle (1.8pt);
+    \node[text=crimson,below left] at (0,0) {$q$};
+    \draw[->,primary] (0,0) -- (0.67,0.67) node[midway,above left] {$r$};
+    \draw[->,crimson,thick] (0.95,0) -- (1.38,0);
+    \node[text=slate,below] at (0,-1.15) {(a) 球对称};
+  \end{scope}
+  % (b) 柱对称
+  \begin{scope}[shift={(4.4,0)}]
+    \draw[line width=1.6pt,warm] (0,-1.05) -- (0,1.05);
+    \node[text=warm,right] at (0.06,0.98) {$\lambda$};
+    \draw[dashed,slate,thick] (0,0.9) ellipse (0.52 and 0.17);
+    \draw[dashed,slate,thick] (0,-0.9) ellipse (0.52 and 0.17);
+    \draw[dashed,slate,thick] (-0.52,0.9) -- (-0.52,-0.9);
+    \draw[dashed,slate,thick] (0.52,0.9) -- (0.52,-0.9);
+    \draw[->,primary] (0,0.12) -- (0.52,0.12) node[midway,below] {$\rho$};
+    \draw[<->,primary] (0.82,-0.9) -- (0.82,0.9) node[midway,right] {$h$};
+    \node[text=slate,below] at (0,-1.32) {(b) 柱对称};
+  \end{scope}
+  % (c) 平面对称
+  \begin{scope}[shift={(8.9,0)}]
+    \fill[pattern=north east lines,pattern color=slate!60] (-0.95,-0.05) rectangle (0.95,0.05);
+    \draw[slate,thick] (-0.95,0.05) -- (0.95,0.05);
+    \draw[dashed,primary] (-0.42,-0.72) rectangle (0.42,0.72);
+    \draw[->,crimson,thick] (0,0.07) -- (0,0.66);
+    \draw[->,crimson,thick] (0,-0.07) -- (0,-0.66);
+    \node[text=primary,right] at (0.44,0.72) {$A$};
+    \node[text=slate,above right] at (0.62,0.06) {$\sigma$};
+    \node[text=slate,below] at (0,-1.15) {(c) 平面对称};
+  \end{scope}
+\end{tikzpicture}
+\caption{三类对称匹配的高斯面。虚线为高斯面：球对称取同心球面（半径 $r$），柱对称取同轴圆柱面（半径 $\rho$、高 $h$），平面对称取跨越带电平面的药盒（底面积 $A$）；红色箭头为电场，$\lambda$、$\sigma$ 为线电荷密度与面电荷密度。三种情形都能把 $\oint\vecE\cdot\diff\vect{S}$ 化为 $E$ 与面积的乘积，从而由高斯定理直接解出场强。}
+\label{fig:ch2-gauss-surfaces}
+\end{figure}
+
+\begin{example}{均匀带电球体的电场与电势}{ch2-sphere}
+\diffTag{基础}
+半径 $R=\SI{10}{cm}$ 的球体内均匀分布电荷 $Q=+\SI{2.0}{\mu C}$，求球内外的 $\vecE$ 与 $\phi$，并给出球心与表面的电势差。
+\tcblower
+\textbf{解}\quad 电荷分布球对称，取半径为 $r$ 的同心球面为高斯面。球外 $r>R$：$E\cdot4\pi r^{2}=Q/\eps_0$，
+\[
+E(r)=\frac{Q}{4\pi\eps_0r^{2}},\qquad \phi(r)=\frac{Q}{4\pi\eps_0 r}.
+\]
+球内 $r<R$：包围电荷 $Q_{\text{enc}}=Qr^{3}/R^{3}$，由高斯定理 $E\cdot4\pi r^{2}=Qr^{3}/(\eps_0R^{3})$，
+\[
+E(r)=\frac{Qr}{4\pi\eps_0R^{3}},\qquad
+\phi(r)=\frac{Q}{4\pi\eps_0R}\left(\frac{3}{2}-\frac{r^{2}}{2R^{2}}\right),
+\]
+第二式由 $-\int E\,\diff r$ 从表面接续得到。代入数值 $Q=\SI{2.0e-6}{C}$、$R=\SI{0.10}{m}$：
+\[
+E(R)=\frac{8.99\times10^{9}\times2.0\times10^{-6}}{0.10^{2}}=\SI{1.8\times10^{6}}{V/m},\qquad
+\phi(R)=\SI{1.8\times10^{5}}{V},
+\]
+$\phi(0)=\frac{3}{2}\phi(R)=\SI{2.7\times10^{5}}{V}$，球心与表面的电势差为 \SI{9.0e4}{V}；$r=\SI{5.0}{cm}$ 处 $E=\SI{9.0e5}{V/m}$。
+\textbf{讨论}\quad 表面场强 \SI{1.8}{MV/m} 低于干空气击穿场强 \SI{3}{MV/m}，但球面粗糙处的局部场强可以高数倍，所以高压电极必须抛光。$E$ 在 $r=R$ 连续（没有面电荷），$\diff E/\diff r$ 在 $r=R$ 跳变，跳变量正是体电荷密度的贡献。球心与表面有 \SI{90}{kV} 的电势差，说明“内部场强小”与“内部电势低”是两件事：球内 $E\propto r$，电势随 $r^{2}$ 缓慢下降。
+\end{example}
+
+\subsection{直线与平面：两个标准结果}
+
+无限长均匀带电直线（线密度 $\lambda$）取同轴圆柱面，侧面通量 $E\cdot2\pi\rho h$，上下底无通量：
+\begin{equation}
+E(\rho)=\frac{\lambda}{2\pi\eps_0\rho},\qquad
+\phi(\rho)=-\frac{\lambda}{2\pi\eps_0}\ln\frac{\rho}{\rho_0}.
+\label{eq:ch2-line-field}
+\end{equation}
+$\lambda=\SI{1.0}{\mu C/m}$、$\rho=\SI{10}{cm}$ 时 $E=\SI{1.8e5}{V/m}$。
+
+无限大均匀带电平面（面密度 $\sigma$）取跨平面的药盒，两底各贡献 $EA$：
+\begin{equation}
+E=\frac{\sigma}{2\eps_0}\quad\text{（两侧对称，方向背离平面）}.
+\label{eq:ch2-sheet-field}
+\end{equation}
+$\sigma=\SI{1.0}{\mu C/m^{2}}$ 时 $E=\SI{5.6e4}{V/m}$。两块等量异号平行板之间，两个 $\sigma/(2\eps_0)$ 同向叠加为 $\sigma/\eps_0$，板外相互抵消为零——这是平行板电容器内部场强公式的来源。
+
+\begin{example}{均匀带电圆柱的内外场}{ch2-solid-cylinder}
+\diffTag{基础}
+半径 $R=\SI{2.0}{cm}$ 的长圆柱内均匀分布体电荷，密度 $\rho_0=\SI{1.0\times10^{-3}}{C/m^{3}}$。求柱内外的场强，以及轴与表面之间的电势差。
+\tcblower
+\textbf{解}\quad 取同轴圆柱面（半径 $r$、高 $h$）为高斯面，侧面积 $2\pi rh$。柱内 $r<R$：$Q_{\text{enc}}=\rho_0\pi r^{2}h$，
+\[
+E(r)=\frac{\rho_0r}{2\eps_0}.
+\]
+柱外 $r>R$：$Q_{\text{enc}}=\rho_0\pi R^{2}h=\lambda h$，
+\[
+E(r)=\frac{\rho_0R^{2}}{2\eps_0r}=\frac{\lambda}{2\pi\eps_0r},
+\]
+与\cref{eq:ch2-line-field}一致，$\lambda=\rho_0\pi R^{2}$ 是单位长度上的电荷。轴与表面的电势差
+\[
+\phi(0)-\phi(R)=\int_0^{R}E\,\diff r=\frac{\rho_0R^{2}}{4\eps_0}
+=\frac{E(R)\,R}{2}.
+\]
+代入数值：$E(R)=\dfrac{10^{-3}\times0.02}{2\times8.854\times10^{-12}}=\SI{1.1\times10^{6}}{V/m}$，$\phi(0)-\phi(R)=\SI{1.1\times10^{4}}{V}$。柱内场强随 $r$ 线性增长，最大值在表面。
+\textbf{讨论}\quad 与均匀带电球对比：球内 $E\propto r$、柱内也 $E\propto r$，球外按 $1/r^{2}$ 衰减、柱外按 $1/r$ 衰减——场强的幂律由空间的维数决定，$d$ 维空间中点状源的场按 $r^{-(d-1)}$ 衰减。柱内结果也可以写成 $E=2\pi k\rho_0 r$（$k=1/4\pi\eps_0$），与球内的 $E=\frac{4\pi}{3}k\rho_0 r$ 只差几何因子 $4/3$ 与 $2\pi$ 的来源：包围的电荷按体积增长，面积按一维或二维增长。\index{高斯面}
+\end{example}
+
+\begin{warning}{高斯定理的三个误用}{ch2-gauss-warning}
+\begin{enumerate}[nosep]
+\item \textbf{把 $Q_{\text{enc}}$ 当成“空间中的总电荷”。} 高斯定理只数曲面内的电荷。曲面外的电荷对通量没有贡献，但对曲面上每一点的 $\vecE$ 有贡献——把通量为零误读成场为零，是最常见的连锁错误。
+\item \textbf{在不对称的分布上硬套 $E=Q_{\text{enc}}/(\eps_0S)$。} 只有当对称性保证 $\vecE$ 在所选曲面上处处等大且垂直于曲面时，才能把 $E$ 提到积分号外。偏心球壳、有限长带电棒、电偶极子都不属于此类。
+\item \textbf{由 $\divg\vecE=0$ 推出 $\vecE=\vect{0}$。} 散度为零只说明该点没有电荷，场本身可以不为零：均匀带电球壳内部、平行板之间的区域都满足 $\divg\vecE=0$ 而 $\vecE\neq\vect{0}$。
+\end{enumerate}
+\index{高斯面}
+\end{warning}
+
+\section{环路定理与电势}\label{sec:ch2-potential}
+
+高斯定理刻画场的“源”，还没有刻画场的“旋”。库仑力沿连线、只依赖距离，这使静电场沿任意闭合路径的功为零；由此可以引入一个标量函数——电势，把三个分量的矢量场压缩成一个标量场。本节给出这条推理链，并说明电势与场强的几何关系。
+
+\subsection{静电场的无旋性}
+
+点电荷的场是中心场 $\vecE=f(r)\unitvec{r}$，而 $\unitvec{r}\cdot\diff\vect{l}=\diff r$，故沿闭合路径
+\[
+\oint_C \vecE\cdot\diff\vect{l}=\oint_C f(r)\,\diff r=0 .
+\]
+叠加原理保证任意电荷分布的场也满足这条性质；再由斯托克斯定理得到微分形式。
+
+\begin{theorem}{环路定理}{ch2-curl-zero}
+静电场沿任意闭合路径的线积分为零，等价地
+\begin{equation}
+\oint_C \vecE\cdot\diff\vect{l}=0,\qquad \curl\vecE=\vect{0}.
+\label{eq:ch2-curl-zero}
+\end{equation}
+静电场是保守场，电场力做的功只依赖起点与终点。\index{环路定理}
+\end{theorem}
+
+\subsection{电势与叠加}
+
+\begin{definition}{电势}{ch2-potential}
+静电场是保守场，可定义标量势 $\phi$ 使
+\begin{equation}
+\vecE=-\grad\phi,\qquad
+\phi(\vect{b})-\phi(\vect{a})=-\int_{\vect{a}}^{\vect{b}}\vecE\cdot\diff\vect{l}.
+\label{eq:ch2-potential-def}
+\end{equation}
+取无穷远为零势点，点电荷与连续分布的电势为
+\begin{equation}
+\phi(\vecr)=\frac{1}{4\pi\eps_0}\frac{q}{|\vecr-\vecr'|},\qquad
+\phi(\vecr)=\frac{1}{4\pi\eps_0}\int_V\frac{\rho(\vecr')}{|\vecr-\vecr'|}\,\diff^{3}r'.
+\label{eq:ch2-potential-integral}
+\end{equation}
+电势的单位是伏特，$\SI{1}{V}=\SI{1}{J/C}$。\index{电势}
+\end{definition}
+
+电势是标量，叠加时不需要矢量分解，这是它比 $\vecE$ 好用的根本原因。代价是 $\phi$ 只能确定到相差一个常数——真正有物理意义的是电势差，电场由 $\phi$ 的梯度给出，与常数无关。
+
+\subsection{等势面与场强}
+
+$\phi$ 的等值面称为等势面。把\cref{eq:ch2-potential-def}写成微商形式 $\diff\phi=-\vecE\cdot\diff\vect{l}$，三条结论立即可用：\index{等势面}\index{电势梯度}
+\begin{itemize}[nosep]
+\item 电场垂直于等势面，指向电势下降最快的方向；
+\item 等势面越密集处场强越大，$E\approx|\Delta\phi|/\Delta n$；
+\item 导体表面是等势面，电场垂直于导体表面（\cref{sec:ch2-conductor}）。
+\end{itemize}
+数值感：平行板间距 \SI{1.0}{mm}、电压 \SI{100}{V} 时板间 $E=\SI{1.0e5}{V/m}$；同样的场强换成 \si{N/C} 是 $1.0\times10^{5}$，两个单位在数值上完全等价。
+
+\begin{example}{带电圆盘轴线上的电势}{ch2-disk}
+\diffTag{提高}
+半径 $R=\SI{10}{cm}$ 的薄圆盘均匀带电，面密度 $\sigma=\SI{1.0}{\mu C/m^{2}}$。求轴线上 $z=\SI{10}{cm}$ 处的 $\phi$ 与 $E_z$，并与无限大平面的结果比较。
+\tcblower
+\textbf{解}\quad 取半径 $r'$、宽 $\diff r'$ 的圆环，电荷 $\diff q=\sigma2\pi r'\diff r'$，环上各点到轴线上 $z$ 处的距离都是 $\sqrt{r'^{2}+z^{2}}$：
+\[
+\phi(z)=\frac{\sigma}{2\eps_0}\int_0^{R}\frac{r'\,\diff r'}{\sqrt{r'^{2}+z^{2}}}
+=\frac{\sigma}{2\eps_0}\left(\sqrt{R^{2}+z^{2}}-z\right).
+\]
+求梯度：$\displaystyle E_z=-\frac{\partial\phi}{\partial z}=\frac{\sigma}{2\eps_0}\left(1-\frac{z}{\sqrt{R^{2}+z^{2}}}\right)$。代入 $R=z=\SI{0.10}{m}$，$\sigma/(2\eps_0)=\SI{5.65\times10^{4}}{V/m}$：
+\[
+\phi=\SI{5.65e4}{V/m}\times0.10\times(\sqrt{2}-1)=\SI{2.3\times10^{3}}{V},
+\]
+\[
+E_z=\SI{5.65e4}{V/m}\times\left(1-\frac{1}{\sqrt2}\right)=\SI{1.7\times10^{4}}{V/m}.
+\]
+\textbf{讨论}\quad $z\to0$ 时 $E_z\to\sigma/(2\eps_0)$，正是无限大平面的结果；$z\gg R$ 时用 $\sqrt{R^{2}+z^{2}}\simeq z+R^{2}/(2z)$ 展开，$\phi\simeq\sigma R^{2}/(4\eps_0z)=Q/(4\pi\eps_0z)$，退化为点电荷。一个带电圆盘把“平面”与“点电荷”这两个极限连了起来：近场看平面（$z\ll R$），远场看点电荷（$z\gg R$），两个极限之间没有简单的初等函数，只能保留完整表达式。近似必须写明条件，否则两个近似会在 $z\sim R$ 处同时失效。\index{叠加原理}
+\end{example}
+
+\begin{warning}{电势零点的三个陷阱}{ch2-potential-warning}
+\begin{enumerate}[nosep]
+\item \textbf{无限长线电荷不能取无穷远为零势点。} \cref{eq:ch2-line-field}的 $\phi$ 在 $\rho\to\infty$ 发散，零点只能取在某个参考半径 $\rho_0$ 处。
+\item \textbf{“接地”不是“绝对零电势”的物理陈述。} 接地是把导体接到约定为零电势的物体（大地）；在大地本身带净电荷的问题里，这个约定只是一个基准。
+\item \textbf{$E=0$ 不等于 $\phi=0$。} 导体内部 $E=0$，电势却是常数且一般不为零；空腔内的电势等于腔壁的电势。
+\end{enumerate}
+\end{warning}
+
+\section{泊松方程与拉普拉斯方程}\label{sec:ch2-poisson}
+
+高斯定理与环路定理分别给出场的散度和旋度；把 $\vecE=-\grad\phi$ 代入前者，两个一阶方程就合并成一个二阶方程。这个方程把“求场”变成“解边值问题”，是后续镜像法、分离变量法与数值解法的共同起点。
+
+\subsection{方程的导出}
+
+静电学的两个一阶方程与势的定义为
+\begin{equation}
+\divg\vecE=\frac{\rho}{\eps_0},\qquad
+\curl\vecE=\vect{0},\qquad
+\vecE=-\grad\phi .
+\label{eq:ch2-three-relations}
+\end{equation}
+把第三式代入第一式：
+\[
+\divg(-\grad\phi)=-\lap\phi=\frac{\rho}{\eps_0}
+\quad\Longrightarrow\quad
+\lap\phi=-\frac{\rho}{\eps_0}.
+\]
+
+\begin{theorem}{泊松方程与拉普拉斯方程}{ch2-poisson}
+\begin{impEqbox}{静电学的四个基本关系}
+\begin{equation}
+\divg\vecE=\frac{\rho}{\eps_0},\qquad
+\curl\vecE=\vect{0},\qquad
+\vecE=-\grad\phi,\qquad
+\lap\phi=-\frac{\rho}{\eps_0}.
+\label{eq:ch2-poisson}
+\end{equation}
+\end{impEqbox}
+在无电荷区域 $\rho=0$，泊松方程退化为拉普拉斯方程
+\begin{equation}
+\lap\phi=0 .
+\label{eq:ch2-laplace}
+\end{equation}
+\index{泊松方程}\index{拉普拉斯方程}
+\end{theorem}
+
+符号逐项核对：$\rho>0$ 时 $\lap\phi<0$，电势在正电荷处“向下凹”，与“正电荷是电势的峰、电势向外下降”的图像一致；负号来自 $\vecE=-\grad\phi$ 的负号，不是约定，改约定就会改符号。
+
+\subsection{积分解与 $\delta$ 函数}
+
+\cref{eq:ch2-poisson}是线性方程，\cref{eq:ch2-potential-integral}给出它的一个特解。把拉普拉斯算子移到积分号内，用第 1 章的恒等式 $\lap(1/|\vecr-\vecr'|)=-4\pi\delta^{(3)}(\vecr-\vecr')$：
+\[
+\lap\phi=\frac{1}{4\pi\eps_0}\int\rho(\vecr')\left(-4\pi\delta^{(3)}(\vecr-\vecr')\right)\diff^{3}r'
+=-\frac{\rho(\vecr)}{\eps_0},
+\]
+积分成立。这条验证说明两件事：泊松方程的解可以写成库仑叠加的积分形式；点电荷的“奇点”在 $\delta$ 函数意义下是方程的源，而不是需要回避的数学麻烦。
+
+\subsection{边界条件}
+
+二阶方程的通解含两个任意函数，定解需要边界条件。静电场问题只有两类：\index{边界条件}
+\begin{itemize}[nosep]
+\item \textbf{Dirichlet 条件}：边界上给定 $\phi$ 的值；\index{狄利克雷边界条件}
+\item \textbf{Neumann 条件}：边界上给定法向导数 $\partial\phi/\partial n$。\index{诺伊曼边界条件}
+\end{itemize}
+导体表面属于第一类：$\phi$ 为常数，数值由所带电荷或外电路决定。只给“导体带总电荷 $Q$”时是混合条件——表面 $\phi$ 为常数但数值待定，$\oint\sigma\,\diff S=Q$ 充当额外约束。这些条件为什么足够，由\cref{sec:ch2-uniqueness}的唯一性定理回答。
+
+\subsection{一维泊松方程：带电平板}
+
+对称性把泊松方程降为常微分方程时，可以直接积分两次。厚度 $d$、体电荷密度 $\rho_0$ 均匀的无限大平板（$-d/2<x<d/2$）只有一个坐标，一维方程为
+\[
+\frac{\diff^{2}\phi}{\diff x^{2}}=
+\begin{cases}
+-\dfrac{\rho_0}{\eps_0}, & |x|<d/2,\\[6pt]
+0, & |x|>d/2.
+\end{cases}
+\]
+板内积分两次得 $\phi=A+Bx-\dfrac{\rho_0x^{2}}{2\eps_0}$，板外 $\phi=C+Dx$。对称性 $\phi(x)=\phi(-x)$ 迫使 $B=D=0$；$x=\pm d/2$ 处没有面电荷，场强 $E=-\diff\phi/\diff x$ 连续（电势的导数连续），由此接起两段解：
+\begin{equation}
+E(x)=
+\begin{cases}
+\dfrac{\rho_0x}{\eps_0}, & |x|<d/2,\\[6pt]
+\operatorname{sgn}(x)\dfrac{\rho_0d}{2\eps_0}, & |x|>d/2.
+\end{cases}
+\label{eq:ch2-slab-field}
+\end{equation}
+板中心与表面的电势差 $\Delta\phi=\dfrac{\rho_0d^{2}}{8\eps_0}$。取 $\rho_0=\SI{1.0\times10^{-4}}{C/m^{3}}$、$d=\SI{2.0}{mm}$：
+\[
+E_{\text{表面}}=\frac{10^{-4}\times2.0\times10^{-3}}{2\times8.854\times10^{-12}}=\SI{1.1\times10^{4}}{V/m},
+\qquad
+\Delta\phi=\frac{10^{-4}\times(2.0\times10^{-3})^{2}}{8\times8.854\times10^{-12}}=\SI{5.6}{V}.
+\]
+这里出现了两个不同的“边界”：几何对称性给出一个积分常数，场强连续给出另一个；二阶方程正好需要两个条件，与\cref{sec:ch2-poisson}的计数一致。$E$ 在表面连续，而 $\diff E/\diff x$ 在表面跳变 $\rho_0/\eps_0$——泊松方程把“体电荷的边界”翻译成“场强导数的跳变”，与导体表面的情形（$E$ 本身跳变 $\sigma/\eps_0$）形成对照。\index{泊松方程}\index{边界条件}
+
+\section{导体与电容}\label{sec:ch2-conductor}
+
+导体内部有大量自由电子，外加电场把它们推到表面，直到内部场强降为零。这个简单机制产生三条可检验的结论——内部无场、电荷只在表面、表面场强由面电荷密度决定——并把“边界条件”这个抽象概念变成可以接电池、可以测量的电极。两个电极加一个电势差就构成电容器，它的电容只由几何与介质决定，与所带电量无关。
+
+\subsection{静电平衡与导体性质}
+
+\begin{definition}{导体与静电平衡}{ch2-conductor}
+导体是内部含有可自由移动电荷的物体。静电平衡指自由电荷不再宏观移动的状态；此时导体内 $\vecE=\vect{0}$，整个导体是等势体。\index{导体}\index{静电平衡}
+\end{definition}
+
+静电平衡的四条性质，每条都能由前面的方程直接推出：
+\begin{enumerate}[nosep]
+\item 导体内 $\vecE=\vect{0}$，否则自由电荷继续移动；
+\item 由 $\divg\vecE=\rho/\eps_0$，导体内 $\rho=0$，净电荷只能分布在表面；\index{表面电荷密度}
+\item 导体表面外侧的场垂直于表面，否则切向分量会驱动表面电荷移动；
+\item 导体是等势体，表面是等势面。
+\end{enumerate}
+
+表面场强由面电荷密度决定。取跨过表面的药盒形高斯面，底面积 $\Delta S$、高趋于零，侧面通量为零、内部无场：
+\begin{equation}
+E_\perp\,\Delta S=\frac{\sigma\,\Delta S}{\eps_0}
+\quad\Longrightarrow\quad
+\vecE=\frac{\sigma}{\eps_0}\,\unitvec{n},
+\label{eq:ch2-conductor-surface}
+\end{equation}
+$\unitvec{n}$ 为外法向；$\sigma>0$ 时场指向外，$\sigma<0$ 时指向内。曲率大的地方面电荷密度高、场强也高：孤立球 $E=Q/(4\pi\eps_0R^{2})\propto1/R^{2}$，半径减半、场强增四倍，这就是尖端放电与避雷针的原理。\index{尖端放电}
+
+\subsection{静电屏蔽}
+
+空腔导体把外场挡在腔外：腔壁上的感应电荷重新分布，使腔内 $\vecE=\vect{0}$（腔内无电荷时）。反过来，若腔内放一个电荷 $q$，腔壁内表面感应 $-q$、外表面感应 $+q$；把外壳接地，外表面电荷被导走，腔内电荷就不再影响外部。同轴电缆的编织层与法拉第笼都靠这条性质工作。\index{静电屏蔽}
+
+\begin{series}{等离子体物理}
+导体屏蔽外场的长度尺度为零：自由电荷能在任意小的距离内重新排列。等离子体只有有限密度的自由电荷，屏蔽长度是德拜长度
+\[
+\lambda_D=\sqrt{\frac{\eps_0 k_BT}{ne^{2}}}
+\approx \SI{7.4}{\mu m}\left(\frac{T}{1\ \si{eV}}\right)^{1/2}
+\left(\frac{10^{18}\ \si{m^{-3}}}{n}\right)^{1/2}.
+\]
+$n=10^{18}\ \si{m^{-3}}$、$T=1\ \si{eV}$ 的实验室等离子体，$\lambda_D\approx\SI{7.4}{\mu m}$。把 $\lambda_D\to0$ 就回到导体；比较 $\lambda_D$ 与器件尺度，决定等离子体是“准中性”还是“被电场穿透”。这条判据在\cref{ch:waves}的波与\cref{ch:radiation}的辐射里反复出现。\index{德拜长度}
+\end{series}
+
+\subsection{电容与三类电容器}
+
+两个导体带等量异号电荷 $\pm Q$，电势差 $U=\phi_+-\phi_-$。比值
+\begin{equation}
+C=\frac{Q}{U}
+\label{eq:ch2-capacitance}
+\end{equation}
+只由导体的几何形状、相对位置与周围介质决定，与 $Q$、$U$ 无关：把 $Q$ 加倍，$U$ 也加倍。单位是法拉，$\SI{1}{F}=\SI{1}{C/V}$，常用 $\si{pF}$、$\si{\mu F}$。\index{电容}\index{电容器}
+
+三类几何的电容都能从高斯定理加电势差积出：
+\begin{align}
+\text{平行板：}\quad & C=\frac{\eps_0A}{d}, \label{eq:ch2-parallel-plate}\\
+\text{同心球壳：}\quad & C=\frac{4\pi\eps_0ab}{b-a},
+\qquad\text{孤立球（$b\to\infty$）：}\ C=4\pi\eps_0a, \label{eq:ch2-spherical-cap}\\
+\text{同轴圆柱（长度 $L$）：}\quad & C=\frac{2\pi\eps_0L}{\ln(b/a)}. \label{eq:ch2-cyl-cap}
+\end{align}
+平行板公式在 $d\ll\sqrt{A}$ 时成立，边缘效应可以忽略。边缘场集中在板边缘向外一个 $d$ 量级的区域里，它对电容的相对修正约为 $d/\sqrt{A}$：$A=\SI{100}{cm^{2}}$、$d=\SI{1}{mm}$ 时是 1\%，$d=\SI{1}{cm}$ 时升到 10\%，后者已经不能叫“平行板近似”了。数值感：$A=\SI{100}{cm^{2}}$、$d=\SI{1.0}{mm}$ 的空气电容器 $C=\SI{88.5}{pF}$；半径 \SI{10}{cm} 的孤立球 $C=\SI{11.1}{pF}$。后一个数字说明“孤立导体的电容”小得惊人——把地球当成半径 \SI{6400}{km} 的球，电容也只有 \SI{710}{\mu F}。
+
+\cref{fig:ch2-capacitor}画出平行板电容器的场结构。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth,scale=0.95]
+  \fill[primary!14] (-2.4,0.80) rectangle (2.4,0.94);
+  \fill[primary!14] (-2.4,-0.94) rectangle (2.4,-0.80);
+  \foreach \x in {-2.1,-1.5,-0.9,-0.3,0.3,0.9,1.5,2.1} {
+    \node[text=crimson] at (\x,0.87) {$+$};
+    \node[text=primary] at (\x,-0.87) {$-$};
+  }
+  \foreach \x in {-2.25,-1.65,-1.05,-0.45,0.15,0.75,1.35,1.95} {
+    \draw[->,accent,thick] (\x,0.74) -- (\x,-0.74);
+  }
+  \draw[->,accent] (-2.4,0.74) .. controls (-3.05,0.45) and (-3.05,-0.45) .. (-2.4,-0.74);
+  \draw[->,accent] (2.4,0.74) .. controls (3.05,0.45) and (3.05,-0.45) .. (2.4,-0.74);
+  \draw[<->,primary] (-3.45,0.80) -- (-3.45,-0.80) node[midway,left] {$d$};
+  \node[text=crimson] at (1.35,1.22) {$+\sigma$};
+  \node[text=primary] at (1.35,-1.22) {$-\sigma$};
+  \node[text=accent] at (-0.55,1.22) {$U=Ed$};
+\end{tikzpicture}
+\caption{平行板电容器的截面。上极板带 $+\sigma$、下极板带 $-\sigma$，板面积 $A$、间距 $d$；青色箭头为板间电场，边缘处场线外凸形成边缘效应。$d\ll\sqrt{A}$ 时板间场均匀、$E=U/d$，$C=\eps_0A/d$ 精确到边缘修正；图中把 $d$ 放大以便看清场线。}
+\label{fig:ch2-capacitor}
+\end{figure}
+
+多个电容器串联时 $\dfrac{1}{C}=\sum\dfrac{1}{C_i}$，并联时 $C=\sum C_i$。两条规则都能由守恒律直接验证：串联的每个电容器极板上电荷量相同（中间极板对外的净电荷为零），电压相加 $U=\sum U_i=\sum Q/C_i$；并联的各电容器电压相同，电荷相加 $Q=\sum Q_i=U\sum C_i$。串联分压提高耐压、并联扩容，这两点与电阻的规则相反，记忆时抓住“电荷相同则电压相加、电压相同则电荷相加”。\index{电容器}
+
+\begin{example}{同心球壳：连接导线后的电荷重分布}{ch2-shell-connect}
+\diffTag{提高}
+内球半径 $a=\SI{5.0}{cm}$、外球壳半径 $b=\SI{10}{cm}$，两者同心。初始内球带 $q=+\SI{1.0}{nC}$，外球壳不带电。求各表面的电荷、区域的场分布与两球电势；再用导线把两球连接，求新的电荷分布与释放的能量。
+\tcblower
+\textbf{解}\quad 初始状态由静电平衡唯一确定：内球外表面 $+q$，球壳内表面 $-q$，球壳外表面 $+q$。$a<r<b$ 与 $r>b$ 的场都是 $E=q/(4\pi\eps_0r^{2})$，只有 $r<a$ 与球壳内部（导体）无场。电势
+\[
+\phi(b)=\frac{q}{4\pi\eps_0b}=\SI{89.9}{V},\qquad
+\phi(a)-\phi(b)=\frac{q}{4\pi\eps_0}\left(\frac1a-\frac1b\right)=\SI{90}{V},
+\]
+故 $\phi(a)=\SI{180}{V}$。用导线连接后两球等势，电荷只能呆在最外层表面：内球与球壳内表面电荷为零，球壳外表面带 $+q$，整个系统 $\phi=\SI{89.9}{V}$。
+能量用场能算。初始两部分：$a<r<b$ 与 $r>b$，
+\[
+W_i=\frac{q^{2}}{8\pi\eps_0}\left(\frac1a-\frac1b\right)+\frac{q^{2}}{8\pi\eps_0b}
+=\frac{q^{2}}{8\pi\eps_0a}=\SI{9.0\times10^{-8}}{J}.
+\]
+连接后只剩 $r>b$：$W_f=\dfrac{q^{2}}{8\pi\eps_0b}=\SI{4.5\times10^{-8}}{J}$。释放
+\[
+\Delta W=W_i-W_f=\frac{q^{2}}{8\pi\eps_0}\left(\frac1a-\frac2b\right)=\SI{4.5\times10^{-8}}{J},
+\]
+以焦耳热与少量辐射的形式离开系统。
+\textbf{讨论}\quad 初始能量的结果 $q^{2}/(8\pi\eps_0a)$ 与孤立球的静电能完全相同——不带电的外球壳不改变 $r>a$ 的场，故不改变储能；它只把内部与外部的场“分开计账”。连接后 $W_f$ 恰为 $W_i$ 的一半，是 $b=2a$ 的直接后果。若先把球壳接地再连接，内球的电荷将全部经导线入地，两球电势都为零，$W_f=0$。\index{导体}\index{静电能}
+\end{example}
+
+\begin{example}{同轴电缆的电容与最大场强}{ch2-coax}
+\diffTag{提高}
+同轴电缆内导体半径 $a=\SI{2.0}{mm}$，外导体内半径 $b=\SI{10}{mm}$，中间是空气。求单位长度电容；加 $U=\SI{10}{kV}$ 时内导体表面的最大场强；若外半径固定为 $b$，内半径取何值时最大场强最小？
+\tcblower
+\textbf{解}\quad 设单位长度电荷 $\lambda$。取同轴圆柱面，$a<\rho<b$ 内 $E(\rho)=\lambda/(2\pi\eps_0\rho)$，电势差
+\[
+U=\int_a^b E\,\diff\rho=\frac{\lambda}{2\pi\eps_0}\ln\frac{b}{a},
+\]
+由\cref{eq:ch2-cyl-cap}（取 $L=1$）得
+\[
+\frac{C}{L}=\frac{2\pi\eps_0}{\ln(b/a)}
+=\frac{2\pi\times8.854\times10^{-12}}{\ln 5}
+=\SI{3.46e-11}{F/m}=\SI{34.6}{pF/m}.
+\]
+$U=\SI{10}{kV}$ 时 $\lambda=(C/L)U=\SI{3.46e-7}{C/m}$，内表面场强
+\[
+E_{\max}=\frac{\lambda}{2\pi\eps_0a}=\frac{U}{a\ln(b/a)}
+=\frac{10^{4}}{2.0\times10^{-3}\times1.609}=\SI{3.1e6}{V/m}.
+\]
+固定 $b$、令 $\diff(a\ln(b/a))/\diff a=\ln(b/a)-1=0$，得 $b/a=e$，此时
+\[
+E_{\max}=\frac{U}{a\ln(b/a)}=\frac{eU}{b}=\SI{2.7e6}{V/m}.
+\]
+\textbf{讨论}\quad \SI{3.1}{MV/m} 已经贴着干空气的击穿场强 \SI{3}{MV/m}：10 kV 同轴电缆在空气中没有安全裕度。聚乙烯的击穿场强约 \SI{20}{MV/m}、相对介电常数 2.3，同样几何下场强不变、电容提高到 2.3 倍，裕度变成六倍。最优比 $b/a=e$ 只对“给定外径、最小化最大场强”有效；给定内径时应把外径做大，没有内部极值。\index{击穿场强}
+\end{example}
+
+\begin{history}{从莱顿瓶到法拉第冰桶}{ch2-history-cap}
+1745 年，荷兰莱顿的物理学家用内外贴金属箔的玻璃瓶储存电荷，发现可以积累并一次性释放可观的电荷。莱顿瓶是人类第一个电容器，也让“电”从演示玩具变成可测量的量。1836 年法拉第用金属冰桶做实验：带电小球放入桶内再取出，桶外壁的电荷状态只由小球带入的电荷量决定，与小球在桶内的位置无关。这个实验第一次明确显示电荷只分布在导体外表面，为电容与静电屏蔽提供了实验基础。
+\end{history}
+
+\section{静电能与场能密度}\label{sec:ch2-energy}
+
+把电荷从无穷远搬到指定位置要克服静电力做功，这份功以势能形式储存起来。有两种算法：按电荷逐个搬运，得到 $W=\frac12\sum q_i\phi_i$；把 $\rho$ 换成 $\eps_0\divg\vecE$ 并分部积分，得到 $W=\frac{\eps_0}{2}\int E^{2}\diff V$。后一种写法把能量归到场本身，是\cref{ch:maxwell}坡印廷定理的原型。
+
+\subsection{组装功}
+
+设已有电荷分布，再把 $\diff q$ 从无穷远搬到 $\vecr$，外力做功 $\diff W=\phi(\vecr)\diff q$。逐个搬运 $q_1,\dots,q_N$ 时，第 $i$ 个电荷感受到的是前面 $i-1$ 个电荷的势：
+\begin{equation}
+W=\frac{1}{2}\sum_{i=1}^{N}q_i\phi_i,\qquad
+\phi_i=\frac{1}{4\pi\eps_0}\sum_{j\neq i}\frac{q_j}{r_{ij}},
+\label{eq:ch2-energy-assembly}
+\end{equation}
+因子 $1/2$ 是因为每对电荷的相互作用在求和时被数了两次。连续分布写成
+\begin{equation}
+W=\frac{1}{2}\int_V\rho\phi\,\diff V .
+\label{eq:ch2-energy-rho}
+\end{equation}
+\index{静电能}
+
+\subsection{场能密度}
+
+把 $\rho=\eps_0\divg\vecE$ 代入\cref{eq:ch2-energy-rho}，用 $\divg(\phi\vecE)=\phi\divg\vecE+\vecE\cdot\grad\phi$ 与 $\vecE=-\grad\phi$：
+\[
+W=\frac{\eps_0}{2}\int_V\phi\divg\vecE\,\diff V
+=\frac{\eps_0}{2}\oint_S\phi\vecE\cdot\diff\vect{S}+\frac{\eps_0}{2}\int_V E^{2}\,\diff V .
+\]
+把 $S$ 推到无穷远：$\phi\sim1/r$、$E\sim1/r^{2}$、面积 $\sim r^{2}$，边界项按 $1/r$ 趋于零，于是
+\begin{equation}
+W=\frac{\eps_0}{2}\int_{\text{全空间}}E^{2}\,\diff V,
+\qquad
+u=\frac{\eps_0}{2}E^{2}.
+\label{eq:ch2-field-energy}
+\end{equation}
+\index{场能密度}
+
+\cref{eq:ch2-energy-assembly}的求和包含每个电荷的自能；单个点电荷的自能发散（综合练习第 8 题），但差值——把电荷从无穷远搬到一起所做的功——有限且与自能无关。讨论多体相互作用时约定扣掉自能，只保留互能
+\[
+W_{\text{int}}=\frac{1}{4\pi\eps_0}\sum_{i<j}\frac{q_iq_j}{r_{ij}} .
+\]
+两个各带 \SI{1.0}{\mu C} 的电荷相距 \SI{1.0}{cm}，互能为 \SI{0.90}{J}——比电容器的典型储能大四个数量级，因为库仑常数太大。这也说明“点电荷”只是尺度远小于问题的近似：真正的自能由更短距离的物理接管，经典电动力学在电子经典半径 $r_e=\SI{2.8\times10^{-15}}{m}$ 附近失效。
+
+数值感：\SI{100}{pF} 的电容器充到 \SI{1000}{V}，储能 $W=\frac12CU^{2}=\SI{5.0e-5}{J}$；\SI{1}{\mu F} 充到 \SI{400}{V} 的闪光灯电容储能 \SI{0.08}{J}，放大到 \SI{100}{\mu F} 才是相机闪光灯的量级。工程上提高储能靠提高电压（$W\propto U^{2}$），限制来自击穿场强。
+
+\begin{example}{球形电容器的储能：两种算法}{ch2-cap-energy}
+\diffTag{基础}
+同心球壳电容器内半径 $a=\SI{5.0}{cm}$、外半径 $b=\SI{10}{cm}$，两极板间加 $U=\SI{1000}{V}$。用 $W=\frac12CU^{2}$ 与 $W=\int u\,\diff V$ 两种办法求储能。
+\tcblower
+\textbf{解}\quad 由\cref{eq:ch2-spherical-cap}，
+\[
+C=\frac{4\pi\eps_0ab}{b-a}
+=\frac{1.113\times10^{-10}\times0.05\times0.10}{0.05}
+=\SI{1.11e-11}{F}=\SI{11.1}{pF}.
+\]
+第一种算法：$W=\frac12CU^{2}=\frac12\times1.113\times10^{-11}\times10^{6}=\SI{5.6e-6}{J}$。
+第二种算法：电荷 $Q=CU=\SI{1.11e-8}{C}$，$a<r<b$ 内 $E=Q/(4\pi\eps_0r^{2})$，
+\[
+W=\frac{\eps_0}{2}\int_a^b E^{2}\,4\pi r^{2}\diff r
+=\frac{Q^{2}}{8\pi\eps_0}\left(\frac1a-\frac1b\right)
+=\frac{(1.113\times10^{-8})^{2}}{8\pi\times8.854\times10^{-12}}\times10
+=\SI{5.6e-6}{J}.
+\]
+\textbf{讨论}\quad 两种算法一致，说明“能量记在电荷上”与“能量记在场中”是同一件事的两种记账方式。场能密度在内表面最大：$E(a)=Q/(4\pi\eps_0a^{2})=\SI{4.0e4}{V/m}$，$u_{\max}=\frac{\eps_0}{2}E^{2}=\SI{7.1e-3}{J/m^{3}}$；外表面处 $E$ 降到 \SI{1.0e4}{V/m}，$u$ 降到十六分之一。把 $b$ 拉到无穷远，$W=Q^{2}/(8\pi\eps_0a)$，正是孤立球的自能。
+\end{example}
+
+\begin{series}{力学}
+静电能与重力势能是同一套记账：把电荷从无穷远搬到 $\vecr$，外力做功等于系统势能的增加。差别在多体系统按对计数，因子 $1/2$ 不可丢。场能密度 $u=\frac{\eps_0}{2}E^{2}$ 与弹簧的 $\frac12kx^{2}$ 形式相同——都是“强度量的平方乘一个系数”——但场能分布在空间中，可以脱离电荷独立传播，这一点在\cref{ch:waves}的电磁波里成为主角。
+\end{series}
+
+\begin{insight}{能量存储在场中}{ch2-field-energy-insight}
+$W=\frac{\eps_0}{2}\int E^{2}\diff V$ 不只是数学变形。电磁波里电荷可以远在千里之外，能量却随波以 $c$ 传播；若能量只记在电荷上，这一点无法解释。把能量密度赋给场，才使“场”从计算工具变成物理实体。\cref{ch:maxwell}的坡印廷矢量 $\vect{S}=\vecE\times\vect{H}$ 与这里的 $u$ 是同一思路的推广：能量密度与能流密度都由场量局部定义。
+\end{insight}
+
+\section{导体表面的场压}\label{sec:ch2-pressure}
+
+带电导体表面受到向外的拉力。它的来源不是“电荷之间的库仑斥力”这种模糊说法，而是表面电荷处在周围电荷产生的场中受力的净效果。把力除以面积，得到一个只依赖局部场强的压强
+\begin{equation}
+p=\frac{\sigma^{2}}{2\eps_0}=\frac{\eps_0}{2}E^{2}=u,
+\label{eq:ch2-pressure}
+\end{equation}
+数值上等于该处的场能密度。\index{静电压力}
+
+\textbf{推导}\quad 取表面一小块面积 $\Delta S$、电荷 $\sigma\Delta S$。它受到的力来自“除它自己以外的场”：表面外侧总场 $E=\sigma/\eps_0$，其中一半由这块电荷自己产生，另一半由其余电荷产生；自身场对自身没有净作用，故有效场是 $E/2=\sigma/(2\eps_0)$，
+\[
+\Delta F=\sigma\,\Delta S\cdot\frac{\sigma}{2\eps_0}
+\quad\Longrightarrow\quad
+p=\frac{\Delta F}{\Delta S}=\frac{\sigma^{2}}{2\eps_0}.
+\]
+方向沿外法向——无论 $\sigma$ 正负，导体表面都被拉向外侧。
+
+把数字代入\cref{eq:ch2-pressure}：$E=\SI{3}{MV/m}$（干空气击穿）时 $p=\SI{40}{Pa}$，约等于 \SI{4}{mm} 高的水柱；$E=\SI{10}{MV/m}$ 时 $p=\SI{0.44}{kPa}$。场压随 $E^{2}$ 增长：$E=\SI{1}{GV/m}$ 时 $p=\SI{4.4}{MPa}$，与几十个大气压相当，薄膜电极会被明显拉扯，表面微小凸起使局部场再增强，成为真空击穿的常见起点。
+
+\begin{example}{带电半球壳的分离力}{ch2-hemisphere}
+\diffTag{提高}
+半径 $R=\SI{10}{cm}$ 的薄球壳均匀带电 $Q=\SI{1.0}{\mu C}$。沿赤道切开，求两个半球之间的排斥力。
+\tcblower
+\textbf{解}\quad 面电荷密度 $\sigma=Q/(4\pi R^{2})=\SI{7.96\times10^{-6}}{C/m^{2}}$，场压
+\[
+p=\frac{\sigma^{2}}{2\eps_0}
+=\frac{(7.96\times10^{-6})^{2}}{2\times8.854\times10^{-12}}=\SI{3.6}{Pa}.
+\]
+压强沿外法向，把上半球各面元的力投影到极轴：$\diff F_z=p\cos\theta\,\diff S$，对半球积分等于 $p$ 乘以半球在赤道面上的投影面积 $\pi R^{2}$：
+\[
+F=p\pi R^{2}=\frac{\sigma^{2}\pi R^{2}}{2\eps_0}
+=\frac{Q^{2}}{32\pi\eps_0R^{2}}
+=\frac{(10^{-6})^{2}}{32\pi\times8.854\times10^{-12}\times0.01}=\SI{0.11}{N}.
+\]
+\textbf{讨论}\quad 若把每个半球的电荷 $Q/2$ 集中在球心、相距 $2R$，库仑力为 \SI{0.056}{N}，恰为实际值的一半。球壳上的电荷并不集中在球心：赤道附近的电荷对分离力的贡献被 $p$ 均匀化，而“集中”模型把它们放到最远处，低估了力。投影面积法一步到位的前提是 $p$ 均匀且沿法向——任意闭合曲面在均匀压强下的合力等于 $p$ 乘以曲面在垂直方向的投影面积。
+\end{example}
+
+\begin{example}{同轴电缆内导体受到的径向力}{ch2-coax-force}
+\diffTag{提高}
+同轴电缆内半径 $a=\SI{2.0}{mm}$、外半径 $b=\SI{10}{mm}$，内导体单位长度带 $\lambda=\SI{3.46\times10^{-7}}{C/m}$。用场压与能量两种办法求内导体单位长度受到的径向力，并说明方向。
+\tcblower
+\textbf{解}\quad 内导体表面场强 $E(a)=\lambda/(2\pi\eps_0a)=\SI{3.1\times10^{6}}{V/m}$，场压
+\[
+p=\frac{\eps_0}{2}E^{2}(a)=\frac{\lambda^{2}}{8\pi^{2}\eps_0a^{2}}=\SI{4.3\times10^{3}}{Pa},
+\]
+沿外法向把表面拉向外侧。乘以单位长度的侧面积 $2\pi a$：
+\[
+\frac{F}{L}=p\cdot2\pi a=\frac{\lambda^{2}}{4\pi\eps_0a}
+=\frac{(3.46\times10^{-7})^{2}}{4\pi\times8.854\times10^{-12}\times2.0\times10^{-3}}=\SI{0.54}{N/m}.
+\]
+能量法：单位长度电容 $C/L=2\pi\eps_0/\ln(b/a)$，能量 $W/L=\dfrac{\lambda^{2}}{4\pi\eps_0}\ln\dfrac{b}{a}$，
+\[
+\frac{F}{L}=-\frac{\diff(W/L)}{\diff a}=\frac{\lambda^{2}}{4\pi\eps_0a},
+\]
+与场压法一致；负号表示能量随 $a$ 减小，故力沿 $a$ 增大方向——内导体被外推、外导体内表面被内推，两者都在“膨胀”。
+\textbf{讨论}\quad \SI{0.54}{N/m} 很小，但它是机械设计里必须核对的量：短路电流可达额定电流的十倍以上，力按 $\lambda^{2}$ 增长，也就是百倍量级，足以让绕组变形。能量法的结果只依赖总能量对参数的导数，不必积分场压，是这类“求广义力”问题的通用技巧——后续计算电极间、介质界面上的力都可以照此办理。\index{静电压力}
+\end{example}
+
+\begin{warning}{场压计算中的两个常见错误}{ch2-pressure-warning}
+\begin{enumerate}[nosep]
+\item \textbf{用 $\sigma E$ 而不是 $\sigma E/2$。} 表面外侧的总场 $\sigma/\eps_0$ 里有一半是这块面电荷自己产生的，它对自己没有净力。用 $\sigma^{2}/\eps_0$ 会把场压算大一倍，连带把前面半球例题的答案算成 \SI{0.22}{N}。
+\item \textbf{只算外表面。} 导体内部 $E=0$，内部没有场压；但空腔的内表面、同轴电缆外导体的内表面都有场压。同轴电缆通电后，内导体被场压压缩、外导体被场压向外膨胀，两者方向相反，计算整体受力必须逐面沿各自法向积分。
+\end{enumerate}
+\end{warning}
+
+\section{唯一性定理}\label{sec:ch2-uniqueness}
+
+泊松方程是二阶偏微分方程，通解含两个任意函数；要得到唯一的物理场，必须给边界条件。唯一性定理说的正是这件事：区域内的电荷分布给定、边界上的条件给定，解就只有一个。它是镜像法、分离变量法乃至有限元程序能够“猜一个解然后宣布完成”的全部依据。
+
+\begin{theorem}{唯一性定理}{ch2-uniqueness}
+设区域 $V$ 内的电荷分布 $\rho(\vecr)$ 给定，$V$ 的边界为 $S$。若在 $S$ 上给定
+\begin{enumerate}[nosep]
+\item \textbf{Dirichlet 条件} $\phi|_S=\phi_0(\vecr)$，或
+\item \textbf{Neumann 条件} $\partial\phi/\partial n|_S=g(\vecr)$，
+\end{enumerate}
+则 $V$ 内的 $\phi$ 唯一确定；Neumann 条件下允许相差一个常数，$\vecE$ 仍唯一。\index{唯一性定理}\index{边值问题}
+\end{theorem}
+
+\textbf{证明}\quad 设 $\phi_1$、$\phi_2$ 满足同一泊松方程与同一边界条件，令 $\psi=\phi_1-\phi_2$。则 $\lap\psi=0$，且 $\psi|_S=0$ 或 $\partial\psi/\partial n|_S=0$。用格林第一恒等式
+\begin{equation}
+\int_V\left(\psi\lap\psi+|\grad\psi|^{2}\right)\diff V
+=\oint_S\psi\frac{\partial\psi}{\partial n}\,\diff S,
+\label{eq:ch2-green-identity}
+\end{equation}
+左端第一项为零，边界积分的被积函数在两类条件下都为零，于是
+\begin{equation}
+\int_V|\grad\psi|^{2}\,\diff V=0 .
+\label{eq:ch2-uniqueness-proof}
+\end{equation}
+被积函数非负，故 $\grad\psi=\vect{0}$、$\psi=$ 常数。Dirichlet 条件下 $\psi|_S=0$ 迫使该常数为零；Neumann 条件下常数保留，$\phi$ 相差一个常数而 $\vecE=-\grad\phi$ 相同。\index{格林恒等式}
+
+Neumann 条件还有一个附加约束。对 $\lap\phi=-\rho/\eps_0$ 在 $V$ 上积分并用散度定理：
+\[
+\oint_S\frac{\partial\phi}{\partial n}\,\diff S=-\frac{Q_{\text{enc}}}{\eps_0},
+\]
+所以边界上给定的 $g$ 不能任意：它的积分必须等于 $-Q_{\text{enc}}/\eps_0$，否则 Neumann 问题无解。
+
+导体情形是混合条件：各导体表面 $\phi$ 为常数但数值待定，各导体的总电荷 $Q_i$ 给定。此时仍有唯一性——设两个解之差为 $\psi$，$\psi$ 在每个导体上是常数，且每个导体上的总电荷不变，即 $\oint_{S_i}\partial\psi/\partial n\,\diff S=0$；对\cref{eq:ch2-green-identity}求和得
+\[
+\int_V|\grad\psi|^{2}\diff V=\sum_i\psi_i\oint_{S_i}\frac{\partial\psi}{\partial n}\,\diff S=0,
+\]
+故 $\psi$ 为常数、$\vecE$ 唯一。
+
+\begin{insight}{猜解为什么算证明}{ch2-uniqueness-insight}
+唯一性定理把“求解”变成“构造”：只要找到一个满足泊松方程、并且在边界上取正确值的函数，它就是答案，不必再论证“没有别的解”。镜像法把这个逻辑用到极致——镜像电荷是虚构的，但“真实电荷 + 镜像电荷”在求解区域内满足泊松方程（区域内没有镜像电荷），在边界上又恰好给出导体表面的等势条件；两条都满足，虚构的图像就给出真实的场。没有唯一性定理，镜像法只是碰运气。
+\end{insight}
+
+由此得到三条常用结论：镜像法只需验证边界条件与区域内的方程；分离变量法只需证明级数在边界上收敛到给定值；数值解必须给足边界条件，否则矩阵奇异或解不唯一。这三条理由都在\cref{ch:boundary}的边值问题里展开，那里把边界条件当作方法论的骨架。
+
+\begin{example}{用唯一性定理锁定场的形状}{ch2-radial-uniqueness}
+\diffTag{提高}
+两同心导体球壳之间（内半径 $a$、外半径 $b$，其间无电荷）加电压 $U$。证明区域内的场必为径向，且 $\phi=A+B/r$。
+\tcblower
+\textbf{解}\quad 先构造候选解。设 $\phi(r)=B\left(\dfrac1r-\dfrac1b\right)$，则 $\phi(b)=0$，$\phi(a)=B\left(\dfrac1a-\dfrac1b\right)=U$ 定出
+\[
+B=\frac{U ab}{b-a},\qquad
+E_r=-\frac{\diff\phi}{\diff r}=\frac{Uab}{(b-a)r^{2}}.
+\]
+验证：$\displaystyle\lap\phi=\frac{1}{r^{2}}\frac{\diff}{\diff r}\left(r^{2}\frac{\diff\phi}{\diff r}\right)=\frac{1}{r^{2}}\frac{\diff}{\diff r}(-B)=0$，满足拉普拉斯方程；边界上 $\phi(a)=U$、$\phi(b)=0$ 也满足。由 Dirichlet 唯一性定理，这就是区域内唯一的解。解只依赖 $r$，故等势面是同心球面、场线沿径向。
+\textbf{讨论}\quad 这条论证是“猜解合法”的标准用法：先猜一个满足方程与全部边界条件的函数，再引唯一性定理收尾。若边界不是球对称（球壳被切开、各瓣加不同电压），径向解不再满足边界条件，论证失效，只能改用分离变量或数值方法。镜像法、级数解、有限元的合法性都由同一块基石支撑。\index{唯一性定理}
+\end{example}
+
+\section{数量级速查}\label{sec:ch2-scales}
+
+本章各量的典型尺度集中在一张表里。做估算时先查量级、再算有效数字：若算出的场强是 \SI{e9}{V/m} 而介质是干空气，答案一定有错；若电容远大于法拉，它多半是“地球大小”的孤立导体，而不是实验室器件。\index{数量级}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.2cm}p{3.0cm}p{7.4cm}@{}}
+\toprule
+\textbf{量} & \textbf{关系式} & \textbf{典型尺度} \\
+\midrule
+电荷 $q$ & — & $10^{-8}$ C 摩擦起电；40 C 雷雨云；$1.6\times10^{-19}$ C 基本电荷 \\
+场强 $E$ & $U/d$ & 0.1 kV/m 晴天大气；3 MV/m 空气击穿；$10^{10}$–$10^{11}$ V/m 原子内部 \\
+电势 $\phi$ & $\int E\,\diff l$ & 1.5 V 干电池；220 V 市电；500 kV 输电线；$10^{8}$ V 闪电 \\
+电容 $C$ & $Q/U$ & 11 pF 孤立球（$a=\SI{10}{cm}$）；88 pF 平行板（$A=\SI{100}{cm^{2}}$、$d=\SI{1}{mm}$）；710 \si{\mu F} 地球 \\
+场能密度 $u$ & $\eps_0E^{2}/2$ & 40 J/m³（$E=$\SI{3}{MV/m}）；1.8 kJ/m³（$E=$\SI{20}{MV/m}）；$10^{10}$ J/m³（原子内） \\
+场压 $p$ & $u$ & 40 Pa（$E=$\SI{3}{MV/m}）；1.8 kPa（$E=$\SI{20}{MV/m}）；4.4 MPa（$E=$\SI{1}{GV/m}） \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+三条估算法则：先定几何与对称性，能选对高斯面就把积分变成代数；用 $E\sim U/L$、$C\sim\eps_0A/d$、$u\sim\eps_0E^{2}/2$ 三个式子把未知量串起来；最后用极限检查——$r\to\infty$ 应回到点电荷，$d\to0$ 应回到平行板，$\eps_0\to\infty$ 时电荷不再产生场。
+
+\begin{summary}
+\begin{itemize}[nosep]
+\item 库仑定律加叠加原理给出任意电荷分布的 $\vecE$ 与 $\phi$；平方反比使闭合曲面的通量只由内部电荷决定，这就是高斯定理。
+\item 静电场无旋，故 $\vecE=-\grad\phi$；代入 $\divg\vecE=\rho/\eps_0$ 得 $\lap\phi=-\rho/\eps_0$，静电学由此变成边值问题。
+\item 导体内部 $\vecE=0$、净电荷只在表面、表面场强 $\sigma/\eps_0$；电容 $C=Q/U$ 只由几何与介质决定，三类几何的公式都要会推。
+\item 静电能 $W=\frac12\int\rho\phi\,\diff V=\frac{\eps_0}{2}\int E^{2}\diff V$，场能密度 $u=\eps_0E^{2}/2$ 同时就是导体表面的场压。
+\item 唯一性定理保证：电荷分布与边界条件给定，解唯一——镜像法与分离变量法的合法性全在这里。
+\end{itemize}
+\end{summary}
+
+\begin{chapterreview}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{关系式} & \textbf{物理内容} & \textbf{适用条件} \\
+\midrule
+$\vect{F}=\dfrac{q_1q_2}{4\pi\eps_0r^{2}}\unitvec{r}$ & 库仑定律 & 真空、静止点电荷 \\
+$\oint_S\vecE\cdot\diff\vect{S}=Q_{\text{enc}}/\eps_0$ & 高斯定理（积分） & 任意闭合曲面 \\
+$\divg\vecE=\rho/\eps_0$ & 高斯定理（微分） & 场可微处 \\
+$\curl\vecE=\vect{0}$ & 无旋性 & 静态 \\
+$\vecE=-\grad\phi$ & 电势定义 & 静态 \\
+$\lap\phi=-\rho/\eps_0$ & 泊松方程 & 静态、线性介质 \\
+$\vecE=\sigma\unitvec{n}/\eps_0$ & 导体表面场 & 静电平衡 \\
+$p=\eps_0E^{2}/2$ & 表面场压 & 导体表面 \\
+\bottomrule
+\end{tabular}
+\end{center}
+三条方法：库仑叠加（离散或连续分布直接积分）、高斯定理（球/柱/面对称）、电势法（标量积分再求梯度）。三个易错点：$\vecE=-\grad\phi$ 的负号、$Q_{\text{enc}}$ 只数曲面内、场压用 $\sigma^{2}/(2\eps_0)$ 而不是 $\sigma^{2}/\eps_0$。
+\end{chapterreview}
+
+\begin{miniquiz}
+\textbf{一、选择题}
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item 高斯定理 $\oint_S\vecE\cdot\diff\vect{S}=Q_{\text{enc}}/\eps_0$ 直接说明：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 静电场总是无旋的
+  \item 电荷是电场的源
+  \item 电场线总是闭合的
+  \item 静电场可以被屏蔽
+  \end{enumerate}
+\item 导体处于静电平衡时，其内部：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item $\vecE=0$，$\rho=0$
+  \item $\vecE=0$，$\rho\neq0$
+  \item $\vecE\neq0$，$\rho=0$
+  \item $\vecE\neq0$，$\rho\neq0$
+  \end{enumerate}
+\item 同心球壳电容 $C=4\pi\eps_0ab/(b-a)$，当 $b\to\infty$ 时趋于：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item $0$
+  \item $4\pi\eps_0a$
+  \item $\infty$
+  \item $4\pi\eps_0ab$
+  \end{enumerate}
+\end{enumerate}
+\textbf{二、判断题}
+\begin{enumerate}[label=\arabic*.,start=4,leftmargin=*]
+\item 电势为零处，场强必为零。
+\item 导体表面场压 $p=\sigma^{2}/(2\eps_0)$ 与 $\sigma$ 的符号无关。
+\item 给定 Neumann 边界条件时，泊松方程的解唯一。
+\end{enumerate}
+\textbf{三、填空题}
+\begin{enumerate}[label=\arabic*.,start=7,leftmargin=*]
+\item 平行板电容器的电容 $C=$ \underline{\hspace{3.0cm}}（用 $A$、$d$、$\eps_0$ 表示）。
+\item 静电场能量密度 $u=$ \underline{\hspace{2.6cm}}（用 $E$、$\eps_0$ 表示），它同时等于导体表面的 \underline{\hspace{1.8cm}}。
+\end{enumerate}
+\par\noindent\toggleButton{显示全部答案}{ocg-ch2-mq-answers}\par
+\begin{ocg}{参考答案}{ocg-ch2-mq-answers}{off}
+\textbf{答案}\quad 1.~B；2.~A；3.~B；4.~$\times$；5.~$\checkmark$；6.~$\times$；7.~$\eps_0A/d$；8.~$\frac{\eps_0}{2}E^{2}$（即场压）。
+
+\textbf{要点}\quad 第 1 题：$\divg\vecE\neq0$ 表示存在源，无旋性由环路定理给出，两者是不同的方程。第 2 题：内部无场，由 $\divg\vecE=\rho/\eps_0$ 得净电荷密度为零，电荷只分布在表面。第 3 题：$b\to\infty$ 时 $b/(b-a)\to1$，电容退化为孤立球的 $4\pi\eps_0a$。第 4 题：电偶极子的中垂面上 $\phi=0$ 而 $\vecE\neq\vect{0}$，电势与场强是微分关系，零点不要求导数为零。第 5 题：$\sigma^{2}$ 恒正，场压方向总是沿外法向把表面拉向外侧。第 6 题：Neumann 条件只确定到相差一个常数，$\vecE$ 才唯一；且给定的 $g$ 必须满足 $\oint_S g\,\diff S=-Q_{\text{enc}}/\eps_0$。第 7 题：条件是 $d\ll\sqrt{A}$，边缘效应相对修正约 $d/\sqrt{A}$。第 8 题：$u=\eps_0E^{2}/2$ 同时是导体表面的静电压力。
+\end{ocg}
+\end{miniquiz}
+
+\section*{综合练习}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,itemsep=2pt]
+\item \diffTag{B} 真空中 $q_1=+\SI{2.0}{\mu C}$ 与 $q_2=-\SI{3.0}{\mu C}$ 相距 \SI{30}{cm}。求每个电荷受力的大小与方向，以及连线中点处的 $\vecE$ 与 $\phi$。
+\item \diffTag{B} 半径 $R=\SI{10}{cm}$ 的均匀带电球面带 $Q=+\SI{1.0}{nC}$。求 $r=\SI{5}{cm}$、\SI{10}{cm}、\SI{20}{cm} 处的 $\vecE$ 与 $\phi$。
+\item \diffTag{B} 无限大均匀带电平面面密度 $\sigma=+\SI{2.0}{nC/m^{2}}$。求两侧场强；再求两块这样的平面（电荷等量异号、相距 \SI{1.0}{cm}）之间的场强、电势差与板外场强。
+\item \diffTag{A} 半径 $R=\SI{5.0}{cm}$ 的圆环均匀带电 $Q=+\SI{3.0}{nC}$。求轴线上 $z=\SI{12}{cm}$ 处的 $\phi$ 与 $E_z$。
+\item \diffTag{A} 同轴电容器外导体内半径固定为 $b=\SI{12}{mm}$，加电压 $U=\SI{15}{kV}$，介质为干空气（击穿场强 \SI{3}{MV/m}）。求满足耐压要求的最小外半径；取该半径时内半径应为多少？
+\item \diffTag{A} 平行板电容器 $C=\SI{100}{pF}$，充电到 $U=\SI{1000}{V}$ 后断开电源，再把板间距加倍。求新的电容、电压与储能，并说明能量从哪里来。
+\item \diffTag{A} 平行板电容器板面积 $A=\SI{0.05}{m^{2}}$、间距 $d=\SI{2.0}{mm}$，电压 $U=\SI{500}{V}$。求板间场强、面电荷密度、场压与两板间的吸引力。
+\item \diffTag{C} 证明均匀带电球体的静电能为 $W=3Q^{2}/(20\pi\eps_0R)$，并计算 $Q=\SI{2.0}{\mu C}$、$R=\SI{10}{cm}$ 时的数值；讨论 $R\to0$ 的极限。
+\item \diffTag{C} 用唯一性定理证明：空腔导体腔内无电荷时，腔内 $\vecE=\vect{0}$、$\phi$ 为常数，与外部电场无关。
+\end{enumerate}
+
+\section*{习题解答}
+
+\paragraph{题 1}
+$F=\dfrac{q_1|q_2|}{4\pi\eps_0r^{2}}
+=\dfrac{8.99\times10^{9}\times2.0\times10^{-6}\times3.0\times10^{-6}}{0.30^{2}}
+=\SI{0.60}{N}$，两电荷互相吸引。中点处两个场同向（都指向 $q_2$）：
+\[
+E=\frac{8.99\times10^{9}\times2.0\times10^{-6}}{0.15^{2}}
++\frac{8.99\times10^{9}\times3.0\times10^{-6}}{0.15^{2}}
+=\SI{2.0e6}{V/m},
+\]
+方向从 $q_1$ 指向 $q_2$。$\phi=\dfrac{8.99\times10^{9}\times(2.0-3.0)\times10^{-6}}{0.15}=\SI{-6.0e4}{V}$。
+
+\paragraph{题 2}
+球面内 $E=0$、$\phi$ 为常数，等于表面值：
+\[
+\phi(R)=\frac{8.99\times10^{9}\times1.0\times10^{-9}}{0.10}=\SI{89.9}{V}.
+\]
+$r=\SI{10}{cm}$：$E=\SI{899}{V/m}$；$r=\SI{20}{cm}$：$E=\SI{225}{V/m}$，$\phi=\SI{45.0}{V}$。三点的 $\phi$ 依次为 \SI{89.9}{V}、\SI{89.9}{V}、\SI{45.0}{V}——电势在球面处连续，场强在球面处跳变 $\sigma/\eps_0$。
+
+\paragraph{题 3}
+单面：$E=\dfrac{\sigma}{2\eps_0}=\SI{113}{V/m}$，方向背离平面。
+双面（等量异号）：板间 $E=\dfrac{\sigma}{\eps_0}=\SI{226}{V/m}$，板外 $E=0$；电势差 $U=Ed=\SI{2.3}{V}$。板外场为零是两块板场的叠加结果，不是“单块板不产生场”。
+
+\paragraph{题 4}
+轴上点到环上各电荷元距离相同，$r=\sqrt{R^{2}+z^{2}}=\SI{0.13}{m}$：
+\[
+\phi=\frac{Q}{4\pi\eps_0r}=\frac{8.99\times10^{9}\times3.0\times10^{-9}}{0.13}=\SI{208}{V},
+\]
+\[
+E_z=\frac{Qz}{4\pi\eps_0(R^{2}+z^{2})^{3/2}}
+=\frac{8.99\times10^{9}\times3.0\times10^{-9}\times0.12}{0.13^{3}}
+=\SI{1.5e3}{V/m}.
+\]
+$E_z>0$：正电荷环把正试探电荷沿 $+z$ 推离环心。
+
+\paragraph{题 5}
+最大场强在内导体表面：$E_{\max}=U/[a\ln(b/a)]$。固定 $b$ 时 $E_{\max}$ 在 $b/a=e$ 处最小，最小值为 $eU/b$。要求 $eU/b\le\SI{3}{MV/m}$：
+\[
+b\ge\frac{eU}{E_{\text{break}}}
+=\frac{2.718\times1.5\times10^{4}}{3\times10^{6}}=\SI{13.6}{mm}.
+\]
+取 $b=\SI{15}{mm}$，则 $a=b/e=\SI{5.5}{mm}$，$E_{\max}=\SI{2.7}{MV/m}$，裕度 10\%。$b=\SI{12}{mm}$ 时即使取最优比也只有 \SI{3.4}{MV/m}，空气介质不满足要求。
+
+\paragraph{题 6}
+断开电源后电荷守恒：$Q=CU=\SI{1.0e-7}{C}$。间距加倍使 $C$ 减半，$C'=\SI{50}{pF}$，$U'=Q/C'=\SI{2000}{V}$，$W'=Q^{2}/(2C')=\SI{1.0e-4}{J}$，是原来的两倍。增加的能量来自把两板拉开时外力做的功：两板互相吸引，拉开必须克服静电力，做功 \SI{5.0e-5}{J}。
+
+\paragraph{题 7}
+$E=U/d=\SI{2.5e5}{V/m}$，$\sigma=\eps_0E=\SI{2.2e-6}{C/m^{2}}$，
+\[
+p=\frac{\sigma^{2}}{2\eps_0}=\frac{(2.2\times10^{-6})^{2}}{2\times8.854\times10^{-12}}=\SI{0.28}{Pa},
+\qquad
+F=pA=\SI{1.4e-2}{N}.
+\]
+场压很小，但两板间的引力与 $U^{2}$ 成正比：电压升到 \SI{5}{kV}，力增大一百倍到 \SI{1.4}{N}。
+
+\paragraph{题 8}
+球内 $\phi=\dfrac{\rho(3R^{2}-r^{2})}{6\eps_0}$，$\rho=\dfrac{3Q}{4\pi R^{3}}$。由 $W=\frac12\int\rho\phi\,\diff V$：
+\[
+W=\frac{\rho^{2}}{12\eps_0}\int_0^{R}(3R^{2}-r^{2})4\pi r^{2}\diff r
+=\frac{\rho^{2}}{12\eps_0}\cdot4\pi\cdot\frac{4R^{5}}{5}
+=\frac{4\pi\rho^{2}R^{5}}{15\eps_0}
+=\frac{3Q^{2}}{20\pi\eps_0R}.
+\]
+代入 $Q=\SI{2.0}{\mu C}$、$R=\SI{0.10}{m}$：$W=\SI{0.22}{J}$。$R\to0$ 时 $W\to\infty$——点电荷的自能发散，说明经典电动力学在小于电子经典半径的尺度上失效；多体问题中这部分自能是常数，可以整体减去，不影响相互作用能。
+
+\paragraph{题 9}
+腔内无电荷，$\phi$ 在腔内满足 $\lap\phi=0$；腔壁是导体表面，$\phi|_{\text{壁}}=\phi_0$ 为常数。常数函数 $\phi\equiv\phi_0$ 既满足拉普拉斯方程，又满足边界条件；由 Dirichlet 唯一性定理，它就是腔内唯一的解。于是腔内 $\vecE=-\grad\phi=\vect{0}$，与外部电场无关——这就是静电屏蔽。若腔内有电荷，结论改为“外部场不影响腔内场的分布形状，只叠加一个常数”，证明时把腔内电荷的势单独分离即可。
