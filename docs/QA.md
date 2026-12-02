@@ -67,8 +67,8 @@ pdftoppm -f N -l N -r 110 -png main.pdf /tmp/page
 
 - `README.md` 的数字与 `build/report.json` 一致。
 - `STATUS.md` 的阶段与真实状态一致。
-- `CHANGELOG.md` 有 3.5.0 条目。
+- `CHANGELOG.md` 有 3.6.0 条目。
 - `docs/ERRATA.md` 已登记本轮修正。
-- `pdf/电动力学_v3.5.0.pdf` 的 SHA-256 写入 README；EPUB 的 SHA 写入 `docs/RELEASES.md`。
-- `epub/电动力学_v3.5.0.epub` 通过 `scripts/epub/build.py` 的结构自检与 EPUBCheck 5.2.1（0 错误 0 警告）。
+- `pdf/电动力学_v3.6.0.pdf` 的 SHA-256 写入 README；EPUB 的 SHA 写入 `docs/RELEASES.md`。
+- `epub/电动力学_v3.6.0.epub` 通过 `scripts/epub/build.py` 的结构自检与 EPUBCheck 5.2.1（0 错误 0 警告）。
 - `git status` 干净；分支 `master` 或功能分支；不 push master。

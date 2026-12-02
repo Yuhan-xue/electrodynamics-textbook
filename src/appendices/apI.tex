@@ -51,6 +51,28 @@
 \item 3Blue1Brown的\textit{Essence of linear algebra}系列（巩固矢量和张量的几何直觉）
 \end{itemize}
 
+\section*{同一知识点的不同讲法}
+
+同一套麦克斯韦方程，不同教材选择的“入口”并不相同。下表按六个常被卡住的点，列出几种典型讲法与本书的处理，供交叉阅读时换视角；不追求逐节对应，具体位置以各书目录为准。
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.6cm}p{4.2cm}p{8.2cm}@{}}
+\toprule
+主题 & 本书的处理 & 其他教材的典型讲法 \\
+\midrule
+矢量势与规范 & 第 5 章先由电流分布引入 $\vecA$，第 7 章在麦克斯韦方程组后讨论规范，第 10 章写成四维势 & Griffiths 把 $\vecA$ 与规范放在静磁学之后、辐射之前；Jackson 把 $\vecA$ 当作边值问题与辐射计算的工具；Feynman 反复追问“$\vecA$ 是不是真实的”，用 AB 效应把势推到前台；Landau 从最小作用量出发，把四维势作为基本场 \\
+推迟势与偶极辐射 & 第 9 章从推迟势积分出发，先算电偶极，再算磁偶极与天线 & Griffiths 用同样的积分但更早引入“推迟”图像；Jackson 用 Green 函数系统处理；Feynman 强调场从电荷向外传播的因果图像；Landau 直接用 Li\'enard--Wiechert 势 \\
+辐射反作用 & 第 9 章末节给出 Abraham--Lorentz--Dirac 的简版与量级估计 & Griffiths 用自能讨论电子质量；Jackson 把自能、谱线宽度与经典极限放在一起；Feynman 把“电子自己作用自己”当作理论边界的例子；Landau 用辐射阻尼力 \\
+相对论放在哪里 & 第 10 章收尾：先四维记号，再协变方程 & 郭硕鸿、Griffiths 都放在最后一章；Landau 从相对论原理开篇，再导出电磁场；Feynman 在卷二后段把相对论与场变换接在一起 \\
+波导与模式 & 第 8 章从边界条件推出 TE/TM，重点在截止频率与 TE10 & Jackson 用严格边值问题与模式正交性；Griffiths 只给矩形波导的入门版；Feynman 不展开波导，但把“场在金属里怎么让步”讲得很细 \\
+介质中的 $\vecD$ 与 $\vecH$ & 第 3、6 章先讲极化/磁化机制，再引入 $\vecD/\vecH$ 与本构关系 & Griffiths 先定义 $\vecD/\vecH$ 再解释微观机制；Jackson 直接写宏观麦克斯韦方程与本构；Feynman 从“介质里的电荷怎么动”讲起，$\vecD/\vecH$ 是后来才出现的记账工具 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+读法建议：第一遍用 Griffiths 的例题补画面，用本书的节要点收束；卡在数学时查 Jackson 的边值问题与 Green 函数；想重新理解“场为什么是实在的”去读 Feynman 卷二；想走最短的理论路径，读 Landau 的前两章。不要试图把四本书的章号一一对齐——它们对“先讲什么”的选择本来就不同。
+
 \section*{教材章节对照表}
 
 \begin{tip}{郭硕鸿 / Griffiths 章节对应关系}{textbook-map-tip}
