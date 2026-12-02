@@ -84,6 +84,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - `pdf/电动力学_v3.6.2.pdf`
 - `epub/电动力学_v3.6.2.epub`（`python3 scripts/epub/build.py`）
 - `build/report.json`（页数、字节、SHA-256、环境计数）
+- 在线站点：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362 （密码保护；密码与唯一码不入库）
 
 本机 TeX Live 路径与字体配置见 `docs/ARCHITECTURE.md`；脚本已内置 PATH 与 `FONTCONFIG_FILE`。
 

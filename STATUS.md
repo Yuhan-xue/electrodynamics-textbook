@@ -26,7 +26,7 @@ EPUB：2,221,787 B，SHA-256 `16e224c0a7ee6bc4e6c685262b3e3fdbb8cf74e174ee369e6d
 
 ## 待办
 
-- [ ] 站点公网部署：Portal / Forgejo Pages 二选一。对外分发前需确认原书授权（见 LICENSE）。
+- [x] 3.6.2 站点已部署到 Portal 密码页：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362对外分发前需确认原书授权（见 LICENSE）。
 - [ ] 100 道例题全量答案 JSON：100 道里多数是解析推导，不强做数值回归；当前 20 个可复算结果已进门禁。
 - [ ] 旧版 Kindle 的 MathML 回退体验可再测。
 
