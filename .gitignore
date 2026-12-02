@@ -34,3 +34,7 @@ Thumbs.db
 build/
 src/*.pdf
 src/test*
+
+# EPUB build intermediates
+epub/.work/
+src/_atlas.tex

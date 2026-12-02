@@ -1,0 +1,195 @@
+@charset "utf-8";
+:root{
+  --navy:#12294D; --navy-2:#23406B; --navy-3:#4E6C93; --navy-ink:#0A1628;
+  --gold:#B08A3E; --gold-2:#D8BC7A; --gold-deep:#7A5A22;
+  --copper:#8A4B24; --umber:#5C4630; --slate:#3E4C63; --graphite:#40485A;
+  --prussian:#1F4E5F; --wine:#6B3A45; --indigo:#3C3F6B;
+  --ink:#142033; --ink-2:#4A515C; --rule:#D9D3C4; --paper:#FDFCF9;
+  --box:#F6F1E6; --box-cool:#F1F3F7;
+}
+html{font-size:100%}
+body.coverpage{max-width:none}
+body{
+  max-width:43em; margin:0 auto; padding:1.8em 1.15em 3.5em;
+  background:var(--paper); color:var(--ink);
+  font-family:"Source Han Serif SC","Songti SC",Songti,"Noto Serif CJK SC",serif;
+  font-size:1.02em; line-height:1.82; text-align:justify;
+  hyphens:auto; -webkit-hyphens:auto; overflow-wrap:break-word;
+}
+/* ---------------------------------------------------------------- 标题 */
+h1,h2,h3,h4{font-family:"Source Han Sans SC","PingFang SC","Noto Sans CJK SC",sans-serif;
+  color:var(--navy); line-height:1.4; text-align:left; page-break-after:avoid;
+  break-after:avoid; font-weight:700}
+h1.chapter{
+  font-size:1.78em; margin:1.2em 0 .1em; padding-bottom:.42em;
+  border-bottom:2.5pt solid var(--gold); letter-spacing:.01em;
+}
+h1.chapter .secnum{color:var(--gold-deep); 
+  display:block; font-size:.46em; letter-spacing:.34em; color:var(--gold-deep);
+  font-weight:600; margin-bottom:.5em; text-transform:uppercase;
+  font-family:"Source Han Sans SC",sans-serif;
+}
+h2.section{
+  font-size:1.24em; margin:1.75em 0 .5em; padding-left:.6em;
+  border-left:3.5pt solid var(--navy-2);
+}
+h2.section .secnum{color:var(--gold-deep); font-weight:600; margin-right:.45em; font-size:.86em}
+h3.section{font-size:1.06em; font-weight:600; margin:1.3em 0 .35em; color:var(--navy-2)}
+p{margin:0 0 .58em; text-indent:0}
+/* ---------------------------------------------------------------- 图 */
+figure{margin:1.25em 0; text-align:center; page-break-inside:avoid; break-inside:avoid}
+figure img{width:100%; max-width:100%; height:auto; border:0}
+figcaption{
+  font-size:.82em; color:var(--ink-2); margin:.5em auto 0; text-align:left;
+  line-height:1.6; border-top:.6pt solid var(--rule); padding-top:.42em;
+  max-width:38em;
+}
+.fignum,.tabnum{color:var(--navy-2); font-weight:700; font-family:"Source Han Sans SC",sans-serif}
+/* ---------------------------------------------------------------- 语义盒 */
+.box{
+  margin:1.1em 0; padding:.75em .9em .55em; background:var(--box);
+  border:.5pt solid var(--rule); border-left:3.5pt solid var(--navy-2);
+  page-break-inside:avoid; break-inside:avoid;
+}
+.box p{margin:0 0 .38em; font-size:.98em}
+.box p:last-child{margin-bottom:0}
+.box ul,.box ol{margin:.2em 0 .45em}
+.box-title{
+  font-family:"Source Han Sans SC","PingFang SC",sans-serif; font-size:.9em;
+  font-weight:700; color:var(--navy); margin:0 0 .42em !important;
+  letter-spacing:.02em; border-bottom:.5pt dotted var(--rule); padding-bottom:.28em;
+}
+.box-def{border-left-color:var(--navy); background:#EEF1F6}
+.box-thm{border-left-color:var(--navy-2); background:#F1F3F7}
+.box-exa{border-left-color:var(--gold-deep); background:#F9F5EA}
+.box-insight{border-left-color:var(--slate); background:#F2F3F5}
+.box-warn{border-left-color:var(--copper); background:#F8F0EA}
+.box-tip{border-left-color:var(--prussian); background:#EDF3F4}
+.box-guide,.box-intro,.box-obj,.box-prereq,.box-review,.box-list,.box-scope{
+  border-left-color:var(--navy-2); background:#F1F3F7}
+.box-creview{border-left-color:var(--navy-2); background:#F1F3F7}
+.box-check{border-left-color:var(--prussian); background:#EDF3F4}
+.box-exp{border-left-color:var(--prussian); background:#EDF3F4}
+.box-plain{border-left:none; background:transparent; padding-left:0}
+.box-formula{border-left-color:var(--gold-deep); background:#F9F5EA}
+.box-history{border-left-color:var(--umber); background:#F5F1EA}
+.box-frontier{border-left-color:var(--wine); background:#F6EFF0}
+.box-method{border-left-color:var(--graphite); background:#F2F3F5}
+.box-experiment,.box-lab{border-left-color:var(--prussian); background:#EDF3F4}
+.box-quiz,.box-miniquiz{border-left-color:var(--navy-2); background:#F1F3F7}
+.box-exercises,.box-answers{border-left-color:var(--navy-3); background:#F4F6F9}
+.box-quote{
+  border:none; border-top:.6pt solid var(--rule); border-bottom:.6pt solid var(--rule);
+  background:transparent; font-style:normal; color:var(--ink-2);
+}
+/* ---------------------------------------------------------------- 正文元素 */
+ol.items{list-style:none; padding-left:0; margin:.2em 0 .5em}
+ol.items>li{margin:.45em 0 .15em; padding-left:2.4em; text-indent:-2.4em; list-style:none}
+ol.items.ans>li{padding-left:2.9em; text-indent:-2.9em}
+.ansno{display:inline-block; min-width:2.1em; margin-right:.3em; text-indent:0;
+  color:var(--navy-2); font-weight:700; font-family:"Source Han Sans SC",sans-serif;
+  font-size:.92em}
+.box-exercises ol.items{list-style:decimal; padding-left:1.6em}
+.box-exercises ol.items>li{padding-left:.15em; text-indent:0; display:list-item}
+ul,ol{margin:.35em 0 .75em; padding-left:1.4em}
+li{margin:.15em 0}
+li>p{margin:0 0 .22em}
+.equation{
+  margin:.8em 0; text-align:center; overflow-x:auto; page-break-inside:avoid;
+  max-width:100%;
+}
+.equation math{font-size:1.3em}
+.eqno{
+  float:right; color:var(--ink-2); font-size:.8em; margin-left:.8em;
+  font-family:"Source Han Sans SC",sans-serif;
+}
+table.tbl{
+  border-collapse:collapse; width:100%; margin:1.05em 0; font-size:.86em;
+  page-break-inside:avoid; max-width:100%;
+}
+table.tbl caption{
+  caption-side:top; text-align:left; font-size:.92em; color:var(--ink-2);
+  padding-bottom:.42em;
+}
+table.tbl th,table.tbl td{
+  border-bottom:.5pt solid var(--rule); padding:.32em .45em;
+  text-align:left; vertical-align:top;
+}
+table.tbl tr:first-child td{border-top:1.1pt solid var(--navy-2); font-weight:600}
+/* ---------------------------------------------------------------- 行内记号 */
+.difficulty{
+  display:inline-block; font-family:"Source Han Sans SC",sans-serif; font-size:.72em;
+  letter-spacing:.08em; color:var(--gold); border:.5pt solid var(--gold);
+  padding:0 .4em; margin-right:.55em; vertical-align:.14em;
+  border-radius:2px;
+}
+.tag{
+  display:inline-block; font-family:"Source Han Sans SC",sans-serif; font-size:.72em;
+  letter-spacing:.06em; padding:0 .38em; margin-right:.4em; vertical-align:.1em;
+  border-radius:2px; border:.5pt solid var(--navy-3); color:var(--navy-2);
+  background:#f1f4f9;
+}
+.tag-basic{border-color:var(--navy-3); color:var(--navy-2)}
+.tag-adv{border-color:var(--gold); color:var(--gold-deep); background:#F9F5EA}
+.tag-chal{border-color:var(--copper); color:var(--copper); background:#F8F0EA}
+.qed{color:var(--gold); font-weight:700; margin-left:.2em}
+.xref{color:var(--navy-3); font-size:.94em; white-space:nowrap}
+a{color:var(--navy-3); text-decoration:none}
+strong{color:var(--navy); font-weight:700}
+em{font-style:normal; color:var(--navy-2); border-bottom:.5pt dotted var(--gold)}
+code,.verb{
+  font-family:"Source Han Sans SC",Consolas,monospace; font-size:.86em;
+  color:var(--navy-2); background:#f2f1ea; padding:0 .18em;
+}
+.labscript{
+  font-size:.82em; color:var(--ink-2); background:#f3f2ec;
+  border-left:2.5pt solid var(--rule); padding:.35em .6em; margin:.5em 0;
+}
+.ls-label{color:var(--gold); font-weight:600; margin-right:.4em;
+  font-family:"Source Han Sans SC",sans-serif}
+.url,.math code{font-size:.86em; word-break:break-all; color:var(--navy-3)}
+.fn{font-size:.8em; color:var(--ink-2)}
+.math-raw{font-family:"Latin Modern Math",serif; color:var(--navy)}
+items,.items{}
+h1.titlepage{font-size:2em; border:none; margin-top:3em; text-align:center}
+/* ---------------------------------------------------------------- 封面/导航 */
+body.cover{padding:0; margin:0; max-width:none; background:var(--navy)}
+body.cover img{width:100%; height:auto; display:block}
+nav#toc ol{list-style:none; padding-left:1.1em; margin:.3em 0}
+nav#toc>ol{padding-left:0}
+nav#toc li{margin:.22em 0; line-height:1.55}
+nav#toc a{color:var(--ink)}
+nav#toc>ol>li>a{color:var(--navy); font-weight:600;
+  font-family:"Source Han Sans SC",sans-serif}
+nav#toc ol ol a{color:var(--ink-2); font-size:.94em}
+
+.coverpage{margin:0; padding:0; background:#0a1a2c; color:#f4efe2;
+  height:100%; min-height:100vh; display:flex; align-items:center; justify-content:center}
+.cover{margin:0; padding:0; line-height:0; width:100%}
+.cover svg{display:block; width:100%; height:100vh; min-height:100%}
+
+table.tbl{width:100%; border-collapse:collapse; margin:.9em 0 1.3em; font-size:.94em;
+  line-height:1.55; page-break-inside:auto}
+table.tbl caption{caption-side:top; text-align:left; padding:0 0 .45em;
+  font-size:.9em; color:var(--ink-2)}
+table.tbl caption .tabnum{color:var(--navy-2); font-weight:700}
+table.tbl thead th{background:#f2ecdd; color:var(--navy); font-weight:700;
+  text-align:left; padding:.44em .55em; border-top:1.4pt solid var(--navy-2);
+  border-bottom:.7pt solid #c8b795; white-space:nowrap}
+table.tbl td{padding:.36em .55em; border-bottom:.4pt solid #e4dfd2; vertical-align:top}
+table.tbl tbody tr:nth-child(even){background:#faf8f1}
+table.tbl tr{page-break-inside:avoid; break-inside:avoid}
+
+/* ---------------------------------------------------------------- 窄屏 */
+figure, .box, .tablewrap{max-width:100%}
+.tablewrap{overflow-x:auto}
+.tablewrap table.tbl{margin-top:0}
+math{max-width:100%}
+@media (max-width:480px){
+  body{padding:1.2em .95em 2.4em; line-height:1.76}
+  h1.chapter{font-size:1.5em}
+  h2.section{font-size:1.12em}
+  .equation math{font-size:1.12em}
+  .box{padding:.65em .7em .5em}
+  figcaption{padding:0 .2em}
+}

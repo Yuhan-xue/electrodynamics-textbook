@@ -9,15 +9,15 @@
 | 项目 | 内容 |
 |---|---|
 | PDF | [`pdf/电动力学_v3.4.0.pdf`](pdf/电动力学_v3.4.0.pdf)（202 页，2.24 MB，紧凑排版 · 人味改写） |
-| EPUB | [`epub/电动力学_v3.4.0.epub`](epub/电动力学_v3.4.0.epub)（固定版式，202 页，约 62 MiB；平板/Apple Books/Thorium） |
+| EPUB | [`epub/电动力学_v3.4.0.epub`](epub/电动力学_v3.4.0.epub)（流式 EPUB 3 + MathML，47 幅图，2.2 MB；可重排、可检索、公式可复制） |
 | 规模 | 10 章 + 10 个附录（A–J），四编；正文 162 页，附录 21 页，索引 4 页 |
-| 版本 | 3.4.0（2026 年 12 月，第三版 · 人味改写 + 固定版式 EPUB） |
+| 版本 | 3.4.0（2026 年 12 月，第三版 · 人味改写 + 流式 MathML EPUB） |
 | 排版 | 10pt 正文、1.06 行距、1.65–1.95 cm 页边距；3.0 宽松版（275 页）存档 |
 | 源文件 | [`src/main.tex`](src/main.tex) |
 | 版式 | [`src/electrodynamics.sty`](src/electrodynamics.sty) |
 | 基线 | v2.16（187 页）存档于 [`archive/v2/`](archive/v2/) |
 | 构建统计 | [`build/report.json`](build/report.json)：页数、字节、SHA-256、例题/图/索引计数 |
-| 校验值 | PDF SHA-256 `dc6d3db1f9e7a28cedea597bc8a527ac5319211860c1fb9ab674dd00b7d53c9f`；EPUB 见 `docs/RELEASES.md` |
+| 校验值 | PDF SHA-256 `dc6d3db1f9e7a28cedea597bc8a527ac5319211860c1fb9ab674dd00b7d53c9f`；EPUB SHA-256 `effe3d222290f8f4c2e0896fc0ddabdbbb0c4c7870cb7c187e44d172ed4aa586` |
 
 ## 这本书解决什么问题
 
@@ -82,7 +82,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 产物：
 
 - `pdf/电动力学_v3.4.0.pdf`
-- `epub/电动力学_v3.4.0.epub`（可选；`python3 scripts/build_epub.py`）
+- `epub/电动力学_v3.4.0.epub`（`python3 scripts/epub/build.py`）
 - `build/report.json`（页数、字节、SHA-256、环境计数）
 
 本机 TeX Live 路径与字体配置见 `docs/ARCHITECTURE.md`；脚本已内置 PATH 与 `FONTCONFIG_FILE`。
@@ -104,10 +104,10 @@ src/                 唯一构建入口与正文
   parts/             四编编首页
   chapters/          ch01–ch10
   appendices/        apA–apJ
-scripts/             build.sh、build_epub.py、stats.py、check.py、pinyin_index.py、export_site.py
+scripts/             build.sh、epub/build.py、stats.py、check.py、pinyin_index.py、export_site.py
 docs/                DESIGN、STYLE、QA、ARCHITECTURE、ERRATA
 pdf/                 当前发布 PDF（3.4.0）
-epub/                固定版式 EPUB 与构建说明
+epub/                流式 EPUB 与构建说明
 site/                配套阅读站（book-data.js 自动生成）
 archive/v2/          v2.16 基线（只读）
 archive/pdf/         3.0.0 / 3.3.0 历史 PDF

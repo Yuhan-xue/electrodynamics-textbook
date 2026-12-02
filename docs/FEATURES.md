@@ -14,7 +14,7 @@
 | 分层习题与难度标 | 磁重联/力学 | 基础/提高/挑战 + 详解 | 有 `\diffTag` 与每章 9–10 题 | 已有 |
 | 数值回归清单 | 等离子体 | 每个数字由脚本重算 | 有 `check.py` 与例题复算，但无逐题回归表 | 暂缓：先把 100 道例题的数值做成 JSON 再谈 |
 | 多卷本 | 力学/数学 | 按学期拆卷，页码连续 | 单卷 202 页，暂无必要 | 不采用 |
-| 流式 MathML EPUB | 力学/等离子体/空间物理 | LaTeX→XHTML+MathML，图独立 | 本轮先出固定版式 EPUB | **部分采用**：固定版式已发布；流式列入下一版 |
+| 流式 MathML EPUB | 力学/等离子体/空间物理 | LaTeX→XHTML+MathML，图独立 | 采用 | **已采用**：25 个 XHTML、47 幅图、2.2 MB，EPUBCheck 0 错误 |
 | 发布台账 | 六书共有 | 版本、日期、页数、SHA、变更 | 只有 CHANGELOG | **采用**：新增 `docs/RELEASES.md` |
 | 仓库地图 | repo-standards | 一页说明目录职责与真值源 | 只有 README 的目录树 | **采用**：新增 `REPO_MAP.md` |
 | 站点数据自动生成 | 本书 v3 | 从 PDF 书签与 `build/report.json` 生成 `book-data.js` | 已有 | 保持 |
@@ -22,7 +22,7 @@
 
 ## 本轮实际落地
 
-1. 固定版式 EPUB 3（`epub/` + `scripts/build_epub.py`），与 PDF 同版本、同页序。
+1. 流式 EPUB 3 + MathML（`epub/` + `scripts/epub/`），与 PDF 同版本。
 2. `docs/RELEASES.md`：3.0.0 → 3.4.0 的版本、页数、SHA、变更一句话。
 3. `REPO_MAP.md`：源、产物、脚本、文档、存档的职责边界。
 4. “三条阅读路线”页新增十行“章节依赖”表（先修/给后面什么），202 页。
@@ -32,7 +32,7 @@
 
 1. **章前前置知识表**：10 张表，每张 5 行，放在各章 `\chapterlead` 之后；预计 +2 页。
 2. **节末“本节要点”**：先在第 7、8、9 章试点，每章 6–7 个，不覆盖全书。
-3. **流式 EPUB**：复用 `mechanics-textbook/epub/` 的 `latex2mathml` 管线，需处理 48 幅 TikZ 与 20 类语义盒；工作量大，单独开分支。
+3. **流式 EPUB 已完成**：复用 `mechanics-textbook/epub/` 的 `latex2mathml` 管线，47 幅 TikZ 与 20 类语义盒已处理。
 4. **他山之石盒**：选 6 个知识点对照 Feynman/Griffiths/Jackson 的讲法，只写思路差异，不复制原文；需逐条核原文与页码。
 5. **例题数值回归**：把 100 道例题的答案抽成 `docs/example-values.json`，用脚本重算，纳入门禁。
 
