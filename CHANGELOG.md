@@ -1,3 +1,8 @@
+## v3.6.2 — 书签与无障碍元数据（2026-12）
+- PDF 四编书签补全（第一编至第四编），目录层级不再缺编。
+- EPUB 增加 schema:accessMode / accessibilityFeature / accessibilityHazard / accessibilitySummary。
+- 版本号、文件名、站内下载同步到 3.6.2。
+
 ## v3.6.1 — 元数据补版本（2026-12）
 
 ### Changed

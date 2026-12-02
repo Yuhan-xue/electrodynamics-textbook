@@ -1,10 +1,10 @@
 # 状态
 
-版本：3.6.1（第三版 · 先修表 + 节要点 + 流式 MathML EPUB）
+版本：3.6.2（第三版 · 先修表 + 节要点 + 流式 MathML EPUB）
 分支：`master`
 基线：v2.16（`archive/v2/`，187 页）
-最近构建：209 页，2,288,723 B，SHA-256 `0d4dc71572396b60ffd26f18d5da58a19944ab3d7caec26045767345853f7e49`
-EPUB：2,221,657 B，SHA-256 `cd258e48743937cf71def5fde7c13ea1715bfdcd37d40636172a7c205b166d99`
+最近构建：209 页，2,288,733 B，SHA-256 `08c902be142f4ea861e7d4107e52950e5da420a836b7a353a79a4a7dd7273dba`
+EPUB：2,221,787 B，SHA-256 `16e224c0a7ee6bc4e6c685262b3e3fdbb8cf74e174ee369e6d022c080c5239ad`
 
 ## 已完成
 
@@ -22,7 +22,7 @@ EPUB：2,221,657 B，SHA-256 `cd258e48743937cf71def5fde7c13ea1715bfdcd37d4063617
 - [x] 3.6.1 PDF 元数据补版本：Subject 含“第三版 3.6.1”；EPUB `dc:title` 含“（第三版 3.6.1）”。
 - [x] 3.6.0 站点部署包 `dist/electrodynamics-site-v3.6.0.zip`（4.5 MB，14 个文件），已挂 Release。
 - [x] 质量门禁全绿：0 错误、0 未定义引用、0 重复标签、0 缺字、0 Overfull；`voice_check.py` 0 failure。
-- [x] PDF/EPUB 文件名、封面、书名页、版权页统一带 3.6.1。
+- [x] PDF/EPUB 文件名、封面、书名页、版权页统一带 3.6.2。
 
 ## 待办
 
