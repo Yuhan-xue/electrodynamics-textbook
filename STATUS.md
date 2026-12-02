@@ -29,6 +29,7 @@ EPUB：2,222,349 B，SHA-256 `ff3bd066ce3f0b7803a9de7b001781946221fb05283b3285f6
 
 - [x] 3.6.3 站点例题页新增“随机抽一题”：按当前筛选随机高亮并跳转，适合自测。
 - [x] 3.6.3 站点已部署到 Portal 密码页：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362 。对外分发前需确认原书授权（见 LICENSE）。
+- [x] 3.6.3 Release 已发布：http://zsyq.hxlab.tech:3000/yuhanxue/electrodynamics-textbook/releases/tag/v3.6.3 （PDF/EPUB/站点包，SHA 已复核）。
 - [-] 100 道例题全量答案 JSON：不纳入路线。多数是解析推导，强行 JSON 化会丢结构；20 个可复算结果已进门禁，答案以书内为准。
 - [-] 旧版 Kindle 的 MathML 回退：无设备可测，不纳入本轮；EPUB 已在 Thorium/Calibre 验证。
 
