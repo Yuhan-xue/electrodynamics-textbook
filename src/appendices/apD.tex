@@ -1,0 +1,102 @@
+\chapter{单位制转换手册}
+% ============================================================
+
+本书统一采用SI（国际单位制）。但外文经典教材（如Griffiths、Jackson）部分使用高斯CGS单位制，初学者极易混淆。本附录给出两套单位制的核心公式对照，并标注常见陷阱。
+
+\begin{warning}{不要直接照搬外文教材的公式}{unit-copied-tip}
+\textbf{Griffiths 与 Jackson 的部分公式采用高斯单位制，直接抄进 SI 计算会出错}。遇到外文教材公式时先做三步检查：
+\begin{enumerate}[nosep]
+\item 公式中是否出现 $4\pi$ 在\textbf{分子}（高斯制特征，如 $\divg\vecE = 4\pi\rho$）或 $1/4\pi\eps_0$ 在\textbf{分母}（SI 特征）——这是最快的高斯/SI 识别标志
+\item 是否显式含 $c$（高斯制中 $c$ 常出现在含磁场的公式中，如 $\vecB = \hat{\vect{k}}\times\vecE$ 无 $1/c$；SI 中 $\vecB = \frac{1}{c}\hat{\vect{k}}\times\vecE$）
+\item 用本书"单位制转换手册"的对照表逐项换算后再代入数值
+\end{enumerate}
+两本教材的具体情况：\textbf{Griffiths} 主文用 SI，个别专题用高斯制并明确标注；\textbf{Jackson}（第 3 版）第 1--10 章用高斯制、第 11 章起才转 SI——读 Jackson 前几章时要特别小心。
+\end{warning}
+
+\section{SI与高斯制的基本公式对照}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{物理量} & \textbf{SI} & \textbf{高斯CGS} \\
+\midrule
+库仑力 & $\displaystyle F=\frac{1}{4\pi\eps_0}\frac{q_1 q_2}{r^2}$ & $\displaystyle F=\frac{q_1 q_2}{r^2}$ \\
+电场强度 & $\displaystyle \vecE=\frac{1}{4\pi\eps_0}\frac{q\unitvec{r}}{r^2}$ & $\displaystyle \vecE=\frac{q\unitvec{r}}{r^2}$ \\
+电势 & $\displaystyle \phi=\frac{1}{4\pi\eps_0}\frac{q}{r}$ & $\displaystyle \phi=\frac{q}{r}$ \\
+高斯定律 & $\displaystyle \divg\vecE=\frac{\rho}{\eps_0}$ & $\displaystyle \divg\vecE=4\pi\rho$ \\
+电位移 & $\displaystyle \vect{D}=\eps_0\vecE+\vect{P}$ & $\displaystyle \vect{D}=\vecE+4\pi\vect{P}$ \\
+毕奥-萨伐尔 & $\displaystyle d\vecB=\frac{\muz}{4\pi}\frac{I d\vect{l}\times\unitvec{r}}{r^2}$ & $\displaystyle d\vecB=\frac{1}{c}\frac{I d\vect{l}\times\unitvec{r}}{r^2}$ \\
+安培力 & $\displaystyle d\vect{F}=I d\vect{l}\times\vecB$ & $\displaystyle d\vect{F}=\frac{1}{c}I d\vect{l}\times\vecB$ \\
+洛伦兹力 & $\displaystyle \vect{F}=q(\vecE+\vect{v}\times\vecB)$ & $\displaystyle \vect{F}=q\left(\vecE+\frac{\vect{v}}{c}\times\vecB\right)$ \\
+麦克斯韦（真空） & $\begin{cases}\divg\vecE=\rho/\eps_0\\\divg\vecB=0\\\curl\vecE=-\partial\vecB/\partial t\\\curl\vecB=\muz\vecJ+\muz\eps_0\partial\vecE/\partial t\end{cases}$ & $\begin{cases}\divg\vecE=4\pi\rho\\\divg\vecB=0\\\curl\vecE=-\frac{1}{c}\partial\vecB/\partial t\\\curl\vecB=\frac{4\pi}{c}\vecJ+\frac{1}{c}\partial\vecE/\partial t\end{cases}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{warning}{高斯制中的$\muz$与$\eps_0$}{gauss-unit-trap}
+在高斯CGS单位制中，$\muz$和$\eps_0$均不出现（或视为$1$）。$1/4\pi\eps_0$在SI中是一个独立常数，在高斯制中因$\eps_0=1/(4\pi)$而被吸收。同时高斯制中光速$c$显式出现在含磁场的公式中。最危险的混淆点：高斯制中$\vecB$的量纲与$\vecE$相同（均为$\sqrt{\text{g}}/\text{cm}^{1/2}/\text{s}$），而SI中$\vecB$的量纲是特斯拉，$\vecE$是伏特/米。
+\end{warning}
+
+\section{常数对照}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{常数} & \textbf{SI数值} & \textbf{高斯CGS数值} \\
+\midrule
+$\eps_0$ & $8.854\times 10^{-12}\,\text{F/m}$ & $1/(4\pi)$（无单位） \\
+$\muz$ & $4\pi\times 10^{-7}\,\text{H/m}$ & $4\pi/c^2$ \\
+$c$ & $2.998\times 10^8\,\text{m/s}$ & $2.998\times 10^{10}\,\text{cm/s}$ \\
+$e$ & $1.602\times 10^{-19}\,\text{C}$ & $4.803\times 10^{-10}\,\text{esu}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+
+% ============================================================
+
+\begin{example}{SI单位与高斯单位的换算}{unit-conversion-example}
+\difficulty{基础}
+将以下高斯单位制的公式转换为SI单位制：
+\begin{enumerate}[label=(\arabic*)]
+\item 高斯制中的库仑定律：$F = q_1 q_2 / r^2$
+\item 高斯制中的点电荷电势：$\phi = q/r$
+\end{enumerate}
+\tcblower
+\textbf{解答：}
+
+\textbf{(1) 库仑定律的转换}
+
+高斯制中 $F = q_1 q_2 / r^2$，力的单位是达因（dyn）。
+
+SI制中 $F = q_1 q_2 / (4\pi\eps_0 r^2)$，力的单位是牛顿（N）。
+
+转换关系：$1\,\text{N} = 10^5\,\text{dyn}$；电荷单位换算为 $1\,\text{esu} = 3.33564095\times 10^{-10}\,\text{C}$（即 $1\,\text{C} = 2.99792458\times 10^{9}\,\text{esu}$，记作 $1\,\text{C} = c_{\text{cgs}}\,\text{esu}$，其中 $c_{\text{cgs}} = c/(1\,\text{m/s})\times 10^{-2} = 2.99792458\times10^{9}$）。
+
+\textbf{电荷与公式的关系（最易错处）}：单次把\textbf{电荷数值}从高斯制换到 SI 制，用
+\[
+q_{\text{SI}} = 3.33564095\times 10^{-10}\,q_{\text{G}}\qquad(\text{数值关系})
+\]
+而若要\textbf{整体替换库仑定律这个公式}，则
+\[
+F = \frac{q_1 q_2}{r^2}\ \text{(高斯)}\ \longrightarrow\ F = \frac{1}{4\pi\eps_0}\frac{(q_1/\sqrt{4\pi\eps_0}\,)\,(\,q_2/\sqrt{4\pi\eps_0}\,)}{r^2}\ \text{(SI)}
+\]
+即公式级的替换是「把每个 $q$ 换成 $q/\sqrt{4\pi\eps_0}$」。两种写法并不矛盾：前者的 $3.3356\times10^{-10}$ 已经把 $1/\sqrt{4\pi\eps_0}$ 与 cm→m 的因子合并进去了，\textbf{不可再把 $1/\sqrt{4\pi\eps_0}$ 单独乘一次}（否则量级会差 $10^{5}$ 倍以上）。
+
+因此：$F_{\text{SI}} = \dfrac{1}{4\pi\eps_0}\dfrac{q_{\text{SI},1}q_{\text{SI},2}}{r^2}$，其中 $1/(4\pi\eps_0) \approx 8.99\times 10^9\,\text{N}\cdot\text{m}^2/\text{C}^2$。
+
+\textbf{验证}：量纲 $[q_{\text{SI}}] = \text{C}$，$[\eps_0] = \text{F/m} = \text{C}^2/(\text{N}\cdot\text{m}^2)$，则 $[q^2/(\eps_0 r^2)] = \text{C}^2/[\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{m}^2] = \text{N}$ \checkmark
+
+\textbf{(2) 点电荷电势的转换}
+
+高斯制中 $\phi = q/r$，电势单位是静伏（statV）。
+
+SI制中 $\phi = q/(4\pi\eps_0 r)$。
+
+转换关系：$1\,\text{statV} = 299.79\,\text{V} \approx 300\,\text{V}$。
+
+因此：$\phi_{\text{SI}} = \dfrac{1}{4\pi\eps_0}\dfrac{q_{\text{SI}}}{r}$，单位是伏特（V）。
+
+\textbf{量纲验证}：$[q/(\eps_0 r)] = \text{C}/[\text{C}^2/(\text{N}\cdot\text{m}^2)\cdot\text{m}] = \text{N}\cdot\text{m}/\text{C} = \text{J}/\text{C} = \text{V}$ \checkmark
+\end{example}

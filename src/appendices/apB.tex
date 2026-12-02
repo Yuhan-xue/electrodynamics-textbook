@@ -1,0 +1,113 @@
+\chapter{坐标系转换公式}
+
+本章列出直角、球、柱三种坐标系的微分算子、线元与体积元，以及彼此之间的点坐标和单位矢量变换。正文第 1 章用它们推导梯度、散度、旋度在曲线坐标中的形式；第 4 章分离变量时反复查用。
+
+\section{一般正交坐标}
+
+设 $(q_1,q_2,q_3)$ 为相互正交的曲线坐标，线元
+\begin{equation}
+\diff\vecr=h_1\diff q_1\,\unitvec{e}_1+h_2\diff q_2\,\unitvec{e}_2+h_3\diff q_3\,\unitvec{e}_3,
+\end{equation}
+其中 $h_i=\lvert\partial\vecr/\partial q_i\rvert$ 称为\textbf{标度因子}。体积元与梯度分别为
+\begin{align}
+\diff V&=h_1h_2h_3\,\diff q_1\diff q_2\diff q_3,\\
+\grad f&=\frac{1}{h_1}\frac{\partial f}{\partial q_1}\unitvec{e}_1+\frac{1}{h_2}\frac{\partial f}{\partial q_2}\unitvec{e}_2+\frac{1}{h_3}\frac{\partial f}{\partial q_3}\unitvec{e}_3.
+\end{align}
+散度、旋度与拉普拉斯算子为
+\begin{align}
+\divg\vecA&=\frac{1}{h_1h_2h_3}\left[\frac{\partial(h_2h_3A_1)}{\partial q_1}+\frac{\partial(h_3h_1A_2)}{\partial q_2}+\frac{\partial(h_1h_2A_3)}{\partial q_3}\right],\\
+(\curl\vecA)_1&=\frac{1}{h_2h_3}\left[\frac{\partial(h_3A_3)}{\partial q_2}-\frac{\partial(h_2A_2)}{\partial q_3}\right],\quad\text{其余分量轮换},\\
+\lap f&=\frac{1}{h_1h_2h_3}\sum_{i=1}^{3}\frac{\partial}{\partial q_i}\left(\frac{h_jh_k}{h_i}\frac{\partial f}{\partial q_i}\right),
+\end{align}
+其中 $(i,j,k)$ 取 $(1,2,3)$ 的循环排列。三种坐标系的标度因子列于\cref{tab:scale-factors-b}。
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{三种正交坐标系的标度因子与体积元}
+\label{tab:scale-factors-b}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+坐标系 & $(q_1,q_2,q_3)$ & $(h_1,h_2,h_3)$ & $\diff V$ \\
+\midrule
+直角 & $(x,y,z)$ & $(1,1,1)$ & $\diff x\diff y\diff z$ \\
+柱 & $(\rho,\phi,z)$ & $(1,\rho,1)$ & $\rho\diff\rho\diff\phi\diff z$ \\
+球 & $(r,\theta,\phi)$ & $(1,r,r\sin\theta)$ & $r^2\sin\theta\diff r\diff\theta\diff\phi$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{直角坐标}
+
+\begin{align}
+\grad f&=\left(\partial_x f,\ \partial_y f,\ \partial_z f\right),\\
+\divg\vecA&=\partial_xA_x+\partial_yA_y+\partial_zA_z,\\
+\curl\vecA&=\left(\partial_yA_z-\partial_zA_y,\ \partial_zA_x-\partial_xA_z,\ \partial_xA_y-\partial_yA_x\right),\\
+\lap f&=\partial_x^2f+\partial_y^2f+\partial_z^2f.
+\end{align}
+
+线元、面积元与体积元：$\diff\vecr=(\diff x,\diff y,\diff z)$，$\diff V=\diff x\diff y\diff z$；垂直于 $x$、$y$、$z$ 轴的面积元分别为 $\diff y\diff z$、$\diff z\diff x$、$\diff x\diff y$。
+
+\section{球坐标}
+
+球坐标 $(r,\theta,\phi)$ 中 $r\ge0$、$0\le\theta\le\pi$、$0\le\phi<2\pi$。单位矢量 $\unitvec{r}$ 沿径向向外，$\unitvec{\theta}$ 沿 $\theta$ 增加方向（向南），$\unitvec{\phi}$ 沿 $\phi$ 增加方向（向东）。微分算子为
+\begin{align}
+\grad f&=\frac{\partial f}{\partial r}\unitvec{r}+\frac{1}{r}\frac{\partial f}{\partial\theta}\unitvec{\theta}+\frac{1}{r\sin\theta}\frac{\partial f}{\partial\phi}\unitvec{\phi},\\
+\divg\vecA&=\frac{1}{r^2}\frac{\partial(r^2A_r)}{\partial r}+\frac{1}{r\sin\theta}\frac{\partial(\sin\theta A_\theta)}{\partial\theta}+\frac{1}{r\sin\theta}\frac{\partial A_\phi}{\partial\phi},\label{eq:div-spherical}\\
+(\curl\vecA)_r&=\frac{1}{r\sin\theta}\left[\frac{\partial(\sin\theta A_\phi)}{\partial\theta}-\frac{\partial A_\theta}{\partial\phi}\right],\\
+(\curl\vecA)_\theta&=\frac{1}{r}\left[\frac{1}{\sin\theta}\frac{\partial A_r}{\partial\phi}-\frac{\partial(rA_\phi)}{\partial r}\right],\\
+(\curl\vecA)_\phi&=\frac{1}{r}\left[\frac{\partial(rA_\theta)}{\partial r}-\frac{\partial A_r}{\partial\theta}\right],\\
+\lap f&=\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial f}{\partial r}\right)
++\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial f}{\partial\theta}\right)
++\frac{1}{r^2\sin^2\theta}\frac{\partial^2f}{\partial\phi^2}.
+\end{align}
+
+线元与体积元：$\diff\vecr=\diff r\,\unitvec{r}+r\diff\theta\,\unitvec{\theta}+r\sin\theta\diff\phi\,\unitvec{\phi}$，$\diff V=r^2\sin\theta\diff r\diff\theta\diff\phi$。球面面积元为 $r^2\sin\theta\diff\theta\diff\phi$，径向面积元为 $r^2\diff\Omega$。
+
+\section{柱坐标}
+
+柱坐标 $(\rho,\phi,z)$ 中 $\rho\ge0$、$0\le\phi<2\pi$。单位矢量 $\unitvec{\rho}$ 沿径向向外，$\unitvec{\phi}$ 沿方位角增加方向，$\unitvec{z}$ 沿 $z$ 轴。微分算子为
+\begin{align}
+\grad f&=\frac{\partial f}{\partial\rho}\unitvec{\rho}+\frac{1}{\rho}\frac{\partial f}{\partial\phi}\unitvec{\phi}+\frac{\partial f}{\partial z}\unitvec{z},\\
+\divg\vecA&=\frac{1}{\rho}\frac{\partial(\rho A_\rho)}{\partial\rho}+\frac{1}{\rho}\frac{\partial A_\phi}{\partial\phi}+\frac{\partial A_z}{\partial z},\\
+(\curl\vecA)_\rho&=\frac{1}{\rho}\frac{\partial A_z}{\partial\phi}-\frac{\partial A_\phi}{\partial z},\\
+(\curl\vecA)_\phi&=\frac{\partial A_\rho}{\partial z}-\frac{\partial A_z}{\partial\rho},\\
+(\curl\vecA)_z&=\frac{1}{\rho}\left[\frac{\partial(\rho A_\phi)}{\partial\rho}-\frac{\partial A_\rho}{\partial\phi}\right],\\
+\lap f&=\frac{1}{\rho}\frac{\partial}{\partial\rho}\left(\rho\frac{\partial f}{\partial\rho}\right)+\frac{1}{\rho^2}\frac{\partial^2f}{\partial\phi^2}+\frac{\partial^2f}{\partial z^2}.
+\end{align}
+
+线元与体积元：$\diff\vecr=\diff\rho\,\unitvec{\rho}+\rho\diff\phi\,\unitvec{\phi}+\diff z\,\unitvec{z}$，$\diff V=\rho\diff\rho\diff\phi\diff z$。柱面面积元为 $\rho\diff\phi\diff z$，端面面积元为 $\rho\diff\rho\diff\phi$。
+
+\section{坐标与单位矢量变换}
+
+点坐标的变换为
+\begin{equation}
+x=r\sin\theta\cos\phi=\rho\cos\phi,\quad
+y=r\sin\theta\sin\phi=\rho\sin\phi,\quad
+z=r\cos\theta,
+\end{equation}
+逆变换为
+\begin{equation}
+r=\sqrt{x^2+y^2+z^2},\quad
+\theta=\arccos\frac{z}{r},\quad
+\phi=\operatorname{atan2}(y,x),\quad
+\rho=\sqrt{x^2+y^2}.
+\end{equation}
+
+单位矢量的变换为
+\begin{align}
+\unitvec{r}&=\sin\theta\cos\phi\,\unitvec{x}+\sin\theta\sin\phi\,\unitvec{y}+\cos\theta\,\unitvec{z},\\
+\unitvec{\theta}&=\cos\theta\cos\phi\,\unitvec{x}+\cos\theta\sin\phi\,\unitvec{y}-\sin\theta\,\unitvec{z},\\
+\unitvec{\phi}&=-\sin\phi\,\unitvec{x}+\cos\phi\,\unitvec{y},\\
+\unitvec{\rho}&=\cos\phi\,\unitvec{x}+\sin\phi\,\unitvec{y},\quad
+\unitvec{z}=\unitvec{z}.
+\end{align}
+这些关系在\cref{ch:math}中用于把直角坐标下的场改写为球坐标或柱坐标形式；注意 $\unitvec{r}$、$\unitvec{\theta}$、$\unitvec{\phi}$ 本身随位置变化，对它们求导时不能当作常矢量。
+
+\begin{example}{球坐标中的点电荷场}{point-charge-spherical-b}
+位于原点的点电荷 $q$ 的电场在球坐标中只有径向分量 $E_r=q/(4\pi\eps_0r^2)$，其余分量为零。用\cref{eq:div-spherical}验证：除原点外
+\begin{equation}
+\divg\vecE=\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{q}{4\pi\eps_0r^2}\right)=0,
+\end{equation}
+与真空中 $\rho=0$ 一致；原点处的奇异性由高斯定理的积分形式处理。
+\end{example}

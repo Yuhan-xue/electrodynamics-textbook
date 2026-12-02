@@ -1,0 +1,1062 @@
+\chapter{电磁波的辐射}\label{ch:radiation}
+\epigraph{加速的电荷把能量抛向远方；辐射是电磁场离开源之后的独立生活。}{—— 本书}
+
+\chapterlead{%
+把手机举到耳边拨号，它内部的天线里，电子每秒来回翻转近十亿次；几十公里外的广播塔，则用一根几十米高的金属杆把同样性质的振荡送进空气。两者都在做同一件事：让电荷加速，再看能量怎样离开导线。可如果你把天线从电路上拆下来，只留一根孤零零的金属杆，它几乎不辐射——辐射不是“有电荷、有电流”就会发生，它要求电荷的速度真正改变，而且改变的方式要让场在远处同相叠加。静止电荷的场牢牢绑在电荷周围，匀速运动的电荷也只是把这份场整体带走；只有加速时，场才被“甩”下一层，以光速向外传播。要算清这层被甩下的场，先得承认源的信息只能以光速到达场点：场点在 $t$ 时刻感受到的，是源在 $t_r=t-R/c$ 的旧状态。推迟势把这条因果约束写进方程；对推迟势做远场展开，电偶极、磁偶极与电四极辐射依次出现；对单个运动电荷积分到底，则得到李纳--维谢尔场。本章每个结论都配一个数量级：\SI{1}{MHz}、\SI{1}{m} 的短天线只辐射 \SI{4.4}{mW}，\SI{1}{GeV} 电子在 \SI{1}{T} 磁场中每圈损失 \SI{26.5}{keV}，\SI{600}{nm} 的经典振子自然线宽约 \SI{10}{MHz}。}
+
+\begin{goal}
+\begin{enumerate}[label=(\arabic*),nosep]
+\item 写出推迟势，解释推迟时间、过去光锥与因果性，并对给定几何算出 $t_r$。
+\item 从推迟势导出电偶极辐射场与角分布，计算给定源的辐射功率与辐射电阻。
+\item 区分电偶极、磁偶极、电四极的极化、角分布与量级，说明多极展开的适用条件。
+\item 用李纳--维谢尔场与李纳公式计算相对论性源的功率，说明辐射阻尼的来源与适用范围。
+\end{enumerate}
+\end{goal}
+
+\begin{route}
+\begin{itemize}[nosep]
+\item \textbf{最短路径}（约 5 页）：\cref{sec:rad-retarded} 的推迟解 → \cref{sec:rad-dipole} 的偶极场与功率 → \cref{sec:rad-antenna} 的半波天线。标“选学”的推导可以跳过。
+\item \textbf{标准路径}（全章）：按节序读完，五道例题全部动手复算；\cref{sec:rad-lw} 的场公式记结构与量级即可。
+\item \textbf{深入路径}：补齐远场展开的每一步 → 多极层级的量级比较 → 李纳--维谢尔场的完整推导 → 辐射反作用的跑解与朗道--利夫希茨近似。
+\end{itemize}
+\end{route}
+
+本章时谐量统一写成复振幅 $\tilde{A}(\vecr)\ee^{-\ii\omega t}$，物理量取实部，辐射场含因子 $\ee^{\ii(kr-\omega t)}$；时间平均用 $\langle\cos^2\rangle=\langle\sin^2\rangle=\tfrac12$。整体相位相差 $\pi$ 不改变功率、角分布与偏振方向。
+
+\section{推迟势：把因果性写进方程}\label{sec:rad-retarded}
+
+晚上听收音机，主持人的声音从几十公里外的发射塔传来，中间隔着一整座城市。你听到的每一个字，都对应发射塔里电子在几十微秒之前的一次加速；更准确地说，你接收到的场，是那些电子在更早的某个时刻留下的状态。麦克斯韦方程组是双曲型方程，扰动以光速传播，这条看似抽象的数学性质，落到势方程里就是一句话：远处的场不由源的瞬时分布决定，而由源在推迟时刻的分布决定。本节先导出达朗贝尔方程，用格林函数写出它的推迟解，再说明为什么只取推迟解。
+
+\subsection{达朗贝尔方程}
+
+取标量势 $\phi$ 与矢势 $\vecA$，使
+\begin{equation}\label{eq:rad-fields-from-potentials}
+\vecB=\curl\vecA,\qquad \vecE=-\grad\phi-\frac{\partial\vecA}{\partial t}.
+\end{equation}
+把\cref{eq:rad-fields-from-potentials}代入含源的麦克斯韦方程组，散度方程给出 $\lap\phi+\partial_t(\divg\vecA)=-\rho/\eps_0$；旋度方程给出 $\lap\vecA-\grad(\divg\vecA)-\frac{1}{c^2}\grad\frac{\partial\phi}{\partial t}=-\muz\vecJ$。两式的交叉项在规范条件
+\begin{equation}\label{eq:rad-lorenz-gauge}
+\divg\vecA+\frac{1}{c^2}\frac{\partial\phi}{\partial t}=0
+\end{equation}
+下同时消去。这里 $c^{-2}=\muz\eps_0$。该条件称为洛伦兹规范\index{洛伦兹规范}。
+
+于是势满足非齐次波动方程，即达朗贝尔方程\index{达朗贝尔方程}：
+\begin{equation}\label{eq:rad-dalembert}
+\lap\phi-\frac{1}{c^2}\frac{\partial^2\phi}{\partial t^2}=-\frac{\rho}{\eps_0},
+\qquad
+\lap\vecA-\frac{1}{c^2}\frac{\partial^2\vecA}{\partial t^2}=-\muz\vecJ .
+\end{equation}
+两式的算符相同，源不同；解出 $\phi$ 的数学结构可以直接搬给 $\vecA$ 的每个分量。
+
+\subsection{推迟解与因果性}
+
+达朗贝尔算子的格林函数\index{格林函数} $G(\vecr,t;\vecr',t')$ 满足
+\begin{equation}\label{eq:rad-green-eq}
+\left(\lap-\frac{1}{c^2}\frac{\partial^2}{\partial t^2}\right)G(\vecr,t;\vecr',t')
+=-\delta^{(3)}(\vecr-\vecr')\,\delta(t-t').
+\end{equation}
+它的推迟解为
+\begin{equation}\label{eq:rad-green}
+G(\vecr,t;\vecr',t')=\frac{1}{4\pi R}\,\delta\!\left(t'-t+\frac{R}{c}\right),
+\qquad R=|\vecr-\vecr'| .
+\end{equation}
+与静态泊松方程的格林函数 $1/(4\pi R)$ 相比，多出的 $\delta(t'-t+R/c)$ 把源点的事件限制在过去光锥上。把\cref{eq:rad-green}代入叠加积分，对 $t'$ 积分就得到推迟势。
+
+\begin{theorem}{推迟势}{rad-retarded-potentials}
+设源局域在有限区域，令 $R=|\vecr-\vecr'|$，推迟时间\index{推迟时间}为
+\begin{equation}\label{eq:rad-retarded-time}
+t_r=t-\frac{R}{c}=t-\frac{|\vecr-\vecr'|}{c},
+\end{equation}
+则
+\begin{align}
+\phi(\vecr,t)&=\frac{1}{4\pi\eps_0}\int\frac{\rho(\vecr',t_r)}{R}\,\diff^3r',\label{eq:rad-potential-phi}\\
+\vecA(\vecr,t)&=\frac{\muz}{4\pi}\int\frac{\vecJ(\vecr',t_r)}{R}\,\diff^3r'.\label{eq:rad-potential-A}
+\end{align}
+\end{theorem}
+
+推导只需一步：把\cref{eq:rad-green}代入 $\phi=\eps_0^{-1}\int G\rho\,\diff^3r'\diff t'$，$\delta$ 函数把 $t'$ 钉在 $t-R/c$。这个“钉住”就是因果性\index{因果性}：能影响场点的事件必须落在 $t'<t$ 的一侧。
+
+量纲核对：$[\rho\,\diff^3r'/R]=\si{C/m}$，乘 $1/(4\pi\eps_0)$ 得 \si{V}；$[\vecJ\,\diff^3r'/R]=\si{A\cdot m}$，乘 $\muz/4\pi$ 得 $\si{H\cdot A}=\si{Wb/m}$，即矢势单位。源不随时间变化时 $t_r$ 不起作用，\cref{eq:rad-potential-phi} 退化为库仑势；推迟势是库仑势的因果版本。
+
+\cref{eq:rad-potential-phi}与\cref{eq:rad-potential-A}自动满足洛伦兹规范\cref{eq:rad-lorenz-gauge}：对两式求散度与时间导数，交叉项恰好组合成连续性方程 $\partial_t\rho+\divg\vecJ=0$。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Latex]
+  % axes
+  \draw[->,thick] (-0.2,0) -- (9.7,0) node[right,font=\small] {$x$};
+  \draw[->,thick] (0,-0.2) -- (0,6.9) node[above,font=\small] {$ct$};
+  % past light cone of P
+  \draw[dashed,slate] (7.0,5.5) -- (2.5,1.0);
+  \draw[dashed,slate!55] (7.0,5.5) -- (8.4,4.1);
+  % worldline of the charge
+  \draw[primary,very thick] plot[smooth,tension=0.65] coordinates
+    {(0.8,0.3) (1.6,0.7) (2.5,1.0) (3.5,2.0) (4.3,3.1) (5.1,4.3) (6.0,5.5) (6.5,6.2)};
+  % constant-time lines
+  \draw[densely dotted,rulegray] (0.9,5.5) -- (7.0,5.5);
+  \draw[densely dotted,rulegray] (0.9,1.0) -- (2.5,1.0);
+  % events
+  \fill[crimson] (7.0,5.5) circle (2.4pt) node[above right,font=\small,yshift=1pt] {$P$：场点 $(\vecr,t)$};
+  \fill[primary] (2.5,1.0) circle (2.4pt) node[below right,font=\small] {$Q$：推迟事件 $(\vecr',t_r)$};
+  \fill[slate] (6.0,5.5) circle (2.3pt);
+  \node[slate,font=\small,align=left,anchor=south west] at (3.9,5.95) {电荷当前位置\\（信号尚未到达 $P$）};
+  \draw[slate,->,thin] (5.55,5.95) -- (5.93,5.6);
+  % R label
+  \node[slate,font=\small,rotate=45] at (5.95,2.55) {$R=c(t-t_r)$};
+  \node[slate,font=\small,rotate=-45] at (8.05,4.55) {过去光锥};
+  % time interval
+  \draw[<->,thick,accent] (0.9,1.0) -- (0.9,5.5);
+  \node[accent,font=\small,anchor=west] at (1.05,3.25) {$c(t-t_r)$};
+\end{tikzpicture}
+\caption{推迟时间的时空图。横轴为空间坐标 $x$，纵轴为 $ct$（取 $c=1$ 的作图单位）；实线为电荷的世界线，虚线为场点 $P$ 的过去光锥，两者交点 $Q$ 给出唯一推迟时刻 $t_r$，光程 $R=c(t-t_r)$。$P$ 时刻电荷的当前位置由水平虚线与世界线交点标出，但它此刻发出的信号尚未到达 $P$。因此 $P$ 处的场只由 $Q$ 附近的源状态决定。}
+\label{fig:rad-retarded-cone}
+\end{figure}
+
+\begin{insight}{为什么只取推迟解}{rad-retarded-vs-advanced}
+达朗贝尔方程有两个基本解：推迟解 $\delta(t'-t+R/c)$ 与超前解 $\delta(t'-t-R/c)$。数学上两者都合法，物理上只取推迟解。超前解要求无穷远处的波恰好汇聚到源上，与“源关闭后场继续向外走”矛盾。这条选择称为辐射边界条件\index{辐射边界条件}（Sommerfeld 条件），它保证能量从源流向无穷远，而不是从无穷远流向源。格林函数只含 $t'<t$，未来不影响现在；选择推迟解与选择“存在过去、不存在来自未来的入射波”是同一件事。
+\end{insight}
+
+\begin{example}{验证推迟格林函数}{rad-green-proof}
+证明\cref{eq:rad-green}满足\cref{eq:rad-green-eq}。
+\tcblower
+\textbf{解}\quad 记 $\tau=t-r/c$，$r=|\vecr|$。对 $r>0$，$G=\delta(\tau)/(4\pi r)$ 只通过 $\tau$ 依赖 $r$ 与 $t$。直接求导：
+\[
+\lap G=\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial G}{\partial r}\right)
+=\frac{1}{4\pi c^2 r}\delta''(\tau),\qquad
+\frac{1}{c^2}\frac{\partial^2G}{\partial t^2}=\frac{1}{4\pi c^2 r}\delta''(\tau),
+\]
+两项在 $r>0$ 处处处相消。
+
+奇性只在 $r=0$。取半径 $\varepsilon$ 的小球，用散度定理：
+\[
+\int_{r<\varepsilon}\lap G\,\diff^3r
+=\oint_{r=\varepsilon}\frac{\partial G}{\partial r}\,\diff S
+=4\pi\varepsilon^2\left[-\frac{\delta(\tau)}{4\pi\varepsilon^2}+O(\varepsilon)\right]
+\longrightarrow-\delta(t),
+\]
+而 $\int_{r<\varepsilon}c^{-2}\partial_t^2G\,\diff^3r=O(\varepsilon^2)\to0$。两式相减即得\cref{eq:rad-green-eq}。
+
+\textbf{讨论}\quad 这个计算说明了推迟解的两个要素：$1/r$ 来自三维拉普拉斯算子的静态格林函数，$\delta(t-r/c)$ 把静态解沿光锥搬运；时间二阶导数在原点没有 $\delta$ 型奇性，因此不贡献源项。若丢掉 $1/r$ 而只保留 $\delta$ 函数，解就退化为沿光锥传播的平面脉冲，不再是三维点源的场。
+\end{example}
+
+\subsection{远场的分层}
+
+对局域源，推迟势可以按 $1/r$ 的幂次展开。展开的组织参数有两个：源的尺寸 $d$ 与波长 $\lambda=2\pi c/\omega$。满足
+\begin{equation}\label{eq:rad-far-condition}
+d\ll\lambda,\qquad r\gg\lambda
+\end{equation}
+时，势与场按距离分层：$1/r$ 项是辐射场\index{辐射场}，$1/r^2$ 项是感应场\index{感应场}，$1/r^3$ 项是准静态场。分层的判据是能流：坡印廷矢量\index{坡印廷矢量}的辐射项正比于 $1/r^2$，穿过半径 $r$ 的球面的总功率与 $r$ 无关；感应场与准静态场的能流正比于更高的幂次，在无穷远球面上贡献为零。
+
+实际使用中把远场条件写成 $r\gg\lambda/(2\pi)$ 更贴近数值：$r=\lambda/(2\pi)$ 处 $1/r$ 项与 $1/r^2$ 项同量级，再近就必须保留全部项。多极展开的合法性则要求 $d\ll\lambda$；当 $d$ 与 $\lambda$ 可比时，展开逐项不收敛，必须回到精确的电流积分（\cref{sec:rad-antenna}的半波天线就是这种情形）。
+
+\subsection{辐射条件与解的唯一性}
+
+无源区的达朗贝尔方程在频域化为亥姆霍兹方程 $(\lap+k^2)\tilde{A}=0$，它的解不唯一：推迟解、超前解与任意齐次解都满足方程。物理上挑出哪一个，靠的是边界条件而不是方程本身。
+
+在封闭的谐振腔里，两个方向的波都被腔壁反射，驻波是允许的；在开放空间里，源发出的波向无穷远传播，不再回来。记标量场的远场为 $\psi\sim f(\theta,\phi)\ee^{\ii kr}/r$，它满足
+
+\begin{equation}\label{eq:rad-sommerfeld}
+\lim_{r\to\infty} r\left(\frac{\partial\psi}{\partial r}-\ii k\psi\right)=0 .
+\end{equation}
+
+这个条件称为辐射条件\index{辐射条件}，也常称为索末菲条件。它把外行波与内行波分开：推迟解满足它，超前解 $\psi\sim\ee^{-\ii kr}/r$ 给出 $r(-2\ii k)\psi$，不满足。无穷远处的辐射条件与源区的正则性合起来，使边值问题的解唯一。
+
+\cref{eq:rad-sommerfeld} 的物理含义是“没有来自无穷远的入射波”。这个假设在实验室里总成立：宇宙中没有相干的外来辐射恰好对准我们的实验。在天体物理中它对应“源在有限区域内、外部只有外行波”。若真存在强背景辐射场，辐射条件就要换成入射波边界条件，推迟解与超前解的线性组合才是正解。
+
+超前的数学解被排除还有一层原因：它要求源在未来的状态决定现在的场。把超前解代入能量守恒，会得到能流从无穷远流入源的结论，与源的辐射行为矛盾。因果性在这里不是附加的公理，而是辐射条件在时域中的表述。
+
+\section{电偶极辐射}\label{sec:rad-dipole}
+
+一根比波长短得多的天线，接上发射机后，电流在里面来回晃；远处接收机测到的场，主要不是这根天线“整体带了电”，而是它两端电荷一进一出形成的电偶极矩在变化。原子发光、短天线、尘埃颗粒散射星光，远场的最低阶贡献都是这个变化着的电偶极矩。本节从推迟矢势的 $1/r$ 部分出发，得到辐射场、角分布与总功率，再把结果换算成工程上常用的辐射电阻——你会发现，一根 \SI{1}{m} 的短天线在 \SI{1}{MHz} 上只辐射几毫瓦，效率低得有理。
+
+\subsection{从推迟矢势到辐射场}
+
+设源局域在尺度 $d$ 内，$d\ll\lambda$，场点满足\cref{eq:rad-far-condition}。记 $\unitvec{n}=\vecr/r$，源点到场点的距离
+\begin{equation}\label{eq:rad-R-expansion}
+R=|\vecr-\vecr'|\simeq r-\unitvec{n}\cdot\vecr',
+\qquad
+t_r\simeq t-\frac{r}{c}+\frac{\unitvec{n}\cdot\vecr'}{c}.
+\end{equation}
+把\cref{eq:rad-R-expansion}代入\cref{eq:rad-potential-A}，分母用 $R\simeq r$ 提出积分号：
+\begin{equation}\label{eq:rad-A-expand}
+\vecA(\vecr,t)\simeq\frac{\muz}{4\pi r}\int\vecJ\!\left(\vecr',\,t_0+\frac{\unitvec{n}\cdot\vecr'}{c}\right)\diff^3r',
+\qquad t_0=t-\frac{r}{c}.
+\end{equation}
+被积函数对推迟量的依赖展开到一阶，零阶项用连续性方程化为电偶极矩的导数：
+\begin{equation}\label{eq:rad-J-integral}
+\int\vecJ(\vecr',t')\,\diff^3r'
+=\frac{\diff}{\diff t'}\int\vecr'\rho(\vecr',t')\,\diff^3r'
+=\dot{\vecp}(t').
+\end{equation}
+于是辐射区的矢势只剩偶极项：
+\begin{equation}\label{eq:rad-A-rad}
+\vecA_{\text{rad}}(\vecr,t)=\frac{\muz}{4\pi r}\,\dot{\vecp}(t_0).
+\end{equation}
+$\vecA$ 的 $1/r$ 部分携带全部辐射。取旋度时，$1/r$ 项来自相位因子对 $r$ 的导数，$\grad\to\ii k\unitvec{n}$；$1/r^2$ 项属于近场。由此得到
+
+\begin{theorem}{电偶极辐射场}{rad-dipole-field}
+对电偶极矩 $\vecp(t)$，辐射区（$r\gg\lambda$）的场为
+\begin{equation}\label{eq:rad-dipole-E}
+\vecE_{\text{rad}}(\vecr,t)=-\frac{\muz}{4\pi r}
+\big[\ddot{\vecp}(t_0)\big]_\perp,\qquad
+\vecB_{\text{rad}}(\vecr,t)=\frac{1}{c}\unitvec{n}\times\vecE_{\text{rad}},
+\end{equation}
+其中 $[\cdots]_\perp$ 表示垂直于 $\unitvec{n}$ 的分量，$t_0=t-r/c$。对 $\vecp=p_0\cos\omega t\,\unitvec{z}$，
+\begin{align}
+E_\theta&=-\frac{\muz\omega^2p_0}{4\pi}\frac{\sin\theta}{r}\cos(kr-\omega t),\label{eq:rad-dipole-Etheta}\\
+B_\phi&=\frac{E_\theta}{c},\qquad \vecE=c\vecB\times\unitvec{n}.
+\end{align}
+\end{theorem}
+
+负号只表示整体相位差 $\pi$；$E_\theta$ 与 $B_\phi$ 同号同相，\cref{eq:rad-dipole-Etheta}的振幅取绝对值即可用于功率计算。场的三个特征——$1/r$ 衰减、$\sin\theta$ 角分布、$\vecE\perp\vecB\perp\unitvec{n}$——都写在\cref{eq:rad-dipole-E}里：投影 $[\cdots]_\perp$ 保证横波性，$1/r$ 保证能量不丢，$\sin\theta$ 来自偶极矩与视线方向的夹角。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.05,>=Latex]
+  \foreach \r in {0.5,1.0} {\draw[rulegray] (0,0) circle (\r);}
+  \draw[rulegray] (-1.25,0) -- (1.35,0);
+  \draw[rulegray] (0,-1.25) -- (0,1.35);
+  % r = sin^2(theta), theta from +z
+  \draw[crimson,very thick] plot[domain=0:360,samples=241,smooth]
+    ({sin(\x)*sin(\x)*sin(\x)},{sin(\x)*sin(\x)*cos(\x)});
+  % axes
+  \draw[->,thick,primary] (0,-0.68) -- (0,1.3) node[above,font=\small] {$z$（偶极轴）};
+  \draw[->,thick,slate] (-1.2,0) -- (1.35,0) node[right,font=\small] {$x$};
+  % labels
+  \node[crimson,font=\small] at (0.62,0.95) {$\sin^2\theta$};
+  \node[font=\small,slate] at (0.82,-0.86) {$\theta=90^\circ$};
+  \node[font=\small,slate,anchor=east] at (-0.14,1.14) {$\theta=0$};
+  \draw[densely dashed,slate] (0,0) -- (45:0.86);
+  \node[font=\scriptsize,slate,anchor=south west] at (0.50,0.52) {$F=\tfrac12$};
+\end{tikzpicture}
+\caption{电偶极辐射的归一化功率方向图。极坐标半径正比于 $\diff P/\diff\Omega$（最大值归一为 $1$），极角 $\theta$ 从偶极轴 $z$ 量起；曲线为 $\sin^2\theta$。赤道面（$\theta=90^\circ$）最强，偶极轴方向为零；半功率点位于 $\theta=45^\circ$ 与 $135^\circ$，波束宽度 $90^\circ$。各向同性辐射的圆会填满整个单位圆，而偶极图只占两个扁瓣。}
+\label{fig:rad-dipole-pattern}
+\end{figure}
+
+\subsection{角分布与总功率}
+
+知道天线一共辐射多少功率还不够：收音机在正前方收得清楚，转到侧面就弱下去。能流在空间中的分布，比总功率更能说明天线怎么工作。辐射区的能流由坡印廷矢量给出：
+\begin{equation}\label{eq:rad-poynting}
+\vect{S}=\frac{1}{\muz}\vecE\times\vecB
+=\frac{E_\theta^2}{\muz c}\,\unitvec{n}
+=\frac{\muz\omega^4p_0^2\sin^2\theta}{16\pi^2c\,r^2}\cos^2(kr-\omega t)\,\unitvec{n}.
+\end{equation}
+一个周期内平均 $\langle\cos^2\rangle=\tfrac12$，于是
+\begin{equation}\label{eq:rad-dipole-dPdOmega}
+\frac{\diff P}{\diff\Omega}=r^2\langle S\rangle
+=\frac{\muz\omega^4p_0^2}{32\pi^2c}\sin^2\theta .
+\end{equation}
+对立体角积分，$\int\sin^2\theta\,\diff\Omega=8\pi/3$：
+\begin{equation}\label{eq:rad-dipole-power}
+P=\frac{\muz\omega^4p_0^2}{12\pi c}
+=\frac{\muz\langle\ddot{\vecp}^{\,2}\rangle}{6\pi c}
+=\frac{\langle\ddot{\vecp}^{\,2}\rangle}{6\pi\eps_0c^3}.
+\end{equation}
+最后一式是拉莫尔公式\index{拉莫尔公式}的偶极形式，对非谐变的 $\vecp(t)$ 也成立（把 $\langle\ddot p^2\rangle$ 理解为时间平均）。
+
+\begin{insight}{辐射场为什么必须是 $1/r$}{rad-why-one-over-r}
+静电场按 $1/r^2$ 衰减，能流按 $1/r^4$，穿过球面的功率随 $r$ 趋于零——那只是束缚在源附近的能量。辐射要求能量真正离开源，穿过任意半径球面的功率相同，因此能流必须按 $1/r^2$、场必须按 $1/r$。这个要求与波动方程一致：三维球面波的振幅只能取 $f(t-r/c)/r$。$\omega^4$ 的依赖则来自偶极辐射的两个时间导数：源振荡一次，场要“加速”两次。瑞利散射\index{瑞利散射}的蓝天空、原子自发辐射的 $\omega^4$ 增强，都是这条标度的后果。
+\end{insight}
+
+\subsection{量级：短天线的辐射电阻}
+
+工程上不直接说“这根天线辐射多少瓦”，而说它的辐射电阻——把辐射功率折算成馈电点上的一个电阻。这样天线与发射机、传输线就能用同一套阻抗语言匹配。把\cref{eq:rad-dipole-power}用于长度 $l\ll\lambda$、电流均匀的短天线。电流 $I(t)=I_0\cos\omega t$ 对应 $p_0=I_0l/\omega$，代入得
+\begin{equation}\label{eq:rad-short-dipole-power}
+P=\frac{\muz I_0^2l^2\omega^2}{12\pi c}
+=\frac{1}{2}I_0^2R_{\text{rad}},\qquad
+R_{\text{rad}}\equiv\frac{2P}{I_0^2}=80\pi^2\left(\frac{l}{\lambda}\right)^2\ \si{\mathrm{\char"3A9}}.
+\end{equation}
+$R_{\text{rad}}$ 称为辐射电阻\index{辐射电阻}：把天线看成一个电阻，它“消耗”的功率恰好等于辐射出去的功率。$80\pi^2=789.6$，工程上记 $790(l/\lambda)^2$。
+
+\begin{example}{短天线的功率、辐射电阻与远场强度}{rad-short-antenna}
+长度 $l=\SI{1.0}{m}$ 的短天线工作在 $f=\SI{1.0}{MHz}$，馈电电流峰值 $I_0=\SI{1.0}{A}$，电流近似均匀。求辐射功率、辐射电阻，以及赤道面上 $r=\SI{10}{km}$ 处的电场峰值。
+\tcblower
+\textbf{解}\quad 波长 $\lambda=c/f=\SI{300}{m}$，$l/\lambda=1/300\ll1$，短天线近似成立。角频率 $\omega=2\pi f=\SI{6.28e6}{rad/s}$，偶极矩振幅
+\[
+p_0=\frac{I_0l}{\omega}=\frac{1.0\times1.0}{6.28\times10^6}
+=\SI{1.59e-7}{C.m}.
+\]
+由\cref{eq:rad-dipole-power}，
+\[
+P=\frac{\muz\omega^4p_0^2}{12\pi c}
+=\frac{(1.257\times10^{-6})(6.28\times10^6)^4(1.59\times10^{-7})^2}
+{12\pi(3.00\times10^8)}
+=\SI{4.4e-3}{W}.
+\]
+辐射电阻 $R_{\text{rad}}=2P/I_0^2=\SI{8.8e-3}{\mathrm{\char"3A9}}$，与 $80\pi^2(l/\lambda)^2=\SI{8.8e-3}{\mathrm{\char"3A9}}$ 一致。
+
+赤道面 $\theta=90^\circ$，$|E_\theta|=\muz\omega^2p_0/(4\pi r)$：
+\[
+E_0=\frac{(1.257\times10^{-6})(6.28\times10^6)^2(1.59\times10^{-7})}
+{4\pi(1.0\times10^4)}=\SI{6.3e-5}{V/m}.
+\]
+\textbf{讨论}\quad 毫瓦级功率来自毫欧级辐射电阻：短天线的辐射能力被 $(l/\lambda)^2$ 压得很低。若把 $l$ 增到 \SI{10}{m}，功率增大 $100$ 倍到 \SI{0.44}{W}，辐射电阻仍只有 \SI{0.88}{\mathrm{\char"3A9}}，与导线欧姆损耗可比——这正是长波波段天线效率低的原因。远场强度 \SI{63}{\mu V/m} 在 \SI{10}{km} 处仍高于短波接收机的噪声底，因此 \SI{1}{MHz} 广播可以覆盖数十公里。
+\end{example}
+
+\begin{warning}{远场公式不能外推到近场}{rad-near-field}
+常见错误：在 $r=0.1\lambda$ 处用 $E\propto1/r$ 的公式算能流，再乘 $4\pi r^2$ 当作总功率，得到“功率随 $r$ 变化”的荒谬结果。
+
+原因：$r\lesssim\lambda/(2\pi)$ 时，\cref{eq:rad-A-expand}中省略的 $1/r^2$ 项与 $1/r$ 项同量级；近场能流在源与场之间往返交换，不构成净辐射。正确做法是先确认 $r\gg\lambda/(2\pi)$ 且 $r\gg d$，再用辐射项的系数算功率\cref{eq:rad-dipole-power}。近场本身不是“错的东西”：电感耦合、近场扫描显微镜、无线充电都工作在这个区域，只是不能用辐射公式描述。
+\end{warning}
+\subsection{近场、远场与分界距离}
+
+把接收机从天线旁边慢慢移远，你会先感到场随距离掉得很快，过了某个距离，信号强度才按 $1/r$ 缓慢下降。推迟场确实按 $1/r$ 的幂次分成三部分：$1/r^3$ 项与静场同形，$1/r^2$ 项是感应场，$1/r$ 项是辐射场。把偶极子的精确场写出来看得最清楚：
+
+\begin{equation}\label{eq:rad-dipole-exact}
+E_r=\frac{2p_0\cos\theta}{4\pi\eps_0}\left(\frac{1}{r^3}+\frac{\ii k}{r^2}\right)\ee^{\ii(kr-\omega t)},\qquad
+E_\theta=\frac{p_0\sin\theta}{4\pi\eps_0}\left(\frac{1}{r^3}+\frac{\ii k}{r^2}-\frac{k^2}{r}\right)\ee^{\ii(kr-\omega t)} .
+\end{equation}
+
+相邻两项的比值是 $1/(kr)$ 的幂。定义分界距离
+
+\begin{equation}\label{eq:rad-near-far}
+r_{\text{nf}}=\frac{\lambda}{2\pi},
+\end{equation}
+
+$r\ll r_{\text{nf}}$ 的区域称为近场\index{近场}，$r\gg r_{\text{nf}}$ 的区域称为远场\index{远场}。在近场里，$E_\theta$ 与静偶极场只差一个相位，磁场由位移电流产生，能流在源与场之间来回交换，一个周期内的净能流为零，近场储存的是无功功率。在远场里，$E_\theta$ 与 $B_\varphi$ 同相，能流恒向外，$\vect{S}$ 的周期平均不为零。
+
+以 \SI{1}{MHz} 的短天线为例，$\lambda=\SI{300}{m}$，分界在 \SI{47.7}{m}；\SI{1}{m} 处两个分量的振幅比为 $(kr)^{-2}=2280$，近场完全主导。这就是近场探针必须贴着天线测的原因：离开几米以后，测到的仍是准静态场，而不是辐射场。
+
+\begin{example}{近场与远场分量比}{rad-near-far-ratio}
+短天线工作于 \SI{10}{MHz}，电流峰值 \SI{1.0}{A}，长度 \SI{1.0}{m}。(1) 求分界距离；(2) 求 $r=\SI{1.0}{m}$ 与 $r=\SI{100}{m}$ 处近场分量与辐射分量的振幅比，并判断两处各以哪一项为主；(3) 求 $r=\SI{100}{m}$、$\theta=90^\circ$ 处的电场峰值。
+\tcblower
+\textbf{解}\quad (1) $\lambda=\SI{30}{m}$，$r_{\text{nf}}=\lambda/(2\pi)=\SI{4.8}{m}$。
+
+(2) 振幅比 $|E^{(3)}|/|E^{(1)}|=(kr)^{-2}$，$k=2\pi/\lambda=\SI{0.209}{rad/m}$。$r=\SI{1}{m}$ 处 $(kr)^{-2}=22.9$，近场主导；$r=\SI{100}{m}$ 处 $(kr)^{-2}=2.3\times10^{-3}$，辐射场主导。
+
+(3) 偶极矩振幅 $p_0=I_0l/\omega=1.0/(6.28\times10^7)=\SI{1.59e-8}{C.m}$，由 \cref{eq:rad-dipole-Etheta}，
+\[
+E_0=\frac{\muz\omega^2p_0}{4\pi r}
+=\frac{(1.257\times10^{-6})(6.28\times10^7)^2(1.59\times10^{-8})}{4\pi(1.0\times10^2)}
+=\SI{6.3e-2}{V/m}.
+\]
+\textbf{讨论}\quad 与例题 \ref{ex:rad-short-antenna} 对照：同一根天线在 \SI{10}{MHz} 的分界距离只有 \SI{4.8}{m}，而 \SI{1}{MHz} 时分界在 \SI{48}{m}。频率每升一个量级，近场区就缩小一个量级，远场区相应扩大。工程上做电磁兼容测试时，若探头放在近场里，测到的既不是辐射功率也不是远场方向图，而是随距离快速变化的无功场。
+\end{example}
+
+\section{磁偶极与电四极辐射}\label{sec:rad-multipole}
+
+有些跃迁里，电偶极矩的变化被对称性严格禁掉，可原子仍然发光——只是暗得多。这时接管辐射的是下一阶多极：磁偶极来自电流环，电四极来自电荷分布偏离球对称的形状。两者都比电偶极低一阶，功率小几个数量级，但角分布与偏振不同；天文观测正是靠这一点，判断遥远光源里到底是哪一种机制在工作。
+
+\subsection{磁偶极辐射}
+
+考虑一个尺度 $a\ll\lambda$ 的平面电流环\index{磁偶极辐射}，电流 $I(t)=I_0\cos\omega t$，环面积 $A$。环的磁偶极矩
+\begin{equation}\label{eq:rad-magnetic-dipole}
+\vecm=\frac{1}{2}\int\vecr'\times\vecJ\,\diff^3r'=I A\,\unitvec{n},
+\end{equation}
+其中 $\unitvec{n}$ 是环的法向（右手法则）。闭合电流的零阶积分 $\int\vecJ\,\diff^3r'=\dot{\vecp}$ 为零，推迟矢势的下一阶项给出
+\begin{equation}\label{eq:rad-A-magnetic}
+\vecA_{\text{rad}}(\vecr,t)=\frac{\muz}{4\pi c r}\,\dot{\vecm}(t_0)\times\unitvec{n}.
+\end{equation}
+与\cref{eq:rad-A-rad}对照，磁偶极的矢势比电偶极多一个 $1/c$ 与一个叉乘；叉乘使得 $\vecA$ 始终垂直于 $\unitvec{n}$。
+
+取旋度得到场。对 $\vecm=m_0\cos\omega t\,\unitvec{z}$，
+\begin{align}
+E_\phi&=\frac{\muz\omega^2m_0}{4\pi c}\frac{\sin\theta}{r}\cos(kr-\omega t),\label{eq:rad-magnetic-E}\\
+B_\theta&=-\frac{E_\phi}{c},\qquad \vecB=\frac{1}{c}\unitvec{n}\times\vecE .
+\end{align}
+与\cref{eq:rad-dipole-Etheta}逐项比较：角分布同为 $\sin^2\theta$，径向依赖同为 $1/r$，但 $\vecE$ 从 $\unitvec{\theta}$ 转到 $\unitvec{\phi}$，偏振旋转了 $90^\circ$。观测上这很清楚：偶极天线的电场沿子午面，环天线的电场沿赤道方向。总功率
+\begin{equation}\label{eq:rad-magnetic-power}
+P=\frac{\muz\omega^4m_0^2}{12\pi c^3}
+=\frac{\muz\langle\ddot{\vecm}^{\,2}\rangle}{6\pi c^3}.
+\end{equation}
+
+\subsection{电四极辐射}
+
+电荷分布偏离球对称时，电偶极矩可以为零而四极矩不为零。取线性四极子\index{电四极辐射}：原点处电荷 $2q$，$z=\pm d$ 处各一个 $-q$，总电荷与总偶极矩均为零（$q$ 取瞬时值，随谐变源变化）。它的电四极矩张量\index{四极矩}的无迹定义为
+\begin{equation}\label{eq:rad-quadrupole-Q}
+Q_{ij}=\int\left(3x_ix_j-r^2\delta_{ij}\right)\rho\,\diff^3r',
+\end{equation}
+配置的 $Q_{zz}=-4qd^2$，其余分量为零（$Q_{xx}=Q_{yy}=2qd^2$，迹为零）。
+
+推迟矢势的一阶展开中，与磁偶极并列的还有电四极项。对 $\unitvec{z}$ 向的线性四极子，把 $Q_{ij}$ 的推迟积分展开到一阶并做横向投影，得到
+\begin{equation}\label{eq:rad-quadrupole-E}
+E_\theta=\frac{\muz\omega^3Q_{zz}}{16\pi c}\frac{\sin\theta\cos\theta}{r}
+\ee^{\ii(kr-\omega t)},
+\qquad
+\vecB=\frac{1}{c}\unitvec{n}\times\vecE .
+\end{equation}
+相应的角分布与总功率为
+\begin{equation}\label{eq:rad-quadrupole-power}
+\frac{\diff P}{\diff\Omega}=\frac{\muz\omega^6Q_{zz}^2}{512\pi^2c^3}\sin^2\theta\cos^2\theta,
+\qquad
+P=\frac{\muz\omega^6Q_{zz}^2}{960\pi c^3}.
+\end{equation}
+方向图有四个瓣：极大在 $\theta=45^\circ$ 与 $135^\circ$，零点在 $\theta=0$ 与 $90^\circ$——沿四极子轴与赤道方向都不辐射。
+
+\begin{insight}{多极层级：每升一阶付一次 $(kd)^2$}{rad-multipole-hierarchy}
+电偶极、磁偶极与电四极的功率可以排成一条链。对同一尺度 $d$、同一内部速度 $v$ 的源，
+\[
+\frac{P_M}{P_E}\sim\left(\frac{v}{c}\right)^2,\qquad
+\frac{P_{E2}}{P_E}\sim(kd)^2 .
+\]
+磁偶极需要电流环，电流由电荷运动提供，因此压低因子是 $(v/c)^2$；电四极需要电荷分布的二次矩，压低因子是 $(kd)^2$。$kd\ll1$ 时高阶项可以忽略；原子与原子核的跃迁选择定则就是这条层级链的量子版本——E1 允许时 E2 与 M1 弱几个数量级，E1 被宇称禁止时才轮到它们。21\,cm 氢线（M1）比可见光（E1）弱得多，正是 $(v/c)^2\sim\alpha^2$ 的直接后果。
+\end{insight}
+
+\begin{warning}{多极展开不是万能公式}{rad-multipole-limit}
+多极展开按 $(kd)$ 的幂次组织，收敛半径由源尺寸与波长之比决定。把半波天线的 $l=\lambda/2$ 代入短偶极公式\cref{eq:rad-short-dipole-power}，得 $R_{\text{rad}}=197\ \si{\mathrm{\char"3A9}}$；实测半波天线的辐射电阻是 $73\ \si{\mathrm{\char"3A9}}$，相差 $2.7$ 倍。
+
+错误不在算术，而在前提：$kd=\pi$ 时展开逐项不收敛，且半波天线的电流分布是驻波而不是均匀电流。正确做法是保留精确的电流分布积分（\cref{sec:rad-antenna}），或者只在 $l\lesssim0.1\lambda$ 时使用短天线公式。同理，把磁偶极公式用于周长与波长可比的环，也会高估辐射。
+\end{warning}
+
+\subsection{原子跃迁中的电偶极与磁偶极}
+
+同一原子既可能有电偶极矩，也可能有磁偶极矩，两者的辐射功率相差几个量级。以氢原子基态的量级估计：电偶极矩 $p\sim ea_0$，磁偶极矩 $m\sim\mu_B=e\hbar/(2m_e)$。由 \cref{eq:rad-dipole-power} 与 \cref{eq:rad-magnetic-power}，
+
+\begin{equation}\label{eq:rad-e1-m1-ratio}
+\frac{P_{M1}}{P_{E1}}=\frac{1}{c^2}\left(\frac{m}{p}\right)^2
+=\left(\frac{\mu_B}{ea_0c}\right)^2=\left(\frac{\alpha}{2}\right)^2\approx1.3\times10^{-5},
+\end{equation}
+
+其中 $\alpha=e^2/(4\pi\eps_0\hbar c)\approx1/137$ 是精细结构常数。磁偶极辐射比电偶极辐射弱四个多量级，这个比值正是精细结构常数平方的四分之一。
+
+\begin{example}{经典振子的辐射功率与寿命}{rad-classical-lifetime}
+把原子中的电子看成振幅 $a_0=\SI{5.29e-11}{m}$、波长 \SI{500}{nm} 的经典振子。(1) 求偶极矩振幅、辐射功率；(2) 用振子能量 $U=\tfrac12m_e\omega^2a_0^2$ 估计能量衰减时间；(3) 与实验上常见的 \SI{10}{ns} 量级比较，并说明经典模型的适用限度。
+\tcblower
+\textbf{解}\quad (1) $p_0=ea_0=\SI{8.46e-30}{C.m}$，$\omega=2\pi c/\lambda=\SI{3.77e15}{rad/s}$，由 \cref{eq:rad-dipole-power}，
+\[
+P=\frac{\muz\omega^4p_0^2}{12\pi c}
+=\frac{(1.257\times10^{-6})(3.77\times10^{15})^4(8.46\times10^{-30})^2}
+{12\pi(3.00\times10^8)}
+=\SI{1.6e-12}{W}.
+\]
+(2) $U=\tfrac12(9.11\times10^{-31})(3.77\times10^{15})^2(5.29\times10^{-11})^2=\SI{1.8e-20}{J}$，寿命 $\tau=U/P=\SI{1.1e-8}{s}$。
+
+(3) 与典型原子激发态寿命同量级，说明经典振子模型抓住了自发辐射的功率尺度。但它给不出谱线的分立性，也给不出选择定则；磁偶极跃迁的相对强度 $\sim10^{-5}$ 与 \cref{eq:rad-e1-m1-ratio} 一致，这正是 $\Delta l=0$ 的跃迁（如氢 \SI{21}{cm} 线）在射电天文里仍然可观测的原因——辐射弱，但对应的能级寿命长、谱线窄。
+\end{example}
+
+电偶极跃迁\index{选择定则}的选择定则是 $\Delta l=\pm1$、宇称改变；磁偶极跃迁\index{磁偶极跃迁}的选择定则是 $\Delta l=0$、宇称不变。经典多极展开给出的是强度标度，选择定则来自角动量守恒与宇称守恒，属于量子力学的层面。把两者放在一起看，多极展开的层级不只是数学上的 $1/c^2$ 展开，也是原子光谱中不同跃迁类型强度差异的物理来源。
+
+\section{李纳--维谢尔势与场}\label{sec:rad-lw}
+
+同步辐射光源里，一束 \SI{1}{GeV} 的电子被磁场拧着转圈，每圈损失几十 keV，损失的能量以极亮的紫外和 X 射线补回来。要算这种高速运动点电荷的场，连续分布的推迟势积分反而可以积出封闭形式。结果称为李纳--维谢尔势\index{李纳-维谢尔势}，它把源的速度与方向显式写进推迟因子，并把场分成两项：随电荷一起运动的“速度场”，与脱离电荷、以光速逃走的“加速度场”。
+
+\subsection{运动点电荷的推迟势}
+
+点电荷的密度为 $\rho(\vecr',t')=q\,\delta^{(3)}(\vecr'-\vecr_q(t'))$，电流 $\vecJ=\rho\vecv$。把推迟条件 $t'=t-|\vecr-\vecr_q(t')|/c$ 代入三维 $\delta$ 的积分，对 $t'$ 积分时出现雅可比因子 $\partial/\partial t'\,[t'-t+R/c]=1-\unitvec{n}\cdot\bm{\beta}$，其中 $\bm{\beta}=\vecv/c$，$\unitvec{n}$ 从推迟位置指向场点。于是
+
+\begin{theorem}{李纳--维谢尔势}{rad-lw-potential}
+对沿轨迹 $\vecr_q(t)$ 运动的点电荷 $q$，设 $\bm{\beta}=\vecv/c$，$R=|\vecr-\vecr_q(t_r)|$，$t_r=t-R/c$，则
+\begin{equation}\label{eq:rad-lw-potential}
+\phi(\vecr,t)=\frac{q}{4\pi\eps_0}\left[\frac{1}{(1-\unitvec{n}\cdot\bm{\beta})R}\right]_{t_r},
+\qquad
+\vecA(\vecr,t)=\frac{\bm{\beta}}{c}\,\phi(\vecr,t).
+\end{equation}
+方括号表示全部量取推迟时刻的值。
+\end{theorem}
+
+与静止电荷的库仑势相比，\cref{eq:rad-lw-potential}多出多普勒因子 $(1-\unitvec{n}\cdot\bm{\beta})^{-1}$。电荷迎着视线运动（$\unitvec{n}\cdot\bm{\beta}>0$）时因子变大，背着运动时变小：势被“压缩”到运动前方。$v\to c$ 且 $\unitvec{n}\parallel\bm{\beta}$ 时，因子趋于无穷，这就是聚束效应\index{聚束效应}的势表述。
+
+\subsection{李纳--维谢尔场}
+
+对\cref{eq:rad-lw-potential}求梯度与时间导数，关键是推迟时刻的导数关系
+\begin{equation}\label{eq:rad-tr-derivative}
+\grad t_r=-\frac{\unitvec{n}}{c\,(1-\unitvec{n}\cdot\bm{\beta})},
+\qquad
+\frac{\partial t_r}{\partial t}=\frac{1}{1-\unitvec{n}\cdot\bm{\beta}}.
+\end{equation}
+求导后按 $1/R$ 的幂次分项，得到
+
+\begin{theorem}{李纳--维谢尔场}{rad-lw-field}
+点电荷的场分为两项：
+\begin{align}
+\vecE(\vecr,t)&=\frac{q}{4\pi\eps_0}\left[
+\frac{\unitvec{n}-\bm{\beta}}{\gamma^2(1-\unitvec{n}\cdot\bm{\beta})^3R^2}
++\frac{\unitvec{n}\times\left((\unitvec{n}-\bm{\beta})\times\dot{\bm{\beta}}\right)}
+{c\,(1-\unitvec{n}\cdot\bm{\beta})^3R}
+\right]_{t_r},\label{eq:rad-lw-E}\\
+\vecB&=\frac{1}{c}\unitvec{n}\times\vecE .
+\end{align}
+\end{theorem}
+
+第一项是速度场：按 $1/R^2$ 衰减，随电荷一起平移，$v\to0$ 时退化为库仑场。第二项是加速度场：按 $1/R$ 衰减，正比于 $\dot{\bm{\beta}}$，垂直于 $\unitvec{n}$，正是辐射场。\cref{eq:rad-lw-E}的两个分母都含 $(1-\unitvec{n}\cdot\bm{\beta})^3$：对同一段轨迹，观测者接收到的能量被压缩到更短的时间窗口，功率相应放大。这个“$1/(1-\beta\cos\theta)^3$”与多普勒因子是同一个几何效应的两种表现。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.92,>=Latex]
+  \coordinate (Q) at (0,0);
+  \coordinate (P) at (3.3,2.3);
+  \fill[primary] (Q) circle (2.3pt) node[below left,font=\small] {$Q(t_r)$};
+  \fill[crimson] (P) circle (2.3pt) node[above right,font=\small] {$P(\vecr,t)$};
+  \draw[->,thick,slate] (Q) -- (P) node[midway,above,font=\small,sloped] {$R$};
+  \draw[->,very thick,accent] (Q) -- ++(1.7,0.5) node[above,font=\small] {$\vecv(t_r)$};
+  \draw[densely dashed,slate,->] (Q)++(1.7,0.5) -- ++(1.6,0.47);
+  \node[font=\scriptsize,slate,align=center] at (3.3,0.35) {当前位置\\$Q(t)$};
+  \node[font=\small,slate] at (1.35,-0.5) {$\unitvec{n}$};
+\end{tikzpicture}
+\caption*{(a) 推迟几何：$R$ 与 $\unitvec{n}$ 从推迟位置量起。}
+\end{minipage}\hfill
+\begin{minipage}{0.49\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.92,>=Latex]
+  \fill[accent!16] (0,0) -- (2.7,0.98) -- (2.7,-0.98) -- cycle;
+  \draw[accent,thick] (0,0) -- (2.7,0.98);
+  \draw[accent,thick] (0,0) -- (2.7,-0.98);
+  \fill[primary] (0,0) circle (2.3pt);
+  \draw[->,very thick,accent] (0,0) -- (1.5,0) node[below,font=\small] {$\vecv\approx c$};
+  \draw[->,warm,thick] (0,0) -- (2.1,0.1);
+  \draw[->,warm,thick] (0,0) -- (1.6,0.55);
+  \draw[->,warm,thick] (0,0) -- (1.4,-0.6);
+  \draw[<->,thick,slate] (1.05,0.38) arc[start angle=20,end angle=-20,radius=1.05];
+  \node[slate,font=\scriptsize] at (1.35,0.72) {$1/\gamma$};
+  \node[font=\scriptsize,align=center] at (1.95,-1.35) {辐射锥};
+\end{tikzpicture}
+\caption*{(b) 聚束：$v\to c$ 时辐射集中在半角 $\sim1/\gamma$ 的锥内。}
+\end{minipage}
+\caption{李纳--维谢尔几何与聚束。（a）场的推迟量从推迟位置 $Q(t_r)$ 量起，$\unitvec{n}$ 指向场点 $P$，虚线为电荷的当前位置。（b）速度接近光速时，等时面上的辐射被压缩进半角 $1/\gamma$ 的锥；$\gamma=5$ 对应 $11^\circ$，$\gamma=2000$ 对应 $0.5\ \si{mrad}$。锥外的观测者只在极短的时间内看到电荷扫过。}
+\label{fig:rad-lw-geometry}
+\end{figure}
+
+\subsection{李纳公式与同步辐射}
+
+把\cref{eq:rad-lw-E}的加速度场代入坡印廷矢量并对球面积分，同时把推迟时间换成观测者时间（雅可比因子再乘一次 $(1-\unitvec{n}\cdot\bm{\beta})^{-1}$），得到
+
+\begin{theorem}{李纳公式}{rad-lienard-formula}
+点电荷的辐射功率（对观测者时间平均）为
+\begin{equation}\label{eq:rad-lienard}
+P=\frac{q^2}{6\pi\eps_0c^3}\,
+\gamma^6\left(a^2-\frac{|\vecv\times\vect{a}|^2}{c^2}\right)
+=\frac{q^2\gamma^6}{6\pi\eps_0c^3}\,a_\perp^2+\frac{q^2\gamma^4}{6\pi\eps_0c^3}\,a_\parallel^2,
+\end{equation}
+其中 $a_\perp$、$a_\parallel$ 分别是加速度垂直于、平行于速度的分量。
+\end{theorem}
+
+两个极限值得记住。直线加速（$\vecv\times\vect{a}=0$）时 $P\propto\gamma^6a^2$：同样的加速度，能量越高辐射越强。回旋加速（$\vecv\perp\vect{a}$）时 $P\propto\gamma^4a^2$：能量越高辐射也越强，但标度低两阶。同步辐射\index{同步辐射}属于后者，并多出一个几何效应——聚束。观测者看到的脉冲宽度被压缩到
+\begin{equation}\label{eq:rad-synch-pulse}
+\Delta t_{\text{obs}}\sim\frac{1}{\gamma^3\omega_c},
+\qquad \omega_c=\frac{qB}{\gamma m},
+\end{equation}
+频谱延伸到 $\omega\sim\gamma^3\omega_c$，因此同步辐射是极好的短波长光源。
+
+\begin{history}{同步辐射：从“能量损失”到“光源”}{rad-synchrotron-history}
+1947 年 4 月 24 日，Pollock 与 Elder 在通用电气公司 70\,MeV 电子同步加速器上首次直接观察到“同步辐射”，此前它只是加速器设计里的能量损失项。理论侧，Schwinger 1949 年给出完整的角分布与频谱公式；中国科学家在 1960 年代就讨论过利用同步辐射作为真空紫外光源。转折发生在 1970 年代：储存环的辐射功率从“缺陷”变成“产品”，第一代专用光源装置相继建成。今天同步辐射装置覆盖红外到硬 X 射线，亮度比实验室 X 光管高十多个量级，成为凝聚态、材料、生命科学的标准工具。这条历史线的教训是：辐射阻尼不是可以忽略的小修正，它决定装置的设计与用途。
+\end{history}
+
+\begin{series}{空间物理}
+本节的同步辐射机制在空间物理中有直接对应。太阳射电辐射\index{太阳射电辐射}的相干辐射机制（等离子体辐射、回旋脉泽辐射）与非相干机制（回旋辐射、同步辐射）都建立在\cref{eq:rad-lienard}与\cref{eq:rad-synch-pulse}之上；太阳耀斑的微波爆发、日冕仪观测到的运动 IV 型射电暴，都可以用同一套李纳--维谢尔场解释。《空间物理》第 4 章将把这里的公式用于日冕磁场与高能电子分布的诊断。
+\end{series}
+
+\begin{example}{同步辐射损失与聚束锥}{rad-synchrotron}
+\SI{1.0}{GeV} 的电子在 \SI{1.0}{T} 的均匀磁场中做回旋运动。求：(1) 回旋角频率与洛伦兹因子；(2) 每圈损失的能量；(3) 辐射锥的半角与脉冲宽度；(4) 与储存环中 \SI{1}{GeV} 直线段的辐射比较（设相同的加速度量级）。
+\tcblower
+\textbf{解}\quad (1) 能量 $\gamma=E/mc^2=1.0\times10^9/(0.511\times10^6)=1957$。回旋角频率
+\[
+\omega_c=\frac{eB}{\gamma m}=\frac{(1.602\times10^{-19})(1.0)}{(1957)(9.109\times10^{-31})}
+=\SI{8.99e7}{rad/s}.
+\]
+(2) 回旋圆周运动的加速度 $a=\omega_c c/\sqrt{1-\beta^2}$，但更直接的是每圈损失
+\[
+\Delta E=\frac{e^2\gamma^4}{3\eps_0}\frac{B^2}{m c^2}\times\frac{2\pi c}{\omega_c}
+\simeq\SI{2.65e-14}{J}=\SI{26.5}{keV}.
+\]
+每圈 $2\pi/\omega_c=\SI{6.99e-8}{s}$，单电子损失率 \SI{6.1e-8}{W}。若束流为 \SI{0.2}{A}（约 $8.7\times10^{10}$ 个电子），总辐射功率约 \SI{5.3}{kW}。能量衰减时间 $\tau_E=E/\dot E=\SI{2.6e-3}{s}$。
+
+(3) 聚束半角 $1/\gamma=1/1957=\SI{0.51}{mrad}$。脉冲宽度
+\[
+\Delta t_{\text{obs}}\sim\frac{1}{\gamma^3\omega_c}
+=\frac{1}{(1957)^3(8.99\times10^7)}=\SI{1.5e-18}{s},
+\]
+对应角频率上界 $\gamma^3\omega_c=\SI{6.7e17}{rad/s}$，光子能量约 \SI{0.44}{keV}。
+
+(4) 若直线段的加速梯度与回旋情形可比，按\cref{eq:rad-lienard}第一式，直线辐射功率与 $\gamma$ 无关，而回旋情形随 $\gamma^2B^2$ 增长；定量比较见习题 9.21。结论：\SI{1}{GeV} 储存环必须考虑辐射阻尼，直线加速器的辐射损失在同一能量下小得多。
+
+\textbf{讨论}\quad 单圈 26.5 keV 与 1 GeV 相比是 $2.7\times10^{-5}$ 的相对损失，看似很小；但储存环每秒转过 $1.4\times10^7$ 圈，束流总功率达千瓦量级。这个量级决定了同步辐射光束线的热负载，也解释了为什么高能对撞机要做成直线或采用超大半径。（4）中直线与回旋的比较按同一加速梯度进行时，直线情形的辐射功率与能量无关，回旋情形则随 $\gamma^2B^2$ 增长；定量对比见习题 9.21。
+\end{example}
+\subsection{同步辐射的频谱}
+
+上节的脉冲宽度直接决定了谱宽。电子沿圆弧运动时加速度方向不断转动，观察者只能在极短时段内看到聚束锥扫过，单次脉冲的持续时间
+
+\begin{equation}\label{eq:rad-pulse-width}
+\Delta t_{\text{obs}}\sim\frac{1}{\gamma^3\omega_{\text{rot}}},\qquad
+\omega_{\text{rot}}=\frac{eB}{\gamma m},\quad \omega_B=\frac{eB}{m},
+\end{equation}
+
+其中 $\omega_{\text{rot}}$ 是相对论回旋频率（上节 \cref{eq:rad-synch-pulse} 中的 $\omega_c$），$\omega_B$ 是非相对论回旋频率。脉冲的傅里叶谱宽 $\Delta\omega\sim1/\Delta t_{\text{obs}}\sim\gamma^3\omega_{\text{rot}}$。习惯上定义临界频率\index{临界频率}与临界光子能量
+
+\begin{equation}\label{eq:rad-critical-frequency}
+\omega_{\text{cr}}=\frac{3}{2}\gamma^3\omega_{\text{rot}}=\frac{3}{2}\gamma^2\omega_B,\qquad
+\hbar\omega_{\text{cr}}=\SI{0.665}{keV}\cdot E^2[\mathrm{GeV}]\cdot B[\mathrm{T}] .
+\end{equation}
+
+临界频率把谱分成两段：$\omega\ll\omega_{\text{cr}}$ 时谱按 $\omega^{1/3}$ 上升，$\omega\gg\omega_{\text{cr}}$ 时按 $\ee^{-\omega/\omega_{\text{cr}}}$ 衰减。整条谱宽约一个量级，峰值落在 $\omega_{\text{cr}}$ 附近；同步辐射因此是宽带的，不像回旋脉泽那样只占一条窄线。
+
+以例题 \ref{ex:rad-synchrotron} 的 \SI{1}{GeV}、\SI{1}{T} 为例，$\gamma=1957$，$\omega_{\text{rot}}=\SI{9.0e7}{rad/s}$，$\omega_{\text{cr}}=1.0\times10^{18}\ \si{rad/s}$，即 $\hbar\omega_{\text{cr}}=\SI{0.67}{keV}$，与那里估计的 \SI{0.44}{keV} 同量级。两者的差别来自“典型能量”与“谱峰”的定义：脉冲宽度给出谱宽的量级，临界频率给出谱峰的位置，系数由精确的谱函数决定。
+
+单个电子的同步辐射谱已经是连续的：聚束锥扫过观察者的时间极短，脉冲的傅里叶变换覆盖从 $\omega\sim\omega_{\text{rot}}$ 到 $\omega\sim\omega_{\text{cr}}$ 的整个频段。一束电子若有能量分布，各电子的 $\omega_{\text{cr}}\propto\gamma^2$ 不同，叠加后谱形更平滑，低能端仍保持 $\omega^{1/3}$，高能端按指数截断。太阳射电的微波连续辐射、脉冲星的射电谱、星系射电晕的幂律谱，都建立在这个机制上；谱指数偏离 $1/3$ 时，通常说明电子能量分布本身是幂律而非单能。
+
+观测上还有一个特征：谱宽与脉冲宽度互为倒数，“看到很宽的连续谱”等价于“存在极短的时间结构”。射电望远镜的时间分辨率远达不到 \SI{e-18}{s}，测到的是大量电子、大量脉冲的叠加；要把单个脉冲分辨出来，需要用飞秒量级的时间门，自由电子激光正是利用了这种时间结构产生相干辐射。
+
+\section{辐射阻尼与辐射反作用}\label{sec:rad-reaction}
+
+给天线断电，它不会立刻安静：电流还在阻尼振荡，能量继续以电磁波的形式漏出去，直到振幅小到测不到。辐射带走能量与动量，源就必须受到相应的反作用，否则能量守恒被破坏。这个反作用力正比于加速度的导数，方程因此多出一阶导数，出现“跑解”与“预加速”两类病态。理解病态从哪里来、在什么条件下可以忽略，是判断经典辐射理论适用边界的关键。
+
+\subsection{亚伯拉罕--洛伦兹力}
+
+设点电荷在周期运动中辐射，拉莫尔公式\cref{eq:rad-dipole-power}给出功率 $P=q^2a^2/(6\pi\eps_0c^3)$。反作用力 $\vecF_{\text{rad}}$ 应满足一周内的能量平衡
+\begin{equation}\label{eq:rad-work-balance}
+\oint\vecF_{\text{rad}}\cdot\vecv\,\diff t=-\oint P\,\diff t
+=-\frac{q^2}{6\pi\eps_0c^3}\oint a^2\,\diff t .
+\end{equation}
+取 $\vecF_{\text{rad}}=C\dot{\vect{a}}$，$C=q^2/(6\pi\eps_0c^3)$，分部积分 $\oint\dot{\vect{a}}\cdot\vecv\,\diff t=-\oint a^2\,\diff t$，\cref{eq:rad-work-balance}恰好成立。于是
+
+\begin{definition}{亚伯拉罕--洛伦兹力}{rad-al-force}
+辐射反作用力\index{辐射反作用}\index{亚伯拉罕-洛伦兹力}为
+\begin{equation}\label{eq:rad-al-force}
+\vecF_{\text{rad}}=\frac{q^2}{6\pi\eps_0c^3}\,\dot{\vect{a}}
+=\tau m\,\dot{\vect{a}},\qquad
+\tau\equiv\frac{q^2}{6\pi\eps_0mc^3}=\frac{2r_e}{3c},
+\end{equation}
+其中 $r_e=q^2/(4\pi\eps_0mc^2)$ 是经典电子半径，$\tau$ 是特征时间。
+\end{definition}
+
+对电子，$r_e=\SI{2.82e-15}{m}$，$\tau=\SI{6.26e-24}{s}$。这个时间极短，却带来两个结构性问题。其一，无外力时 $m\vect{a}=\tau m\dot{\vect{a}}$ 的解为 $a\propto\ee^{t/\tau}$：加速度自发指数增长，即“跑解”。其二，外力阶跃时方程的解在力作用之前就开始加速，即“预加速”。两者都违反因果直觉，说明\cref{eq:rad-al-force}不能作为基本方程使用。
+
+出路是把反作用当作微扰。零阶近似 $m\vect{a}\approx\vecF_{\text{ext}}$，于是 $\dot{\vect{a}}\approx\dot{\vecF}_{\text{ext}}/m$，代回\cref{eq:rad-al-force}得
+\begin{equation}\label{eq:rad-ll-force}
+\vecF_{\text{rad}}\approx\tau\,\dot{\vecF}_{\text{ext}} .
+\end{equation}
+这称为朗道--利夫希茨近似\index{朗道-利夫希茨近似}：反作用力由外力的变化率给出，不再含三阶导数，跑解与预加速同时消失。代价是只能描述“反作用远小于外力”的情形，这正是经典辐射阻尼的自洽区间。
+
+\subsection{阻尼振子与自然线宽}
+
+把\cref{eq:rad-ll-force}用于频率为 $\omega_0$ 的简谐振子，运动方程写成一维形式：
+\begin{equation}\label{eq:rad-damped-oscillator}
+\ddot x+\Gamma\dot x+\omega_0^2x=0,\qquad
+\Gamma=\frac{q^2\omega_0^2}{6\pi\eps_0mc^3}=\frac{2r_e\omega_0^2}{3c}.
+\end{equation}
+能量按 $\ee^{-\Gamma t}$ 衰减，品质因数 $Q=\omega_0/\Gamma$，振幅衰减时间为 $2/\Gamma$。把 $\Gamma$ 称为辐射阻尼\index{辐射阻尼}的衰减率；它与 $\omega_0^2$ 成正比，因此高频振子阻尼更强。
+
+\begin{example}{可见光振子的自然线宽}{rad-natural-linewidth}
+一个经典电子振子辐射波长 \SI{600}{nm} 的光。求振荡频率、辐射阻尼率、能量衰减时间与自然线宽，并判断经典描述是否自洽。
+\tcblower
+\textbf{解}\quad 频率 $\omega_0=2\pi c/\lambda=\SI{3.14e15}{rad/s}$，对应 $\nu_0=\SI{5.0e14}{Hz}$。阻尼率
+\[
+\Gamma=\frac{2(2.82\times10^{-15})(3.14\times10^{15})^2}{3(3.00\times10^8)}
+=\SI{6.2e7}{s^{-1}}.
+\]
+能量衰减时间 $1/\Gamma=\SI{16}{ns}$，振幅衰减时间 $2/\Gamma=\SI{32}{ns}$。自然线宽
+\[
+\Delta\nu=\frac{\Gamma}{2\pi}=\SI{9.8}{MHz},
+\]
+品质因数 $Q=\omega_0/\Gamma=5.1\times10^7$。
+
+\textbf{讨论}\quad 自洽条件是 $\Gamma\ll\omega_0$，这里 $\Gamma/\omega_0=2\times10^{-8}$，经典阻尼图像成立。量子力学的对应物是自发辐射：经典阻尼率与爱因斯坦 $A$ 系数在振子强度为 1 时数值一致。实际光谱线的宽度通常远大于 \SI{10}{MHz}——多普勒展宽（室温下约 \SI{1}{GHz}）与碰撞展宽占主导，自然线宽只是下限。这也是激光线宽可以做得极窄的原因：受激辐射的相位关联压掉了多普勒与碰撞展宽。
+\end{example}
+
+\subsection{适用范围与物理意义}
+
+辐射阻尼在三个尺度上出现，含义各不相同。在天线工程中，它就是辐射电阻：输入功率的一部分被“消耗”为辐射，$Q_{\text{rad}}=\omega U/P$ 描述辐射带宽。在储存环中，它是束流冷却机制：纵向与横向的阻尼时间决定了发射度平衡，量子激发与阻尼的竞争给出同步辐射的平衡能散。在原子物理中，它是自然线宽与自发辐射的经典对应。
+
+经典理论的边界由两个无量纲量标定。第一个是 $\tau\omega$：只有当 $\tau\omega\ll1$ 时，反作用才可作为微扰，否则\cref{eq:rad-al-force}的病态解无法回避。第二个是 $\hbar\omega/(mc^2)$ 或光子数：当单个光子的反冲不可忽略时，必须用量子电动力学；强场下还有施温格临界场 $E_{\text{cr}}=m^2c^3/(e\hbar)=\SI{1.3e18}{V/m}$，超过它真空本身开始配对。经典辐射反作用在 $\tau\omega\ll1$ 且 $E\ll E_{\text{cr}}$ 的区间内是可靠的。
+
+还有一个更深的困难：点电荷的自能。把电子看成半径 $a$ 的带电球壳，电磁质量 $m_{\text{em}}\propto q^2/(4\pi\eps_0ac^2)$ 随 $a\to0$ 发散；经典理论无法自洽地给出电子的半径，$r_e$ 只是量级标记。这个发散在量子电动力学中通过质量重正化处理，而经典辐射反作用公式\cref{eq:rad-al-force}保留为它的低能极限。
+
+\subsection{反冲、辐射压力与动量守恒}
+
+辐射不只是带走能量，也带走动量。单位时间内流出的动量为 $P/c$，源必须受到等大反向的反冲\index{反冲}。对做圆周运动的电子，反冲沿切向，与运动方向相反，这正是同步辐射阻尼的来源；对自由电子，反冲表现为速度的缓慢减小，对束缚电子，反冲改变的是振子的振幅。
+
+由 \cref{eq:rad-dipole-power}，辐射带走的动量流率为
+
+\begin{equation}\label{eq:rad-recoil-force}
+F_{\text{recoil}}\sim\frac{P}{c}=\frac{\muz\omega^4p_0^2}{12\pi c^2}.
+\end{equation}
+
+对例题 \ref{ex:rad-synchrotron} 的电子，$P=\SI{6.1e-8}{W}$，$F_{\text{recoil}}=\SI{2.0e-16}{N}$；同一点的洛伦兹力 $evB=\SI{4.8e-11}{N}$，反冲力只有洛伦兹力的 $4\times10^{-6}$。数值虽小，但它持续不断，每圈的 $26.5$ keV 能量损失要由射频腔补回，反冲的累积效果就是束流的纵向阻尼。
+
+对各向同性的辐射场，动量密度为零（各方向抵销），但张量不为零，辐射压力\index{辐射压力}为 $p=u/3$；对平行光束，单位面积上的力为 $I/c$。太阳光在 \SI{1}{AU} 处的能流 \SI{1.36}{kW/m^2}，对应的辐射压力 \SI{4.5}{\mu Pa}。对微米量级的尘埃颗粒，辐射压力与太阳引力同量级（比值 $\beta\sim0.1$–$1$），足以改变其轨道——这是彗尾与行星际尘埃动力学的基本输入。
+
+在量子图像里，每个光子带走动量 $\hbar\vecK$，反冲速度为 $\hbar k/m$。当反冲能量 $\hbar^2k^2/(2m)$ 与光子能量 $\hbar\omega$ 可比时，经典辐射反作用失效，必须用康普顿散射处理。对 \SI{10}{keV} 的 X 射线，$\hbar\omega/(m_ec^2)\approx2\times10^{-2}$，反冲不可忽略；对 \SI{1}{GHz} 的射电光子，这个比值只有 $8\times10^{-12}$，经典公式足够。
+
+\section{天线：短天线与半波天线}\label{sec:rad-antenna}
+
+调频广播的半波天线往往有几十米高，而手机里的天线只有几厘米——两者都要辐射，为什么尺寸差这么多？天线是辐射理论最直接的应用：给定电流分布，算远场、功率与方向图，再用辐射电阻、方向性系数与效率评价。本节比较短天线与半波天线这两种最基本的构型，说明“尺寸换效率”的工程逻辑，也说明为什么手机天线只能在特定频段上工作。
+
+\subsection{天线参数}
+
+挑一根天线，工程上要看四件事：匹配好不好、往哪个方向发、效率高不高、占多大地方。前三个由辐射电阻、方向性系数与效率刻画。设天线馈电点电流峰值为 $I_0$，总辐射功率为 $P$。辐射电阻定义为 $R_{\text{rad}}=2P/I_0^2$，它把辐射功率折算成馈电点上的等效电阻。方向性函数 $F(\theta,\phi)=(\diff P/\diff\Omega)/(\diff P/\diff\Omega)_{\max}$ 归一化为峰值 1；方向性系数
+\begin{equation}\label{eq:rad-directivity}
+D=\frac{4\pi}{\oint F\,\diff\Omega}=\frac{(\diff P/\diff\Omega)_{\max}}{P/(4\pi)} .
+\end{equation}
+若天线有欧姆损耗 $R_{\text{loss}}$，效率 $\eta=R_{\text{rad}}/(R_{\text{rad}}+R_{\text{loss}})$，增益 $G=\eta D$。三个量各司其职：$R_{\text{rad}}$ 管匹配，$D$ 管方向，$\eta$ 管损耗。
+
+短天线（$l\ll\lambda$，电流近似均匀）的结果已在\cref{eq:rad-short-dipole-power}给出：$R_{\text{rad}}=790(l/\lambda)^2\ \si{\mathrm{\char"3A9}}$，$F=\sin^2\theta$，$D=1.5$，半功率波束宽度 $90^\circ$。
+
+\subsection{半波天线}
+
+长度 $l=\lambda/2$ 的直天线工作在基模，电流呈驻波分布，两端为零：
+\begin{equation}\label{eq:rad-halfwave-current}
+I(z')=I_0\cos(kz'),\qquad |z'|\le\frac{\lambda}{4},\quad k=\frac{2\pi}{\lambda}.
+\end{equation}
+把\cref{eq:rad-halfwave-current}代入推迟矢势的 $z$ 分量，远场积分化成
+\begin{equation}\label{eq:rad-halfwave-integral}
+A_z=\frac{\muz I_0}{4\pi r}\ee^{\ii kr}
+\int_{-\lambda/4}^{\lambda/4}\cos(kz')\,\ee^{-\ii kz'\cos\theta}\,\diff z'
+=\frac{\muz I_0}{4\pi r}\ee^{\ii kr}\frac{2\cos\!\left(\frac{\pi}{2}\cos\theta\right)}{k\sin^2\theta}.
+\end{equation}
+取 $E_\theta=-\partial A_\theta/\partial t$，$A_\theta=-A_z\sin\theta$，得
+\begin{equation}\label{eq:rad-halfwave-E}
+E_\theta=\frac{\muz cI_0}{2\pi r}\frac{\cos\!\left(\frac{\pi}{2}\cos\theta\right)}{\sin\theta}
+\ee^{\ii(kr-\omega t)},\qquad
+\frac{\diff P}{\diff\Omega}=\frac{\muz cI_0^2}{8\pi^2}
+\frac{\cos^2\!\left(\frac{\pi}{2}\cos\theta\right)}{\sin^2\theta}.
+\end{equation}
+对立体角积分，$\int_0^\pi\cos^2(\frac{\pi}{2}\cos\theta)/\sin\theta\,\diff\theta=1.2188$，故
+\begin{equation}\label{eq:rad-halfwave-power}
+P=\frac{\muz cI_0^2}{4\pi}\times1.2188=36.5\,I_0^2\ \si{W}
+\quad\Longrightarrow\quad
+R_{\text{rad}}=\frac{2P}{I_0^2}=73\ \si{\mathrm{\char"3A9}}.
+\end{equation}
+方向性系数 $D=4\pi/(2\pi\times1.2188)=1.64$，半功率波束宽度 $78^\circ$——比短偶极略窄。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.05,>=Latex]
+  \foreach \r in {0.5,1.0} {\draw[rulegray] (0,0) circle (\r);}
+  \draw[rulegray] (-1.25,0) -- (1.3,0);
+  \draw[rulegray] (0,-1.25) -- (0,1.3);
+  % short dipole: sin^2
+  \draw[primary,very thick] plot[domain=0:360,samples=241,smooth]
+    ({sin(\x)*sin(\x)*sin(\x)},{sin(\x)*sin(\x)*cos(\x)});
+  % half-wave: cos^2(pi/2 cos)/sin^2
+  \draw[warm,very thick,dashed] plot[domain=0:360,samples=241,smooth]
+    ({cos(90*cos(\x))^2/(sin(\x)^2+0.0001)*sin(\x)},{cos(90*cos(\x))^2/(sin(\x)^2+0.0001)*cos(\x)});
+  \draw[->,thick,slate] (0,-0.72) -- (0,1.28) node[above,font=\small] {$z$};
+  \node[primary,font=\small] at (0.52,-0.78) {短偶极};
+  \node[warm,font=\small] at (0.95,0.62) {半波};
+  \node[font=\scriptsize,slate] at (1.02,-0.27) {$\theta=90^\circ$};
+  \node[font=\scriptsize,slate,rotate=90] at (-1.12,0.0) {$\diff P/\diff\Omega$};
+\end{tikzpicture}
+\caption{两种天线的归一化功率方向图。实线为短偶极的 $\sin^2\theta$，虚线为半波天线的 $\cos^2(\frac{\pi}{2}\cos\theta)/\sin^2\theta$；极角 $\theta$ 从天线轴 $z$ 量起，半径归一为峰值 1。两者都在赤道面最强、沿轴向为零；半波天线的双瓣更窄（半功率宽度 $78^\circ$ 对 $90^\circ$），方向性系数 $1.64$ 对 $1.5$。}
+\label{fig:rad-antennas}
+\end{figure}
+
+\subsection{短天线与半波天线的比较}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{量} & \textbf{短天线（$l\ll\lambda$）} & \textbf{半波天线（$l=\lambda/2$）} \\
+\midrule
+电流分布 & 近似均匀 & 驻波 $\cos(kz')$ \\
+辐射电阻 & $790(l/\lambda)^2\ \si{\mathrm{\char"3A9}}$ & $73\ \si{\mathrm{\char"3A9}}$ \\
+方向性系数 & $1.5$ & $1.64$ \\
+半功率宽度 & $90^\circ$ & $78^\circ$ \\
+相对带宽 & 很宽（电小天线） & 约 $10\%$ \\
+主要问题 & $R_{\text{rad}}$ 极小，欧姆损耗主导 & 尺寸固定为 $\lambda/2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{example}{两种天线的效率与场强比较}{rad-antenna-compare}
+(1) 长度 \SI{1.0}{m} 的短天线工作于 \SI{1.0}{MHz}，铜导线与匹配网络的等效损耗电阻约 \SI{0.10}{\mathrm{\char"3A9}}，求效率；若输入功率 \SI{100}{W}，求辐射功率。
+(2) 半波天线工作于 \SI{100}{MHz}，同样损耗 \SI{0.10}{\mathrm{\char"3A9}}，求效率与 \SI{1.0}{km} 处最大电场（输入功率 \SI{100}{W}）。
+\tcblower
+\textbf{解}\quad (1) 由\cref{eq:rad-short-dipole-power}，$R_{\text{rad}}=790(1/300)^2=\SI{8.8e-3}{\mathrm{\char"3A9}}$。效率
+\[
+\eta=\frac{8.8\times10^{-3}}{8.8\times10^{-3}+0.10}=8.1\%,\qquad
+P_{\text{rad}}=0.081\times100=\SI{8.1}{W}.
+\]
+(2) 半波天线 $\lambda=\SI{3.0}{m}$，$R_{\text{rad}}=\SI{73}{\mathrm{\char"3A9}}$，
+$\eta=73/(73+0.1)=99.9\%$，$P_{\text{rad}}\approx\SI{100}{W}$。
+最大方向 $\theta=90^\circ$，由\cref{eq:rad-halfwave-E}，
+\[
+E_0=\frac{\muz cI_0}{2\pi r},\qquad
+I_0=\sqrt{\frac{2P}{R_{\text{rad}}}}=\sqrt{\frac{200}{73}}=\SI{1.66}{A},
+\]
+\[
+E_0=\frac{(1.257\times10^{-6})(3.00\times10^8)(1.66)}{2\pi(1.0\times10^3)}
+=\SI{0.10}{V/m}.
+\]
+\textbf{讨论}\quad 短天线的辐射电阻只有毫欧量级，\SI{0.1}{\mathrm{\char"3A9}} 的损耗就吞掉 $92\%$ 的输入功率；半波天线的辐射电阻与同轴电缆的 \SI{50}{\mathrm{\char"3A9}} 或 \SI{75}{\mathrm{\char"3A9}} 接近，无需复杂匹配，效率接近 $100\%$。代价是尺寸被波长锁死：\SI{1}{MHz} 的半波天线长 \SI{150}{m}，长波广播只能退而使用短天线加感线圈，用效率换尺寸。加感线圈增加的是有效长度，不改变 $R_{\text{rad}}\propto(l_{\text{eff}}/\lambda)^2$ 的量级，因此长波天线的效率通常只有百分之几。
+\end{example}
+
+\subsection{天线阵与方向图相乘}
+
+单副天线的方向图由单元电流分布决定，多副天线排成阵以后，方向图还要乘上一个由阵元位置与相位决定的因子。设两副相同的天线沿 $x$ 轴放置，间距 $d$，电流同相；远场观察方向与 $x$ 轴的夹角为 $\varphi$，两阵元到观察点的程差为 $d\cos\varphi$，相位差 $kd\cos\varphi$。总场是两阵元场的相干叠加：
+
+\begin{equation}\label{eq:rad-array-factor}
+\vecE_{\text{tot}}=\vecE_{\text{单}}\times AF,\qquad
+AF=2\cos\left(\frac{kd}{2}\cos\varphi\right),
+\end{equation}
+
+$AF$ 称为阵因子\index{阵因子}。取模方并归一化，总方向图是单元因子与阵因子的乘积——这就是方向图相乘定理\index{方向图相乘定理}：
+
+\begin{equation}\label{eq:rad-pattern-multiplication}
+F_{\text{tot}}(\theta,\varphi)=F_{\text{单}}(\theta,\varphi)\cdot
+\cos^2\left(\frac{kd}{2}\cos\varphi\right).
+\end{equation}
+
+相乘定理成立的条件是：阵元相同、取向一致、间距远小于观察距离，且忽略阵元之间的互耦。阵因子与单元电流的具体形式无关，它只由几何与相位决定；这正是阵列天线可以独立设计“单元”与“阵”两层的原因。
+
+$d=\lambda/2$ 时 $kd/2=\pi/2$，阵因子在 $\varphi=0,\pi$（沿阵轴）为零，在 $\varphi=\pm\pi/2$（垂直阵轴）最大。半功率点满足 $\cos\varphi=\pm1/2$，即 $\varphi=60^\circ$ 与 $120^\circ$，波束宽度 $60^\circ$，比单副半波天线的 $78^\circ$ 更窄。若给两阵元加相位差 $\delta$，最大方向移到 $\cos\varphi_{\max}=-\delta/(kd)$，连续改变 $\delta$ 就能让波束扫描——这就是相控阵\index{相控阵}的基本原理。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15,>=Latex]
+  \begin{scope}[xshift=-2.45cm]
+    \draw[->,thick,slate] (-1.75,0) -- (1.85,0) node[right,font=\scriptsize] {$x$};
+    \draw[->,thick,slate] (0,-0.22) -- (0,1.18) node[above,font=\scriptsize] {$y$};
+    \foreach \x in {-0.7,0.7} {
+      \draw[primary,thick,fill=white] (\x,0) circle (0.13);
+      \fill[primary] (\x,0) circle (0.032);
+      \node[font=\scriptsize,primary,anchor=north] at (\x,-0.19) {$I_0$};
+    }
+    \draw[<->,slate] (-0.7,-0.62) -- (0.7,-0.62) node[midway,below,font=\scriptsize] {$d$};
+    \draw[->,thick,ink] (0,0) -- (1.22,0.76) node[right,font=\scriptsize] {$\vecn$};
+    \draw[slate] (0.45,0) arc (0:32:0.45);
+    \node[font=\scriptsize,slate] at (0.55,0.12) {$\varphi$};
+  \end{scope}
+  \begin{scope}[xshift=2.55cm]
+    \foreach \r in {0.5,1.0} {\draw[rulegray] (0,0) circle (\r);}
+    \draw[rulegray] (-1.2,0) -- (1.2,0);
+    \draw[rulegray] (0,-1.2) -- (0,1.2);
+    \draw[primary,very thick] plot[domain=0:360,samples=181,smooth]
+      ({cos(90*cos(\x))^2*cos(\x)},{cos(90*cos(\x))^2*sin(\x)});
+    \draw[->,thick,slate] (1.15,0) -- (1.34,0) node[right,font=\scriptsize] {$x$};
+    \draw[->,thick,slate] (0,1.15) -- (0,1.34) node[above,font=\scriptsize] {$y$};
+    \node[font=\scriptsize,slate,anchor=west] at (0.38,0.18) {零点};
+    \node[font=\scriptsize,slate] at (-0.95,0.55) {最大};
+  \end{scope}
+\end{tikzpicture}
+\caption{二元天线阵。左：两副半波天线沿 $x$ 轴相距 $d$，阵元电流沿 $z$ 轴（垂直纸面），$\odot$ 表示电流指向读者，$I_0$ 为电流峰值；观察方向 $\vecn$ 在 $xy$ 面内，与阵轴夹角 $\varphi$，两阵元到远处的程差 $d\cos\varphi$。右：$xy$ 面内归一化阵因子 $\cos^2(\frac{\pi}{2}\cos\varphi)$ 的极坐标图（$d=\lambda/2$，外圆半径归一为 1）：沿阵轴（$x$ 方向）为零点，垂直阵轴（$y$ 方向）为最大，波束宽度 $60^\circ$。}
+\label{fig:rad-array}
+\end{figure}
+
+\begin{example}{二元半波天线阵}{rad-array-example}
+两副相同的半波天线沿 $x$ 轴排列，间距 $d=\lambda/2$，电流同相、峰值各 \SI{1.0}{A}，频率 \SI{100}{MHz}。(1) 指出最大辐射方向与零点方向；(2) 求总辐射功率与方向性系数；(3) 求 $r=\SI{1.0}{km}$ 处最大电场，并与单副天线比较。
+\tcblower
+\textbf{解}\quad (1) $\lambda=\SI{3.0}{m}$，$kd/2=\pi/2$，阵因子为 $\cos^2(\frac{\pi}{2}\cos\varphi)$。最大方向 $\varphi=\pm90^\circ$（垂直阵轴），零点 $\varphi=0,180^\circ$（沿阵轴）。
+
+(2) 忽略互耦，总辐射功率为两副之和，$P=2\times36.5=\SI{73}{W}$；方向性系数约为单副的 2 倍，$D\approx3.3$。
+
+(3) 最大功率密度与电场峰值
+\[
+S_{\max}=\frac{PD}{4\pi r^2}=\frac{73\times3.3}{4\pi(1.0\times10^3)^2}
+=\SI{1.9e-5}{W/m^2},\qquad
+E_0=\sqrt{2\muz cS_{\max}}=\SI{0.12}{V/m}.
+\]
+单副天线在同一点的 $E_0=\SI{0.060}{V/m}$。阵列把场强加倍，功率密度变为 4 倍：总功率加倍贡献 2 倍，方向性加倍再贡献 2 倍。
+
+\textbf{讨论}\quad 若两阵元反相馈电，最大方向转到阵轴方向（端射阵），这是八木天线的雏形。实际阵列要考虑互阻抗：阵元靠近时电流相位与幅度都被改变，增益会略低于“单副增益 + 3 dB”的估计。阵元数越多、间距取 $d\approx\lambda/2$，主瓣越窄；$d>\lambda$ 会出现栅瓣，多个方向同时最强，这是阵列设计的硬约束。
+\end{example}
+
+\subsection{接收天线与有效面积}
+
+同一个天线既能发也能收，而且收的方向图和发的方向图是同一张——你把发射天线与接收天线互换，链路两端的功率比不变。这是互易定理\index{互易定理}的结论：把发射天线与接收天线互换位置，链路两端的功率比不变，因此接收方向图与发射方向图相同。接收端用一个量纲为面积的参数刻画收集能力，有效面积\index{有效面积} $A_{\text{eff}}$ 定义为接收功率与入射功率密度之比：
+
+\begin{equation}\label{eq:rad-effective-area}
+P_{\text{rec}}=S_{\text{inc}}A_{\text{eff}},\qquad
+A_{\text{eff}}=\frac{\lambda^2}{4\pi}D.
+\end{equation}
+
+半波天线 $D=1.64$，在 \SI{3}{m} 波长上 $A_{\text{eff}}=\SI{1.18}{m^2}$。这个数字与导线的几何截面（约 \SI{e-4}{m^2}）差四个量级：有效面积不是“挡住”的面积，而是天线能从入射波中提取功率的口径，它由一个波长见方的尺度决定。口径越大、波束越窄，可收集的功率越多，代价是指向精度。
+
+把发射端的功率密度 $S=P_tD_t/(4\pi R^2)$ 代入 \cref{eq:rad-effective-area}，得到收发链路的基本关系，即弗里斯公式\index{弗里斯公式}：
+
+\begin{equation}\label{eq:rad-friis}
+\frac{P_{\text{rec}}}{P_t}=D_tD_r\left(\frac{\lambda}{4\pi R}\right)^2.
+\end{equation}
+
+对固定物理口径的天线，$D\propto(A_{\text{phys}}/\lambda)^2$，代入 \cref{eq:rad-friis} 后 $\lambda$ 消掉，接收功率只由口径与距离决定。这解释了为什么射电望远镜追求大口径而不追求短波长：口径带来增益，波长只影响波束宽度与面型公差。
+
+\begin{example}{两副半波天线的链路预算}{rad-link-budget}
+收发各用一副半波天线，工作频率 \SI{100}{MHz}，发射功率 \SI{36.5}{W}，距离 \SI{10}{km}，两天线最大方向对准。(1) 求接收功率；(2) 求接收点电场峰值与天线感应电动势，并验证与 (1) 一致；(3) 距离加倍到 \SI{20}{km}，接收功率变为多少？
+\tcblower
+\textbf{解}\quad (1) $\lambda=\SI{3.0}{m}$，$D=1.64$，$A_{\text{eff}}=1.64\times9/(4\pi)=\SI{1.18}{m^2}$。接收点功率密度
+\[
+S=\frac{P_tD_t}{4\pi R^2}=\frac{36.5\times1.64}{4\pi(1.0\times10^4)^2}
+=\SI{4.8e-8}{W/m^2},
+\]
+接收功率 $P_{\text{rec}}=SA_{\text{eff}}=\SI{5.6e-8}{W}=\SI{56}{nW}$。
+
+(2) 电场峰值 $E_0=\sqrt{2\muz cS}=\SI{6.0e-3}{V/m}$。半波天线的有效长度 $l_{\text{eff}}=\lambda/\pi=\SI{0.955}{m}$，感应电动势 $V_0=E_0l_{\text{eff}}=\SI{5.7e-3}{V}$。匹配负载上得到的功率为 $V_0^2/(8R_{\text{rad}})=(5.7\times10^{-3})^2/(8\times73)=\SI{5.6e-8}{W}$，与 (1) 一致——两条路径（功率密度乘有效面积、电动势平方除阻抗）互为校验。
+
+(3) $P_{\text{rec}}\propto R^{-2}$，距离加倍接收功率降为四分之一，\SI{1.4e-8}{W}，即 $-6$ dB。
+
+\textbf{讨论}\quad 链路预算里的每个因子都有物理含义：$P_tD_t$ 是发射端的等效全向功率，$1/(4\pi R^2)$ 是球面扩散，$A_{\text{eff}}$ 是接收端的收集口径。把 $S$ 写成 $P_tD_t/(4\pi R^2)$、把 $A_{\text{eff}}$ 写成 $\lambda^2D_r/4\pi$，就得到 \cref{eq:rad-friis} 的对称形式——收发两端的增益以同一方式进入公式，这正是互易定理的体现。
+\end{example}
+
+\begin{checkpoint}
+能默写 $A_{\text{eff}}=\lambda^2D/4\pi$ 与弗里斯公式，并说清两件事：有效面积为什么与几何截面无关；为什么固定物理口径时接收功率与波长无关。
+\end{checkpoint}
+
+\begin{summary}
+\begin{itemize}[nosep]
+\item 推迟势把因果性写进解：场点只感受过去光锥上的源，$t_r=t-R/c$；辐射边界条件排除超前解。
+\item 电偶极辐射：$E_\theta\propto\sin\theta/r$，$P=\muz\omega^4p_0^2/(12\pi c)$，角分布 $\sin^2\theta$，辐射电阻 $790(l/\lambda)^2\ \si{\mathrm{\char"3A9}}$。
+\item 磁偶极与电四极：角分布分别为 $\sin^2\theta$ 与 $\sin^2\theta\cos^2\theta$，功率分别压低 $(v/c)^2$ 与 $(kd)^2$。
+\item 李纳--维谢尔场分速度场（$1/R^2$）与加速度场（$1/R$）；李纳公式给出 $\gamma^6$（直线）与 $\gamma^4$（回旋）标度，聚束半角 $\sim1/\gamma$。
+\item 辐射阻尼 $\vecF_{\text{rad}}=\tau m\dot{\vect{a}}$ 有跑解，须作微扰；$\Gamma=2r_e\omega_0^2/(3c)$ 给出自然线宽。天线用辐射电阻、方向性系数与效率评价。
+\end{itemize}
+\end{summary}
+
+\begin{chapterreview}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{量} & \textbf{公式} & \textbf{条件/备注} \\
+\midrule
+推迟时间 & $t_r=t-R/c$ & 因果性；$R=|\vecr-\vecr'|$ \\
+偶极场 & $E_\theta=-\dfrac{\muz\omega^2p_0}{4\pi}\dfrac{\sin\theta}{r}\cos(kr-\omega t)$ & 远场 $r\gg\lambda$ \\
+偶极功率 & $P=\dfrac{\muz\omega^4p_0^2}{12\pi c}$ & 任意谐变偶极 \\
+磁偶极功率 & $P=\dfrac{\muz\omega^4m_0^2}{12\pi c^3}$ & $m_0=I_0A$ \\
+四极功率 & $P=\dfrac{\muz\omega^6Q_{zz}^2}{960\pi c^3}$ & $kd\ll1$ \\
+李纳公式 & $P=\dfrac{q^2\gamma^6}{6\pi\eps_0c^3}a_\perp^2+\dfrac{q^2\gamma^4}{6\pi\eps_0c^3}a_\parallel^2$ & 相对论性点电荷 \\
+辐射阻尼 & $\vecF_{\text{rad}}=\dfrac{q^2}{6\pi\eps_0c^3}\dot{\vect{a}}$ & 微扰；$\tau\omega\ll1$ \\
+短天线 & $R_{\text{rad}}=790(l/\lambda)^2\ \si{\mathrm{\char"3A9}}$ & $l\ll\lambda$，均匀电流 \\
+半波天线 & $R_{\text{rad}}=73\ \si{\mathrm{\char"3A9}}$，$D=1.64$ & $l=\lambda/2$，驻波电流 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{chapterreview}
+
+\section*{第9章随堂自测}
+
+\begin{miniquiz}
+\textbf{一、选择题}
+\begin{enumerate}[label=\arabic*.]
+\item 推迟势中的 $t_r$ 表示：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item 观测时刻
+  \item 源点的推迟时刻 $t-|\vecr-\vecr'|/c$
+  \item 源点的超前时刻
+  \item 源的静止时刻
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案9}{off}
+  \textit{答案：B。源的信息以 $c$ 传播，场点只感受过去光锥上的源。}
+\end{ocg}
+
+\item 电偶极辐射的总功率随频率的标度是：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item $P\propto\omega$
+  \item $P\propto\omega^2$
+  \item $P\propto\omega^4$
+  \item $P\propto\omega^6$
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案9}{off}
+  \textit{答案：C。$P\propto|\ddot{\vecp}|^2\propto\omega^4$；四极辐射才是 $\omega^6$。}
+\end{ocg}
+
+\item 半波天线的辐射电阻约为：
+  \begin{enumerate}[label=(\Alph*),nosep]
+  \item \SI{8.8}{m\mathrm{\char"3A9}}
+  \item \SI{73}{\mathrm{\char"3A9}}
+  \item \SI{197}{\mathrm{\char"3A9}}
+  \item \SI{377}{\mathrm{\char"3A9}}
+  \end{enumerate}
+\begin{ocg}{答案}{ocg答案9}{off}
+  \textit{答案：B。$R_{\text{rad}}=73\ \si{\mathrm{\char"3A9}}$；\SI{197}{\mathrm{\char"3A9}} 是把 $l=\lambda/2$ 误代入短天线公式的结果。}
+\end{ocg}
+
+\textbf{二、判断题}
+\item 磁偶极辐射与电偶极辐射的角分布相同，因此远场偏振方向也相同。
+\begin{ocg}{答案}{ocg答案9}{off}
+  \textit{答案：错。角分布同为 $\sin^2\theta$，但 $\vecE$ 从 $\unitvec{\theta}$ 转到 $\unitvec{\phi}$，偏振旋转 $90^\circ$。}
+\end{ocg}
+
+{\sloppy
+\item 辐射反作用力正比于加速度的导数，对周期运动做负的平均功。
+\begin{ocg}{答案}{ocg答案9}{off}
+  \textit{答案：对。$\oint\vecF_{\text{rad}}\cdot\vecv\,\diff t=-q^2\oint a^2\diff t/(6\pi\eps_0c^3)<0$，与辐射功率平衡。}
+\end{ocg}
+\par}
+
+\textbf{三、填空题}
+\item 推迟时间 $t_r=$ \underline{\hspace{2.2cm}}。
+\begin{ocg}{答案}{ocg答案9}{off}
+  \textit{答案：$t-|\vecr-\vecr'|/c$。}
+\end{ocg}
+
+\item 电偶极辐射的角分布正比于 \underline{\hspace{2.2cm}}，零点在 \underline{\hspace{1.6cm}} 方向。
+\begin{ocg}{答案}{ocg答案9}{off}
+  \textit{答案：$\sin^2\theta$；偶极轴（$\theta=0$）。}
+\end{ocg}
+
+\item 相对论性电荷的辐射集中在半角约 \underline{\hspace{1.6cm}} 的锥内，这一效应称为 \underline{\hspace{1.6cm}}。
+\begin{ocg}{答案}{ocg答案9}{off}
+  \textit{答案：$1/\gamma$；聚束效应。}
+\end{ocg}
+\end{enumerate}
+\end{miniquiz}
+\toggleButton{显示答案}{ocg答案9}
+
+\section*{第9章综合练习题}
+
+\begin{enumerate}[label=9.\arabic*,leftmargin=2.2em]
+\setcounter{enumi}{19}
+\item\diffTag{基础} 两个点电荷 $\pm\SI{1.0}{\mu C}$ 相距 \SI{1.0}{mm}，以 $f=\SI{10}{MHz}$ 谐变，构成电偶极子。求波长、辐射功率，以及赤道面上 \SI{1.0}{km} 处的电场峰值。判断偶极近似是否成立。
+\item\diffTag{提高} 证明：在固定加速梯度 $E$ 下，直线加速器中电子的辐射功率与能量无关，且等于 $P=q^4E^2/(6\pi\eps_0m^2c^3)$；而回旋情形 $P\propto\gamma^2B^2$。取 $E=\SI{100}{MV/m}$、$B=\SI{1.0}{T}$、$E_e=\SI{1.0}{GeV}$，比较两种情形的功率并解释为何直线对撞机不需要考虑同步辐射。
+\item\diffTag{提高} 一个 $LC$ 回路，$L=\SI{1.0}{\mu H}$，$C=\SI{100}{pF}$，电容极板上的电荷峰值为 \SI{1.0}{nC}，极板间距 \SI{1.0}{cm}。求振荡频率、偶极矩振幅、辐射功率与辐射 $Q$ 值；与铜腔的欧姆 $Q\sim10^4$ 比较，说明辐射是否为主要损耗。
+\item\diffTag{基础} 证明球对称的径向脉动电荷分布不辐射电磁波。提示：由球对称性说明 $\vecB=0$，再考察坡印廷矢量。
+\item\diffTag{基础} 半径 $a=\SI{1.0}{cm}$ 的小电流环，电流峰值 \SI{0.5}{A}，工作频率 \SI{100}{MHz}。求磁偶极矩、辐射功率与辐射电阻；与同样电流、长度 \SI{2.0}{cm} 的短偶极天线比较，说明小环为何效率低。
+\item\diffTag{基础} 半波天线工作于 \SI{300}{MHz}，馈电电流峰值 \SI{2.0}{A}。求辐射功率、辐射电阻、方向性系数，以及 \SI{1.0}{km} 处最大功率密度与电场峰值。
+\item\diffTag{提高} 两个相同的短偶极子沿 $x$ 轴相距 $d=\lambda/2$，偶极矩都沿 $z$ 轴、电流同相。写出远场方向性函数，求出零点与最大方向，并画出 $xy$ 面内的方向图示意图。
+\item\diffTag{挑战} 从李纳--维谢尔场\cref{eq:rad-lw-E}出发证明：(1) 加速度场垂直于 $\unitvec{n}$；(2) $\vecB_{\text{rad}}=\unitvec{n}\times\vecE_{\text{rad}}/c$；(3) 速度场的能流按 $1/R^4$ 衰减，穿过大球面的积分为零。
+\item\diffTag{挑战} 讨论经典辐射阻尼的适用边界：为什么要求 $\tau\omega\ll1$？对 \SI{1}{keV} 的 X 射线振子估算 $\tau\omega$，并说明何时必须改用量子电动力学。
+\item\diffTag{提高} 太阳射电爆发在某次米波事件中于 \SI{1}{GHz} 达到通量密度 \SI{1000}{sfu}（$\SI{1}{sfu}=\SI{1e-22}{W.m^{-2}.Hz^{-1}}$）。(1) 有效面积 \SI{1000}{m^2}、带宽 \SI{10}{MHz} 的望远镜接收到多大功率？(2) 把源看作各向同性辐射体，估算 \SI{1}{AU} 处的射电光度。(3) 日冕环磁场 \SI{100}{G}，由 $\nu_B=eB/(2\pi m_e)=\SI{2.8}{MHz/G}\cdot B$ 判断 \SI{1}{GHz} 相当于几倍回旋频率，并说明这类宽频连续谱更可能来自什么机制。
+\end{enumerate}
+
+\section*{习题解答}
+
+\textbf{9.20}\quad 波长 $\lambda=c/f=\SI{30}{m}$。偶极矩振幅 $p_0=qd=(1.0\times10^{-6})(1.0\times10^{-3})=\SI{1.0e-9}{C.m}$，$d/\lambda=3.3\times10^{-5}\ll1$，偶极近似成立。由\cref{eq:rad-dipole-power}，
+\[
+P=\frac{\muz\omega^4p_0^2}{12\pi c}
+=\frac{(1.257\times10^{-6})(6.283\times10^7)^4(1.0\times10^{-9})^2}{12\pi(3.0\times10^8)}
+=\SI{1.7e-3}{W}.
+\]
+赤道面 $\theta=90^\circ$：$E_0=\muz\omega^2p_0/(4\pi r)=\SI{3.9e-4}{V/m}$。$P\propto\omega^4$，$10$ 倍频率会带来 $10^4$ 倍功率。
+
+\textbf{9.21}\quad 直线加速时 $\vect{a}\parallel\vecv$，李纳公式只剩 $\gamma^4a_\parallel^2$ 项。相对论动力学给出 $a_\parallel=qE/(\gamma^3m)$（纵向加速的 $1/\gamma^3$ 压低），故
+\[
+P=\frac{q^2\gamma^4}{6\pi\eps_0c^3}\left(\frac{qE}{\gamma^3m}\right)^2
+=\frac{q^4E^2}{6\pi\eps_0m^2c^3},
+\]
+与 $\gamma$ 无关。数值：$P=1.76\times10^{-31}E^2$，$E=\SI{1e8}{V/m}$ 时 $P=\SI{1.8e-15}{W}$。回旋情形由 $P=q^4\gamma^2B^2/(6\pi\eps_0m^2c)$，$\gamma=1957$、$B=\SI{1}{T}$ 时 $P=\SI{6.1e-8}{W}$，比直线情形大约 $3\times10^7$ 倍（同一能量下）。直线对撞机不辐射，因为没有向心加速度，且 $1/\gamma^3$ 压低抵消了 $\gamma^4$ 增强。
+
+\textbf{9.22}\quad $\omega=1/\sqrt{LC}=\SI{1.0e8}{rad/s}$，$f=\SI{16}{MHz}$。极板电荷 $Q_0=CV_0$，$p_0=Q_0d=\SI{1.0e-11}{C.m}$。由\cref{eq:rad-dipole-power}，
+\[
+P=\frac{(1.257\times10^{-6})(1.0\times10^8)^4(1.0\times10^{-11})^2}{12\pi(3.0\times10^8)}
+=\SI{1.1e-6}{W}.
+\]
+储能 $U=Q_0^2/(2C)=\SI{5.0e-9}{J}$，$Q_{\text{rad}}=\omega U/P=4.5\times10^5$。铜腔欧姆 $Q\sim10^4$，远小于 $4.5\times10^5$，故辐射不是主要损耗；只有把腔壁换成超导材料、把欧姆损耗压到 $10^{-6}$ 量级，辐射才成为 $Q$ 的上限。
+
+\textbf{9.23}\quad 球对称分布下，电场只能沿径向，$\vecE=E(r,t)\unitvec{r}$；电流也沿径向，不产生磁场，$\vecB=0$。于是坡印廷矢量 $\vect{S}=\vecE\times\vecB/\muz=0$ 处处为零，穿过任意球面的能流为零，不辐射。推迟效应只改变 $E$ 的求值时刻，不改变“纯径向、无磁场”的结构。这就是“呼吸模式”不能作天线的原因：要辐射必须有横向的场分量，而球对称把横向分量禁掉了。
+
+\textbf{9.24}\quad $m_0=I_0\pi a^2=(0.5)(\pi)(1.0\times10^{-2})^2=\SI{1.57e-4}{A.m^2}$。由\cref{eq:rad-magnetic-power}，
+\[
+P=\frac{(1.257\times10^{-6})(6.283\times10^8)^4(1.57\times10^{-4})^2}{12\pi(3.0\times10^8)^3}
+=\SI{4.7e-6}{W},
+\]
+$R_{\text{rad}}=2P/I_0^2=\SI{3.8e-5}{\mathrm{\char"3A9}}$。短偶极（$l=\SI{2}{cm}$，$I_0=\SI{0.5}{A}$）的 $P\approx\SI{4.4e-3}{W}$，比值 $P_M/P_E=1.1\times10^{-3}\approx(ka)^2$。小环的磁偶极矩虽不小，但辐射靠的是 $m$ 的二阶时间导数，且多一个 $1/c^2$ 因子，因此作为天线效率远低于同尺寸的短偶极。
+
+\textbf{9.25}\quad 由\cref{eq:rad-halfwave-power}，$P=36.5I_0^2=36.5(2.0)^2=\SI{146}{W}$，$R_{\text{rad}}=\SI{73}{\mathrm{\char"3A9}}$，$D=1.64$。最大功率密度
+\[
+S_{\max}=\frac{PD}{4\pi r^2}=\frac{146\times1.64}{4\pi(1.0\times10^3)^2}=\SI{1.9e-5}{W/m^2},
+\]
+对应电场峰值 $E_0=\sqrt{2\muz cS_{\max}}=\SI{0.12}{V/m}$。与\cref{eq:rad-halfwave-E}直接计算的结果一致。
+
+\textbf{9.26}\quad 阵因子 $AF=2\cos\left(\frac{kd}{2}\sin\theta\cos\phi\right)$，$d=\lambda/2$ 时 $kd/2=\pi/2$。总方向性函数
+\[
+F(\theta,\phi)=\sin^2\theta\cos^2\!\left(\frac{\pi}{2}\sin\theta\cos\phi\right).
+\]
+零点：$\sin\theta\cos\phi=\pm1$，即沿 $x$ 轴（$\theta=90^\circ$，$\phi=0,\pi$）。最大方向：$\sin^2\theta=1$ 且 $\sin\theta\cos\phi=0$，即 $\phi=\pm90^\circ$（$\pm y$ 轴），此处 $F=1$。在 $xy$ 面内 $F=\cos^2(\frac{\pi}{2}\cos\phi)$，是沿 $y$ 轴的双瓣“8”字形，零点在 $x$ 轴；三维图样则是绕 $x$ 轴旋转的环状双瓣，每个瓣被单元因子 $\sin^2\theta$ 压成扁形。
+
+\textbf{9.27}\quad (1) 加速度场的矢量结构为 $\unitvec{n}\times[(\unitvec{n}-\bm{\beta})\times\dot{\bm{\beta}}]$，它是两个矢量的叉乘，必然垂直于 $\unitvec{n}$。
+
+(2) \cref{eq:rad-lw-E} 第二式给出 $\vecB_{\text{rad}}=\unitvec{n}\times\vecE_{\text{rad}}/c$。把 $\vecE_{\text{rad}}$ 的三重叉乘代入，用 $\unitvec{n}\times(\unitvec{n}\times\vect{V})=(\unitvec{n}\cdot\vect{V})\unitvec{n}-\vect{V}$ 化简，所得正是同式右端的 $\vecB_{\text{rad}}$，两式自洽。
+
+(3) 速度场正比于 $1/R^2$，$\vect{S}\propto|\vecE|^2\propto1/R^4$，穿过半径 $R$ 的球面的功率 $\propto R^2\times R^{-4}=R^{-2}\to0$。物理解释：速度场是“绑定”在电荷上的库仑场，随电荷平移而不向外传播；只有加速度场（$1/R$）把能量带到无穷远。
+
+\textbf{9.28}\quad 反作用力相对外力的大小为 $\tau\omega$：把 $F_{\text{rad}}\approx\tau\dot F_{\text{ext}}$ 与 $F_{\text{ext}}$ 相比，$\dot F_{\text{ext}}\sim\omega F_{\text{ext}}$，故比值为 $\tau\omega$。$\tau\omega\ll1$ 时微扰展开收敛：跑解与预加速出现在 $\ee^{t/\tau}$ 尺度上，远离物理过程的 $\sim1/\omega$，可“外推到无穷远再截断”。
+
+对 \SI{1}{keV} 的 X 射线，$\omega=E/\hbar=1.5\times10^{18}\ \si{rad/s}$，$\tau\omega=6.3\times10^{-24}\times1.5\times10^{18}=9.4\times10^{-6}\ll1$，经典阻尼仍可作为微扰使用。但当单光子反冲与振子能量可比（$\hbar\omega\sim$ 束缚能）、或场强接近 $E_{\text{cr}}=\SI{1.3e18}{V/m}$ 时，必须改用量子电动力学；强激光与储存环的极端参数下，经典辐射反作用公式只是领头阶近似。
+
+\textbf{9.29}\quad (1) $\SI{1000}{sfu}=\SI{1e-19}{W.m^{-2}.Hz^{-1}}$，接收功率 $P=SA\Delta\nu=(1.0\times10^{-19})(1.0\times10^3)(1.0\times10^7)=\SI{1.0e-9}{W}$，约 1 nW。
+
+(2) 带宽内积分通量 $S\Delta\nu=\SI{1e-12}{W/m^2}$，光度 $L=4\pi r^2S\Delta\nu=4\pi(1.5\times10^{11})^2(1.0\times10^{-12})=\SI{2.8e11}{W}$。
+
+(3) $\nu_B=\SI{2.8}{MHz/G}\times100=\SI{280}{MHz}$，\SI{1}{GHz} 约为 $3.6\nu_B$。等离子体基频与二次谐波发射应落在 $280$、$\SI{560}{MHz}$ 附近；\SI{1}{GHz} 的宽频连续谱更可能来自几十 keV 至 MeV 电子的回旋同步辐射，其谱形由\cref{eq:rad-critical-frequency}的临界频率决定，线偏振度可达 $70\%$ 左右。这正是“射电波段看日冕磁场与高能电子”的依据。
+
+\textbf{讨论}\quad 这条链把射电观测与粒子加速接起来：耀斑加速的电子束沿磁力线逃逸，激发朗缪尔波，并在等离子体频率 $\nu_p=\frac{1}{2\pi}\sqrt{n_ee^2/(\eps_0m_e)}$ 及其二次谐波处转换成射电波——即太阳 II 型、III 型暴的基频与谐波带，属相干辐射，亮温度可达 $10^{9}$ K 以上，带宽窄、偏振强；而被磁场捕获的电子给出宽频的回旋同步连续谱，偏振中等。带宽与偏振因此成为判别辐射机制的直接观测判据。

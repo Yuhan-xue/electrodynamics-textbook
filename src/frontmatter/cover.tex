@@ -1,0 +1,75 @@
+% ============================================================
+%  封面：纸色底 + 极简电磁波母题
+% ============================================================
+\definecolor{paper}{HTML}{FBFAF6}
+\thispagestyle{empty}%
+\null
+\begin{tikzpicture}[remember picture, overlay]
+  % 纸色底
+  \fill[paper] (current page.south west) rectangle (current page.north east);
+
+  % 细边框
+  \draw[rulegray, line width=0.45pt]
+    ($(current page.south west)+(1.25,1.25)$) rectangle
+    ($(current page.north east)+(-1.25,-1.25)$);
+
+  % 丛书名与版次
+  \node[anchor=west, font=\sffamily\small, text=slate]
+    at ($(current page.north west)+(2.1,-2.0)$) {物理自学丛书};
+  \node[anchor=east, font=\sffamily\small, text=slate]
+    at ($(current page.north east)+(-2.1,-2.0)$) {\bookedition};
+
+  % 书名
+  \node[anchor=center, font=\fontsize{46}{50}\selectfont\bfseries, text=ink]
+    at ($(current page.center)+(0,4.4)$) {\booktitle};
+  \node[anchor=center, font=\fontsize{18}{22}\selectfont, text=slate]
+    at ($(current page.center)+(0,2.95)$) {\booksubtitle};
+  \node[anchor=center, font=\sffamily\fontsize{9}{11}\selectfont, text=slate!75]
+    at ($(current page.center)+(0,2.15)$) {E L E C T R O D Y N A M I C S};
+
+  % 书名下的短横线
+  \draw[accent, line width=0.9pt]
+    ($(current page.center)+(-4.2,1.55)$) -- ($(current page.center)+(4.2,1.55)$);
+
+  % 电磁波母题：电场在上、磁场在下，同相传播
+  \begin{scope}[shift={($(current page.center)+(0,-1.35)$)}]
+    % 极淡的波前网格
+    \foreach \x in {-6.6,-5.4,...,6.6} {
+      \draw[rulegray!50, line width=0.25pt] (\x,-2.15) -- (\x,2.15);
+    }
+
+    % 传播轴
+    \draw[slate!55, line width=0.45pt, -{Stealth[length=3mm]}]
+      (-7.1,0) -- (7.35,0);
+    \node[anchor=south west, font=\small\sffamily, text=slate]
+      at (7.35,0.05) {$\vecK$};
+
+    % 电场（红，上）
+    \draw[crimson, line width=1.7pt, domain=-6.6:6.6, samples=320]
+      plot (\x,{0.55+1.0*sin(2.0*\x r)});
+    % 磁场（蓝，下）
+    \draw[primary, line width=1.25pt, domain=-6.6:6.6, samples=320]
+      plot (\x,{-0.65+0.8*sin(2.0*\x r)});
+
+    % 场量标注
+    \node[anchor=south, font=\small\sffamily\bfseries, text=crimson]
+      at (0.79,1.56) {$\vecE$};
+    \node[anchor=north, font=\small\sffamily\bfseries, text=primary]
+      at (-0.79,-1.46) {$\vecB$};
+
+    % 波长标注（上方电场）
+    \draw[<->, slate!60, line width=0.35pt]
+      (0.79,1.88) -- (3.93,1.88);
+    \node[font=\scriptsize\sffamily, text=slate, fill=paper, inner sep=1pt]
+      at (2.36,1.88) {$\lambda=2\pi/k$};
+  \end{scope}
+
+  % 底部信息
+  \node[anchor=west, font=\large, text=ink]
+    at ($(current page.south west)+(2.1,2.45)$) {\bookauthor};
+  \node[anchor=east, font=\small\sffamily, text=slate]
+    at ($(current page.south east)+(-2.1,2.45)$) {\bookdate};
+  \node[anchor=center, font=\scriptsize\sffamily, text=slate!70]
+    at ($(current page.south)+(0,1.75)$) {v\bookversion};
+\end{tikzpicture}
+\clearpage

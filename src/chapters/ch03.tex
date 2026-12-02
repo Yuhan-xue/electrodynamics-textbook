@@ -1,0 +1,818 @@
+% =====================================================================
+%  第 3 章  电介质与静电边界条件（重写稿）
+%  只依赖 electrodynamics.sty 提供的接口
+% =====================================================================
+\chapter{电介质与静电边界条件}\label{ch:dielectrics}
+
+\epigraph{电的作用并不从导体出发、穿过介质到达另一个导体；能量就储存在介质之中。}{麦克斯韦《电磁通论》，1873（意译）}
+
+\chapterlead{冬天用塑料梳子梳几下头，再把梳子靠近一股细水流，水流会弯向梳子。梳子没有碰到水，水也没有把电荷搬到梳子上；弯折来自水分子被电场拉出的取向，是介质在分子尺度上对场的响应。微波炉把同一种响应用在另一个频段：2.45 GHz 的电场让水分子反复转向，转向跟不上，能量就留下变成热。真空的高斯定理只认电荷；场里一旦有物质，电荷就分成可以搬运的自由电荷与只能随场重排的束缚电荷，后者被收进一个宏观矢量——极化强度 $\vect{P}$。把 $\vect{P}$ 与 $\eps_0\vecE$ 合并成电位移 $\vect{D}$，方程的源重新只剩自由电荷；界面上的跃变、介质中的能量密度、介质被场吸入的力，都从这一个定义长出来，而分子极化率与宏观 $\eps_r$ 之间由 Clausius--Mossotti 关系接通。}
+
+\begin{goal}
+\begin{itemize}[label=$\square$]
+  \item 对电子、离子、取向三种极化机制，各说出微观图像、极化率量级与特征频率；能由永久偶极矩与温度算出取向极化率。
+  \item 能在含介质问题中先用 $\vect{D}$ 的高斯定理求出 $\vect{D}$，再回代出 $\vecE$ 与 $\vect{P}$，并由 $\vect{P}$ 算出束缚电荷。
+  \item 能写出介质界面的法向与切向边界条件，说明场线折射满足 $\tan\theta_1/\tan\theta_2=\eps_1/\eps_2$，并把导体表面当作这一框架的极限。
+  \item 能计算含介质电容器的能量与介质受力，并能用 Clausius--Mossotti 关系由 $\eps_r$ 反推分子极化率。
+\end{itemize}
+\end{goal}
+
+\begin{route}
+\begin{itemize}[label=$\triangleright$]
+  \item 最短路径：\cref{sec:d-field} $\to$ \cref{sec:bc} $\to$ \cref{sec:conductor}。先拿到 $\vect{D}$ 与边界条件，跳过频率依赖与局域场。
+  \item 标准路径：按 \cref{sec:polarization} 到 \cref{sec:local-field} 的顺序读，做完每节例题。八道例题分三类：求场、求电荷、求能量。
+  \item 深入路径：\cref{sec:polarization} 的频率部分接第~\labelcref{ch:waves}~章的介质色散，\cref{sec:local-field} 接铁电体与结构相变。
+\end{itemize}
+\end{route}
+
+% =====================================================================
+\section{极化：从分子响应到连续介质}\label{sec:polarization}
+\index{电介质}\index{极化}
+
+给平行板电容器充上电，再把一块玻璃板插进两板之间——这个实验你可能做过：极板上的电荷没有变，静电计的读数却降了一截。玻璃两端同时出现等量异号的电荷，抽走玻璃，它们又消失。这些电荷没有沿导线迁移，而是被分子尺度的位移锁在原地——材料对电场的这种响应称为极化（polarization）。宏观看，它只需要一个矢量：单位体积内的电偶极矩。这个矢量怎么来、能跟到多高的频率，取决于分子能被拉动的三种方式。
+
+\subsection{三种微观机制}\label{subsec:mechanisms}
+\index{极化!电子极化}\index{极化!离子极化}\index{极化!取向极化}\index{极化率}
+
+分子能做的位移只有三类，区别在"什么被拉开"与"多快能跟上"。正负电荷中心一错开，就得到一个偶极矩；三类机制的偶极矩量级相差约两个数量级，特征频率则横跨五个数量级。先看最轻、也是最快的一种。
+
+\textbf{电子极化。}外场把电子云相对原子核推开。取半径为 $a$ 的均匀带电球模型：电子云中心相对核偏移 $x$ 时，云在核处产生的场为 $-ex/(4\pi\eps_0a^3)$，它与外场之和为零，于是
+\begin{equation}
+x=\frac{4\pi\eps_0a^3}{e}E,\qquad p=ex=4\pi\eps_0a^3E\equiv\alpha_eE .
+\label{eq:alpha-electronic}
+\end{equation}
+取 $a=0.05\,\mathrm{nm}$，得 $\alpha_e\approx1.5\times10^{-41}\,\mathrm{F\cdot m^2}$，与氢原子实测的 $7.4\times10^{-41}\,\mathrm{F\cdot m^2}$ 同量级；差别来自量子力学把电子云抹开，经典球模型只给出标度。电子极化的响应时间由电子跃迁能量决定，约 $10^{-16}$–$10^{-15}\,\mathrm{s}$，特征频率落在紫外。
+
+\textbf{离子极化。}离子晶体中正负离子沿相反方向位移。NaCl 的静态相对介电常数为 5.9，可见光频段只剩 2.25，差值 3.65 来自离子位移。晶格常数 0.564 nm 给出离子数密度 $N=1.1\times10^{28}\,\mathrm{m^{-3}}$，由 $\eps_0\Delta\eps\approx N\alpha_i$ 反推 $\alpha_i\approx2.9\times10^{-39}\,\mathrm{F\cdot m^2}$，是同一晶体中电子极化率（由 $n^2=2.25$ 反推约 $1.0\times10^{-39}$）的三倍：离子的质量是电子的 $10^4$ 倍以上，但正负离子间的回复力来自短程势，比原子内的库仑回复软得多。离子极化的共振频率在 $10^{12}$–$10^{13}\,\si{Hz}$。
+
+\textbf{取向极化。}极性分子有永久偶极矩。水分子 $p_0=6.1\times10^{-30}\,\mathrm{C\cdot m}$；无外场时热运动使取向各向同性，宏观极化为零，外场只给出一个取向优势。这类极化不改变分子内的电荷分布，只改变取向分布，因此强烈依赖温度，特征频率由分子转动决定，在 $10^{9}$–$10^{11}\,\si{Hz}$。三种机制的对比见\cref{tab:mechanisms}。
+
+\begin{table}[htbp]
+\centering\small
+\caption{三种极化机制。第二列为位移的自由度，第三列为分子极化率的量级（SI 单位），第四列为该机制开始跟不上的特征频率，第五列为典型材料。取向极化率比电子极化率大约两个量级，极性液体的静态相对介电常数因此可以达到 80。}
+\label{tab:mechanisms}
+\begin{tabular}{@{}p{1.3cm}p{3.7cm}p{2.9cm}p{3.2cm}p{2.9cm}@{}}
+\toprule
+机制 & 位移 & $\alpha/(\mathrm{F\cdot m^2})$ & 特征频率 & 典型 \\
+\midrule
+电子 & 电子云相对原子核 & $10^{-41}$–$10^{-40}$ & $10^{15}\,\si{Hz}$（紫外） & 所有原子、分子 \\
+离子 & 正负离子的相对位移 & $10^{-40}$–$10^{-39}$ & $10^{12}$–$10^{13}\,\si{Hz}$（红外） & NaCl 等离子晶体 \\
+取向 & 永久偶极的转向 & $10^{-39}$ & $10^{9}$–$10^{11}\,\si{Hz}$（微波） & 水等极性分子 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{取向极化：热运动与电场的竞争}\label{subsec:orientation}
+\index{取向极化}\index{朗之万函数}
+
+把水分子放进电场，它想转向场的方向；300 K 的热运动不同意，两者的竞争由一个无量纲数 $p_0E/kT$ 决定。这个数小，取向只是略微偏向；大，才会饱和。先算平均取向：偶极子在电场中的能量为 $-p_0E\cos\theta$，热平衡下取向按 Boltzmann 分布加权，$\cos\theta$ 的平均为
+\begin{equation}
+\langle\cos\theta\rangle
+=\frac{\int_0^\pi\cos\theta\,\ee^{p_0E\cos\theta/kT}\sin\theta\,\dd\theta}
+{\int_0^\pi\ee^{p_0E\cos\theta/kT}\sin\theta\,\dd\theta}
+=\coth x-\frac1x\equiv L(x),\qquad x=\frac{p_0E}{kT}.
+\label{eq:langevin}
+\end{equation}
+$L(x)$ 称为朗之万函数。弱场 $x\ll1$ 时 $L(x)\approx x/3$，于是
+\begin{equation}
+P=Np_0\langle\cos\theta\rangle=\frac{Np_0^2}{3kT}E\equiv N\alpha_{\mathrm{or}}E,
+\qquad \alpha_{\mathrm{or}}=\frac{p_0^2}{3kT}.
+\label{eq:alpha-orient}
+\end{equation}
+对水，$T=300\,\mathrm K$ 给出 $\alpha_{\mathrm{or}}=3.0\times10^{-39}\,\mathrm{F\cdot m^2}$，与离子晶体中离子位移的贡献相当。弱场条件比预想的宽松：$E=10^6\,\si{V/m}$ 时 $p_0E/kT\approx1.5\times10^{-3}$，朗之万函数仍在线性区；只有 $10^{10}\,\si{V/m}$ 量级的激光场才接近饱和，$L(x)\to1$。
+
+$\alpha_{\mathrm{or}}\propto1/T$：温度升高，热运动破坏取向，介电常数下降。极性液体与无极性液体的这一差别可以测出来：水的 $\eps_r$ 从 0 °C 的 87.9 降到 100 °C 的 55.3，而无极性的苯在同样温区内只从 2.28 变到 2.24。
+
+\subsection{极化强度与束缚电荷}\label{subsec:bound-charge}
+\index{极化强度}\index{束缚电荷}
+
+单个分子的偶极矩看不见、也测不到，能测量的总是它们的集体效果。把体积元里的偶极矩求和，再让体积元缩小，就得到连续介质语言里的那个矢量。
+
+\begin{definition}{极化强度}{def:polarization}
+单位体积内的电偶极矩称为\textbf{极化强度}：
+\begin{equation}
+\vect{P}=\lim_{\Delta V\to0}\frac{1}{\Delta V}\sum_i\vect{p}_i ,
+\label{eq:polarization-density}
+\end{equation}
+单位为 $\si{C/m^2}$，与面电荷密度相同。对线性各向同性介质，$\vect{P}=\eps_0\chi_e\vecE$，$\chi_e$ 称为电极化率。
+\end{definition}
+
+极化后的介质整体仍中性，但电荷在表面上露头，也可能在内部堆起来。这些电荷不能沿介质迁移，称为束缚电荷（bound charge）；名字里有"束缚"，它们产生的电场却与自由电荷没有区别。
+
+取一个闭合面 $S$：穿过面元 $\dd S$ 的偶极子把一端电荷留在面内，净效果是面内多出 $-\vect{P}\cdot\unitvec{n}\,\dd S$。对闭合面积分并用散度定理，
+\begin{equation}
+Q_b=-\oint_S\vect{P}\cdot\unitvec{n}\,\dd S=-\int_V\divg\vect{P}\,\dd V
+\quad\Longrightarrow\quad
+\rho_b=-\divg\vect{P}.
+\label{eq:rho-bound}
+\end{equation}
+在介质与其它介质的界面上，未被抵消的端点电荷给出面密度
+\begin{equation}
+\sigma_b=\vect{P}\cdot\unitvec{n},
+\label{eq:sigma-bound}
+\end{equation}
+其中 $\unitvec{n}$ 从该介质指向外部。均匀极化时 $\divg\vect{P}=0$，体内没有束缚电荷，只有表面电荷；非均匀极化时体内才出现 $\rho_b$。例如 $\vect{P}=kx\,\unitvec{x}$ 给出 $\rho_b=-k$，同时两个端面带上相反的面电荷。束缚电荷与自由电荷的唯一区别是能否移动；在库仑定律与高斯定理中，两者的地位相同。
+
+\subsection{退极化场}\label{subsec:depolarization}
+\index{退极化场}
+
+介质被极化之后，它自己产生的束缚电荷也在介质内部造出一份场。这份场总与 $\vect{P}$ 反向，把分子往回拉；它叫退极化场，大小由样品的形状决定，与外场多强无关。同样一块极化强度，做成薄板、长圆柱还是球，内部的场可以差三倍。先算最容易算的一种。
+
+\begin{example}{均匀极化球的退极化场}{ex:depolarization}
+\difficulty{基础}
+半径为 $R=1.0\,\mathrm{cm}$ 的介质球被均匀极化，极化强度 $P=2.0\times10^{-6}\,\si{C/m^2}$，方向沿 $+z$。求表面束缚电荷分布与球内电场，并在极点上用边界条件校验。
+\tcblower
+\textbf{(a) 表面束缚电荷。}表面外法向 $\unitvec{n}=\unitvec{r}$，由\eqref{eq:sigma-bound}，$\sigma_b=P\cos\theta$：北半球为正、南半球为负，赤道为零，峰值为 $\pm2.0\times10^{-6}\,\si{C/m^2}$。
+
+\textbf{(b) 球内场。}球内没有自由电荷，$\divg\vect{P}=0$，唯一的矢量是 $\vect{P}$，问题又具有平移对称性，故 $\vecE$ 只能正比于 $\vect{P}$ 且处处相同。在球心作库仑积分：
+\[
+\vecE(0)=\frac{1}{4\pi\eps_0}\oint\frac{\sigma_b(\unitvec{r}')\,(-\unitvec{r}')}{R^2}\,\dd S'
+=-\frac{\vect{P}}{4\pi\eps_0R^2}\oint\cos\theta'\,\unitvec{r}'\,\dd S'.
+\]
+对称性要求 $\oint n_in_j\,\dd S=\frac{4\pi R^2}{3}\delta_{ij}$：该积分只能是 $\delta_{ij}$ 的倍数，取迹并用 $\vect{n}\cdot\vect{n}=1$ 定出系数。于是
+\[
+\vecE(0)=-\frac{\vect{P}}{4\pi\eps_0R^2}\cdot\frac{4\pi R^2}{3}=-\frac{\vect{P}}{3\eps_0},
+\]
+数值为 $E=7.5\times10^{4}\,\si{V/m}$，方向与 $\vect{P}$ 相反。
+
+\textbf{(c) 球外与校验。}球外是偶极场，偶极矩 $\vect{p}=\frac43\pi R^3\vect{P}=8.4\times10^{-12}\,\mathrm{C\cdot m}$。北极点处 $E_{\mathrm{out}}=\frac{2p}{4\pi\eps_0R^3}=1.5\times10^{5}\,\si{V/m}$，沿 $+z$。法向边界条件给出 $E_{\mathrm{out},n}-E_{\mathrm{in},n}=2.26\times10^{5}\,\si{V/m}$，而 $\sigma_b/\eps_0=2.0\times10^{-6}/8.854\times10^{-12}=2.26\times10^{5}\,\si{V/m}$，两者一致。
+
+讨论：球内的场是均匀的，这一点并不显然——表面电荷按 $\cos\theta$ 变化，积分却给出与位置无关的结果。削弱的系数 $-1/3$ 只由形状决定：无限大平板为 $-1$，沿轴无限长圆柱为 $0$。同一个 $1/3$ 在局域场一节里会以相反符号再出现一次，那不是巧合。
+\end{example}
+
+\subsection{频率依赖与复介电常数}\label{subsec:frequency}
+\index{复介电常数}\index{德拜弛豫}\index{介电损耗}\index{色散}
+
+同一杯水，用直流电桥量出的 $\eps_r$ 是 80，用可见光量出的只有 1.77。不是水变了，是频率变了：取向极化在微波以上就跟不上场，电子云却还能跟到紫外。介电常数因此是频率的函数。
+
+把每一种机制看成带弛豫时间 $\tau$ 的响应：
+\begin{equation}
+\tau\frac{\dd\vect{P}}{\dd t}+\vect{P}=\eps_0\Delta\eps\,\vecE(t),
+\label{eq:debye-eq}
+\end{equation}
+其中 $\Delta\eps=\eps_s-\eps_\infty$ 是该机制贡献的台阶高度。对 $\ee^{-\ii\omega t}$ 的时谐场，$\dd/\dd t\to-\ii\omega$，解出
+\begin{equation}
+\vect{P}(\omega)=\frac{\eps_0\Delta\eps}{1-\ii\omega\tau}\vecE(\omega)
+\quad\Longrightarrow\quad
+\eps(\omega)=\eps_\infty+\frac{\Delta\eps}{1-\ii\omega\tau}
+=\eps'(\omega)-\ii\eps''(\omega),
+\label{eq:debye}
+\end{equation}
+\begin{equation}
+\eps'(\omega)=\eps_\infty+\frac{\Delta\eps}{1+\omega^2\tau^2},\qquad
+\eps''(\omega)=\frac{\Delta\eps\,\omega\tau}{1+\omega^2\tau^2}.
+\label{eq:debye-parts}
+\end{equation}
+$\eps'$ 在 $\omega\tau=1$ 附近下降半个台阶，$\eps''$ 在同一频率取峰值 $\Delta\eps/2$。$\eps''$ 描述损耗：时间平均的耗散功率密度为 $\frac12\omega\eps_0\eps''|\vecE|^2$。
+
+水在 $25\,^\circ\mathrm C$ 的静态值为 78.5，可见光频段为 1.77，德拜拟合给出 $\eps_\infty\approx5$、$\tau=8.2\,\mathrm{ps}$，即 $f=1/(2\pi\tau)=19\,\mathrm{GHz}$。微波炉的 2.45 GHz 落在损耗峰的低频侧，$\eps''$ 仍有 9 左右，水在厘米量级的深度内把场能转化为热。三种机制叠加后的完整曲线见\cref{fig:mechanisms}。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.60cm,y=0.60cm,font=\small,>=Stealth]
+  \draw[->,thick] (0,0) -- (15.8,0) node[below] {$\log_{10}(f/\si{Hz})$};
+  \draw[->,thick] (0,0) -- (0,6.8) node[left] {$\eps'/\eps_0,\ \eps''/\eps_0$};
+  \foreach \x/\lab in {0/3,3/6,6/9,9/12,12/15,15/18}{
+    \draw[slate] (\x,0.08) -- (\x,-0.08) node[below,font=\scriptsize] {$\lab$};
+  }
+  \foreach \y in {1,3,5}{
+    \draw[slate] (0.08,\y) -- (-0.08,\y) node[left,font=\scriptsize] {$\y$};
+  }
+  \draw[very thick,primary] plot[smooth] coordinates {
+    (0,5.80) (3.5,5.80) (4.5,5.79) (5.2,5.77) (5.7,5.72) (6.0,5.68)
+    (6.3,5.52) (6.5,5.30) (6.8,4.76) (7.0,4.30) (7.2,3.83) (7.5,3.30)
+    (7.8,2.99) (8.0,2.92) (8.5,2.82) (9.0,2.80) (9.3,2.74) (9.5,2.60)
+    (9.8,2.36) (10.0,2.20) (10.2,2.02) (10.5,1.80) (10.8,1.70) (11.0,1.65)
+    (11.5,1.51) (11.8,1.40) (12.0,1.30) (12.3,1.19) (12.5,1.10) (12.8,1.045)
+    (13.0,1.024) (13.5,1.005) (14.0,1.001) (15.0,1.00)};
+  \draw[very thick,accent,dashed] plot[smooth] coordinates {
+    (0,0.00) (4.0,0.00) (4.6,0.01) (5.0,0.03) (5.4,0.07) (5.8,0.18)
+    (6.2,0.45) (6.6,0.85) (6.8,1.10) (7.0,1.50) (7.2,1.10) (7.4,0.85)
+    (7.8,0.42) (8.2,0.20) (8.6,0.10) (9.0,0.15) (9.4,0.29) (9.8,0.50)
+    (10.0,0.60) (10.2,0.50) (10.6,0.30) (11.0,0.18) (11.3,0.18) (11.6,0.22)
+    (12.0,0.30) (12.4,0.20) (12.8,0.11) (13.2,0.06) (13.6,0.03) (14.0,0.01) (15.0,0.00)};
+  \node[primary,font=\scriptsize] at (2.4,6.15) {$\eps_s$};
+  \node[primary,font=\scriptsize] at (8.7,3.10) {$\eps_i$};
+  \node[primary,font=\scriptsize] at (13.7,1.35) {$\eps_\infty$};
+  \draw[very thick,primary] (12.5,4.9) -- (13.3,4.9) node[right,font=\scriptsize] {$\eps'$};
+  \draw[very thick,accent,dashed] (12.5,4.3) -- (13.3,4.3) node[right,font=\scriptsize] {$\eps''$};
+  \node[slate,font=\scriptsize] at (4.7,0.45) {取向};
+  \node[slate,font=\scriptsize] at (8.5,0.45) {离子};
+  \node[slate,font=\scriptsize] at (10.9,0.45) {电子};
+\end{tikzpicture}
+\caption{三种极化机制的频率响应（按德拜弛豫绘制的示意曲线，不是某一种材料的实测数据）。横轴为频率的对数 $\log_{10}(f/\si{Hz})$，从 $1\,\mathrm{kHz}$ 到 $1\,\mathrm{EHz}$；纵轴为相对介电常数的实部 $\eps'/\eps_0$（实线）与虚部 $\eps''/\eps_0$（虚线）。取三个台阶高度 $\Delta\eps=3.0,\,1.2,\,0.6$，特征频率 $10^{10}$、$10^{13}$、$10^{15}\,\si{Hz}$，分别对应取向、离子、电子机制。每越过一个特征频率，$\eps'$ 下降一个台阶，$\eps''$ 在同一频率出现高度为 $\Delta\eps/2$ 的损耗峰；从直流到紫外介电常数单调减小，这就是介质色散。}
+\label{fig:mechanisms}
+\end{figure}
+
+% =====================================================================
+\section{电位移矢量}\label{sec:d-field}
+\index{电位移矢量}\index{本构关系}
+
+做实验时，你能控制的只有极板上搬来的自由电荷；分子上的束缚电荷既数不清，也碰不到。如果高斯定理的右端永远带着 $\rho_b$，方程就没法拿来算场。把 $\rho_b$ 移到等号另一边，源就只剩自由电荷：
+\[
+\divg\vecE=\frac{\rho_f+\rho_b}{\eps_0}=\frac{\rho_f-\divg\vect{P}}{\eps_0}
+\quad\Longrightarrow\quad
+\divg(\eps_0\vecE+\vect{P})=\rho_f .
+\]
+
+\begin{definition}{电位移矢量}{def:d-field}
+\begin{equation}
+\vect{D}\equiv\eps_0\vecE+\vect{P},\qquad
+\divg\vect{D}=\rho_f,\qquad
+\oint_S\vect{D}\cdot\dd\vect{S}=Q_f .
+\label{eq:d-definition}
+\end{equation}
+$\vect{D}$ 的源只有自由电荷，单位与 $\vect{P}$ 相同，为 $\si{C/m^2}$。
+\end{definition}
+
+含介质的问题有一条固定走法：由自由电荷的对称性，用\eqref{eq:d-definition}定出 $\vect{D}$，再由本构关系得到 $\vecE$，最后由 $\vect{P}=\vect{D}-\eps_0\vecE$ 得到极化强度与束缚电荷。
+
+$\vect{D}$ 的积分只涉及自由电荷，通常比直接积分 $\vecE$ 容易；代价是必须先知道介质的 $\eps$，否则回不到场。也正因为如此，$\vect{D}$ 常被误当成"介质中的电场"——它其实是自由电荷的计数器。
+
+对线性、各向同性、均匀（LIH）介质，
+\begin{equation}
+\vect{P}=\eps_0\chi_e\vecE,\qquad
+\vect{D}=\eps_0(1+\chi_e)\vecE=\eps_0\eps_r\vecE=\eps\vecE,\qquad
+\eps_r=1+\chi_e .
+\label{eq:constitutive}
+\end{equation}
+\index{相对介电常数}\index{各向同性介质}
+$\chi_e$ 与 $\eps_r$ 都是无量纲数；真空给出 $\chi_e=0$、$\eps_r=1$。各向异性晶体的 $\eps$ 是二阶张量，$\vect{D}$ 与 $\vecE$ 不再同向；铁电体的 $\vect{P}$ 与 $\vecE$ 呈滞回关系，$\eps_r$ 甚至可以是负的微分介电常数。常见材料的静态值见\cref{tab:permittivity}。
+
+\subsection{介质中的泊松方程}\label{subsec:poisson}
+\index{泊松方程}\index{边值问题}
+引入 $\vect{D}$ 之后，边值问题的形式几乎没变。把 $\vecE=-\grad\phi$ 与 $\vect{D}=\eps\vecE$ 代入 $\divg\vect{D}=\rho_f$，得到
+\begin{equation}
+\divg(\eps\grad\phi)=-\rho_f .
+\label{eq:poisson-dielectric}
+\end{equation}
+均匀介质中 $\eps$ 与位置无关，\eqref{eq:poisson-dielectric} 退化为 $\lap\phi=-\rho_f/\eps$：泊松方程的形式不变，右端只是除以介电常数；没有自由电荷的区域满足拉普拉斯方程 $\lap\phi=0$。
+
+分区均匀的介质中，每一区内部解泊松方程，分界面上要求电势连续、法向 $\vect{D}$ 的跃变等于自由面电荷：
+\begin{equation}
+\phi_1=\phi_2,\qquad
+\eps_1\frac{\partial\phi_1}{\partial n}-\eps_2\frac{\partial\phi_2}{\partial n}=\sigma_f .
+\label{eq:interface-potential}
+\end{equation}
+第一式是切向 $\vecE$ 连续的另一种写法——电势不能跃变；第二式就是\eqref{eq:bc-normal}。再加上导体表面的 $\phi=$ 常数与无穷远处的衰减，边值问题的解唯一。唯一性保证：无论用高斯定理、分离变量还是镜像法，只要所得解满足方程与全部边界条件，它就是物理场，无需再验证其他候选。
+
+同一边值问题还有变分表述：边界电势固定时，真实电势使 $\frac12\int\eps|\grad\phi|^2\dd V$ 取极小。这条原理不能直接用来求介质受力，因为插入介质改变的是 $\eps$ 的分布，而不是边界电势；求力仍要对电容或能量求导数。
+
+\begin{table}[htbp]
+\centering\small
+\caption{常见材料的相对介电常数（静态值，除非另注）。数值随温度、频率与纯度变化，表中只给量级与范围；水的光频值由折射率 $n=1.33$ 的平方给出，与静态值相差四十余倍，正是取向极化在微波频段失效的直接证据。}
+\label{tab:permittivity}
+\begin{tabular}{@{}p{4.2cm}p{3.4cm}p{7.2cm}@{}}
+\toprule
+材料 & $\eps_r$ & 说明 \\
+\midrule
+真空 & 1 & 精确值，$\eps_0=8.854\times10^{-12}\,\mathrm{F/m}$ \\
+空气 & 1.00059 & 一个大气压，光学与静电几乎不分 \\
+聚四氟乙烯 & 2.1 & 电子极化为主，损耗极低 \\
+玻璃 & 4–10 & 成分依赖，含离子位移 \\
+云母 & 5–7 & 层状结构，各向异性 \\
+水（静态） & 80.4 & 20 °C，取向极化充分响应 \\
+水（光频） & 1.77 & $n^2$，取向与离子机制都跟不上 \\
+氯化钠 & 5.9 & 离子晶体，静态与光频差 3.65 \\
+钛酸钡 & $10^{3}$–$10^{4}$ & 铁电体，非线性、有滞回 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{example}{平行板电容器中的场与电荷}{ex:parallel-plate}
+\difficulty{基础}
+面积为 $1.0\times10^{-2}\,\mathrm{m^2}$、间距 $1.0\,\mathrm{mm}$ 的平行板电容器充满 $\eps_r=4.0$ 的介质，极板上的自由电荷面密度为 $\sigma_f=2.0\times10^{-6}\,\si{C/m^2}$。求介质中的 $\vect{D}$、$\vecE$、$\vect{P}$、束缚电荷面密度，以及极板间的电压与电容。
+\tcblower
+\textbf{(a) 电位移。}极板是导体，界面法向指向介质，$D_n=\sigma_f$，故 $D=2.0\times10^{-6}\,\si{C/m^2}$，方向从正极板指向负极板。
+
+\textbf{(b) 场与极化。}由\eqref{eq:constitutive}，
+\[
+E=\frac{D}{\eps_0\eps_r}=\frac{2.0\times10^{-6}}{8.854\times10^{-12}\times4.0}
+=5.6\times10^{4}\,\si{V/m},
+\]
+\[
+P=D-\eps_0E=2.0\times10^{-6}-5.0\times10^{-7}=1.5\times10^{-6}\,\si{C/m^2},
+\]
+也可由 $P=(\eps_r-1)\eps_0E=3\times8.854\times10^{-12}\times5.65\times10^{4}$ 得到同一结果。
+
+\textbf{(c) 束缚电荷。}与正极板相邻的介质面上 $\unitvec{n}$ 指向极板，$\sigma_b=\vect{P}\cdot\unitvec{n}=-P=-1.5\times10^{-6}\,\si{C/m^2}$；另一面为 $+1.5\times10^{-6}\,\si{C/m^2}$。介质内场等于自由与束缚电荷面密度之差除以 $\eps_0$：$(2.0-1.5)\times10^{-6}/8.854\times10^{-12}=5.6\times10^{4}\,\si{V/m}$，与上面一致。
+
+\textbf{(d) 电压与电容。}
+\[
+V=Ed=5.65\times10^{4}\times1.0\times10^{-3}=56.5\,\mathrm V,\qquad
+C=\frac{\eps_0\eps_rA}{d}=3.54\times10^{-10}\,\mathrm F=354\,\mathrm{pF},
+\]
+验算 $Q=\sigma_fA=2.0\times10^{-8}\,\mathrm C$，$Q/C=56.5\,\mathrm V$。
+
+讨论：自由电荷不变时，填充介质把电压压到真空的 $1/\eps_r$，把电容抬到 $\eps_r$ 倍。$\vect{D}$ 由自由电荷决定，与介质无关；被介质削弱的始终是 $\vecE$。这条分工在后面每一道含介质的题里都会重复出现。
+\end{example}
+
+\begin{warning}{$\vect{D}$ 不是力场}{warn:d-not-force}
+拿 $q\vect{D}$ 算电荷受力，是把辅助量当成了力场。受力始终是 $q\vecE$；在 $\eps_r=80$ 的水里这样算，力会放大八十倍。另一个常见默认是 $\vect{D}$ 与 $\vecE$ 处处同向——只有各向同性介质才成立，各向异性晶体里两者由张量 $\eps_{ij}$ 联系（$D_i=\eps_{ij}E_j$），一般不同向。还有一点容易混：$\vect{D}$ 与 $\vect{P}$ 单位相同，但真空中 $\vect{P}=0$ 而 $\vect{D}=\eps_0\vecE\ne0$，两者不能互相替代。
+\end{warning}
+
+\begin{series}{等离子体物理}
+德拜屏蔽处理的是另一种"介质"：源电荷周围没有束缚偶极，只有可以自由移动的电子和离子。它们按 Boltzmann 分布重新排布，把点电荷的势从 $1/r$ 改造成 $\ee^{-r/\lambda_D}/r$，屏蔽长度为
+\[
+\lambda_D=\sqrt{\frac{\eps_0kT_e}{ne^2}} ,
+\]
+在 $T_e=1\,\mathrm{eV}$、$n=10^{15}\,\mathrm{m^{-3}}$ 的实验室等离子体中约为 $0.23\,\mathrm{mm}$。本章的框架可以整段搬用：不去逐分子求解，而是把介质对源的响应压缩成一个数或一个函数，再让它进入场方程。等离子体压缩后的响应是频率的函数 $\eps(\omega)=1-\omega_p^2/\omega^2$，它在 $\omega<\omega_p$ 时为负，波不能传播、只能指数衰减；第~\labelcref{ch:waves}~章的截止频率判据就是这件事。与电介质对照：束缚电荷就地响应，响应长度为零；等离子体的响应长度是 $\lambda_D$，而 $\omega_p=\sqrt{ne^2/(\eps_0m)}$ 给出响应的最快时间尺度。
+\end{series}
+
+% =====================================================================
+\section{静电边界条件}\label{sec:bc}
+\index{边界条件}\index{场线折射}
+
+两根不同的介质粘在一起，界面两侧的 $\eps$ 不同，场不可能两边都保持原样：不是法向分量跳，就是切向分量跳。跳多少与材料细节无关，只由两个积分方程在界面上的极限决定。
+
+把高斯面压扁成一只药盒，把积分回路压成紧贴界面的一条长方形，两条跃变关系就到手了。它们加上远场条件或导体边界，足以定出分区均匀介质中的场。
+
+\subsection{法向分量}\label{subsec:bc-normal}
+
+先看穿过界面的通量。取一个扁药盒：两个底面分别在两种介质中、面积均为 $\Delta S$，厚度 $h\to0$，法向 $\unitvec{n}$ 从介质 1 指向介质 2。对药盒用高斯定理时取外法向，上、下底面分别为 $\unitvec{n}$ 与 $-\unitvec{n}$；侧面的通量正比于 $h$ 而趋于零，只剩两个底面：
+\begin{equation}
+(D_{2n}-D_{1n})\,\Delta S=Q_f=\sigma_f\,\Delta S
+\quad\Longrightarrow\quad
+D_{2n}-D_{1n}=\sigma_f ,
+\label{eq:bc-normal}
+\end{equation}
+其中 $D_{in}\equiv\vect{D}_i\cdot\unitvec{n}$，$\sigma_f$ 是界面上的自由面电荷密度。无自由面电荷时 $D_{1n}=D_{2n}$，法向电位移连续。
+
+注意 $\sigma_f$ 只含自由电荷：若界面上还有极化电荷，它已经通过 $\vect{D}$ 的定义被吸收，不能再写入\eqref{eq:bc-normal}。若要用总电荷，就得写成 $\eps_0(E_{2n}-E_{1n})=\sigma_f+\sigma_b$。两式互为校验，混用则必然出错。
+
+\subsection{切向分量}\label{subsec:bc-tangent}
+
+再看沿界面的环流。取紧贴界面的矩形回路：两条长边分别在两种介质中、长度均为 $\ell$，短边 $h\to0$。对回路用环路定理，短边的贡献趋于零，$\oint\vecE\cdot\dd\vect{l}=0$ 给出
+\begin{equation}
+E_{2t}=E_{1t},\qquad\text{或}\qquad
+\unitvec{n}\times(\vecE_2-\vecE_1)=0 .
+\label{eq:bc-tangent}
+\end{equation}
+切向电场在界面上连续，与界面有无电荷无关。这条条件等价于"静电场的切向分量不能推动电荷沿界面移动"，否则电荷会重新分布直到它成立。
+
+\subsection{场线折射}\label{subsec:refraction}
+\index{自由电荷}
+
+场线穿过界面时会不会像光线那样折一下？会，折法可以直接从上面两条条件读出来。设界面无自由电荷，两种介质都是线性各向同性，介电常数分别为 $\eps_1$、$\eps_2$，取 $\theta$ 为场与法线的夹角。切向连续给出 $E_1\sin\theta_1=E_2\sin\theta_2$；法向连续给出 $\eps_1E_1\cos\theta_1=\eps_2E_2\cos\theta_2$。两式相除，
+\begin{equation}
+\frac{\tan\theta_1}{\tan\theta_2}=\frac{\eps_1}{\eps_2},
+\label{eq:refraction}
+\end{equation}
+即场线进入 $\eps$ 较大的介质时向界面靠拢。$\vecE$ 与 $\vect{D}$ 的法向、切向分量此消彼长，两条场线朝相反方向偏折；\cref{fig:boundary}(c) 画出 $\eps_2>\eps_1$ 的情形。
+
+界面上的束缚电荷也可由 $\vect{P}$ 的跃变直接写出。对药盒用 $\divg\vect{P}$ 的积分形式，厚度趋于零时
+\begin{equation}
+\sigma_b=-\unitvec{n}_{12}\cdot(\vect{P}_2-\vect{P}_1),
+\label{eq:bc-bound}
+\end{equation}
+其中 $\unitvec{n}_{12}$ 从介质 1 指向介质 2。三条跃变关系就此凑齐：自由电荷给 $\vect{D}$ 的法向跃变，束缚电荷给 $\vect{P}$ 的法向跃变，两者相加给出 $\eps_0\vecE$ 的法向跃变。界面无自由电荷时，$\eps_0(E_{2n}-E_{1n})=\sigma_b$ 与\eqref{eq:bc-normal}自洽。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+% (a) 药盒
+\begin{scope}
+  \fill[mist] (-2.0,-1.3) rectangle (2.0,0);
+  \draw[thick] (-2.0,0) -- (2.0,0);
+  \node[slate,anchor=south west] at (-1.95,0.06) {介质 2，$\eps_2$};
+  \node[slate,anchor=north west] at (-1.95,-0.06) {介质 1，$\eps_1$};
+  \draw[thick,warm] (-0.6,-0.35) rectangle (0.6,0.35);
+  \node[warm,anchor=south] at (0,0.40) {药盒 $S$};
+  \draw[->,very thick,primary] (-0.3,-1.05) -- (-0.3,-0.10) node[below] {$\vect{D}_1$};
+  \draw[->,very thick,primary] (0.3,0.10) -- (0.3,1.05) node[above] {$\vect{D}_2$};
+  \draw[->,thick,slate] (1.35,0.05) -- (1.35,0.85) node[right] {$\unitvec{n}$};
+  \node[warm,font=\scriptsize] at (1.6,0.18) {$\sigma_f$};
+  \node[font=\small] at (0,-1.65) {(a)};
+\end{scope}
+% (b) 回路
+\begin{scope}[xshift=5.4cm]
+  \fill[mist] (-1.9,-0.9) rectangle (1.9,0);
+  \draw[thick] (-1.9,0) -- (1.9,0);
+  \node[slate,anchor=south west] at (-1.85,0.06) {介质 2};
+  \node[slate,anchor=north west] at (-1.85,-0.06) {介质 1};
+  \draw[thick,warm] (-1.0,-0.28) rectangle (1.0,0.28);
+  \draw[->,very thick,primary] (-0.65,-0.48) -- (0.65,-0.48) node[below] {$\vecE_1$};
+  \draw[->,very thick,primary] (-0.65,0.48) -- (0.65,0.48) node[above] {$\vecE_2$};
+  \draw[<->,slate] (1.15,-0.28) -- (1.15,0.28);
+  \node[slate,anchor=west] at (1.20,0) {$h\to0$};
+  \draw[<->,slate] (-1.0,-0.75) -- (1.0,-0.75) node[midway,below] {$\ell$};
+  \node[font=\small] at (0,-1.65) {(b)};
+\end{scope}
+% (c) 折射
+\begin{scope}[xshift=10.6cm]
+  \fill[mist] (-1.6,-1.3) rectangle (1.9,0);
+  \draw[thick] (-1.6,0) -- (1.9,0);
+  \draw[dashed,slate] (0,-1.3) -- (0,1.3);
+  \node[slate,anchor=south] at (0,1.32) {法线};
+  \draw[->,very thick,primary] (-0.6,-1.04) -- (0,0) node[above left] {$\vecE_1$};
+  \draw[->,very thick,primary] (0,0) -- (1.38,0.6) node[right] {$\vecE_2$};
+  \draw[slate] (0,-0.7) arc (270:240:0.7);
+  \node[slate] at (-0.45,-0.62) {$\theta_1$};
+  \draw[slate] (0,0.82) arc (90:66.5:0.82);
+  \node[slate] at (0.22,0.95) {$\theta_2$};
+  \node[font=\small] at (0,-1.65) {(c)};
+\end{scope}
+\end{tikzpicture}
+\caption{界面上的两种积分极限与场线折射。图中横线为介质分界面，浅色为介质 1。(a) 药盒形高斯面：厚度趋于零时只剩两个底面，法向 $\vect{D}$ 的跃变等于自由面电荷密度 $\sigma_f$；(b) 紧贴界面的矩形回路：短边趋于零时只剩两条长边，切向 $\vecE$ 连续，与界面电荷无关；(c) 无自由电荷时场线在界面折射，$\theta$ 从法线量起，$\tan\theta_1/\tan\theta_2=\eps_1/\eps_2$，图中 $\eps_2>\eps_1$，$\vecE_2$ 更贴近界面。}
+\label{fig:boundary}
+\end{figure}
+
+\begin{example}{双层介质电容器}{ex:two-layer}
+\difficulty{基础}
+平行板电容器两极板相距 $2.0\,\mathrm{mm}$，其间充满两层厚度各为 $1.0\,\mathrm{mm}$ 的介质，$\eps_{r1}=2.0$、$\eps_{r2}=4.0$，极板面积 $1.0\times10^{-2}\,\mathrm{m^2}$，自由电荷面密度 $\sigma_f=2.0\times10^{-6}\,\si{C/m^2}$。求两层中的场、极板电压、电容，以及界面上的净束缚电荷面密度。
+\tcblower
+\textbf{(a) 电位移。}两层中都没有自由电荷，界面上 $\sigma_f=0$，由\eqref{eq:bc-normal}，$D_1=D_2=D=\sigma_f=2.0\times10^{-6}\,\si{C/m^2}$，方向由正极板指向负极板。两层厚度相同、$\eps$ 不同，场就不同：
+\[
+E_1=\frac{D}{\eps_0\eps_{r1}}=1.13\times10^{5}\,\si{V/m},\qquad
+E_2=\frac{D}{\eps_0\eps_{r2}}=5.65\times10^{4}\,\si{V/m}.
+\]
+
+\textbf{(b) 电压与电容。}
+\[
+V=E_1d_1+E_2d_2=(1.13\times10^{5}+5.65\times10^{4})\times1.0\times10^{-3}=169\,\mathrm V,
+\]
+\[
+C=\frac{Q}{V}=\frac{2.0\times10^{-8}}{169}=1.18\times10^{-10}\,\mathrm F=118\,\mathrm{pF}.
+\]
+与两电容串联的公式核对：$C_1=177\,\mathrm{pF}$、$C_2=354\,\mathrm{pF}$，串联得 $1/(1/C_1+1/C_2)=118\,\mathrm{pF}$。
+
+\textbf{(c) 界面束缚电荷。}介质 1 的右表面贡献 $+P_1=+\eps_0(\eps_{r1}-1)E_1=1.0\times10^{-6}\,\si{C/m^2}$，介质 2 的左表面贡献 $-P_2=-\eps_0(\eps_{r2}-1)E_2=-1.5\times10^{-6}\,\si{C/m^2}$，净值为 $-5.0\times10^{-7}\,\si{C/m^2}$。用总电荷校验：$\eps_0(E_2-E_1)=-5.0\times10^{-7}\,\si{C/m^2}$，一致。
+
+讨论：两层串联时 $\vect{D}$ 相同、$\vecE$ 反比于 $\eps$，与电阻串联时电流相同、电压按电阻分配是同一个结构。界面上的净束缚电荷不为零，原因很简单：两层的 $P$ 不相等，跨过界面时没有抵消干净。
+\end{example}
+
+\begin{example}{斜入射到介质界面}{ex:oblique}
+\difficulty{提高}
+真空中电场 $\vecE_1$ 以 $\theta_1=30^\circ$（从法线量起）斜射到 $\eps_r=4.0$ 的介质平面，$E_1=1.0\times10^{5}\,\si{V/m}$。设界面无自由电荷。求介质内的场强与折射角，以及界面上的束缚电荷面密度。
+\tcblower
+\textbf{(a) 分解。}法向与切向分量分别为
+\[
+E_{1n}=E_1\cos30^\circ=8.66\times10^{4}\,\si{V/m},\qquad
+E_{1t}=E_1\sin30^\circ=5.00\times10^{4}\,\si{V/m}.
+\]
+
+\textbf{(b) 界面条件。}切向连续，$E_{2t}=E_{1t}=5.00\times10^{4}\,\si{V/m}$；法向 $D$ 连续，$\eps_0E_{1n}=\eps_0\eps_rE_{2n}$，故
+\[
+E_{2n}=\frac{E_{1n}}{\eps_r}=2.17\times10^{4}\,\si{V/m},\qquad
+E_2=\sqrt{E_{2n}^2+E_{2t}^2}=5.45\times10^{4}\,\si{V/m}.
+\]
+折射角由 $\tan\theta_2=E_{2t}/E_{2n}=2.31$ 给出 $\theta_2=66.6^\circ$，与\eqref{eq:refraction} 的 $\tan\theta_1/\tan\theta_2=1/4$ 一致。场线向界面靠拢。
+
+\textbf{(c) 束缚电荷。}界面无自由电荷，法向 $\vecE$ 的跃变全部由束缚电荷承担：
+\[
+\sigma_b=\eps_0(E_{2n}-E_{1n})=8.854\times10^{-12}\times(2.17-8.66)\times10^{4}
+=-5.75\times10^{-7}\,\si{C/m^2}.
+\]
+负号表示束缚电荷的场在介质一侧削弱入射场。
+
+讨论：只有法向分量被压缩，切向分量原样通过，所以折射角总大于入射角，场线向界面靠拢。偏折量并非随入射角单调增大：它在中间某个角度最大，垂直入射与掠入射两端都回到零。掠入射（$\theta_1\to90^\circ$）时 $\tan\theta_2\to\infty$，介质内的场几乎平行于界面。
+\end{example}
+
+% =====================================================================
+\section{导体表面}\label{sec:conductor}
+\index{导体}\index{表面电荷}
+
+把一块金属放进外场，自由电子会一直跑到内部场被完全抵消为止。这个过程远快于任何实验电路的上升沿，看到的是静电平衡：导体内部 $\vecE=0$，整个导体等势，表面处的场垂直于表面，净电荷只能摊在表面上。
+
+这四条不用重新推导。把它们与上节的界面条件对照，导体只是 $\eps_1\to\infty$ 的极限：切向场连续而内部为零，法向 $\vect{D}$ 的跃变则全部由表面自由电荷承担。
+
+\begin{theorem}{导体表面的静电边界条件}{thm:conductor}
+设导体外部紧邻表面的介质介电常数为 $\eps$，表面自由电荷面密度为 $\sigma$，外法向为 $\unitvec{n}$，则
+\begin{equation}
+\vecE_{\mathrm{in}}=0,\qquad
+E_n=\frac{\sigma}{\eps},\qquad
+E_t=0,\qquad
+\phi=\text{常数}.
+\label{eq:conductor-bc}
+\end{equation}
+\end{theorem}
+
+证明只需把\eqref{eq:bc-normal}与\eqref{eq:bc-tangent}用到导体—介质界面上：导体一侧 $\vect{D}_1=0$，故 $D_{2n}=\sigma_f$，即 $\eps E_n=\sigma$；切向连续给出 $E_{2t}=E_{1t}=0$。导体与介质界面上的 $\sigma$ 全是自由电荷，因此 $D_n=\sigma$ 是精确关系，而 $E_n=\sigma/\eps$ 要除以介质的介电常数。
+
+同一个带电导体，包上 $\eps_r=4$ 的介质后表面电荷不变，表面处的场降到四分之一，电势也降到四分之一，电容升为四倍。介质没有改变源，它改变了场与电势之间的换算率。
+
+电荷在表面上的分布由"表面必须是等势面"决定：曲率大的地方电荷密、场强，曲率小的地方电荷稀。避雷针与尖端放电利用的就是这一点：尖端处 $E_n=\sigma/\eps$ 可以超过空气的击穿场强 $3\times10^{6}\,\si{V/m}$，使空气电离形成导电通道。
+\index{尖端放电}
+
+\subsection{电容的串并联}\label{subsec:capacitors}
+\index{电容!串联}\index{电容!并联}
+同一只电容器，一半灌油、一半留空气，或者叠上三层不同的介质，怎么算？分区均匀的介质会把一只电容器拆成几只小电容器，拆法只有两种。
+
+界面垂直于场时，每一层中 $\vect{D}$ 相同、电压逐层相加，等效于串联：
+\begin{equation}
+\frac1C=\sum_i\frac{d_i}{\eps_iA} ;
+\label{eq:cap-series}
+\end{equation}
+界面平行于场时，各部分的电压相同、电荷相加，等效于并联：
+\begin{equation}
+C=\sum_i\frac{\eps_iA_i}{d} .
+\label{eq:cap-parallel}
+\end{equation}
+两条规则都可以由"先求 $\vect{D}$、再求 $\vecE$、最后沿场线积分得电压"推出，不必强记。判据是界面切割的是 $\vect{D}$ 线还是等势面：切割 $\vect{D}$ 线为串联，切割等势面为并联。
+
+真实的电容器很少只有一种介质，同轴电缆是常见的例子：内外导体之间的聚乙烯既支撑内导体，也承担绝缘。
+
+\begin{example}{同轴电缆的场与电容}{ex:coaxial}
+\index{同轴电缆}
+\index{电容!同轴电缆}
+内导体半径 $a=1.0\,\si{mm}$，外导体内半径 $b=4.0\,\si{mm}$，两者之间充满 $\eps_r=2.3$ 的聚乙烯，内导体单位长度带自由电荷 $\lambda=1.0\times10^{-8}\,\si{C/m}$。求（a）介质中的 $\vect{D}(r)$ 与 $\vecE(r)$；（b）内外导体间的电压；（c）单位长度电容；（d）场强最大的位置与数值，并说明充介质的作用。
+\par\medskip
+\textbf{(a) 场。}取长为 $l$、半径为 $r$ 的同轴圆柱面作高斯面：端面不贡献通量，侧面上 $\vect{D}$ 沿径向、大小均匀，包围的自由电荷为 $\lambda l$，故
+\begin{equation}
+D(r)\,2\pi rl=\lambda l \quad\Longrightarrow\quad \vect{D}=\frac{\lambda}{2\pi r}\,\unitvec{r} .
+\label{eq:coax-d}
+\end{equation}
+代入数值，$D(r)=1.59\times10^{-9}/r\,\si{C/m^2}$。介质中
+\begin{equation}
+E(r)=\frac{D}{\eps_0\eps_r}=\frac{\lambda}{2\pi\eps_0\eps_r\,r} ,
+\label{eq:coax-e}
+\end{equation}
+在 $r=a$ 处 $E=1.59\times10^{-6}/(8.854\times10^{-12}\times2.3)=7.8\times10^4\,\si{V/m}$。
+
+\textbf{(b) 电压。}场沿径向，电压是场沿径向从内导体到外导体的积分：
+\begin{equation}
+V=\int_a^b E\,\dd r=\frac{\lambda}{2\pi\eps_0\eps_r}\ln\frac{b}{a}
+=\frac{1.0\times10^{-8}}{2\pi\times8.854\times10^{-12}\times2.3}\ln4=108\,\si{V} .
+\label{eq:coax-v}
+\end{equation}
+
+\textbf{(c) 电容。}单位长度电容 $C'=\lambda/V$：
+\begin{equation}
+C'=\frac{2\pi\eps_0\eps_r}{\ln(b/a)}=9.2\times10^{-11}\,\si{F/m}=92\,\si{pF/m} .
+\label{eq:coax-c}
+\end{equation}
+总电容是 $C'$ 乘以长度。$1\,\si{km}$ 长的电缆约 $92\,\si{nF}$，所以长电缆的电容不能当零处理。
+
+\textbf{(d) 最大场强。}由\eqref{eq:coax-e}，$E\propto1/r$，最大值在内导体表面：
+\[
+E_{\max}=E(a)=\frac{\lambda}{2\pi\eps_0\eps_r a}=7.8\times10^4\,\si{V/m} .
+\]
+聚乙烯的击穿场强约 $2\times10^7\,\si{V/m}$，还有两个半量级的余量。
+
+讨论：介质在这里只改变 $\vecE$ 与 $V$，不改变 $\vect{D}$，与\cref{sec:bc}的结论一致——$\vect{D}$ 的高斯定理只认自由电荷 $\lambda$。若把聚乙烯换成空气（$\eps_r\approx1$），同一电荷下 $E(a)$ 与 $V$ 都升高 $2.3$ 倍、电容降到 $40\,\si{pF/m}$，击穿风险随之上升；这是高压电缆必须充油或充气的直接原因。
+\end{example}
+
+\begin{example}{介质包裹的导体球}{ex:coated-sphere}
+\difficulty{提高}
+半径为 $a=1.0\,\mathrm{cm}$ 的导体球带有自由电荷 $Q=1.0\times10^{-9}\,\mathrm C$，外面包一层外半径 $b=2.0\,\mathrm{cm}$、$\eps_r=4.0$ 的介质，介质外是真空。求三个区域中的场、导体球的电势与电容，以及介质两个表面上的束缚电荷。
+\tcblower
+\textbf{(a) 场。}由球对称性，三个区域中 $\vect{D}=Q\unitvec{r}/(4\pi r^2)$。介质内与介质外分别为
+\[
+E_{\mathrm{II}}(r)=\frac{Q}{4\pi\eps_0\eps_r r^2},\qquad
+E_{\mathrm{III}}(r)=\frac{Q}{4\pi\eps_0r^2},
+\]
+导体内部 $E=0$。$\vect{D}$ 处处连续（界面上无自由电荷），$\vecE$ 在 $r=a$ 与 $r=b$ 处跃变，跃变量由束缚电荷承担。
+
+\textbf{(b) 电势与电容。}
+\[
+\phi(a)=\int_a^bE_{\mathrm{II}}\,\dd r+\int_b^\infty E_{\mathrm{III}}\,\dd r
+=\frac{Q}{4\pi\eps_0}\left[\frac1{\eps_r}\left(\frac1a-\frac1b\right)+\frac1b\right],
+\]
+代入数值，方括号为 $(1/4)(100-50)+50=62.5\,\mathrm{m^{-1}}$，$\phi(a)=8.99\times10^{9}\times10^{-9}\times62.5=562\,\mathrm V$。于是
+\[
+C=\frac{Q}{\phi(a)}=\frac{4\pi\eps_0\eps_rab}{(b-a)+a\eps_r}=1.78\times10^{-12}\,\mathrm F=1.78\,\mathrm{pF}.
+\]
+极限校验：$\eps_r\to1$ 退回真空球电容 $4\pi\eps_0ab/(b-a)$；$\eps_r\to\infty$ 时介质层变为导体的一部分，$C\to4\pi\eps_0b$，即半径为 $b$ 的孤立导体球。
+
+\textbf{(c) 束缚电荷。}在 $r=a$ 处，介质的外法向指向球心，$\sigma_b(a)=-(\eps-\eps_0)E_{\mathrm{II}}(a)=-3Q/(16\pi a^2)=-5.97\times10^{-7}\,\si{C/m^2}$；在 $r=b$ 处外法向沿径向，$\sigma_b(b)=+3Q/(16\pi b^2)=1.49\times10^{-7}\,\si{C/m^2}$。两者之和乘以各自面积为零：$4\pi a^2\sigma_b(a)+4\pi b^2\sigma_b(b)\approx0$，介质整体保持中性。
+
+讨论：介质不改变 $\vect{D}$，只把介质内的 $\vecE$ 削弱 $\eps_r$ 倍，因而降低电势、增大电容。这也是同轴电缆与电容器用介质填充的原因：在同样的电压下可以储存更多电荷，或者同样的电荷下电压更低。
+\end{example}
+
+% =====================================================================
+\section{介质中的静电能}\label{sec:dielectric-energy}
+\index{静电能}\index{能量密度}
+
+给电容器充电，电池搬上去的电荷越来越多，后搬的电荷要克服先到电荷的场。这部分功没有消失，它留在极板之间。要把它算出来，只需盯住某一步：把 $\delta\rho_f$ 搬到电势 $\phi$ 处，外力做功
+\[
+\delta W=\int\phi\,\delta\rho_f\,\dd V .
+\]
+用 $\divg\delta\vect{D}=\delta\rho_f$ 与 $\divg(\phi\,\delta\vect{D})=\grad\phi\cdot\delta\vect{D}+\phi\divg\delta\vect{D}$ 分部积分，表面项在无穷远为零，$\grad\phi=-\vecE$，得
+\begin{equation}
+\delta W=\int\vecE\cdot\delta\vect{D}\,\dd V .
+\label{eq:energy-increment}
+\end{equation}
+对线性介质 $\vect{D}=\eps\vecE$，被积函数是全微分 $\delta(\frac12\vecE\cdot\vect{D})$，从零场充到 $\vecE$ 的功为
+\begin{equation}
+U=\frac12\int\vecE\cdot\vect{D}\,\dd V,\qquad
+u=\frac12\vecE\cdot\vect{D}=\frac12\eps E^2 .
+\label{eq:dielectric-energy-density}
+\end{equation}
+真空情形退回 $u=\frac12\eps_0E^2$。电容器则给出熟悉的几个等价形式：
+\begin{equation}
+U=\frac{Q^2}{2C}=\frac12CV^2=\frac12QV .
+\label{eq:capacitor-energy}
+\end{equation}
+
+\subsection{固定电荷与固定电压}\label{subsec:fixed-q-v}
+
+把一块介质板凑近带电的电容器，它会被吸进去。这个力用能量法求最省事，但我们要先问清楚：电容器是孤立的，还是接在电池上？两种约束的账完全不同，符号与倍数都从这里来。
+
+\textbf{孤立电容器（$Q$ 固定）。}电荷不能流动，$U=Q^2/(2C)$。介质插入使 $C$ 增大，$U$ 减小；减少的能量转化为机械功，$F=-\partial U/\partial x\big|_Q$。
+
+\textbf{接在电池上（$V$ 固定）。}$V$ 不变而 $C$ 增大，$U=\frac12CV^2$ 增大。增量 $\frac12V^2\Delta C$ 由电池提供，而电池在电荷 $\Delta Q=V\Delta C$ 通过时做功 $V^2\Delta C$，正好是场能增量的两倍；另一半变成机械功。
+
+两种情形给出同一个力
+\begin{equation}
+F=\frac12V^2\frac{\dd C}{\dd x},
+\label{eq:dielectric-force}
+\end{equation}
+方向沿 $C$ 增大的方向，即把介质拉进电容器。差别只在能量来源：孤立时来自场能的减少，接电池时来自电池。
+
+\begin{example}{介质板被吸入电容器}{ex:slab-force}
+\difficulty{提高}
+平行板电容器极板长 $L=5.0\,\mathrm{cm}$、宽 $w=2.0\,\mathrm{cm}$、间距 $d=2.0\,\mathrm{mm}$，竖直放置，两极板间接 $100\,\mathrm V$ 的电池。一块厚度与间距相同、$\eps_r=4.0$ 的介质板从一端插入，插入深度为 $x$。求 $C(x)$、介质板受到的力，并核对插入 $1.0\,\mathrm{cm}$ 过程中的能量账。
+\tcblower
+\textbf{(a) 电容。}介质与空气在极板间并联：介质部分面积 $wx$、空气部分 $w(L-x)$，
+\[
+C(x)=\frac{\eps_0w}{d}\left[\eps_rx+(L-x)\right],\qquad
+\frac{\dd C}{\dd x}=\frac{\eps_0w(\eps_r-1)}{d}=2.66\times10^{-10}\,\si{F/m}.
+\]
+
+\textbf{(b) 力。}由\eqref{eq:dielectric-force}，
+\[
+F=\frac12V^2\frac{\dd C}{\dd x}=\frac12\times10^{4}\times2.66\times10^{-10}
+=1.33\times10^{-6}\,\mathrm N,
+\]
+方向指向电容器内部。这个力只有 $0.14\,\mathrm{mg}$ 的重力，实验中要抵消摩擦才能观察到。
+
+\textbf{(c) 能量账。}插入 $x=1.0\,\mathrm{cm}$ 时 $\Delta C=2.66\times10^{-12}\,\mathrm F$。电池做功 $V^2\Delta C=2.66\times10^{-8}\,\mathrm J$；场能增加 $\frac12V^2\Delta C=1.33\times10^{-8}\,\mathrm J$；机械功 $F x=1.33\times10^{-6}\times0.010=1.33\times10^{-8}\,\mathrm J$。三项满足"电池做功 = 场能增量 + 机械功"。
+
+讨论：$Q$ 固定的情形力的大小相同，但机械功来自场能的减少，电池不做功。最容易错的一步是把 $F=-\partial U/\partial x$ 直接套到 $U=\frac12CV^2$ 上：符号反了，数值还差一半，因为那个偏导数假设电荷不变。
+\end{example}
+
+\begin{insight}{$\frac12\vecE\cdot\vect{D}$ 的两半}{ins:energy-split}
+把 $\vect{D}=\eps_0\vecE+\vect{P}$ 代入\eqref{eq:dielectric-energy-density}：
+\[
+u=\frac12\eps_0E^2+\frac12\vect{P}\cdot\vecE .
+\]
+第一项是真空场的能量，第二项是极化分子的能量：电子云与离子的弹性位移、永久偶极的取向。对线性响应，建立极化的过程中"回复力"从零线性增大，外力做功正好是末态能量的一半，这与电容器充电 $\frac12QV$ 是同构的。若介质有损耗，$\eps$ 为复数，$u$ 的这个分解只在准静态下成立。
+\end{insight}
+
+\begin{warning}{用能量求力时的两个坑}{warn:energy-force}
+其一，忘记电池做功。固定电压下 $F\ne-\partial U/\partial x\big|_V$，正确结果是 $F=+\frac12V^2\partial C/\partial x$；套用孤立情形的公式，力会差一个负号、数值差一半。其二，把 $\vecE$ 与 $\vect{D}$ 混用：能量密度是 $\frac12\vecE\cdot\vect{D}$，不是 $\frac12\eps_0E^2$，也不是 $\frac12D^2/\eps_0$。在 $\eps_r=4$ 的介质里，三种写法相差四倍，能量与力的量级会一起错。
+\end{warning}
+
+% =====================================================================
+\section{局域场与 Clausius--Mossotti 关系}\label{sec:local-field}
+\index{局域场}\index{洛伦兹腔}
+
+我们习惯把 $\vecE$ 叫作宏观场：它是许多分子范围内的平均值。一个分子真正感受到的，是邻居的偶极矩在它所在位置造出的场。邻居离它只有 0.3 nm 量级，在这个尺度上，平均场未必够用。
+
+洛伦兹的处理是在介质里挖一个球腔：半径远大于分子间距，又远小于宏观尺度。球外的介质仍按连续极化处理，球内逐个分子求和。球心处的场由三部分组成：宏观场 $\vecE$；球外介质偶极子对球心的贡献 $-\vect{P}/(3\eps_0)$（即均匀极化球在球心的退极化场，见\cref{sec:polarization}的例题）；球内分子在球心的贡献，对立方对称排列求和为零。把连续极化的球壳真正挖掉，等于在球心加上 $+\vect{P}/(3\eps_0)$，于是
+\begin{equation}
+\vecE_{\mathrm{loc}}=\vecE+\frac{\vect{P}}{3\eps_0}.
+\label{eq:lorentz-field}
+\end{equation}
+分子的偶极矩 $\vect{p}=\alpha\vecE_{\mathrm{loc}}$，而 $\vect{P}=N\vect{p}$，$N$ 为数密度。联立得
+\[
+\vect{P}=N\alpha\left(\vecE+\frac{\vect{P}}{3\eps_0}\right)
+\quad\Longrightarrow\quad
+\vect{P}=\frac{N\alpha}{1-N\alpha/(3\eps_0)}\vecE .
+\]
+与 $\vect{P}=\eps_0(\eps_r-1)\vecE$ 比较，消去 $\vecE$ 并整理：
+\begin{equation}
+\frac{\eps_r-1}{\eps_r+2}=\frac{N\alpha}{3\eps_0},
+\qquad\text{或}\qquad
+\alpha=\frac{3\eps_0}{N}\cdot\frac{\eps_r-1}{\eps_r+2}.
+\label{eq:clausius-mossotti}
+\end{equation}
+这就是 Clausius--Mossotti 关系。它把可测的 $\eps_r$ 与微观的 $\alpha$ 直接连起来，是判断一种材料的极化来自哪种机制的基础：对非极性气体，$\alpha$ 与温度无关；对极性气体，$\alpha=\alpha_e+p_0^2/(3kT)$ 随温度下降，二者用不同温度下的 $\eps_r$ 就能分开。
+\index{克劳修斯—莫索提关系}
+
+\begin{history}{从光折射到分子极化}{hist:clausius-mossotti}
+1850 年，莫索提在讨论光在介质中的传播时得到 $(\eps_r-1)/(\eps_r+2)\propto N$ 的形式；1879 年，克劳修斯从分子运动论重新导出它，并赋予明确的物理意义。两人一个从折射出发、一个从分子极化出发，却落到同一个式子，因为它只依赖"局域场 = 宏观场 + 洛伦兹球修正"这一几何事实。1880 年洛伦兹给出球腔论证，光学中同一形式的关系因此常被称为 Lorentz--Lorenz 公式；在电学语境中习惯称 Clausius--Mossotti。
+\end{history}
+
+\begin{example}{由氩气的介电常数反推极化率}{ex:argon}
+\difficulty{基础}
+氩气在 0 °C、一个大气压下的相对介电常数为 1.000517，数密度 $N=2.687\times10^{25}\,\mathrm{m^{-3}}$。求氩原子的极化率与等效极化半径。
+\tcblower
+\textbf{(a) 极化率。}由\eqref{eq:clausius-mossotti}，
+\[
+\frac{\eps_r-1}{\eps_r+2}=\frac{5.17\times10^{-4}}{3.000517}=1.72\times10^{-4},
+\qquad
+\alpha=\frac{3\eps_0}{N}\times1.72\times10^{-4}=1.70\times10^{-40}\,\si{F\cdot m^2}.
+\]
+
+\textbf{(b) 等效半径。}把 $\alpha$ 写成 $4\pi\eps_0r^3$，
+\[
+r=\left(\frac{\alpha}{4\pi\eps_0}\right)^{1/3}
+=\left(\frac{1.70\times10^{-40}}{1.113\times10^{-10}}\right)^{1/3}
+=1.15\times10^{-10}\,\mathrm m=0.115\,\mathrm{nm}.
+\]
+它介于氩的共价半径 0.097 nm 与范德华半径 0.188 nm 之间，相当于 $2.2$ 个玻尔半径。
+
+讨论：稀薄气体中 $N\alpha/(3\eps_0)\ll1$，\eqref{eq:clausius-mossotti} 退化为 $\eps_r-1\approx N\alpha/\eps_0$，与直接由 $\vect{P}=N\alpha\vecE$ 得到的稀薄气体公式一致。差异只在密集介质中才显现——也正是在那里，平均场图像开始不可靠。
+\end{example}
+
+\begin{warning}{Clausius--Mossotti 在极性液体中失效}{warn:cm-fails}
+水在 20 °C 的 $\eps_r=80.4$，$N=3.34\times10^{28}\,\mathrm{m^{-3}}$，取 $\alpha\approx7\times10^{-40}\,\mathrm{F\cdot m^2}$（主要来自电子极化），由\eqref{eq:clausius-mossotti}反推的 $(\eps_r-1)/(\eps_r+2)$ 若用 $\alpha_{\mathrm{or}}=3.0\times10^{-39}$ 计算，$N\alpha_{\mathrm{or}}/(3\eps_0)=3.8>1$，公式的分母变号，即所谓"极化灾难"。这不是水的真实行为，而是平均场图像失效的信号：强极性液体中偶极之间高度关联，局域场不能写成简单的洛伦兹修正，需要引入 Kirkwood 关联因子 $g$，把 $\alpha$ 换成 $g p_0^2/(3kT)$。铁电体（如钛酸钡）在居里温度附近同样出现 $N\alpha/(3\eps_0)\to1$，那里是真实的铁电不稳定性，与水的"失效"性质不同。
+\end{warning}
+
+% =====================================================================
+\begin{summary}
+\begin{itemize}[label=$\blacktriangleright$]
+  \item 极化有三种机制：电子（$10^{-41}$–$10^{-40}\,\mathrm{F\cdot m^2}$，紫外）、离子（$10^{-40}$–$10^{-39}\,\mathrm{F\cdot m^2}$，红外）、取向（$p_0^2/3kT$，微波）。介电常数随频率下降、伴随损耗峰，是三种机制在不同频段依次失效的结果。
+  \item $\vect{D}=\eps_0\vecE+\vect{P}$ 把源换成自由电荷：$\divg\vect{D}=\rho_f$。线性介质中 $\vect{D}=\eps\vecE$，求解顺序是"先 $\vect{D}$、后 $\vecE$、再 $\vect{P}$"。
+  \item 界面条件：$D_{2n}-D_{1n}=\sigma_f$，$E_{2t}=E_{1t}$。无自由电荷时场线折射满足 $\tan\theta_1/\tan\theta_2=\eps_1/\eps_2$，进入高 $\eps$ 介质时向界面靠拢。
+  \item 导体表面是 $\eps_1\to\infty$ 的极限：$E_n=\sigma/\eps$，$E_t=0$，内部无场，整体等势。插入介质不改变 $\vect{D}$ 与自由电荷，只把 $\vecE$ 削弱 $\eps_r$ 倍、把电容增大 $\eps_r$ 倍。
+  \item 能量密度 $u=\frac12\vecE\cdot\vect{D}=\frac12\eps_0E^2+\frac12\vect{P}\cdot\vecE$；介质受力 $F=\frac12V^2\,\dd C/\dd x$。固定电压时电池做功是场能增量的两倍，另一半变成机械功。
+  \item Clausius--Mossotti 关系 $(\eps_r-1)/(\eps_r+2)=N\alpha/(3\eps_0)$ 连接微观极化率与宏观介电常数；它在稀薄气体中可靠，在强极性液体与铁电体中失效。
+\end{itemize}
+\end{summary}
+
+\begin{chapterreview}
+\begin{itemize}[label=$\circ$]
+  \item 能否不看笔记写出三种极化机制的微观图像、极化率量级与特征频率，并说明为什么水的静态介电常数远大于光频值？
+  \item 拿到一个含介质的问题，能否判断该先用 $\vect{D}$ 的高斯定理还是直接积分 $\vecE$？能否说出 $\vect{D}$ 与 $\vecE$ 各自由什么电荷决定？
+  \item 界面上哪些量连续、哪些量跃变、跃变量由什么电荷给出？为什么导体表面可以看作界面条件的极限？
+  \item 用能量法求介质受力时，固定电荷与固定电压两种情形差在哪里？为什么力相同而能量来源不同？
+  \item Clausius--Mossotti 关系的推导用到了哪两条假设？它在什么条件下失效，失效的物理原因是什么？
+\end{itemize}
+\end{chapterreview}
+
+% =====================================================================
+\begin{miniquiz}
+\textbf{一、选择题}
+\begin{enumerate}[label=\arabic*.]
+\item 电位移矢量的定义是
+\begin{enumerate}[label=(\Alph*),leftmargin=1.6em]
+  \item $\vect{D}=\eps_0\vecE$ \quad \item $\vect{D}=\eps_0\vecE+\vect{P}$ \quad
+  \item $\vect{D}=\eps_0\vecE-\vect{P}$ \quad \item $\vect{D}=\vect{P}/\eps_0$
+\end{enumerate}
+\begin{ocg}{答案}{ocg答案3}{off}
+\textit{答案：B。$\vect{D}$ 的定义把极化电荷并入其中，使 $\divg\vect{D}=\rho_f$。}
+\end{ocg}
+\item 两种介质界面上无自由电荷时，下列哪个量一定连续？
+\begin{enumerate}[label=(\Alph*),leftmargin=1.6em]
+  \item $E_n$ \quad \item $D_n$ \quad \item $D_t$ \quad \item $P_n$
+\end{enumerate}
+\begin{ocg}{答案}{ocg答案3}{off}
+\textit{答案：B。法向 $\vect{D}$ 连续；切向 $\vecE$ 也连续，但选项中给的是 $D_t$，它一般跃变；$E_n$ 与 $P_n$ 一般也跃变。}
+\end{ocg}
+\item 均匀极化球内部的退极化场为
+\begin{enumerate}[label=(\Alph*),leftmargin=1.6em]
+  \item $0$ \quad \item $+\vect{P}/(3\eps_0)$ \quad \item $-\vect{P}/(3\eps_0)$ \quad \item $-\vect{P}/\eps_0$
+\end{enumerate}
+\begin{ocg}{答案}{ocg答案3}{off}
+\textit{答案：C。退极化场总与 $\vect{P}$ 反向，球的系数为 $1/3$。}
+\end{ocg}
+\end{enumerate}
+
+\textbf{二、判断题}
+\begin{enumerate}[label=\arabic*.,resume]
+\item 在线性各向同性介质中，$\vect{D}$ 与 $\vecE$ 处处同向。
+\begin{ocg}{答案}{ocg答案3}{off}
+\textit{正确。$\vect{D}=\eps\vecE$，$\eps>0$ 为标量。各向异性介质中这条不成立。}
+\end{ocg}
+\item 介质中的能量密度是 $\frac12\eps_0E^2$，与介质的介电常数无关。
+\begin{ocg}{答案}{ocg答案3}{off}
+\textit{错误。正确的能量密度是 $\frac12\vecE\cdot\vect{D}=\frac12\eps E^2$，比真空大 $\eps_r$ 倍。}
+\end{ocg}
+\end{enumerate}
+
+\textbf{三、填空题}
+\begin{enumerate}[label=\arabic*.,resume]
+\item 水的静态相对介电常数约为 \underline{\hspace{1.2cm}}，其取向极化的德拜损耗峰在 \underline{\hspace{1.2cm}} GHz 附近。
+\begin{ocg}{答案}{ocg答案3}{off}
+\textit{答案：80；19。$\tau=8.2\,\mathrm{ps}$，$f=1/(2\pi\tau)=19\,\mathrm{GHz}$。}
+\end{ocg}
+\item 无自由电荷界面上，场线与法线夹角满足 $\tan\theta_1/\tan\theta_2=$ \underline{\hspace{1.2cm}}。
+\begin{ocg}{答案}{ocg答案3}{off}
+\textit{答案：$\eps_1/\eps_2$。由 $E_t$ 连续与 $D_n$ 连续相除得到。}
+\end{ocg}
+\item Clausius--Mossotti 关系为 $(\eps_r-1)/(\eps_r+2)=$ \underline{\hspace{1.2cm}}。
+\begin{ocg}{答案}{ocg答案3}{off}
+\textit{答案：$N\alpha/(3\eps_0)$。}
+\end{ocg}
+\end{enumerate}
+\end{miniquiz}
+\toggleButton{显示答案}{ocg答案3}
+
+% =====================================================================
+\subsection*{综合练习}
+\begin{enumerate}[label=\textbf{3.\arabic*},leftmargin=2.0em,itemsep=1pt]
+\item \textbf{[B]} 平行板电容器充满 $\eps_r=2.5$ 的介质，极板自由电荷面密度为 $4.0\times10^{-8}\,\si{C/m^2}$。求 $D$、$E$、$P$ 与介质表面的束缚电荷面密度。
+\item \textbf{[A]} 半径为 $a$、介电常数为 $\eps$ 的介质球放在均匀外场 $\vecE_0$ 中。证明球内场强为 $E_{\mathrm{in}}=3E_0/(\eps_r+2)$，并写出球外的偶极矩。
+\item \textbf{[B]} 介质 1（$\eps_{r1}=2.0$）中的电场以与法线成 $\theta_1=40^\circ$ 的方向斜射到介质 2（$\eps_{r2}=5.0$）的平面界面上，求折射角与两介质中的场强比。
+\item \textbf{[B]} 同轴电缆内导体半径为 $a$、外导体内半径为 $b$，中间充两层介质：$a<r<c$ 为 $\eps_1$，$c<r<b$ 为 $\eps_2$。求单位长度的电容。
+\item \textbf{[A]} 平行板电容器间距 $d=3.0\,\mathrm{mm}$、面积 $A=2.0\times10^{-2}\,\mathrm{m^2}$，插入厚度 $t=1.0\,\mathrm{mm}$、$\eps_r=6.0$ 的介质板，介质板与极板间留空气隙。求电容，并给出空气隙与介质中的场强之比。
+\item \textbf{[A]} 球形电容器内半径 $a=5.0\,\mathrm{cm}$、外半径 $b=10\,\mathrm{cm}$，其间充 $\eps_r=3.0$ 的介质，内导体带 $Q=1.0\times10^{-8}\,\mathrm C$。把介质全部取出（电荷不变），求外力做的功。
+\item \textbf{[C]} 用\eqref{eq:clausius-mossotti}估算水在 20 °C 的 $\eps_r$：取 $p_0=6.1\times10^{-30}\,\mathrm{C\cdot m}$、$N=3.34\times10^{28}\,\mathrm{m^{-3}}$、$\alpha=\alpha_e+3.0\times10^{-39}\,\mathrm{F\cdot m^2}$，说明为什么算出的结果远离 80，并定性解释 Kirkwood 关联因子 $g$ 的作用。
+\item \textbf{[A]} 介质中极化强度 $\vect{P}=P_0(1+x/L)\unitvec{x}$（$0<x<L$）。求体束缚电荷密度与两个端面上的面束缚电荷密度，并验证总束缚电荷为零。
+\item \textbf{[C]} 介质球（半径 $a$，$\eps_r$）置于均匀外场 $\vecE_0$ 中时，球内场为 $3E_0/(\eps_r+2)$。由此证明球的等效偶极矩为 $\vect{p}=4\pi\eps_0a^3\vecE_0(\eps_r-1)/(\eps_r+2)$，并说明它与 Clausius--Mossotti 关系的一致性。
+\end{enumerate}
+
+\subsection*{习题解答}
+\begin{enumerate}[label=\textbf{3.\arabic*},leftmargin=2.0em,itemsep=1pt]
+\item $D=\sigma_f=4.0\times10^{-8}\,\si{C/m^2}$；$E=D/(\eps_0\eps_r)=1.8\times10^{6}\,\si{V/m}$；$P=(\eps_r-1)\eps_0E=2.4\times10^{-8}\,\si{C/m^2}$；束缚电荷 $\sigma_b=\mp P$，与相邻极板电荷异号。
+\item 球心处退极化场为 $-P/(3\eps_0)$，故 $E_{\mathrm{in}}=E_0-P/(3\eps_0)$，而 $P=\eps_0(\eps_r-1)E_{\mathrm{in}}$，联立得 $E_{\mathrm{in}}=3E_0/(\eps_r+2)$；球外偶极矩 $\vect{p}=4\pi\eps_0a^3\vecE_0(\eps_r-1)/(\eps_r+2)$。
+\item 由 $\tan\theta_2=(\eps_2/\eps_1)\tan\theta_1=2.5\times0.839=2.10$，$\theta_2=64.5^\circ$；$E_2/E_1=\sin\theta_1/\sin\theta_2=0.643/0.903=0.71$。
+\item $D=\lambda/(2\pi r)$，$E_1=\lambda/(2\pi\eps_1r)$，$E_2=\lambda/(2\pi\eps_2r)$，$V=(\lambda/2\pi)[(1/\eps_1)\ln(c/a)+(1/\eps_2)\ln(b/c)]$，故 $C'=\lambda/V=2\pi/[(1/\eps_1)\ln(c/a)+(1/\eps_2)\ln(b/c)]$。
+\item 空气隙与介质串联：$V=\sigma[(d-t)/\eps_0+t/(\eps_0\eps_r)]$，$C=\eps_0A/[(d-t)+t/\eps_r]=8.2\times10^{-11}\,\mathrm F=82\,\mathrm{pF}$；场强比 $E_{\text{air}}/E_{\text{介质}}=\eps_r=6$。
+\item 取出介质时 $Q$ 不变，$U=Q^2/(2C)$，$\Delta U=\frac{Q^2}{8\pi\eps_0}\left(1-\frac1{\eps_r}\right)\left(\frac1a-\frac1b\right)=3.0\times10^{-6}\,\mathrm J$，即外力做功。
+\item $N\alpha/(3\eps_0)=3.34\times10^{28}\times3.15\times10^{-39}/(2.656\times10^{-11})=3.96>1$，公式给出负的 $\eps_r$，失效。原因：水分子偶极强关联、近邻取向反平行，局域场远小于洛伦兹估计；Kirkwood 因子 $g<1$ 把有效极化率降到 $gp_0^2/(3kT)$，分母回到正值。
+\item $\rho_b=-\dd P/\dd x=-P_0/L$；$x=0$ 面外法向为 $-\unitvec{x}$，$\sigma_b(0)=-P_0$；$x=L$ 面外法向为 $+\unitvec{x}$，$\sigma_b(L)=2P_0$。总电荷 $(-P_0+2P_0)-P_0=0$。
+\item 球内 $P=\eps_0(\eps_r-1)E_{\mathrm{in}}=3\eps_0(\eps_r-1)E_0/(\eps_r+2)$，$\vect{p}=\frac43\pi a^3\vect{P}=4\pi\eps_0a^3\vecE_0(\eps_r-1)/(\eps_r+2)$。取 $N=1/(\frac43\pi a^3)$ 代入 Clausius--Mossotti，得 $\alpha=4\pi\eps_0a^3(\eps_r-1)/(\eps_r+2)$，与 $\vect{p}=\alpha\vecE_0$ 一致。
+\end{enumerate}

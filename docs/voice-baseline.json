@@ -1,0 +1,92 @@
+{
+ "ch01.tex": {
+  "lines": 1287,
+  "labels": 70,
+  "crefs": 99,
+  "equations": 49,
+  "index": 53,
+  "tikz": 10,
+  "examples": 18
+ },
+ "ch02.tex": {
+  "lines": 919,
+  "labels": 39,
+  "crefs": 34,
+  "equations": 25,
+  "index": 45,
+  "tikz": 2,
+  "examples": 10
+ },
+ "ch03.tex": {
+  "lines": 802,
+  "labels": 52,
+  "crefs": 31,
+  "equations": 30,
+  "index": 36,
+  "tikz": 2,
+  "examples": 8
+ },
+ "ch04.tex": {
+  "lines": 1250,
+  "labels": 84,
+  "crefs": 68,
+  "equations": 54,
+  "index": 41,
+  "tikz": 5,
+  "examples": 6
+ },
+ "ch05.tex": {
+  "lines": 946,
+  "labels": 56,
+  "crefs": 44,
+  "equations": 41,
+  "index": 49,
+  "tikz": 4,
+  "examples": 12
+ },
+ "ch06.tex": {
+  "lines": 1093,
+  "labels": 64,
+  "crefs": 52,
+  "equations": 33,
+  "index": 69,
+  "tikz": 5,
+  "examples": 6
+ },
+ "ch07.tex": {
+  "lines": 1074,
+  "labels": 54,
+  "crefs": 53,
+  "equations": 42,
+  "index": 46,
+  "tikz": 3,
+  "examples": 8
+ },
+ "ch08.tex": {
+  "lines": 1319,
+  "labels": 88,
+  "crefs": 119,
+  "equations": 67,
+  "index": 69,
+  "tikz": 6,
+  "examples": 8
+ },
+ "ch09.tex": {
+  "lines": 1061,
+  "labels": 63,
+  "crefs": 66,
+  "equations": 50,
+  "index": 37,
+  "tikz": 6,
+  "examples": 9
+ },
+ "ch10.tex": {
+  "lines": 1070,
+  "labels": 58,
+  "crefs": 97,
+  "equations": 42,
+  "index": 34,
+  "tikz": 3,
+  "examples": 10
+ }
+}
