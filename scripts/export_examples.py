@@ -78,13 +78,13 @@ for c in chapters:
     if not c["items"]:
         continue
     label = f'第 {c["n"]} 章' if c["kind"] == "ch" else f'附录 {c["n"]}'
-    rows.append(f'<tr class="group"><td colspan="4">{label} · {c["title"]}（{len(c["items"])} 道）</td></tr>')
+    rows.append(f'<tr class="group" data-ch="{c["n"]}"><td colspan="4">{label} · {c["title"]}（{len(c["items"])} 道）</td></tr>')
     for it in c["items"]:
         page = it["page"]
         link = f'{pdf}#page={page}' if page else pdf
         dcls = {"基础": "basic", "提高": "mid", "挑战": "hard"}.get(it["diff"], "basic")
         rows.append(
-            f'<tr><td class="num">{it["num"]}</td>'
+            f'<tr class="ex-row" data-ch="{c["n"]}" data-diff="{it["diff"]}" data-title="{it["title"]}"><td class="num">{it["num"]}</td>'
             f'<td><a href="{link}" target="_blank" rel="noopener">{it["title"]}</a></td>'
             f'<td><span class="diff d-{dcls}">{it["diff"]}</span></td>'
             f'<td class="page"><a href="{link}" target="_blank" rel="noopener">{page}</a></td></tr>'
@@ -102,6 +102,12 @@ nav = '''<header class="site-header">
   </div>
 </header>'''
 
+chapter_options = ''.join(
+    (f'<option value="{c["n"]}">第 {c["n"]} 章 · {c["title"]}</option>' if c["kind"] == "ch"
+     else f'<option value="{c["n"]}">附录 {c["n"]} · {c["title"]}</option>')
+    for c in chapters if c["items"]
+)
+script = '<script src="assets/site.js"></script>\n<script>\n(function(){\n  var q=document.getElementById(\'exSearch\'), ch=document.getElementById(\'exChapter\'),\n      chips=[].slice.call(document.querySelectorAll(\'.chip\')),\n      rows=[].slice.call(document.querySelectorAll(\'.ex-row\')),\n      groups=[].slice.call(document.querySelectorAll(\'.examples-table tr.group\')),\n      diff=\'all\';\n  function apply(){\n    var needle=(q.value||\'\').trim().toLowerCase();\n    rows.forEach(function(r){\n      var ok=(diff===\'all\'||r.dataset.diff===diff) &&\n             (ch.value===\'all\'||r.dataset.ch===ch.value) &&\n             (!needle||r.dataset.title.toLowerCase().indexOf(needle)>=0);\n      r.hidden=!ok;\n    });\n    groups.forEach(function(g){\n      var n=g.nextElementSibling, any=false;\n      while(n && !n.classList.contains(\'group\')){ if(!n.hidden) any=true; n=n.nextElementSibling; }\n      g.hidden=!any;\n    });\n  }\n  q.addEventListener(\'input\',apply); ch.addEventListener(\'change\',apply);\n  chips.forEach(function(b){b.addEventListener(\'click\',function(){\n    chips.forEach(function(x){x.classList.remove(\'is-on\');}); b.classList.add(\'is-on\');\n    diff=b.dataset.diff; apply();\n  });});\n})();\n</script>\n'
 page = f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>例题索引 · 电动力学</title>
@@ -111,13 +117,24 @@ page = f'''<!DOCTYPE html>
 {nav}
 <main id="main"><div class="wrap">
 <div class="page-head"><p class="eyebrow">100 道 · 基础 / 提高 / 挑战</p><h1>例题索引</h1>
-<p class="lede">按章列出全书例题。点题目或页码直接打开 PDF 对应页；难度标签与正文一致。</p></div>
+<p class="lede">按章列出全书例题。点题目或页码直接打开 PDF 对应页；难度标签与正文一致。</p>
+<div class="filters">
+  <input id="exSearch" type="search" placeholder="搜索题目，例如“偶极”“波导”“电容”" aria-label="搜索例题">
+  <select id="exChapter" aria-label="按章筛选"><option value="all">全部章节</option>{chapter_options}</select>
+  <div class="chips" role="group" aria-label="按难度筛选">
+    <button class="chip is-on" data-diff="all">全部</button>
+    <button class="chip" data-diff="基础">基础</button>
+    <button class="chip" data-diff="提高">提高</button>
+    <button class="chip" data-diff="挑战">挑战</button>
+  </div>
+</div></div>
 <div class="card table-scroll"><table class="examples-table"><thead><tr><th>编号</th><th>题目</th><th>难度</th><th>页</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
 <p class="note">共 {total} 道例题。页码为 PDF 物理页，与阅读器页码一致。</p>
 </div></main>
 <footer class="site-footer"><div class="wrap">电动力学 · 第三版 3.6.0 · 例题索引由 <code>scripts/export_examples.py</code> 生成</div></footer>
-<script src="assets/site.js"></script></body></html>'''
+{script}</body></html>'''
+(SITE / "examples.html").write_text(page, encoding="utf-8")
 (SITE / "examples.html").write_text(page, encoding="utf-8")
 (SITE / "examples.json").write_text(json.dumps({"total": total, "chapters": chapters}, ensure_ascii=False, indent=1), encoding="utf-8")
 print("examples", total, "-> site/examples.html")
