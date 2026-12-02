@@ -51,4 +51,4 @@
 - PDF：`pdf/电动力学_v3.6.2.pdf`，209 页，2,288,733 B，SHA-256 `08c902be142f4ea861e7d4107e52950e5da420a836b7a353a79a4a7dd7273dba`。
 - EPUB：`epub/电动力学_v3.6.2.epub`，2,221,787 B，SHA-256 `16e224c0a7ee6bc4e6c685262b3e3fdbb8cf74e174ee369e6d022c080c5239ad`；含无障碍元数据。
 - 变更：PDF 四编书签补全；EPUB 无障碍元数据。
-- 站点包：`dist/electrodynamics-site-v3.6.2.zip`，4,536,719 B，SHA-256 `0dd756693a256307925f29fdca7c0c71f5fdfadbe2dc0efc58e81d61d6a64a5a`。
+- 站点包：`dist/electrodynamics-site-v3.6.2.zip`，4,537,221 B，SHA-256 `0a8d7e51e1bd2ec529bf62b683f3c0b44e61eaf04e331902a7d27458ed12914b`。
