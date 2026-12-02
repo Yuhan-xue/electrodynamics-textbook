@@ -221,7 +221,7 @@ def write_opf(oebps: Path, docs: list[dict]) -> None:
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="{lang}">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
 <dc:identifier id="bookid">{bid}</dc:identifier>
-<dc:title>{title}</dc:title><dc:creator>{author}</dc:creator>
+<dc:title>{title}（第三版 {version}）</dc:title><dc:creator>{author}</dc:creator>
 <dc:language>{lang}</dc:language><dc:date>{date}</dc:date>
 <dc:publisher>物理自学丛书</dc:publisher>
 <dc:description>电动力学教材，四编十章，含 MathML 公式与可重排图文。</dc:description>
@@ -231,7 +231,7 @@ def write_opf(oebps: Path, docs: list[dict]) -> None:
 </manifest><spine>
 {spine}
 </spine></package>
-""".format(lang=LANG, bid=bid, title=esc(TITLE), author=esc(AUTHOR), date=DATE,
+""".format(lang=LANG, bid=bid, title=esc(TITLE), author=esc(AUTHOR), date=DATE, version=VERSION,
            mod="2026-12-03T00:00:00Z", man="\n".join(man), spine="\n".join(spine))
     io.open(oebps / "content.opf", "w", encoding="utf-8").write(opf)
 

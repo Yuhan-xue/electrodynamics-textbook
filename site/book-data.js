@@ -1,5 +1,5 @@
 /* 自动生成 —— 请勿手改。
-   数据源：pdf/电动力学_v3.6.0.pdf 书签 + build/report.json。
+   数据源：pdf/电动力学_v3.6.1.pdf 书签 + build/report.json。
    重新生成：python3 scripts/export_site.py */
 window.BOOK = {
  "facts": {
@@ -12,7 +12,7 @@ window.BOOK = {
   "insights": 24,
   "warnings": 34,
   "tips": 3,
-  "version": "v3.6.0"
+  "version": "v3.6.1"
  },
  "chapters": [
   {
