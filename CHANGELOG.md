@@ -6,12 +6,12 @@
 
 ---
 
-## v3.4.0 — 固定版式 EPUB 与仓库整理（2026-12）
+## v3.4.0 — 流式 MathML EPUB 与仓库整理（2026-12）
 
 ### Added
 
-- 固定版式 EPUB 3：`epub/电动力学_v3.4.0.epub`，202 页逐页 XHTML + JPEG，PDF 书签生成目录/页码表，封面独立，`rendition:layout=pre-paginated`。
-- `scripts/build_epub.py`：只依赖 PyMuPDF，内置 mimetype/manifest/spine/链接/图片自检。
+- 流式 EPUB 3 + MathML：`epub/电动力学_v3.4.0.epub`，25 个 XHTML、47 幅 TikZ 图、2.2 MB；可重排、可检索、公式可复制。
+- `scripts/epub/`：`figatlas.py` 图集、`build.py` LaTeX→XHTML+MathML、EPUBCheck 0 错误。
 - 阅读路线页新增“章节依赖”十行表：每章先修与给后面什么，支持跳读；全书 202 页。
 - `docs/FEATURES.md`：同系列六书特色审计与本轮取舍。
 - `docs/RELEASES.md`：3.0.0–3.4.0 发布台账、SHA、命名规则。

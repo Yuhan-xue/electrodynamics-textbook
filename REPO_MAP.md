@@ -13,14 +13,14 @@
 | `src/chapters/` | 第 1–10 章 | 能；一章一个文件 |
 | `src/appendices/` | 附录 A–J | 能；一附录一个文件 |
 | `scripts/build.sh` | PDF 构建：latexmk → 拼音索引 → 统计 → 复制成品 | 能；改流程要同步 `docs/ARCHITECTURE.md` |
-| `scripts/build_epub.py` | 从 PDF 生成固定版式 EPUB 3 | 能；只依赖 PyMuPDF |
+| `scripts/epub/build.py` | 从 `src/` 生成流式 EPUB 3 + MathML | 能；需 `latex2mathml` 与图集 |
 | `scripts/check.py` | 硬门禁：页数、引用、标签、缺字、Overfull、版本一致性 | 能；不要把门禁改松来“通过” |
 | `scripts/voice_check.py` | 文风门禁：结构计数、禁用词、人称密度 | 能；基线在 `docs/voice-baseline.json` |
 | `scripts/export_site.py` | 从 PDF 书签与 `build/report.json` 生成 `site/book-data.js` | 能 |
 | `scripts/pinyin_index.py` | 把 `main.idx` 转拼音序，供 makeindex | 能 |
 | `docs/` | DESIGN、STYLE、VOICE、QA、ARCHITECTURE、FEATURES、ERRATA、RELEASES | 能；规范类改动需同步 README/AGENTS |
 | `pdf/` | 当前发布 PDF | 只放成品，手改无效 |
-| `epub/` | 当前发布 EPUB 与 `README.md` | 只放成品，手改无效 |
+| `epub/` | 当前流式 EPUB 与 `README.md` | 只放成品，手改无效 |
 | `site/` | 配套站；`book-data.js` 自动生成 | 页面能改；数据不手改 |
 | `archive/v2/` | v2.16 源、PDF、站点，只读对照 | 不改 |
 | `archive/pdf/` | 3.0.0 / 3.3.0 历史 PDF | 不改 |
@@ -45,9 +45,8 @@ bash scripts/build.sh                 # PDF + 统计
 python3 scripts/check.py              # 硬门禁
 python3 scripts/voice_check.py        # 文风门禁
 python3 scripts/export_site.py        # 站点数据
-python3 scripts/build_epub.py \
-  --pdf pdf/电动力学_v3.4.0.pdf \
-  --out epub/电动力学_v3.4.0.epub    # EPUB
+python3 scripts/epub/figatlas.py       # 47 幅图 → PNG
+PYTHONPATH=/home/yuhanxue/GitBook/.tools/pylibs python3 scripts/epub/build.py
 ```
 
 ## 不要做
@@ -55,4 +54,4 @@ python3 scripts/build_epub.py \
 - 不在根目录新建第二份正文或第二份 `.tex` 主文件。
 - 不手改 `site/book-data.js`、`build/report.json`、`src/main.aux`。
 - 不把历史 PDF 覆盖掉；旧版进 `archive/pdf/`。
-- 不同时维护 PDF 与 EPUB 两套正文；EPUB 永远从 PDF 重建。
+- 不同时维护 PDF 与 EPUB 两套正文；EPUB 从 `src/` 的 LaTeX 重建。

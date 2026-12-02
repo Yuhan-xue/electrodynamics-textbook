@@ -28,7 +28,7 @@ electrodynamics-textbook/
 │   ├── check.py              硬门禁
 │   ├── pinyin_index.py       拼音排序键
 │   ├── export_site.py        从 PDF 书签 + 统计生成站点数据
-│   └── build_epub.py         从 PDF 生成固定版式 EPUB
+│   └── epub/build.py         LaTeX→XHTML+MathML 流式 EPUB
 │   └── check/                分项检查（可选）
 ├── pdf/                      当前发布 PDF（入库）
 ├── epub/                     当前发布 EPUB 与构建说明（入库）
@@ -44,7 +44,7 @@ electrodynamics-textbook/
 3. `latexmk -xelatex` 第二遍：目录、交叉引用、索引稳定。
 4. 复制 `src/main.pdf` → `pdf/电动力学_v<version>.pdf`（版本号读自 `\bookversion`）。
 5. `stats.py` 统计页数/字数/环境数/标签数 → `build/report.json`。
-6. 需要 EPUB 时：`python3 scripts/build_epub.py --pdf pdf/电动力学_v<version>.pdf --out epub/电动力学_v<version>.epub`；EPUB 只从 PDF 生成，不读 LaTeX。
+6. 需要 EPUB 时：`python3 scripts/epub/build.py`；先跑 `figatlas.py` 生成图集，再从 `src/` 转 XHTML+MathML。
 
 ## 单一事实源
 
@@ -74,4 +74,4 @@ electrodynamics-textbook/
 
 ## EPUB
 
-`epub/` 只放固定版式 EPUB 3 与说明。EPUB 由 `scripts/build_epub.py` 从当前 PDF 逐页生成：202 个页面 XHTML、202 张 JPEG、封面、PDF 书签目录、页码表；构建末尾自检 mimetype/manifest/spine/链接/图片。它不替代 PDF：公式不可复制、不能重排，Kindle 系支持有限。流式 MathML EPUB 仍列为待办。
+`epub/` 放流式 EPUB 3 与说明。`scripts/epub/figatlas.py` 把 47 幅 TikZ 图逐页编译成 PNG；`scripts/epub/build.py` 把 `src/` 的 LaTeX 转成 25 个 XHTML（MathML 公式、语义盒、图、表），再打包 EPUB 3（mimetype 首存、nav、page-list）。构建末尾自检 mimetype/manifest/spine/链接/图片；EPUBCheck 5.2.1 报 0 错误 0 警告。
