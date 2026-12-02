@@ -39,3 +39,10 @@
 - EPUB：`epub/电动力学_v3.6.0.epub`，2,221,637 B，SHA-256 `9e2da586cc3f29a78050f335f22d7d3fbca253d5b6b504a759337a9df95e0959`。
 - 变更：附录 I 增加外部教材“同一知识点不同讲法”对照与读法建议。
 - 站点包：`dist/electrodynamics-site-v3.6.0.zip`，4,535,287 B，SHA-256 `7a71091d9e03078ffd842b08606627b9363d6611cad7527a50ac6829e97fb20f`，已上传 Release v3.6.0。
+
+## 3.6.1（2026-12）
+
+- PDF：`pdf/电动力学_v3.6.1.pdf`，209 页，2,288,723 B，SHA-256 `0d4dc71572396b60ffd26f18d5da58a19944ab3d7caec26045767345853f7e49`。
+- EPUB：`epub/电动力学_v3.6.1.epub`，2,221,657 B，SHA-256 `cd258e48743937cf71def5fde7c13ea1715bfdcd37d40636172a7c205b166d99`；`dc:title` 含“（第三版 3.6.1）”。
+- 站点包：`dist/electrodynamics-site-v3.6.1.zip`，4,536,421 B，SHA-256 `ff9aa03984bcfef6ac77ac6d320aed0d05b7225258468b2ca24356c56ec200de`。
+- 变更：PDF Subject 与 EPUB title 补版本号；内容与 3.6.0 相同。

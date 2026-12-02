@@ -66,13 +66,15 @@ for kind, n, p in sources:
         m = re.search(r"\\diffTag\{([^}]*)\}", body)
         diff = plain(m.group(1)) if m else "基础"
         seq += 1
-        num, page = LABELS.get(label, (f"{n}.{seq}", ""))
+        num, page = LABELS.get(label) or LABELS.get("ex:" + label) or (f"{n}.{seq}", "")
         items.append({"num": num, "title": plain(title), "diff": diff, "page": page, "label": label})
         pos = end + len(r"\end{example}") if end >= 0 else len(s)
     chapters.append({"kind": kind, "n": n, "title": ch_title, "items": items})
 
 total = sum(len(c["items"]) for c in chapters)
-pdf = "files/electrodynamics_v3.6.0.pdf"
+import re
+_ver = re.search(r'"version":\s*"v([^"]+)"', (ROOT / "site/book-data.js").read_text(encoding="utf-8")).group(1)
+pdf = f"files/electrodynamics_v{_ver}.pdf"
 rows = []
 for c in chapters:
     if not c["items"]:
@@ -92,7 +94,7 @@ for c in chapters:
 
 nav = '''<header class="site-header">
   <div class="wrap inner">
-    <a class="brand" href="index.html"><span class="mark">电动力学</span><span class="sub">自学教材 · v3.6.0</span></a>
+    <a class="brand" href="index.html"><span class="mark">电动力学</span><span class="sub">自学教材 · v{_ver}</span></a>
     <nav class="site-nav" aria-label="站点导航"><ul>
       <li><a href="index.html">首页</a></li><li><a href="reader.html">阅读</a></li>
       <li><a href="examples.html" aria-current="page">例题</a></li>
@@ -132,7 +134,7 @@ page = f'''<!DOCTYPE html>
 <tbody>{''.join(rows)}</tbody></table></div>
 <p class="note">共 {total} 道例题。页码为 PDF 物理页，与阅读器页码一致。</p>
 </div></main>
-<footer class="site-footer"><div class="wrap">电动力学 · 第三版 3.6.0 · 例题索引由 <code>scripts/export_examples.py</code> 生成</div></footer>
+<footer class="site-footer"><div class="wrap">电动力学 · 第三版 {_ver} · 例题索引由 <code>scripts/export_examples.py</code> 生成</div></footer>
 {script}</body></html>'''
 (SITE / "examples.html").write_text(page, encoding="utf-8")
 (SITE / "examples.html").write_text(page, encoding="utf-8")
