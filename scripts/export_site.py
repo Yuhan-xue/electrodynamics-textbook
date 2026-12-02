@@ -14,7 +14,9 @@ from pathlib import Path
 import pymupdf
 
 ROOT = Path(__file__).resolve().parent.parent
-PDF = ROOT / "pdf" / "electrodynamics_v3.3.0.pdf"
+STY = ROOT / "src" / "electrodynamics.sty"
+VERSION = re.search(r"\\newcommand\{\\bookversion\}\{([^}]+)\}", STY.read_text(encoding="utf-8")).group(1)
+PDF = ROOT / "pdf" / f"电动力学_v{VERSION}.pdf"
 OUT = ROOT / "site" / "book-data.js"
 REPORT = ROOT / "build" / "report.json"
 
@@ -85,12 +87,12 @@ def main() -> None:
         "insights": report["insights"],
         "warnings": report["warnings"],
         "tips": tip_count(),
-        "version": "v3.3.0",
+        "version": f"v{VERSION}",
     }
     payload = {"facts": facts, "chapters": chapters}
     OUT.write_text(
         "/* 自动生成 —— 请勿手改。\n"
-        "   数据源：pdf/electrodynamics_v3.3.0.pdf 书签 + build/report.json。\n"
+        f"   数据源：pdf/电动力学_v{VERSION}.pdf 书签 + build/report.json。\n"
         "   重新生成：python3 scripts/export_site.py */\n"
         "window.BOOK = " + json.dumps(payload, ensure_ascii=False, indent=1) + ";\n",
         encoding="utf-8",

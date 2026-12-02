@@ -6,6 +6,27 @@
 
 ---
 
+## v3.4.0 — 固定版式 EPUB 与仓库整理（2026-12）
+
+### Added
+
+- 固定版式 EPUB 3：`epub/电动力学_v3.4.0.epub`，202 页逐页 XHTML + JPEG，PDF 书签生成目录/页码表，封面独立，`rendition:layout=pre-paginated`。
+- `scripts/build_epub.py`：只依赖 PyMuPDF，内置 mimetype/manifest/spine/链接/图片自检。
+- 阅读路线页新增“章节依赖”十行表：每章先修与给后面什么，支持跳读；全书 202 页。
+- `docs/FEATURES.md`：同系列六书特色审计与本轮取舍。
+- `docs/RELEASES.md`：3.0.0–3.4.0 发布台账、SHA、命名规则。
+- `REPO_MAP.md`：目录职责、真值源、常见动作与禁区。
+
+### Changed
+
+- 成品统一为中文版本号命名：`pdf/电动力学_v3.4.0.pdf`、`epub/电动力学_v3.4.0.epub`；历史 3.0.0/3.3.0 移入 `archive/pdf/`。
+- `scripts/build.sh` 输出中文版本号文件名；`scripts/check.py`、`scripts/export_site.py` 从 `\bookversion` 推导版本与 PDF 路径。
+- 站点数据由 3.4.0 PDF 重新生成，页面版本、PDF 链接、202 页事实同步。
+
+### Fixed
+
+- 3.4.0 版本号进入封面、书名页、版权页、PDF 元数据、EPUB 标识与文件名。
+
 ## v3.3.0 — 速查表压缩与拼音索引（2026-12）
 
 ### Changed
