@@ -20,6 +20,14 @@
 \textbf{深入路径}：补 \cref{sec:w8-dispersion} 的洛伦兹模型与 \cref{sec:w8-waveguide} 的模式计数，再做章末 [C] 题。\cref{sec:w8-conductor} 的衰减长度与 \cref{sec:w8-reflection} 的倏逝波在数学上是同一件事，对照读一遍比分开读省力。
 \end{route}
 
+\begin{prereq}
+\begin{itemize}[nosep]
+\item \textbf{概念}：\cref{sec:maxwell-eqs} 的无源麦克斯韦方程组、\cref{sec:displacement} 的位移电流，以及 \cref{sec:polarization} 的极化响应——本章的 $\eps(\omega)$ 与 $n(\omega)$ 都从这两组内容长出来。
+\item \textbf{工具}：\cref{sec:identities} 的 $\curl(\curl\vecE)$ 恒等式把两个一阶方程合成一个波动方程；\cref{sec:separation} 的分离变量用来解波导截面的二维本征值问题。
+\item \textbf{对照}：回看 \cref{sec:bc} 的切向场连续条件与 \cref{sec:energy} 的坡印廷定理：前者在 \cref{sec:w8-reflection} 决定反射与折射，后者在导体表面与波导壁的损耗里反复出现。
+\end{itemize}
+\end{prereq}
+
 \section{波动方程}\label{sec:w8-wave}
 
 把一部正在通话的手机放进铁皮饼干盒，盖上盖，信号立刻断掉。盒子没有接地，也没有接电源，它只是让自由电子在表面重新排布，把内部的场抵消掉。这说明了两件事：电场与磁场能脱离电荷在空间里自己走；金属能截断这条路。要弄清它怎么走，先把麦克斯韦方程组在无源区域化简。
@@ -86,6 +94,10 @@ c=\frac{1}{\sqrt{4\pi\times10^{-7}\times8.854\times10^{-12}}}
 \begin{history}{从方程到电波}{w8-history}
 1865 年，麦克斯韦在《电磁场的动力学理论》中把位移电流补进安培定律，算出电磁扰动的传播速度等于光速，并写下"光就是电磁波"。1887 年，赫兹用火花隙发射器与谐振环接收器在实验室里激发了波长约 \SI{3}{m} 的电磁波，验证了反射、折射、偏振与有限传播速度；1888 年的论文把麦克斯韦的预言变成实验事实。七年后，马可尼把火花隙换成天线，无线电报进入实用。
 \end{history}
+
+\begin{takeaway}
+无源区域的麦克斯韦方程组给出同一个波动方程：$\vecE$ 与 $\vecB$ 的每个分量都以 $c=1/\sqrt{\muz\vac}$ 传播，扰动只能沿光锥前进。三维里要保住形状，只有平面波与波导两条路。
+\end{takeaway}
 
 \section{单色平面波}\label{sec:w8-plane}
 
@@ -224,6 +236,10 @@ I_{\rm laser}=\frac{1.0\times10^{-3}}{7.85\times10^{-7}}=1.27\times10^{3}\ \si{W
 \textbf{讨论}\quad 阳光的电场峰值约 \SI{1}{kV/m}，与一支激光笔在同一量级——差别在相干性而不在强度。激光可以被聚焦到衍射极限 $\sim\lambda^{2}$ 的焦斑，功率密度提高六个量级以上，这才是一支毫瓦级激光能切开黑纸、而阳光不能的原因。辐射压虽小，在真空中没有阻力时却可累积：\SI{1}{km^2} 的太阳帆在 1 AU 处受约 \SI{4.5}{N} 的推力，一年可加速到每秒数公里。
 \end{example}
 
+\begin{takeaway}
+单色平面波是横波：$\veck\perp\vecE\perp\vecB$，$B_0=E_0/c$，能量沿 $\veck$ 以光速搬运。真空的波阻抗 $Z_0=\muz c\approx\ensuremath{377\ \Omega}$ 与强度 $I=E_0^{2}/(2Z_0)$ 把场强换算成能量流；偏振态由复振幅的振幅比与相位差定死。
+\end{takeaway}
+
 \section{介质中的电磁波}\label{sec:w8-medium}
 
 筷子斜插进一碗水，看起来在水面处断成两截，水下的那一段还偏了位置。筷子没断，位置也没动，是光从水里出来时改了方向——眼睛沿折射后的直线回推，看到的是虚像。波速在介质中变慢，频率却由光源锁死，波长只能跟着缩短；折射、增透膜、光纤数值孔径，全都从这一个变化长出来。
@@ -277,6 +293,10 @@ I=\frac{E_0^{2}}{2Z}=\frac{100^{2}}{2\times251}=19.9\ \si{W/m^2}.
 
 \textbf{讨论}\quad 玻璃内 $100\ \si{V/m}$ 的场对应约 \SI{20}{W/m^2}，比阳光弱两个量级——介质中的场强不能直接与真空中的场强比较，必须先换算强度，因为 $Z$ 不同。\cref{eq:w8-intensity} 的 $E_0^{2}/(2Z)$ 形式在有介质时仍然成立，只是 $Z$ 要换成介质的波阻抗。
 \end{example}
+
+\begin{takeaway}
+介质只改两件事：波速降到 $c/n$、波长缩到 $\lambda_0/n$，波阻抗随之降到 $Z_0/n$。正入射反射率 $R=[(n_1-n_2)/(n_1+n_2)]^{2}$ 给空气–玻璃界面的约 $4\%$，镀膜与光纤端面处理都从这里出发。
+\end{takeaway}
 
 \section{导体中的电磁波与趋肤深度}\label{sec:w8-conductor}
 
@@ -488,6 +508,10 @@ R_{\rm ac}=\frac{8.26\times10^{-3}}{2\pi\times5.0\times10^{-4}}=2.63\ \ensuremat
 \begin{insight}{三种倏逝波是同一件事}{w8-insight-evan}
 本章会出现三种"不传播但场不为零"的波：良导体中的 $\ee^{-\alpha z}$（\cref{eq:w8-skin-decay}）、波导截止频率以下的 $\ee^{-\gamma z}$（\cref{eq:w8-guide-dispersion}）、全反射外的 $\ee^{-\kappa x}$（\cref{eq:w8-evanescent}）。三者的数学形式相同：波数在传播方向上变成纯虚数，相位不再推进，只剩指数衰减。判据也统一：把色散关系代入，看 $k_z^{2}$ 是否变负。三种现象、一个机制——\cref{sec:w8-reflection} 的最后一道习题会把它们放在一起比较穿透深度。
 \end{insight}
+
+\begin{takeaway}
+良导体的判据是 $\sigma/(\omega\eps)\gg1$：场按 $\ee^{-z/\delta}$ 衰减，$\delta=\sqrt{2/(\mu\sigma\omega)}\propto f^{-1/2}$。表面电阻 $R_s=1/(\sigma\delta)$ 把剩余损耗记在厚 $\delta$ 的一层里，屏蔽厚度、微波腔体与导线的高频电阻都按这两个量估算。
+\end{takeaway}
 
 \section{矩形波导}\label{sec:w8-waveguide}
 
@@ -725,6 +749,10 @@ $f<f_c$ 时 $k_z=\ii\gamma$（$\gamma=\sqrt{k_c^{2}-\omega^{2}/c^{2}}$ 为实数
 
 WR-90 铜壁在 \SI{10}{GHz}：$R_s=\sqrt{\pi f\mu_0/\sigma}=\ensuremath{26.1\ \mathrm{m}\Omega}$，$f_c/f=0.6557$，代入得 $\alpha_c=\SI{0.0125}{Np/m}$，即 \SI{0.108}{dB/m}——每传播约 \SI{9}{m} 损失 \SI{1}{dB}。与 \cref{sec:w8-conductor} 的趋肤深度对照可知，\SI{10}{GHz} 时铜的 $\delta$ 只有 \SI{2.1}{\mu m}，壁损耗不可能靠加厚管壁解决；换镀层也只能改善百分之几，因为银的电导率只比铜高约 $8\%$。\index{衰减常数!波导}\index{波导!壁损耗}
 
+\begin{takeaway}
+空心波导没有 TEM 模，能否传播由 $f_{c,mn}=(c/2)\sqrt{(m/a)^{2}+(n/b)^{2}}$ 定，截止频率只取决于截面尺寸与模数。$a>b$ 时 TE$_{10}$ 最低，单模频段为 $c/2a<f<\min\{c/a,c/2b\}$；$f>f_c$ 时 $v_pv_g=c^{2}$、$\lambda_g>\lambda_0$，这也是波导只能按频段设计的原因。
+\end{takeaway}
+
 \section{色散与群速度}\label{sec:w8-dispersion}
 
 一束白光照进棱镜，出来是一条彩色带。棱镜没有给光“染色”，它只是让不同频率的光偏折了不同的角度——玻璃对紫光的折射率比红光大 $0.5\%$--$1\%$，这点差别足够把颜色分开。真正麻烦的不是棱镜，而是光纤：一个 \SI{10}{Gbit/s} 的脉冲由许多频率成分组成，在普通单模光纤里跑过上百公里，各频率的到达时间前后错开，脉冲被抹平。
@@ -892,6 +920,10 @@ $n$ 是电子数密度。代入 $k^{2}=\eps_r\omega^{2}/c^{2}$ 得冷等离子�
 
 加上背景磁场 $\vecB_0$ 后，介电常数变成张量，同一条色散关系分裂成寻常波与非常波两支，并出现回旋共振（$\omega$ 接近电子回旋频率 $\Omega_e$ 及其低次谐波）与法拉第旋转（线偏振面在传播中转动，转动角比例于沿路径的 $\int nB_\parallel\,\mathrm{d}s$）。《等离子体物理》第 4 章会从这里出发，把 \cref{eq:w8-plasma-disp} 推广到磁化、有温度、有束流的等离子体，并解释哨声波、阿尔芬波与等离子体加热。
 \end{series}
+
+\begin{takeaway}
+色散把相速度与群速度分开：信号沿包络以 $v_g=\dd\omega/\dd k$ 传播，$n_g=n-\lambda\,\dd n/\dd\lambda$。洛伦兹模型说明正常色散来自远离共振的响应，反常色散只出现在吸收带内；波导的色散则完全由几何截止造成。
+\end{takeaway}
 
 \section{反射与折射}\label{sec:w8-reflection}
 
@@ -1117,6 +1149,10 @@ d=\frac{\lambda_0}{2\pi\sqrt{0.3204}}=\frac{633\times10^{-9}}{2\pi\times0.5660}
 
 \textbf{讨论}\quad 受抑全反射是光学中最实用的量子隧穿类比：光子没有"越过"空气隙，而是倏逝波在另一侧重新激发出传播波。显微镜的油浸物镜、光纤连接器的折射率匹配胶、以及表面等离子体共振传感器（SPR）都建立在这个效应上：SPR 传感器把金膜贴在棱镜底面，倏逝波与金膜表面的等离子体耦合，共振角随表面吸附的分子层厚度移动，灵敏度达到皮克量级。
 \end{example}
+
+\begin{takeaway}
+界面问题由相位匹配与切向场连续两句话解决：斯涅尔定律定角度，菲涅尔公式定振幅，$\tan\theta_B=n_2/n_1$ 让 $p$ 分量消失。$\theta_i>\theta_c$ 时能量全反射，另一侧只剩穿透深度 $d=\lambda_0/[2\pi\sqrt{n_1^{2}\sin^{2}\theta_i-n_2^{2}}]$ 的倏逝波。
+\end{takeaway}
 
 \begin{summary}
 \begin{itemize}[nosep,leftmargin=1.2em]

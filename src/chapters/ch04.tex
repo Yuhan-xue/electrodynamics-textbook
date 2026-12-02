@@ -36,6 +36,14 @@
 \end{itemize}
 \end{route}
 
+\begin{prereq}
+\begin{itemize}[nosep]
+\item \textbf{概念}：泊松方程与拉普拉斯方程，以及 Dirichlet、Neumann 两类边界条件（\cref{sec:ch2-poisson}）；唯一性定理——边界条件定死后解唯一（\cref{sec:ch2-uniqueness}）；导体的静电平衡与表面感应电荷（\cref{sec:ch2-conductor}）。
+\item \textbf{工具}：球、柱坐标下的梯度与拉普拉斯算子（\cref{sec:curvilinear}）；$\delta$ 函数的筛选性质（\cref{sec:delta}）；高斯定理与斯托克斯定理（\cref{sec:integral-theorems}）；勒让德多项式、贝塞尔函数的零点与正交性（附录 J）。
+\item \textbf{对照}：回看 \cref{sec:ch2-pressure} 的场压 $p=\sigma^{2}/(2\eps_0)$——本章改用镜像电荷的库仑力求同一个吸力，两条路应给出同一数值；再对照 \cref{sec:bc} 的法向、切向跃变，本章每次匹配边界都在用它。
+\end{itemize}
+\end{prereq}
+
 \section{镜像法}\label{sec:image}
 
 把一块金属板接地，再拿一个带电小球靠近它。板上原来均匀分布的电荷立刻重新排队：异号电荷往小球下方聚，同号电荷被推到远处，直到板内电场处处为零。你没法预先写出这层面电荷的密度——它本身就是待求量的一部分，而它又由待求的场决定。镜像法绕开这个循环：在求解区域之外放几个虚构的点电荷，让它们与真实电荷一起把边界条件凑出来。由唯一性定理，这样凑出的场就是区域内唯一正确的场。
@@ -352,6 +360,10 @@ $R\to\infty$ 而 $h=d-R$ 固定时，$\left(d^2-R^2\right)/R\to2h$，式 \eqref{
 \item \textbf{在边界形状不正当时硬用。}镜像法只对平面、球面、圆柱面及它们的组合成立；两个相交平面需夹角为 $\pi/n$ 才能凑出有限个镜像。一般形状的导体没有解析镜像，应改用分离变量（规则边界）或数值方法。
 \end{enumerate}
 \end{warning}
+
+\begin{takeaway}
+镜像电荷一律落在求解区域之外，由唯一性定理保证解唯一：平面 $q'=-q$，球面 $q'=-qR/a$（$b=R^2/a$），圆柱 $-\lambda$（$b=R^2/d$）。电量与形状一一对应，不能互相套用，边界形状不当时此法失效。
+\end{takeaway}
 
 \section{分离变量法}\label{sec:separation}
 
@@ -723,6 +735,10 @@ A_1=129.6\ \si{V},\quad A_2=-95.0\ \si{V},\quad A_3=78.7\ \si{V},\quad A_4=-68.7
 这里不打算把特殊函数从头讲一遍。贝塞尔函数与勒让德多项式在《数学基础》"特殊函数"一章有完整处理：母函数、递推关系、正交性与渐近展开。本章只用三件事——零点 $x_{mn}$（边界条件 $J_m(ka)=0$ 的根）、权 $\rho$ 下的正交归一 \eqref{eq:bessel-orth}、以及 $x\to0$ 的小宗量行为。需要导数、积分或大 $x$ 渐近时去那一章查；那里还给出球贝塞尔函数 $j_l$、$y_l$，\cref{ch:waves} 的球面波与 \cref{ch:radiation} 的多极辐射都要用到。
 \end{series}
 
+\begin{takeaway}
+分离变量的前提是边界与坐标面重合：齐次边界把分离常数筛成离散本征值，非齐次边界靠带权正交性积分定出系数。级数在边界值跳变处收敛慢，具体算例中 $z>0.2a$ 后取两三项即够用。
+\end{takeaway}
+
 \section{多极展开}\label{sec:multipole}
 
 镜像法与分离变量都要求边界规则。若只关心远离电荷分布处的场，边界细节被"平均"掉，剩下的信息只有分布的几个矩：总电荷多少、正负中心差多远、形状有多扁。原子核的电四极矩、分子的偶极矩，都是这样从远处"读"出来的。多极展开把电势写成 $1/r$ 的幂级数，每一项对应电荷分布的一个球谐分量；取几项由精度要求与对称性决定。
@@ -856,6 +872,10 @@ Q_{zz}=\int\left(3z'^2-r'^2\right)\sigma\dd S=-\int\rho'^2\sigma\dd S
 \begin{insight}{多极展开是球面上的傅里叶分析}{multipole-harmonics}
 式 \eqref{eq:multipole-series} 中的每一项 $\int r'^lP_l(\cos\gamma)\rho\dd^3r'$ 是把电荷分布投影到 $l$ 阶球谐函数上。这与傅里叶级数把函数投影到 $\sin n x$、$\cos n x$ 上是同一件事，只是基函数从区间上的三角函数换成了球面上的球谐函数。由此可以立刻得到两条结论：基函数正交（\cref{eq:legendre-orth}）保证各阶矩互不干扰；源分布的对称性直接决定哪些投影为零。原子核的电四极矩、分子的多极矩、引力波的四极辐射，用的都是这同一个投影。
 \end{insight}
+
+\begin{takeaway}
+远场第 $l$ 项按 $(r_{\max}/r)^l$ 衰减，主导阶由最低的非零矩决定：$Q\neq0$ 看单极，中性分布看偶极，中心对称看四极。要 1\% 精度需 $r\gtrsim10\,r_{\max}$；长线、无限大平面这类源尺寸发散，不能直接展开。
+\end{takeaway}
 
 \section{格林函数法}\label{sec:green}
 
@@ -1018,6 +1038,10 @@ Q_{\text{ind}}=-\eps_0\oint_S\frac{\partial\phi}{\partial r}\dd S
 
 \index{格林!George}
 \index{边值问题!数值方法}
+
+\begin{takeaway}
+格林函数就是一个单位点源的响应，满足 $\lap G=-4\pi\delta$ 与齐次边界；积分形式解由体项（源）与面项（边界值）相加而成。Dirichlet 取 $G_D=0$ 消去法向导数项，Neumann 取 $\partial G_N/\partial n'=-4\pi/S$ 并保留任意常数项。
+\end{takeaway}
 
 \begin{summary}
 \begin{itemize}[nosep]

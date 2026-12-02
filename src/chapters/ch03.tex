@@ -25,6 +25,14 @@
 \end{itemize}
 \end{route}
 
+\begin{prereq}
+\begin{itemize}[label=$\diamond$,leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{概念}：真空中的 $\vecE$、$\phi$ 与高斯定理（\cref{sec:ch2-gauss}），导体的静电平衡与三类电容器（\cref{sec:ch2-conductor}），场能密度 $\frac12\eps_0E^2$（\cref{sec:ch2-energy}）。这一章把源拆成自由电荷与束缚电荷，再引入 $\vect{P}$ 与 $\vect{D}$ 两个矢量；$\vecE$ 与 $\phi$ 的定义、量纲和叠加方式都不变。
+  \item \textbf{工具}：按对称性选高斯面（球、柱、平板）；散度定理与 $\oint n_in_j\,\dd S$ 这类球面积分；把环路定理取成厚度或短边趋于零的极限；由电容或能量对位移求导得介质受力 $F=\frac12V^2\,\dd C/\dd x$；量纲检查与数量级估算。
+  \item \textbf{对照}：把\cref{sec:ch2-gauss}的 $\divg\vecE=\rho/\eps_0$ 与本章的 $\divg\vect{D}=\rho_f$ 并排看，差别只在右端从总电荷换成自由电荷；\cref{sec:ch2-conductor}的四条导体结论，是本章界面条件在 $\eps_1\to\infty$ 时的极限；\cref{sec:ch2-energy}的组装功补上 $\frac12\vect{P}\cdot\vecE$ 一项，就是介质中的能量密度。
+\end{itemize}
+\end{prereq}
+
 % =====================================================================
 \section{极化：从分子响应到连续介质}\label{sec:polarization}
 \index{电介质}\index{极化}
@@ -204,6 +212,10 @@ $\eps'$ 在 $\omega\tau=1$ 附近下降半个台阶，$\eps''$ 在同一频率�
 \label{fig:mechanisms}
 \end{figure}
 
+\begin{takeaway}
+三种极化机制按电子、离子、取向的顺序在紫外、红外、微波依次失效，$\eps$ 随频率下降并伴随损耗峰。宏观上压缩成一个 $\vect{P}$：$-\divg\vect{P}$ 是体束缚电荷密度，$\vect{P}\cdot\unitvec{n}$ 是面束缚电荷密度，退极化场的系数只由样品形状定。
+\end{takeaway}
+
 % =====================================================================
 \section{电位移矢量}\label{sec:d-field}
 \index{电位移矢量}\index{本构关系}
@@ -318,6 +330,10 @@ C=\frac{\eps_0\eps_rA}{d}=3.54\times10^{-10}\,\mathrm F=354\,\mathrm{pF},
 \]
 在 $T_e=1\,\mathrm{eV}$、$n=10^{15}\,\mathrm{m^{-3}}$ 的实验室等离子体中约为 $0.23\,\mathrm{mm}$。本章的框架可以整段搬用：不去逐分子求解，而是把介质对源的响应压缩成一个数或一个函数，再让它进入场方程。等离子体压缩后的响应是频率的函数 $\eps(\omega)=1-\omega_p^2/\omega^2$，它在 $\omega<\omega_p$ 时为负，波不能传播、只能指数衰减；第~\labelcref{ch:waves}~章的截止频率判据就是这件事。与电介质对照：束缚电荷就地响应，响应长度为零；等离子体的响应长度是 $\lambda_D$，而 $\omega_p=\sqrt{ne^2/(\eps_0m)}$ 给出响应的最快时间尺度。
 \end{series}
+
+\begin{takeaway}
+$\vect{D}$ 的源只有自由电荷，含介质的问题因此有固定次序：先由自由电荷的对称性定 $\vect{D}$，再由本构关系回代 $\vecE$ 与 $\vect{P}$。代价是必须先知道 $\eps$；$\vect{D}$ 只是自由电荷的计数器，受力仍由 $\vecE$ 给出。
+\end{takeaway}
 
 % =====================================================================
 \section{静电边界条件}\label{sec:bc}
@@ -468,6 +484,10 @@ E_2=\sqrt{E_{2n}^2+E_{2t}^2}=5.45\times10^{4}\,\si{V/m}.
 讨论：只有法向分量被压缩，切向分量原样通过，所以折射角总大于入射角，场线向界面靠拢。偏折量并非随入射角单调增大：它在中间某个角度最大，垂直入射与掠入射两端都回到零。掠入射（$\theta_1\to90^\circ$）时 $\tan\theta_2\to\infty$，介质内的场几乎平行于界面。
 \end{example}
 
+\begin{takeaway}
+界面的跃变只由两条积分方程在厚度、短边趋于零时的极限决定：法向 $\vect{D}$ 跳 $\sigma_f$，切向 $\vecE$ 连续。无自由电荷时场线折射满足 $\tan\theta_1/\tan\theta_2=\eps_1/\eps_2$，进入高 $\eps$ 介质时向界面靠拢。
+\end{takeaway}
+
 % =====================================================================
 \section{导体表面}\label{sec:conductor}
 \index{导体}\index{表面电荷}
@@ -579,6 +599,10 @@ C=\frac{Q}{\phi(a)}=\frac{4\pi\eps_0\eps_rab}{(b-a)+a\eps_r}=1.78\times10^{-12}\
 讨论：介质不改变 $\vect{D}$，只把介质内的 $\vecE$ 削弱 $\eps_r$ 倍，因而降低电势、增大电容。这也是同轴电缆与电容器用介质填充的原因：在同样的电压下可以储存更多电荷，或者同样的电荷下电压更低。
 \end{example}
 
+\begin{takeaway}
+导体是 $\eps_1\to\infty$ 的界面极限：内部无场、整个导体等势，表面 $E_n=\sigma/\eps$ 而 $E_t=0$。分区介质把一只电容器拆成几只小电容的串并联，判据是界面切的是 $\vect{D}$ 线还是等势面。
+\end{takeaway}
+
 % =====================================================================
 \section{介质中的静电能}\label{sec:dielectric-energy}
 \index{静电能}\index{能量密度}
@@ -653,6 +677,10 @@ u=\frac12\eps_0E^2+\frac12\vect{P}\cdot\vecE .
 其一，忘记电池做功。固定电压下 $F\ne-\partial U/\partial x\big|_V$，正确结果是 $F=+\frac12V^2\partial C/\partial x$；套用孤立情形的公式，力会差一个负号、数值差一半。其二，把 $\vecE$ 与 $\vect{D}$ 混用：能量密度是 $\frac12\vecE\cdot\vect{D}$，不是 $\frac12\eps_0E^2$，也不是 $\frac12D^2/\eps_0$。在 $\eps_r=4$ 的介质里，三种写法相差四倍，能量与力的量级会一起错。
 \end{warning}
 
+\begin{takeaway}
+线性介质的能量密度是 $\frac12\vecE\cdot\vect{D}$，比真空多出 $\frac12\vect{P}\cdot\vecE$ 一项。求力前先声明约束：$Q$ 固定时机械功来自场能减少，$V$ 固定时电池做功是场能增量的两倍，两种情形给出同一个力。
+\end{takeaway}
+
 % =====================================================================
 \section{局域场与 Clausius--Mossotti 关系}\label{sec:local-field}
 \index{局域场}\index{洛伦兹腔}
@@ -709,6 +737,10 @@ r=\left(\frac{\alpha}{4\pi\eps_0}\right)^{1/3}
 \begin{warning}{Clausius--Mossotti 在极性液体中失效}{warn:cm-fails}
 水在 20 °C 的 $\eps_r=80.4$，$N=3.34\times10^{28}\,\mathrm{m^{-3}}$，取 $\alpha\approx7\times10^{-40}\,\mathrm{F\cdot m^2}$（主要来自电子极化），由\eqref{eq:clausius-mossotti}反推的 $(\eps_r-1)/(\eps_r+2)$ 若用 $\alpha_{\mathrm{or}}=3.0\times10^{-39}$ 计算，$N\alpha_{\mathrm{or}}/(3\eps_0)=3.8>1$，公式的分母变号，即所谓"极化灾难"。这不是水的真实行为，而是平均场图像失效的信号：强极性液体中偶极之间高度关联，局域场不能写成简单的洛伦兹修正，需要引入 Kirkwood 关联因子 $g$，把 $\alpha$ 换成 $g p_0^2/(3kT)$。铁电体（如钛酸钡）在居里温度附近同样出现 $N\alpha/(3\eps_0)\to1$，那里是真实的铁电不稳定性，与水的"失效"性质不同。
 \end{warning}
+
+\begin{takeaway}
+局域场比宏观场多 $\vect{P}/(3\eps_0)$，这条洛伦兹修正把 $\eps_r$ 与微观极化率连成 $(\eps_r-1)/(\eps_r+2)=N\alpha/(3\eps_0)$。它在稀薄气体中可靠；极性液体与铁电体里该组合逼近 1，平均场失效，需要关联因子。
+\end{takeaway}
 
 % =====================================================================
 \begin{summary}

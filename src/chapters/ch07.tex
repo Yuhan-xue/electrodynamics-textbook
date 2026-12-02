@@ -28,6 +28,15 @@
 \end{itemize}
 \end{route}
 
+\begin{prereq}
+\begin{itemize}[leftmargin=*,nosep]
+  \item \textbf{概念}：电荷密度 $\rho$ 与电流密度 $\vecJ$、通量 $\Phi$ 与环流 $\oint\vecB\cdot\diff\vect{l}$ 这两类积分量；静电场的高斯定理与静磁场的安培环路定理；以及电势 $\phi$、磁矢势 $\vecA$ 的引入方式。本章讨论的每一种“变化”，都建立在这套静态图像上。
+  \item \textbf{工具}：散度与旋度、散度定理与斯托克斯定理（\cref{sec:integral-theorems}），以及二阶算子的恒等式 $\curl(\curl\vecE)=\grad(\divg\vecE)-\lap\vecE$（\cref{sec:identities}）；还有一个习惯——先估量级、再决定保留哪一项，位移电流能否忽略，就靠 $\omega\tau_{\eps}$ 这一个比值判断。
+  \item \textbf{对照}：回看 \cref{sec:ampere-law}，那里曲面可以任意选取，前提是电流恒定；本章会看到电流一变，两个曲面就给出两个答案，修补方式由此确定。再对照 \cref{sec:vector-potential}，磁矢势与库仑规范已在静磁学中出现，本章补上标量势、洛伦兹规范与推迟势。
+\end{itemize}
+\end{prereq}
+
+
 % =====================================================================
 \section{电荷、电流与电荷守恒}
 \label{sec:charge-conservation}
@@ -113,6 +122,10 @@ I_1=\int_{S_1}\vecJ\cdot\diff\vect{S}=\frac{\rho}{3\tau}\int_0^r s\cdot2\pi s\,\
 \par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
 这道题故意把顺序倒过来：先不承认位移电流，只用传导电流去套安培环路定理，让两个曲面给出两个答案，再被迫补项。很多教材先写下位移电流、再验证它管用；倒着走一遍，才能看清这一项不是装饰。极限检查：$\tau\to\infty$ 时 $\vecJ\to\vec0$、$\partial\vecE/\partial t\to\vec0$，回到静电场，B 仍为零；$\tau\to0$ 时电流与位移电流同时发散而相互抵消，B 保持为零，但此时 $\partial\vecE/\partial t$ 极大，准静态近似失效，必须求解完整的波动方程。
 \par
+
+\begin{takeaway}
+电荷守恒的局域形式是 $\divg\vecJ+\partial\rho/\partial t=0$：某点电流的散度，正好由该点电荷的减少率补平。把它与高斯定律联立，立刻得到散度恒为零的组合 $\vecJ+\eps_0\partial\vecE/\partial t$——位移电流不是硬凑的项，而是守恒律的直接推论。
+\end{takeaway}
 
 % =====================================================================
 \section{法拉第电磁感应定律}
@@ -261,6 +274,10 @@ U=\frac{B^2}{2\muz}Al=\frac{\muz n^2I^2}{2}Al=\frac{1}{2}\left(\muz n^2Al\right)
 \begin{tip}{自感与互感的常见符号错误}{inductance-sign-tip}
 计算感应电动势时，符号取决于所选的正方向，与“电动势阻碍变化”的文字表述无关。稳妥的做法是：先规定回路的绕行正方向与面积法线方向（按右手定则配套），再统一用 $\varepsilon=-\diff\Phi/\diff t$ 计算，让负号自己出现。求互感时，若两个回路的法线方向取反，$M$ 的符号也变；而自感 $L$ 恒为正，因为 $\Phi$ 与 $I$ 的定义方向天然一致。
 \end{tip}
+
+\begin{takeaway}
+磁通量的变化率决定感应电动势 $\varepsilon=-\diff\Phi_B/\diff t$，与磁场本身的强弱无关；微分形式 $\curl\vecE=-\partial\vecB/\partial t$ 说明变化的磁场在真空中也能激发涡旋电场，导体只是把它显示出来。自感把同一份感应变成电路惯性，磁能 $\frac12LI^2$ 随之储存。
+\end{takeaway}
 
 \section{位移电流与安培--麦克斯韦定律}
 \label{sec:displacement}
@@ -431,6 +448,10 @@ c=\frac{1}{\sqrt{\muz\eps_0}}=\frac{1}{\sqrt{4\pi\times10^{-7}\times8.85\times10
 \]
 与斐索 1849 年用齿轮法测出的光速相差不到一成。麦克斯韦正是从这一数值相符得出“光是电磁波”的结论，这成为十九世纪物理学最成功的预言之一。\Cref{ch:waves} 将从 \cref{eq:mutual-excitation} 出发严格导出波动方程，这里只需记住：位移电流是波动解的代数前提，没有它，真空中的 $\curl\vecB=\vec0$，任何扰动都会立刻衰减，不可能传播。
 
+\begin{takeaway}
+位移电流 $\vecJ_D=\eps_0\partial\vecE/\partial t$ 不是电荷的流动，而是电场变化对磁场的贡献；它补平安培定律的散度，让两个旋度方程互相激发，波速 $c=1/\sqrt{\muz\eps_0}$ 由此算出。要不要保留这一项只看比值 $\omega\tau_{\eps}$：铜在工频下可以忽略，光频下必须保留。
+\end{takeaway}
+
 % =====================================================================
 \section{麦克斯韦方程组}
 \label{sec:maxwell-eqs}
@@ -531,6 +552,10 @@ c=\frac{1}{\sqrt{\muz\eps_0}}=\frac{1}{\sqrt{4\pi\times10^{-7}\times8.85\times10
 \begin{insight}{为什么 $c$ 是一个“方程常数”}{c-as-constant}
 \Cref{eq:wave-equation-E} 中的波速不含任何关于电荷、质量的参数，只由真空的电磁性质 $\eps_0$、$\muz$ 决定。1887 年迈克尔逊--莫雷实验发现光速与地球运动方向无关，1905 年爱因斯坦把这一点上升为原理：$c$ 不是“光的速度”，而是时空结构的常数，任何无质量粒子的传播速度都是 $c$。这个视角的转变在第~\ref{ch:relativity}~章中展开；就本章而言，只需注意 \cref{eq:wave-equation-E} 的推导只用到了麦克斯韦方程组，没有引入任何关于光的假设——光速是由电学常数算出来的预言。
 \end{insight}
+
+\begin{takeaway}
+四个方程里只有法拉第定律与安培--麦克斯韦定律含时间导数、负责演化，另外两个只约束初值；电荷守恒可由方程组推出，不必另设。介质中换用 $\vect{D}$、$\vect{H}$ 并补上本构关系，方程组才封闭。
+\end{takeaway}
 
 \section{电磁场的能量与能流}
 \label{sec:energy}
@@ -665,6 +690,10 @@ F=\frac{1}{2}\eps_0E^2A=uA=1.1\times1.0\times10^{-2}=\SI{1.1\times10^{-2}}{N}.
 \par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
 结果 $F=uA=\frac{1}{2}\eps_0E^2A$ 说明：极板受到的力等于“极板外侧的场能密度”乘以面积，与极板间距无关（固定 $V$ 时需要调整电荷，固定 $Q$ 时 $E$ 随 $d$ 变化，力的表达式仍可写成 $\frac{1}{2}\eps_0E^2A$）。这与 \cref{sec:momentum} 的应力张量结果一致：作用在导体表面的单位面积力恰好等于 $\frac{1}{2}\eps_0E^2$（导体内部场为零，故只需考虑外侧）。极限检查：$d\to0$ 时 $E$ 固定则力不变，但场能与电容趋于无穷，因为忽略了击穿；实际电介质在 $E\sim10^{7}\,\si{V/m}$ 量级会击穿。
 \par
+
+\begin{takeaway}
+坡印廷定理 $\partial u/\partial t+\divg\vect{S}=-\vecJ\cdot\vecE$ 是能量守恒的局域写法：场对电荷做功，能量就从场流向电荷。同轴电缆里功率沿导线外的间隙走；静场中 $\vect{S}\neq0$ 只是无源无汇的闭合环流，不输运净能量。
+\end{takeaway}
 
 % =====================================================================
 \section{电磁动量与麦克斯韦应力张量}
@@ -802,6 +831,10 @@ L'=\int_a^b l\cdot2\pi r\,\diff r=\frac{\lambda\muz I}{2\pi}(b-a)
 \par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
 为什么这么小？因为 $L'\propto\lambda\muz I$：$\muz$ 是 $10^{-6}$ 量级，$I$ 只有几安培，$\lambda$ 只有 $10^{-8}\,\si{C/m}$。若把电缆换成一个带电量大得多的圆柱电容器（$\lambda\sim10^{-6}\,\si{C/m}$）并施加轴向磁场 $B\sim0.1\,\si{T}$，则同样几何下 $L'\sim\frac{1}{2}\lambda B(b^2-a^2)\sim10^{-12}\,\si{J\cdot s/m}$，仍小于一个光子的角动量乘上宏观数目的量级。正是这个“小”掩盖了电磁角动量的存在，使它直到二十世纪五十年代才被费曼与同事作为教学悖论提出。极限检查：$I\to0$ 或 $\lambda\to0$ 时 $L'\to0$；若内外导体互换电位，$\vecE$ 反向，$L'$ 反号。
 \par
+
+\begin{takeaway}
+电磁动量密度 $\vect{g}=\vect{S}/c^2$ 与麦克斯韦应力张量 $T_{ij}$ 一起满足动量平衡：场对电荷的力，可以改写成动量流的散度。完全吸收面上的辐射压强等于 $\langle u\rangle$，反射面加倍；静场中的场动量还能与机械角动量交换。
+\end{takeaway}
 
 % =====================================================================
 \section{电磁势与规范变换}
@@ -945,6 +978,10 @@ t_r=t-\frac{|\vecr-\vecr'|}{c}
 \par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
 本例说明三件事。第一，$\vecA$ 不是“唯一的场”，而是“场的等价表示”：$\vecA_1$ 沿 $x$ 方向、$\vecA_2$ 绕 $z$ 轴旋转，几何图像完全不同，却能描述同一个均匀磁场。第二，规范函数的梯度就是两种表示的差，而 $\Lambda$ 的数值（如 $1.5\times10^{-4}\,\si{Wb}$）只在两势之间比较时有意义。第三，$\oint\vecA\cdot\diff\vect{l}=\Phi_B$ 在任何规范下都成立，这是阿哈罗诺夫--玻姆效应的数学基础：即使 $\vecB=0$ 的区域，只要 $\oint\vecA\cdot\diff\vect{l}\neq0$，电子波函数的相位就会改变。极限检查：$B_0\to0$ 时两种势都趋于零，$\Lambda\to0$；若把 $\vecA_1$ 沿 $x$ 平移常数，$\vecB$ 不变而规范函数多一个线性项，说明规范自由度确实包含任意函数。
 \par
+
+\begin{takeaway}
+势 $(\phi,\vecA)$ 只在规范变换下才有意义，$T_{ij}$、$\vecE$、$\vecB$ 都是规范不变量；洛伦兹规范把两个势方程化成对称的波动方程，解是推迟势。因果性由 $t_r=t-|\vecr-\vecr'|/c$ 保证——库仑规范里 $\phi$ 看似瞬时，$\vecE$ 仍然因果。
+\end{takeaway}
 
 % =====================================================================
 \begin{summary}
