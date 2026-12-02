@@ -30,7 +30,7 @@
   }
 
   /* ---------- PDF 路径（页面在 html/ 下，PDF 在仓库根） ---------- */
-  var PDF = 'files/electrodynamics_v3.6.2.pdf';
+  var PDF = 'files/electrodynamics_v3.6.3.pdf';
   function pdfPage(p) { return PDF + '#page=' + p + '&zoom=page-width'; }
 
   /* ---------- 1. 阅读器：真实目录 + PDF 定位 ---------- */

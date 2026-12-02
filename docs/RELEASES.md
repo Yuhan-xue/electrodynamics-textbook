@@ -52,3 +52,9 @@
 - EPUB：`epub/电动力学_v3.6.2.epub`，2,221,787 B，SHA-256 `16e224c0a7ee6bc4e6c685262b3e3fdbb8cf74e174ee369e6d022c080c5239ad`；含无障碍元数据。
 - 变更：PDF 四编书签补全；EPUB 无障碍元数据。
 - 站点包：`dist/electrodynamics-site-v3.6.2.zip`，4,537,221 B，SHA-256 `0a8d7e51e1bd2ec529bf62b683f3c0b44e61eaf04e331902a7d27458ed12914b`。
+
+## 3.6.3（2026-12）
+- PDF：`pdf/电动力学_v3.6.3.pdf`，209 页，2,289,462 B，SHA-256 `3ba93bb863a521d8b4795fdb9f0a2796454ee216496bc73fc9acf6f50fd5868d`。
+- EPUB：`epub/电动力学_v3.6.3.epub`，2,222,349 B，SHA-256 `ff3bd066ce3f0b7803a9de7b001781946221fb05283b3285f6268aa0d64a6387`。
+- 站点包：`dist/electrodynamics-site-v3.6.3.zip`，4,540,296 B，SHA-256 `4faef585119adb80381f351edc51373e8b370cd225c9ddff9752b7145fa73815`。
+- 变更：第 8、9 章物理审校修正 24 项（E-016–E-023）；勘误页增至 23 条。

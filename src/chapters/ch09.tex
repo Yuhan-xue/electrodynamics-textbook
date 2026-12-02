@@ -83,7 +83,7 @@ t_r=t-\frac{R}{c}=t-\frac{|\vecr-\vecr'|}{c},
 
 推导只需一步：把\cref{eq:rad-green}代入 $\phi=\eps_0^{-1}\int G\rho\,\diff^3r'\diff t'$，$\delta$ 函数把 $t'$ 钉在 $t-R/c$。这个“钉住”就是因果性\index{因果性}：能影响场点的事件必须落在 $t'<t$ 的一侧。
 
-量纲核对：$[\rho\,\diff^3r'/R]=\si{C/m}$，乘 $1/(4\pi\eps_0)$ 得 \si{V}；$[\vecJ\,\diff^3r'/R]=\si{A\cdot m}$，乘 $\muz/4\pi$ 得 $\si{H\cdot A}=\si{Wb/m}$，即矢势单位。源不随时间变化时 $t_r$ 不起作用，\cref{eq:rad-potential-phi} 退化为库仑势；推迟势是库仑势的因果版本。
+量纲核对：$[\rho\,\diff^3r'/R]=\si{C/m}$，乘 $1/(4\pi\eps_0)$ 得 \si{V}；$[\vecJ\,\diff^3r'/R]=\si{A}$，乘 $\muz/4\pi$ 得 $\si{H\cdot A/m}=\si{Wb/m}$，即矢势单位。源不随时间变化时 $t_r$ 不起作用，\cref{eq:rad-potential-phi} 退化为库仑势；推迟势是库仑势的因果版本。
 
 \cref{eq:rad-potential-phi}与\cref{eq:rad-potential-A}自动满足洛伦兹规范\cref{eq:rad-lorenz-gauge}：对两式求散度与时间导数，交叉项恰好组合成连续性方程 $\partial_t\rho+\divg\vecJ=0$。
 
@@ -381,7 +381,7 @@ P=\frac{\muz\omega^4m_0^2}{12\pi c^3}
 \begin{equation}\label{eq:rad-quadrupole-Q}
 Q_{ij}=\int\left(3x_ix_j-r^2\delta_{ij}\right)\rho\,\diff^3r',
 \end{equation}
-配置的 $Q_{zz}=-4qd^2$，其余分量为零（$Q_{xx}=Q_{yy}=2qd^2$，迹为零）。
+配置的 $Q_{zz}=-4qd^2$，非对角分量为零（$Q_{xx}=Q_{yy}=2qd^2$，迹为零）。
 
 推迟矢势的一阶展开中，与磁偶极并列的还有电四极项。对 $\unitvec{z}$ 向的线性四极子，把 $Q_{ij}$ 的推迟积分展开到一阶并做横向投影，得到
 \begin{equation}\label{eq:rad-quadrupole-E}
@@ -404,7 +404,7 @@ P=\frac{\muz\omega^6Q_{zz}^2}{960\pi c^3}.
 \frac{P_M}{P_E}\sim\left(\frac{v}{c}\right)^2,\qquad
 \frac{P_{E2}}{P_E}\sim(kd)^2 .
 \]
-磁偶极需要电流环，电流由电荷运动提供，因此压低因子是 $(v/c)^2$；电四极需要电荷分布的二次矩，压低因子是 $(kd)^2$。$kd\ll1$ 时高阶项可以忽略；原子与原子核的跃迁选择定则就是这条层级链的量子版本——E1 允许时 E2 与 M1 弱几个数量级，E1 被宇称禁止时才轮到它们。21\,cm 氢线（M1）比可见光（E1）弱得多，正是 $(v/c)^2\sim\alpha^2$ 的直接后果。
+磁偶极需要电流环，电流由电荷运动提供，因此压低因子是 $(v/c)^2$；电四极需要电荷分布的二次矩，压低因子是 $(kd)^2$。$kd\ll1$ 时高阶项可以忽略；原子与原子核的跃迁选择定则就是这条层级链的量子版本——E1 允许时 E2 与 M1 弱几个数量级，E1 被宇称禁止时才轮到它们。21\,cm 氢线（M1）比可见光（E1）弱得多：同频段内 M1 比 E1 弱 $(v/c)^2\sim\alpha^2$，而 21\,cm 相对可见光还多一个 $(\omega_{21}/\omega_{\rm vis})^3\sim10^{-17}$ 的频率压制。
 \end{insight}
 
 \begin{warning}{多极展开不是万能公式}{rad-multipole-limit}
@@ -536,7 +536,7 @@ P=\frac{\muz\omega^4p_0^2}{12\pi c}
 \begin{equation}\label{eq:rad-lienard}
 P=\frac{q^2}{6\pi\eps_0c^3}\,
 \gamma^6\left(a^2-\frac{|\vecv\times\vect{a}|^2}{c^2}\right)
-=\frac{q^2\gamma^6}{6\pi\eps_0c^3}\,a_\perp^2+\frac{q^2\gamma^4}{6\pi\eps_0c^3}\,a_\parallel^2,
+=\frac{q^2\gamma^4}{6\pi\eps_0c^3}\,a_\perp^2+\frac{q^2\gamma^6}{6\pi\eps_0c^3}\,a_\parallel^2,
 \end{equation}
 其中 $a_\perp$、$a_\parallel$ 分别是加速度垂直于、平行于速度的分量。
 \end{theorem}
@@ -566,8 +566,9 @@ P=\frac{q^2}{6\pi\eps_0c^3}\,
 \]
 (2) 回旋圆周运动的加速度 $a=\omega_c c/\sqrt{1-\beta^2}$，但更直接的是每圈损失
 \[
-\Delta E=\frac{e^2\gamma^4}{3\eps_0}\frac{B^2}{m c^2}\times\frac{2\pi c}{\omega_c}
-\simeq\SI{2.65e-14}{J}=\SI{26.5}{keV}.
+R=\frac{\gamma mc}{eB}=\SI{3.34}{m},\qquad
+\Delta E=\frac{e^2\gamma^4}{3\eps_0 R}
+\simeq\SI{4.24e-15}{J}=\SI{26.5}{keV}.
 \]
 每圈 $2\pi/\omega_c=\SI{6.99e-8}{s}$，单电子损失率 \SI{6.1e-8}{W}。若束流为 \SI{0.2}{A}（约 $8.7\times10^{10}$ 个电子），总辐射功率约 \SI{5.3}{kW}。能量衰减时间 $\tau_E=E/\dot E=\SI{2.6e-3}{s}$。
 
@@ -604,7 +605,7 @@ P=\frac{q^2}{6\pi\eps_0c^3}\,
 
 单个电子的同步辐射谱已经是连续的：聚束锥扫过观察者的时间极短，脉冲的傅里叶变换覆盖从 $\omega\sim\omega_{\text{rot}}$ 到 $\omega\sim\omega_{\text{cr}}$ 的整个频段。一束电子若有能量分布，各电子的 $\omega_{\text{cr}}\propto\gamma^2$ 不同，叠加后谱形更平滑，低能端仍保持 $\omega^{1/3}$，高能端按指数截断。太阳射电的微波连续辐射、脉冲星的射电谱、星系射电晕的幂律谱，都建立在这个机制上；谱指数偏离 $1/3$ 时，通常说明电子能量分布本身是幂律而非单能。
 
-观测上还有一个特征：谱宽与脉冲宽度互为倒数，“看到很宽的连续谱”等价于“存在极短的时间结构”。射电望远镜的时间分辨率远达不到 \SI{e-18}{s}，测到的是大量电子、大量脉冲的叠加；要把单个脉冲分辨出来，需要用飞秒量级的时间门，自由电子激光正是利用了这种时间结构产生相干辐射。
+观测上还有一个特征：谱宽与脉冲宽度互为倒数，“看到很宽的连续谱”等价于“存在极短的时间结构”。射电望远镜的时间分辨率远达不到 \SI{e-18}{s}，测到的是大量电子、大量脉冲的叠加；要把单个电子的脉冲分辨出来，需要阿秒量级的时间门；自由电子激光的飞秒脉冲，则是大量电子在束团内协同辐射的结果。
 
 \begin{takeaway}
 李纳--维谢尔场分成随电荷平移的速度场与脱离源的加速度场；李纳公式给出直线 $\gamma^6$、回旋 $\gamma^4$ 的功率标度，辐射聚束在半角约 $1/\gamma$ 的锥内。同步辐射的谱宽由临界频率 $\omega_{\text{cr}}\propto\gamma^2B$ 标定。
@@ -697,7 +698,7 @@ F_{\text{recoil}}\sim\frac{P}{c}=\frac{\muz\omega^4p_0^2}{12\pi c^2}.
 
 \section{天线：短天线与半波天线}\label{sec:rad-antenna}
 
-调频广播的半波天线往往有几十米高，而手机里的天线只有几厘米——两者都要辐射，为什么尺寸差这么多？天线是辐射理论最直接的应用：给定电流分布，算远场、功率与方向图，再用辐射电阻、方向性系数与效率评价。本节比较短天线与半波天线这两种最基本的构型，说明“尺寸换效率”的工程逻辑，也说明为什么手机天线只能在特定频段上工作。
+调频广播的半波振子只有约 \SI{1.5}{m}，架在几十米高的铁塔顶端；而手机里的天线只有几厘米——两者都要辐射，为什么尺寸差这么多？天线是辐射理论最直接的应用：给定电流分布，算远场、功率与方向图，再用辐射电阻、方向性系数与效率评价。本节比较短天线与半波天线这两种最基本的构型，说明“尺寸换效率”的工程逻辑，也说明为什么手机天线只能在特定频段上工作。
 
 \subsection{天线参数}
 
@@ -770,7 +771,7 @@ R_{\text{rad}}=\frac{2P}{I_0^2}=73\ \si{\mathrm{\char"3A9}}.
 辐射电阻 & $790(l/\lambda)^2\ \si{\mathrm{\char"3A9}}$ & $73\ \si{\mathrm{\char"3A9}}$ \\
 方向性系数 & $1.5$ & $1.64$ \\
 半功率宽度 & $90^\circ$ & $78^\circ$ \\
-相对带宽 & 很宽（电小天线） & 约 $10\%$ \\
+相对带宽 & 窄（高 $Q$，受 Chu 极限限制） & 约 $10\%$ \\
 主要问题 & $R_{\text{rad}}$ 极小，欧姆损耗主导 & 尺寸固定为 $\lambda/2$ \\
 \bottomrule
 \end{tabular}
@@ -935,7 +936,7 @@ S=\frac{P_tD_t}{4\pi R^2}=\frac{36.5\times1.64}{4\pi(1.0\times10^4)^2}
 偶极功率 & $P=\dfrac{\muz\omega^4p_0^2}{12\pi c}$ & 任意谐变偶极 \\
 磁偶极功率 & $P=\dfrac{\muz\omega^4m_0^2}{12\pi c^3}$ & $m_0=I_0A$ \\
 四极功率 & $P=\dfrac{\muz\omega^6Q_{zz}^2}{960\pi c^3}$ & $kd\ll1$ \\
-李纳公式 & $P=\dfrac{q^2\gamma^6}{6\pi\eps_0c^3}a_\perp^2+\dfrac{q^2\gamma^4}{6\pi\eps_0c^3}a_\parallel^2$ & 相对论性点电荷 \\
+李纳公式 & $P=\dfrac{q^2\gamma^4}{6\pi\eps_0c^3}a_\perp^2+\dfrac{q^2\gamma^6}{6\pi\eps_0c^3}a_\parallel^2$ & 相对论性点电荷 \\
 辐射阻尼 & $\vecF_{\text{rad}}=\dfrac{q^2}{6\pi\eps_0c^3}\dot{\vect{a}}$ & 微扰；$\tau\omega\ll1$ \\
 短天线 & $R_{\text{rad}}=790(l/\lambda)^2\ \si{\mathrm{\char"3A9}}$ & $l\ll\lambda$，均匀电流 \\
 半波天线 & $R_{\text{rad}}=73\ \si{\mathrm{\char"3A9}}$，$D=1.64$ & $l=\lambda/2$，驻波电流 \\
@@ -1040,9 +1041,9 @@ P=\frac{\muz\omega^4p_0^2}{12\pi c}
 \]
 赤道面 $\theta=90^\circ$：$E_0=\muz\omega^2p_0/(4\pi r)=\SI{3.9e-4}{V/m}$。$P\propto\omega^4$，$10$ 倍频率会带来 $10^4$ 倍功率。
 
-\textbf{9.21}\quad 直线加速时 $\vect{a}\parallel\vecv$，李纳公式只剩 $\gamma^4a_\parallel^2$ 项。相对论动力学给出 $a_\parallel=qE/(\gamma^3m)$（纵向加速的 $1/\gamma^3$ 压低），故
+\textbf{9.21}\quad 直线加速时 $\vect{a}\parallel\vecv$，李纳公式只剩 $\gamma^6a_\parallel^2$ 项。相对论动力学给出 $a_\parallel=qE/(\gamma^3m)$（纵向加速的 $1/\gamma^3$ 压低），故
 \[
-P=\frac{q^2\gamma^4}{6\pi\eps_0c^3}\left(\frac{qE}{\gamma^3m}\right)^2
+P=\frac{q^2\gamma^6}{6\pi\eps_0c^3}\left(\frac{qE}{\gamma^3m}\right)^2
 =\frac{q^4E^2}{6\pi\eps_0m^2c^3},
 \]
 与 $\gamma$ 无关。数值：$P=1.76\times10^{-31}E^2$，$E=\SI{1e8}{V/m}$ 时 $P=\SI{1.8e-15}{W}$。回旋情形由 $P=q^4\gamma^2B^2/(6\pi\eps_0m^2c)$，$\gamma=1957$、$B=\SI{1}{T}$ 时 $P=\SI{6.1e-8}{W}$，比直线情形大约 $3\times10^7$ 倍（同一能量下）。直线对撞机不辐射，因为没有向心加速度，且 $1/\gamma^3$ 压低抵消了 $\gamma^4$ 增强。
@@ -1073,7 +1074,7 @@ S_{\max}=\frac{PD}{4\pi r^2}=\frac{146\times1.64}{4\pi(1.0\times10^3)^2}=\SI{1.9
 \[
 F(\theta,\phi)=\sin^2\theta\cos^2\!\left(\frac{\pi}{2}\sin\theta\cos\phi\right).
 \]
-零点：$\sin\theta\cos\phi=\pm1$，即沿 $x$ 轴（$\theta=90^\circ$，$\phi=0,\pi$）。最大方向：$\sin^2\theta=1$ 且 $\sin\theta\cos\phi=0$，即 $\phi=\pm90^\circ$（$\pm y$ 轴），此处 $F=1$。在 $xy$ 面内 $F=\cos^2(\frac{\pi}{2}\cos\phi)$，是沿 $y$ 轴的双瓣“8”字形，零点在 $x$ 轴；三维图样则是绕 $x$ 轴旋转的环状双瓣，每个瓣被单元因子 $\sin^2\theta$ 压成扁形。
+零点：$\sin\theta\cos\phi=\pm1$，即沿 $x$ 轴（$\theta=90^\circ$，$\phi=0,\pi$）；另有 $z$ 轴（$\theta=0,\pi$）因单元因子 $\sin^2\theta=0$ 整条为零。最大方向：$\sin^2\theta=1$ 且 $\sin\theta\cos\phi=0$，即 $\phi=\pm90^\circ$（$\pm y$ 轴），此处 $F=1$。在 $xy$ 面内 $F=\cos^2(\frac{\pi}{2}\cos\phi)$，是沿 $y$ 轴的双瓣“8”字形，零点在 $x$ 轴；三维图样则是绕 $x$ 轴旋转的环状双瓣，每个瓣被单元因子 $\sin^2\theta$ 压成扁形。
 
 \textbf{9.27}\quad (1) 加速度场的矢量结构为 $\unitvec{n}\times[(\unitvec{n}-\bm{\beta})\times\dot{\bm{\beta}}]$，它是两个矢量的叉乘，必然垂直于 $\unitvec{n}$。
 
