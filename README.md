@@ -8,16 +8,16 @@
 
 | 项目 | 内容 |
 |---|---|
-| PDF | [`pdf/电动力学_v3.5.0.pdf`](pdf/电动力学_v3.5.0.pdf)（209 页，2.29 MB，紧凑排版 · 人味改写 · 节要点） |
-| EPUB | [`epub/电动力学_v3.5.0.epub`](epub/电动力学_v3.5.0.epub)（流式 EPUB 3 + MathML，47 幅图，2.22 MB；可重排、可检索、公式可复制） |
+| PDF | [`pdf/电动力学_v3.6.0.pdf`](pdf/电动力学_v3.6.0.pdf)（209 页，2.29 MB，紧凑排版 · 人味改写 · 节要点 · 教材对照） |
+| EPUB | [`epub/电动力学_v3.6.0.epub`](epub/电动力学_v3.6.0.epub)（流式 EPUB 3 + MathML，47 幅图，2.22 MB；可重排、可检索、公式可复制） |
 | 规模 | 10 章 + 10 个附录（A–J），四编；正文 169 页，附录 21 页，索引 4 页 |
-| 版本 | 3.5.0（2026 年 12 月，第三版 · 先修表 + 节要点 + 流式 MathML EPUB） |
+| 版本 | 3.6.0（2026 年 12 月，第三版 · 先修表 + 节要点 + 教材对照 + 流式 MathML EPUB） |
 | 排版 | 10pt 正文、1.06 行距、1.65–1.95 cm 页边距；3.0 宽松版（275 页）存档 |
 | 源文件 | [`src/main.tex`](src/main.tex) |
 | 版式 | [`src/electrodynamics.sty`](src/electrodynamics.sty) |
 | 基线 | v2.16（187 页）存档于 [`archive/v2/`](archive/v2/) |
 | 构建统计 | [`build/report.json`](build/report.json)：页数、字节、SHA-256、例题/图/索引计数 |
-| 校验值 | PDF SHA-256 `e5c07ecdc202d030fd9cd1e5806dcd52c99031339315ffa9718b4af03d62d544`；EPUB SHA-256 `ba7957684380c9a9d4009b8b9b1b1611fbb650bbbe7cb649020fe046cc8ed0c7` |
+| 校验值 | PDF SHA-256 `0c81bd5b4db4406ebaf362c7e7ed9b9f1e234fb95f58351a31b632ef3a22c1e9`；EPUB SHA-256 `9e2da586cc3f29a78050f335f22d7d3fbca253d5b6b504a759337a9df95e0959` |
 
 ## 这本书解决什么问题
 
@@ -81,8 +81,8 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 产物：
 
-- `pdf/电动力学_v3.5.0.pdf`
-- `epub/电动力学_v3.5.0.epub`（`python3 scripts/epub/build.py`）
+- `pdf/电动力学_v3.6.0.pdf`
+- `epub/电动力学_v3.6.0.epub`（`python3 scripts/epub/build.py`）
 - `build/report.json`（页数、字节、SHA-256、环境计数）
 
 本机 TeX Live 路径与字体配置见 `docs/ARCHITECTURE.md`；脚本已内置 PATH 与 `FONTCONFIG_FILE`。
