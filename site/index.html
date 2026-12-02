@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电动力学 · 自学教材 —— 配套站点</title>
+<meta name="description" content="《电动力学》自学教材配套站点：10 章正文 + 10 个附录，201 页，100 道分层例题。含在线阅读、公式速查、单位制换算与勘误记录。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳转到主内容</a>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="index.html">
+      <span class="mark">电动力学</span>
+      <span class="sub">自学教材 · v3.3.0</span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <ul>
+        <li><a href="index.html" aria-current="page">首页</a></li>
+        <li><a href="reader.html">阅读</a></li>
+        <li><a href="roadmap.html">学习路线</a></li>
+        <li><a href="formulas.html">公式速查</a></li>
+        <li><a href="tools.html">计算工具</a></li>
+        <li><a href="errata.html">勘误</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">从矢量分析到相对论协变</p>
+      <h1>电动力学 · 自学教材</h1>
+      <p class="lede">
+        一本从零开始搭建电磁理论体系的完整教程。10 章正文加 10 个附录，全部插图由 TikZ 矢量绘制，
+        100 道例题按基础／提高／挑战三档分层标注。
+      </p>
+    </div>
+  </div>
+
+  <!-- 实测数据 -->
+  <div class="wrap">
+    <div class="card">
+      <h2>这本书的实测规格</h2>
+      <p style="color:var(--ink-2);font-size:var(--step--1);margin-bottom:1rem">
+        以下数字均来自对源文件与编译产物的直接测量，非文档自述。
+      </p>
+      <div class="grid grid-4">
+        <div class="stat"><div class="n" data-fact="pages">—</div><div class="l">页（A4）</div></div>
+        <div class="stat"><div class="n" data-fact="chapters">—</div><div class="l">章正文</div></div>
+        <div class="stat"><div class="n" data-fact="appendices">—</div><div class="l">个附录</div></div>
+        <div class="stat"><div class="n" data-fact="examples">—</div><div class="l">道例题</div></div>
+        <div class="stat"><div class="n" data-fact="theorems">—</div><div class="l">条定理</div></div>
+        <div class="stat"><div class="n" data-fact="definitions">—</div><div class="l">个定义</div></div>
+        <div class="stat"><div class="n" data-fact="warnings">—</div><div class="l">条常见误区</div></div>
+        <div class="stat"><div class="n" data-fact="tips">—</div><div class="l">条学习提示</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 快速入口 -->
+  <div class="wrap" style="margin-top:1rem">
+    <div class="grid grid-3">
+      <a class="tile" href="reader.html">
+        <div class="t-title">在线阅读</div>
+        <div class="t-desc">按真实目录定位到任意章节，支持上一章／下一章与键盘方向键翻页。</div>
+        <div class="t-meta">201 页 · 按页跳转</div>
+      </a>
+      <a class="tile" href="roadmap.html">
+        <div class="t-title">学习路线</div>
+        <div class="t-desc">按前置依赖排序的 10 章推进顺序，标注难度与建议学时，附进度勾选。</div>
+        <div class="t-meta">含依赖关系与里程碑</div>
+      </a>
+      <a class="tile" href="formulas.html">
+        <div class="t-title">公式速查</div>
+        <div class="t-desc">麦克斯韦方程组、矢量恒等式、坐标系算子、基本常数，一页查完。</div>
+        <div class="t-meta">对应附录 A–D</div>
+      </a>
+      <a class="tile" href="tools.html">
+        <div class="t-title">计算工具</div>
+        <div class="t-desc">SI ⇄ 高斯单位换算、电磁波参数互算、矢量点积叉积与夹角。</div>
+        <div class="t-meta">换算因子源自附录 D</div>
+      </a>
+      <a class="tile" href="errata.html">
+        <div class="t-title">勘误记录</div>
+        <div class="t-desc">逐条列出已核实并修正的问题，含位置、原文与修正对照。</div>
+        <div class="t-meta">可追溯到具体行号</div>
+      </a>
+      <a class="tile" href="../pdf/electrodynamics_v3.3.0.pdf">
+        <div class="t-title">下载 PDF</div>
+        <div class="t-desc">直接获取完整教材 PDF，便于离线阅读与打印。</div>
+        <div class="t-meta">2.2 MB · 201 页</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 完整目录 -->
+  <div class="wrap" style="margin-top:2.5rem">
+    <div class="card">
+      <h2>完整目录</h2>
+      <p style="color:var(--ink-2);font-size:var(--step--1);margin-bottom:1rem">
+        页码来自编译产物的实测结果，与 PDF 书签一致。点击任意条目直接跳到对应页。
+      </p>
+      <div id="fullToc" class="grid grid-2"></div>
+      <noscript>
+        <p class="note">完整目录需要 JavaScript 渲染。你也可以直接打开 <a href="../pdf/electrodynamics_v3.3.0.pdf">PDF</a> 使用其中的书签导航。</p>
+      </noscript>
+    </div>
+  </div>
+
+  <!-- 关于本书 -->
+  <div class="wrap" style="margin-top:1rem">
+    <div class="card">
+      <h2>关于这本书</h2>
+      <p>
+        本书的初始内容由 AI 生成，随后经过多轮扩充、专业审查与人工校订。作者：Han。
+      </p>
+      <p style="margin-top:.8rem">
+        教材统一采用 <strong>SI 单位制</strong>；涉及 Griffiths、Jackson 等外文教材时，
+        其高斯制公式的差异在附录 D 中有专门对照与陷阱说明。
+      </p>
+      <p class="note note-warn" style="margin-top:1rem">
+        <strong>阅读提示：</strong>本教材面向具备大学基础物理与多元微积分基础的读者。
+        第 1 章是全书地基，其中的矢量分析与曲线坐标系会贯穿后续所有章节，不建议跳过。
+      </p>
+      <noscript>
+        <p class="note">
+          完整目录与「实测规格」数字需要 JavaScript 填充，但教材本身不受影响——
+          请直接打开 <a href="../pdf/electrodynamics_v3.3.0.pdf">教材 PDF</a>，
+          其中的书签栏（outline）提供了与本页目录完全相同的章／节导航；
+          各章规模与依赖关系另见 <a href="roadmap.html">学习路线</a>。
+        </p>
+      </noscript>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>《电动力学》自学教材 · 配套站点 · 仅供个人学习使用</p>
+    <p>教材版本 v3.3.0 · 源文件 <code>src/main.tex</code></p>
+  </div>
+</footer>
+
+<script src="book-data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* 首页：渲染完整目录（内容取自 book-data.js 的实测数据） */
+(function () {
+  var host = document.getElementById('fullToc');
+  if (!host || !window.BOOK) return;
+  var label = { front: '前置', chapter: '第{n}章', appendix: '附录{L}' };
+  window.BOOK.chapters.forEach(function (c) {
+    var tag = c.kind === 'chapter' ? '第' + c.number + '章'
+            : c.kind === 'appendix' ? '附录' + c.letter : '前置';
+    var box = document.createElement('div');
+    box.style.cssText = 'padding:.5rem 0;border-bottom:1px solid var(--rule)';
+    var a = document.createElement('a');
+    a.href = '../pdf/electrodynamics_v3.3.0.pdf#page=' + c.page;
+    a.style.cssText = 'display:flex;justify-content:space-between;gap:.6rem;text-decoration:none;color:inherit;align-items:baseline';
+    a.innerHTML = '<span><span style="color:var(--ink-3);font-size:.8rem">' + tag +
+      '</span>　<strong style="font-weight:620">' + c.title + '</strong>' +
+      (function(){
+        var bits = [];
+        if (c.sections.length) bits.push(c.sections.length + ' 节');
+        if (c.examples.length) bits.push(c.examples.length + ' 例题');
+        return bits.length ? '<span style="color:var(--ink-3);font-size:.8rem">　' + bits.join(' · ') + '</span>' : '';
+      })() + '</span>' +
+      '<span style="color:var(--ink-3);font-size:.8rem;font-variant-numeric:tabular-nums">p.' + c.page + '</span>';
+    box.appendChild(a);
+    host.appendChild(box);
+  });
+})();
+</script>
+</body>
+</html>

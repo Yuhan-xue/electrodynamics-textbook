@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线阅读 — 电动力学 · 自学教材</title>
+<meta name="description" content="在线阅读《电动力学》自学教材：按真实目录定位章节，支持键盘翻页。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳转到主内容</a>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="index.html">
+      <span class="mark">电动力学</span>
+      <span class="sub">自学教材 · v3.3.0</span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="reader.html" aria-current="page">阅读</a></li>
+        <li><a href="roadmap.html">学习路线</a></li>
+        <li><a href="formulas.html">公式速查</a></li>
+        <li><a href="tools.html">计算工具</a></li>
+        <li><a href="errata.html">勘误</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>在线阅读</h1>
+      <p class="lede">
+        左侧为教材的真实目录（页码取自编译产物）。点击任意条目即在右侧定位到该页，
+        也可用 <kbd>←</kbd> <kbd>→</kbd> 方向键逐章翻阅。
+      </p>
+    </div>
+
+    <div class="reader-shell">
+
+      <!-- 目录 -->
+      <aside class="toc-pane" aria-label="教材目录">
+        <div id="tocPane"></div>
+        <div class="note" style="margin-top:1rem">
+          <strong>提示：</strong>本页内嵌 PDF 阅读器。
+          若浏览器未能显示，请<a href="../pdf/electrodynamics_v3.3.0.pdf">直接打开 PDF</a>。
+        </div>
+      </aside>
+
+      <!-- 阅读区 -->
+      <section aria-label="PDF 正文">
+        <div style="display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem">
+          <button class="btn" id="prevBtn" type="button">← 上一章</button>
+          <button class="btn" id="nextBtn" type="button">下一章 →</button>
+          <span style="color:var(--ink-2);font-size:var(--step--1);flex:1;min-width:8rem">
+            <span id="chapterInfo">加载中…</span>
+          </span>
+          <span style="color:var(--ink-3);font-size:var(--step--1);font-variant-numeric:tabular-nums">
+            当前位置 <span id="curPage">—</span>
+          </span>
+        </div>
+
+        <iframe id="pdfFrame" class="pdf-frame" title="《电动力学》教材 PDF 正文"
+                src="../pdf/electrodynamics_v3.3.0.pdf"></iframe>
+
+        <noscript>
+          <p class="note note-warn" style="margin-top:1rem">
+            目录与翻页需要 JavaScript。请<a href="../pdf/electrodynamics_v3.3.0.pdf">直接打开 PDF</a>，
+            其中的书签栏提供了同样的章节导航。
+          </p>
+        </noscript>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>《电动力学》自学教材 · 在线阅读 · 仅供个人学习使用</p>
+  </div>
+</footer>
+
+<script src="book-data.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
