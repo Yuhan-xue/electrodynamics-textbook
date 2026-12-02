@@ -27,7 +27,7 @@ electrodynamics-textbook/
 │   ├── stats.py              生成 build/report.json
 │   ├── check.py              硬门禁
 │   ├── pinyin_index.py       拼音排序键
-│   ├── export_site.py、export_examples.py        从 PDF 书签 + 统计生成站点数据
+│   ├── export_site.py、export_examples.py、package_site.py        从 PDF 书签 + 统计生成站点数据
 │   └── epub/build.py         LaTeX→XHTML+MathML 流式 EPUB
 │   └── check/                分项检查（可选）
 ├── pdf/                      当前发布 PDF（入库）
@@ -63,14 +63,14 @@ electrodynamics-textbook/
 | `src/main.pdf` | 生成，不入库 |
 | `pdf/*.pdf`、`epub/*.epub` | 生成，发布版本入库 |
 | `build/report.json` | 生成，不入库 |
-| `site/book-data.js` | 由 `scripts/export_site.py、export_examples.py` 生成，入库 |
+| `site/book-data.js` | 由 `scripts/export_site.py、export_examples.py、package_site.py` 生成，入库 |
 | `epub/README.md` | 手维护 |
 | `site/*.html`、`site/assets/*` | 手维护（PDF 阅读器配套页），入库 |
 | `archive/v2/*` | 只读 |
 
 ## 站点
 
-`site/` 是 PDF 阅读器配套站：首页、阅读、路线、公式速查、单位换算、勘误六个静态页。页面壳与样式是手维护的；目录/页数/例题数由 `python3 scripts/export_site.py、export_examples.py` 从 PDF 书签和 `build/report.json` 生成到 `site/book-data.js`，不要手改这个数据文件。
+`site/` 是 PDF 阅读器配套站：首页、阅读、路线、公式速查、单位换算、勘误六个静态页。页面壳与样式是手维护的；目录/页数/例题数由 `python3 scripts/export_site.py、export_examples.py、package_site.py` 从 PDF 书签和 `build/report.json` 生成到 `site/book-data.js`，不要手改这个数据文件。
 
 ## EPUB
 

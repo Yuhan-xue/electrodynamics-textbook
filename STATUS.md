@@ -19,6 +19,7 @@ EPUB：2,221,637 B，SHA-256 `9e2da586cc3f29a78050f335f22d7d3fbca253d5b6b504a759
 - [x] 3.5.0 站点自包含：PDF/EPUB 下载文件放进 `site/files/`，脱离仓库根也能打开。
 - [x] 3.6.0 附录 I 增加外部教材“同一知识点不同讲法”对照与读法建议。
 - [x] 3.6.0 站点新增 100 道例题索引：按章/附录分组、难度标签、搜索与筛选。
+- [x] 3.6.0 站点部署包 `dist/electrodynamics-site-v3.6.0.zip`（4.5 MB，14 个文件），已挂 Release。
 - [x] 质量门禁全绿：0 错误、0 未定义引用、0 重复标签、0 缺字、0 Overfull；`voice_check.py` 0 failure。
 - [x] PDF/EPUB 文件名、封面、书名页、版权页统一带 3.6.0。
 
