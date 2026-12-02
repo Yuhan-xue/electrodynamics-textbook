@@ -104,11 +104,11 @@ src/                 唯一构建入口与正文
   parts/             四编编首页
   chapters/          ch01–ch10
   appendices/        apA–apJ
-scripts/             build.sh、epub/build.py、stats.py、check.py、pinyin_index.py、export_site.py
+scripts/             build.sh、epub/build.py、stats.py、check.py、pinyin_index.py、export_site.py、export_examples.py
 docs/                DESIGN、STYLE、QA、ARCHITECTURE、ERRATA
 pdf/                 当前发布 PDF（3.4.0）
 epub/                流式 EPUB 与构建说明
-site/                配套阅读站（book-data.js 自动生成）
+site/                配套阅读站（book-data.js 自动生成；含 100 道例题索引与筛选）
 archive/v2/          v2.16 基线（只读）
 archive/pdf/         3.0.0 / 3.3.0 历史 PDF
 ```
