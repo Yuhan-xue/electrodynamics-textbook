@@ -238,7 +238,7 @@ c\,\Delta t' = -\gamma\beta\,\Delta x
 \Delta t'=-\frac{1.25\times1.80\times10^{8}\times3.00\times10^{5}}{(3.00\times10^{8})^2}
 =-7.5\times10^{-4}\ \si{s}.
 \]
-$S'$ 中后发生的事件位于 $x$ 较大处（沿运动方向），时间差为 $-0.75\ \si{ms}$。
+$S'$ 中先发生的事件位于 $x$ 较大处（沿运动方向），时间差为 $-0.75\ \si{ms}$。
 
 \textbf{讨论：}间隔 $\Delta s^2=c^2\Delta t^2-\Delta x^2=-(3.00\times10^{5})^2<0$ 为类空，两事件不可能有因果联系，因此“谁先谁后”依赖参考系并不违反因果律。若把两个事件改成同一地点、相隔 $\Delta t$，则 $\Delta t'=\gamma\Delta t$——这就是时间膨胀；把 \cref{eq:lorentz-boost} 用到一把沿运动方向放置的尺子上，长度收缩 $L=L_0/\gamma$ 同样是一步代数。
 \end{example}
@@ -286,7 +286,7 @@ $j^0=c\rho$ 与 $x^0=ct$ 同型，所以 $\rho$ 的变换与时间的变换同�
 A^\mu = \left(\frac{\phi}{c},\,\vecA\right).
 \label{eq:four-potential}
 \end{equation}
-\textbf{规范变换}\index{规范变换} $A^\mu\to A^\mu+\partial^\mu\chi$ 对应 $\phi\to\phi-\partial_t\chi$、$\vecA\to\vecA+\grad\chi$，它不改变 $\vecE$、$\vecB$，因而不改变物理。取 $\chi$ 使
+\textbf{规范变换}\index{规范变换} $A^\mu\to A^\mu-\partial^\mu\chi$ 对应 $\phi\to\phi-\partial_t\chi$、$\vecA\to\vecA+\grad\chi$，它不改变 $\vecE$、$\vecB$，因而不改变物理。取 $\chi$ 使
 \begin{equation}
 \partial_\mu A^\mu = \frac{1}{c^2}\partial_t\phi+\divg\vecA = 0
 \label{eq:lorenz-gauge-cov}
@@ -672,7 +672,7 @@ B'&=\frac{1.25\times0.60\times3.00\times10^{8}\times1.0\times10^{6}}{(3.00\times
   \node[slate,font=\scriptsize] at (0,-2.12) {灰虚线：静止系（每 $11.25^\circ$）};
   \node[crimson,font=\scriptsize] at (0,-2.40) {红实线：实验室系（等通量）};
 \end{tikzpicture}
-\caption{匀速运动点电荷的场线。圆心为电荷的瞬时位置，橙色箭头标出速度方向（$\beta=0.8$）。灰色虚线是静止系中 32 条等通量场线，角度均匀；红色实线是同一批等通量线在实验室系中的角位置，由积分 $\int\sin\theta\,\dd\theta/(1-\beta^2\sin^2\theta)^{3/2}$ 等分得到。半径只示意场线的伸延，物理量是角度：场线向 $\theta=90^\circ$（垂直于运动）堆积，沿运动方向变稀，对应 \cref{eq:moving-charge-e} 的角因子；$\beta\to1$ 时全部场线压进一张垂直于速度的薄饼。}
+\caption{匀速运动点电荷的场线。圆心为电荷的瞬时位置，橙色箭头标出速度方向（$\beta=0.8$）。灰色虚线是静止系中按角度均匀分布的 32 条场线（示意）；红色实线是实验室系中等通量的场线位置，由积分 $\int\sin\theta\,\dd\theta/(1-\beta^2\sin^2\theta)^{3/2}$ 等分得到。半径只示意场线的伸延，物理量是角度：场线向 $\theta=90^\circ$（垂直于运动）堆积，沿运动方向变稀，对应 \cref{eq:moving-charge-e} 的角因子；$\beta\to1$ 时全部场线压进一张垂直于速度的薄饼。}
 \label{fig:moving-charge}
 \end{figure}
 
@@ -714,12 +714,12 @@ I_1=\frac{1}{2}F_{\mu\nu}F^{\mu\nu}=B^{2}-\frac{E^{2}}{c^{2}},
 \label{eq:inv1}
 \end{equation}
 \begin{equation}
-I_2=\frac{1}{4}F_{\mu\nu}\tilde F^{\mu\nu}=\frac{\vecE\cdot\vecB}{c}.
+I_2=\frac{1}{4}F_{\mu\nu}\tilde F^{\mu\nu}=-\frac{\vecE\cdot\vecB}{c}.
 \label{eq:inv2}
 \end{equation}
 \end{impEqbox}
 
-$I_1$ 与 $I_2$ 都是“张量乘张量、指标全缩并”的结果，因此是洛伦兹标量。$I_1$ 的显式表达式已在 \cref{eq:field-matrix} 之后算过；$I_2$ 只需数一遍 \cref{eq:dual-matrix} 的非零项：$\varepsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}=8\vecE\cdot\vecB/c$，再乘系数 $1/4$ 得 $\vecE\cdot\vecB/c$。六个独立分量只造出两个独立不变量，这不是巧合：可逆洛伦兹变换有六个参数，六个场分量恰好与之“配对”，只剩两个组合不受影响。
+$I_1$ 与 $I_2$ 都是“张量乘张量、指标全缩并”的结果，因此是洛伦兹标量。$I_1$ 的显式表达式已在 \cref{eq:field-matrix} 之后算过；$I_2$ 只需数一遍 \cref{eq:dual-matrix} 的非零项：$\varepsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}=-8\vecE\cdot\vecB/c$；对偶张量定义自带 $1/2$，故 $F_{\mu\nu}\tilde F^{\mu\nu}=-4\vecE\cdot\vecB/c$，再乘 $1/4$ 得 $-\vecE\cdot\vecB/c$。六个分量减去“洛伦兹变换能消掉的部分”不能简单做减法：把 $F$ 化成标准形后只剩两个独立标度，它们正是 $I_1$、$I_2$。
 
 \cref{tab:invariant-class} 用这两个不变量给场分类。分类的物理意义是：$I_1$ 的正负号决定电场与磁场谁是“主导者”，$I_2$ 是否为零决定能否消去其中一个。
 
@@ -745,7 +745,7 @@ $I_1$ 与 $I_2$ 都是“张量乘张量、指标全缩并”的结果，因此�
 第四列的速度可直接验证。取磁场型，在速度 $\vecv=\vecE\times\vecB/B^{2}$ 的系里，$\vecE_\parallel=0$，横向分量由矢量恒等式
 \[
 \vecv\times\vecB=\frac{(\vecE\times\vecB)\times\vecB}{B^{2}}
-=\vecE-\frac{\vecE\cdot\vecB}{B^{2}}\vecB=\vecE
+=-\vecE+\frac{\vecE\cdot\vecB}{B^{2}}\vecB=-\vecE
 \]
 （最后一步用 $\vecE\perp\vecB$）给出 $\vecE_\perp+\vecv\times\vecB=0$，故 $\vecE'=0$。速度大小 $v=|\vecE|/|\vecB|<c$ 正是 $cB>E$，即 $I_1>0$。电场型完全对偶：$\vecv=c^{2}\vecE\times\vecB/E^{2}$，$v=c^{2}B/E<c$ 等价于 $E>cB$，即 $I_1<0$。
 
@@ -879,7 +879,7 @@ k^{\mu}k_{\mu}=\frac{\omega^{2}}{c^{2}}-k^{2}=0 .
 \]
 即视横向速度是光速的 $3.6$ 倍——这不是超光速运动，而是光行差与距离投影造成的几何效应。亮度放大按 $\delta^{4}\approx8.4^{4}\approx5\times10^{3}$ 倍。
 
-\textbf{讨论：}$\delta$ 对 $\theta$ 极其敏感：$\theta=5^\circ$ 时 $\delta=8.4$，$\theta=30^\circ$ 时 $\delta\approx1.1$，$\theta=90^\circ$ 时 $\delta=1/\gamma\approx0.2$。同一条喷流在视野中“朝向我们时亮、侧向时暗”，这就是射电天文中喷流一侧明显更亮的原因。$\beta_{\rm app}$ 的极大值出现在 $\cos\theta=\beta$ 处，为 $\gamma\beta$；$\beta=0.98$ 时约为 $5$。
+\textbf{讨论：}$\delta$ 对 $\theta$ 极其敏感：$\theta=5^\circ$ 时 $\delta=8.4$，$\theta=30^\circ$ 时 $\delta\approx1.3$，$\theta=90^\circ$ 时 $\delta=1/\gamma\approx0.2$。同一条喷流在视野中“朝向我们时亮、侧向时暗”，这就是射电天文中喷流一侧明显更亮的原因。$\beta_{\rm app}$ 的极大值出现在 $\cos\theta=\beta$ 处，为 $\gamma\beta$；$\beta=0.98$ 时约为 $5$。
 \end{example}
 
 \begin{takeaway}
@@ -1006,7 +1006,7 @@ f=\frac{\omega_c}{2\pi}=\frac{qB}{2\pi\gamma m}
 \item 麦克斯韦方程组压缩为 $\partial_\mu F^{\mu\nu}=\muz j^{\nu}$ 与 $\partial_{[\lambda}F_{\mu\nu]}=0$ 两行；取 $\partial_\nu$ 即得电荷守恒。
 \item 场的变换：平行分量不变，横向分量按 $\gamma$ 混合，$\vecE'_\perp=\gamma(\vecE_\perp+\vecv\times\vecB)$、$\vecB'_\perp=\gamma(\vecB_\perp-\vecv\times\vecE/c^{2})$；低速极限回到 $\vecE+\vecv\times\vecB$。
 \item 匀速运动点电荷的场是库仑场的“压扁”版本，横向增强 $\gamma$、纵向压低 $(1-\beta^{2})$，$B=v\times E/c^{2}$。
-\item 两个不变量 $I_1=B^{2}-E^{2}/c^{2}$、$I_2=\vecE\cdot\vecB/c$ 决定场的类型；$I_2\neq0$ 时 $E$ 与 $B$ 都无法消去。
+\item 两个不变量 $I_1=B^{2}-E^{2}/c^{2}$、$I_2=-\vecE\cdot\vecB/c$ 决定场的类型；$I_2\neq0$ 时 $E$ 与 $B$ 都无法消去。
 \item 四维波矢把多普勒效应与光行差装在一起；$\omega'=\gamma\omega(1-\beta\cos\theta)$，横向情形必须写明角度所在系。
 \item 四维力方程给出 $\dd\vecp/\dd t=q(\vecE+\vecv\times\vecB)$ 与 $\dd\mathcal{E}/\dd t=q\vecE\cdot\vecv$；均匀场中粒子精确可解，$\gamma$ 承担了经典力学中 $v^{2}/2$ 的角色。
 \end{enumerate}
@@ -1066,7 +1066,7 @@ f=\frac{\omega_c}{2\pi}=\frac{qB}{2\pi\gamma m}
 \item[B] 两个粒子沿同一直线相向运动，速率分别为 $0.90c$ 与 $0.80c$（在实验室系中量）。求它们的相对速度，并验证结果小于 $c$。
 \item[B] 一束频率为 $\omega$ 的光垂直射到以 $0.50c$ 迎面运动的镜面上。用多普勒公式分两步（入射、反射）求反射光的频率。
 \item[A] 在纯磁场 $\vecB=B\unitvec{z}$ 中，电荷以速度 $\vecv$ 运动。在随电荷运动的系中算出 $\vecE'$，再变换回实验室系求洛伦兹力，说明结果与 $q\vecv\times\vecB$ 一致。
-\item[A] 用分量逐项验证 $I_1=B^{2}-E^{2}/c^{2}$ 与 $I_2=\vecE\cdot\vecB/c$ 在沿 $x$ 轴的推进下不变。
+\item[A] 用分量逐项验证 $I_1=B^{2}-E^{2}/c^{2}$ 与 $I_2=-\vecE\cdot\vecB/c$ 在沿 $x$ 轴的推进下不变。
 \item[A] 电子在 $E=2.0\ \si{MV/m}$ 的均匀电场中从静止加速。求它走过 $0.50\ \si{m}$ 后的 $\gamma$、$\beta$ 与所用时间；与经典结果对比。
 \item[C] 由 \cref{eq:four-force} 出发，导出 $\dd\vecp/\dd t=q(\vecE+\vecv\times\vecB)$ 与 $\dd\mathcal{E}/\dd t=q\vecE\cdot\vecv$，并说明磁场为何不做功。
 \item[C] 证明：若 $I_1<0$ 且 $I_2=0$，则存在唯一的参考系使 $\vecB'=0$；若 $I_2\neq0$，则不存在。给出速度表达式与 $v<c$ 的条件。
@@ -1113,6 +1113,6 @@ $y$ 与 $z$ 两组各自展开，交叉项为 $\mp2\gamma^{2}vB_zE_y/c^{2}$（�
 \item 空间分量：$\dd p^{i}/\dd\tau=qF^{i0}u_0+qF^{ij}u_j=q(E_i/c)(\gamma c)+q(-\varepsilon_{ijk}B_k)(-\gamma v_j)=\gamma q(E_i+(\vecv\times\vecB)_i)$，两边除以 $\gamma$（$\dd\tau=\dd t/\gamma$）得 $\dd p_i/\dd t=q(E_i+(\vecv\times\vecB)_i)$。时间分量：$\dd p^{0}/\dd\tau=qF^{0i}u_i=\gamma q\vecE\cdot\vecv/c$，$p^{0}=\mathcal{E}/c$，故 $\dd\mathcal{E}/\dd t=q\vecE\cdot\vecv$。磁场只在空间分量中出现且垂直于 $\vecv$，对 $\vecv\cdot(\vecv\times\vecB)=0$ 无贡献。
 
 \item 由 \cref{eq:field-transform-b}，要 $\vecB'_\perp=0$ 需 $\vecv\times\vecE=c^{2}\vecB_\perp$，两边叉乘 $\vecE$ 得 $\vecv=\dfrac{c^{2}\vecE\times\vecB}{E^{2}}$（用 $\vecE\perp\vecB$ 及 $\vecB_\perp=B$）。$v=c^{2}B/E<c$ 即 $E>cB$，等价于 $I_1<0$。若 $\vecE\cdot\vecB\neq0$，则任何变换下 $\vecE'\cdot\vecB'=\vecE\cdot\vecB\neq0$，$\vecB'$ 不可能为零，故 $I_2=0$ 不可省。
-\item 由 \cref{eq:uniform-e-x} 令 $a=mc^{2}/(qE)$，则 $x=a(\sqrt{1+(qEt/mc)^{2}}-1)$，即 $x+a=a\sqrt{1+(ct/a)^{2}}$，两边平方得 $(x+a)^{2}-c^{2}t^{2}=a^{2}$。这是以 $x=-a$ 为焦点的双曲线的一支：$ct\gg a$ 时 $x+a\approx ct$，故 $x\to ct$，粒子渐近光速而永远达不到。
+\item 由 \cref{eq:uniform-e-x} 令 $a=mc^{2}/(qE)$，则 $x=a(\sqrt{1+(qEt/mc)^{2}}-1)$，即 $x+a=a\sqrt{1+(ct/a)^{2}}$，两边平方得 $(x+a)^{2}-c^{2}t^{2}=a^{2}$。这是以 $x=-a$ 为中心、顶点在 $x=0$ 与 $x=-2a$ 的双曲线右支；$ct\gg a$ 时 $x+a\approx ct$，即 $x=ct-a$，粒子渐近光速而永远达不到。
 \item 由 \cref{eq:field-transform-e}--\cref{eq:field-transform-b}，$E'^{2}-c^{2}B'^{2}=E^{2}-c^{2}B^{2}=0$（用 $I_1=0$），$\vecE'\cdot\vecB'=\vecE\cdot\vecB=0$（用 $I_2=0$）。故 $\vecE'\perp\vecB'$ 且 $E'=cB'$，平面波在 \emph{任何} 惯性系中都是平面波。这说明“光速不变”在场语言中就是类光不变量恒为零。
 \end{enumerate}

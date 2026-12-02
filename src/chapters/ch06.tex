@@ -132,7 +132,7 @@ M = n m L(x), \qquad x=\frac{\muz m H}{k_BT}.
 H_W=\lambda M_s\approx1.7\times10^9\ \si{A/m}, \qquad \muz H_W\approx2\times10^3\ \si{T}.
 \label{eq:mag-weiss-field}
 \end{equation}
-这个等效内场比实验室最强的稳态磁场高三个数量级，比偶极--偶极作用高四个数量级。它不可能来自磁相互作用。\index{外斯分子场}\index{铁磁性}
+这个等效内场比实验室最强的稳态磁场高近两个数量级，比偶极--偶极作用高四个数量级。它不可能来自磁相互作用。\index{外斯分子场}\index{铁磁性}
 
 正确的来源是量子交换作用。为什么它比磁偶极作用强四个数量级？因为它根本不是磁力：电子的波函数必须反对称，自旋平行的组态在库仑能上更低，能量可以写成 $E_{\text{ex}}=-2J\sum_{\langle i,j\rangle}\vect{S}_i\cdot\vect{S}_j$，交换积分 $J$ 的量级是 $0.01$--$0.1$ eV，对应 $k_BT_C$：铁的 $T_C=1043$ K 给出 $0.090$ eV。这是库仑能与泡利原理的共同结果，经典磁偶极模型给不出来。\index{交换相互作用}
 
@@ -265,7 +265,7 @@ $\muz M_s$（T） & 2.15 & 1.79 & 0.61 \\
 单位是 $\si{A/m}$，与 $\vect{H}$ 相同。极限的实际含义是：$\Delta V$ 包含足够多的原子，又远小于宏观不均匀的尺度。\index{磁化强度}
 \end{definition}
 
-均匀磁化时 $\vect{M}=n\vecm$。铁饱和时 $M_s=1.71\times10^6$ A/m，对应每个原子 $2.2\mu_B$；水在 1 T 下的 $M$ 只有 $10^{-2}$ A/m 量级。两者的差别全部来自 \cref{sec:mag-micro} 的三个机制。
+均匀磁化时 $\vect{M}=n\vecm$。铁饱和时 $M_s=1.71\times10^6$ A/m，对应每个原子 $2.2\mu_B$；水在 1 T 下的 $M$ 约为 $7$ A/m（$\mu_0M\sim10^{-5}$ T）。两者的差别全部来自 \cref{sec:mag-micro} 的三个机制。
 
 $\vect{M}$ 是宏观平均场，在原子尺度上剧烈起伏。这种"粗粒化"是磁介质理论的全部技巧：只要宏观量在原子间距上变化缓慢，介质就可以用连续的 $\vect{M}(\vecr)$ 描述。
 
@@ -501,12 +501,12 @@ H_{2n}-H_{1n}=\sigma_m .
 
 设界面无自由面电流，$\theta$ 为场与界面法向的夹角。把两条边界条件写成角度：切向条件给 $H_2\sin\theta_2=H_1\sin\theta_1$，法向条件给 $B_2\cos\theta_2=B_1\cos\theta_1$。两式相除，消去场强，得到只含角度与磁导率的折射定律：
 \begin{equation}
-\frac{\tan\theta_2}{\tan\theta_1}=\frac{\mu_1}{\mu_2}.
+\frac{\tan\theta_2}{\tan\theta_1}=\frac{\mu_2}{\mu_1}.
 \label{eq:mag-refract}
 \end{equation}
 \index{磁通折射}
 
-\eqref{eq:mag-refract} 的物理含义可以用极限读出来。$\mu_2\gg\mu_1$ 时 $\tan\theta_2\ll\tan\theta_1$：磁通线从弱磁介质进入强磁介质后几乎垂直于界面，也就是在强磁体内"顺着界面走"；反过来，从铁磁体射入空气时磁通线几乎垂直于界面射出，几乎不"侧漏"。\cref{fig:mag-refraction} 画出前一种走向；把图中的箭头倒过来读，就是反方向的情形——从铁磁体射入空气，磁通线几乎垂直于界面射出。
+\eqref{eq:mag-refract} 的物理含义可以用极限读出来。$\mu_2\gg\mu_1$ 时 $\tan\theta_2\gg\tan\theta_1$：磁通线从弱磁介质进入强磁介质后几乎平行于界面，也就是在强磁体内"贴着界面走"；反过来，从铁磁体射入空气（$\mu_2\ll\mu_1$）时 $\tan\theta_2\ll\tan\theta_1$，磁通线几乎垂直于界面射出，几乎不"侧漏"。\cref{fig:mag-refraction} 画的是后一种情形；把图中的箭头倒过来读，就是空气进入铁磁体。
 
 \begin{figure}[htbp]
 \centering
@@ -514,8 +514,8 @@ H_{2n}-H_{1n}=\sigma_m .
   % 界面 y=0：上方为介质 1，下方为介质 2（灰色）
   \fill[black!6] (-3.2,0) rectangle (3.2,-2.15);
   \draw[thick] (-3.4,0) -- (3.4,0);
-  \node[anchor=south west] at (-3.3,0.04) {介质 1（$\mu_1$）};
-  \node[anchor=north west] at (-3.3,-0.04) {介质 2（$\mu_2$）};
+  \node[anchor=south west] at (-3.3,0.04) {介质 1（$\mu_1$，铁磁体）};
+  \node[anchor=north west] at (-3.3,-0.04) {介质 2（$\mu_2$，空气）};
   % 法向虚线
   \draw[dashed] (0,1.55) -- (0,-2.0);
   % 法向单位矢量：由介质 1 指向介质 2
@@ -538,7 +538,7 @@ H_{2n}-H_{1n}=\sigma_m .
   \node[align=left,anchor=west] at (1.1,-0.55)
     {\footnotesize $B_{1n}=B_{2n}$\\[1pt] $H_{1t}=H_{2t}$（$\vect{K}_f=0$）};
 \end{tikzpicture}
-\caption{磁通线在介质分界面上的折射。上方介质 1 的磁导率为 $\mu_1$，下方介质 2 的磁导率为 $\mu_2$，界面为水平面，$\unitvec{n}$ 由 1 指向 2，$\theta_1,\theta_2$ 是 $\vecB$ 与法向的夹角。图中取 $\mu_2>\mu_1$，由 \eqref{eq:mag-refract} 得 $\theta_2<\theta_1$，磁通线进入强磁介质后更靠拢法向；从铁磁体射向空气时，出射场几乎垂直于界面。}
+\caption{磁通线在介质分界面上的折射。上方介质 1 的磁导率为 $\mu_1$，下方介质 2 的磁导率为 $\mu_2$，界面为水平面，$\unitvec{n}$ 由 1 指向 2，$\theta_1,\theta_2$ 是 $\vecB$ 与法向的夹角。图中取 $\mu_1>\mu_2$，由 \eqref{eq:mag-refract} 得 $\theta_2<\theta_1$，磁通线从铁磁体射入空气后更靠拢法向；从空气进入铁磁体时，磁通线几乎平行于界面。为看清角度，图中把折射角画大了。}
 \label{fig:mag-refraction}
 \end{figure}
 
@@ -587,11 +587,11 @@ B_2=\muz H_2=0.126\ \si{T}.
 \begin{warning}{边界条件的两个符号陷阱}{mag-bc-signs}
 第一，\eqref{eq:mag-bc-vector} 中的 $\unitvec{n}$ 必须由介质 1 指向介质 2，且 $\vect{K}_f$ 的流向与 $\unitvec{n}$ 按右手定则配套。写成标量式时，$H_{2t}-H_{1t}=K_f$ 只在 $\unitvec{n}\times\hat{t}$ 与 $\vect{K}_f$ 反平行时成立；随意取切向正方向就会差一个负号。第二，$\vect{H}$ 的切向条件数的是自由面电流，$\vect{M}$ 的"磁化面电流"不计入；把两者混在一起会对同一界面写出两个矛盾的方程。
 
-自检的方法：取真空--理想导体界面，内部 $\vecB=0$、无自由电流，得 $H_{1t}=H_{2t}=0$ 与 $B_{1n}=B_{2n}=0$，磁场只能平行于理想导体表面之外——与静电场中导体表面切向电场为零的结论对偶。符号正确的公式必须能通过这个极限检验。\index{理想导体}
+自检的方法：取超导体--真空界面，内部 $\vecB=0$ 给出外部 $B_{1n}=0$，磁场只能平行于表面；切向 $\vect{H}$ 的跃变由表面屏蔽电流承担，$H_{1t}=K_f\neq0$。符号正确的公式必须能通过这个极限检验。\index{理想导体}
 \end{warning}
 
 \begin{takeaway}
-法向 $\vecB$ 连续、切向 $\vect{H}$ 只认自由面电流；无自由面电流时两者给出折射定律 $\tan\theta_2/\tan\theta_1=\mu_1/\mu_2$，强磁介质把磁通吸进体内，铁磁体表面外的磁通线几乎垂直穿出。
+法向 $\vecB$ 连续、切向 $\vect{H}$ 只认自由面电流；无自由面电流时两者给出折射定律 $\tan\theta_2/\tan\theta_1=\mu_2/\mu_1$；强磁介质把磁通吸进体内并使其几乎平行于界面，铁磁体表面外的磁通线几乎垂直穿出。
 \end{takeaway}
 
 \section{磁路、气隙与磁屏蔽}\label{sec:mag-circuit-sec}
@@ -789,7 +789,7 @@ B_{\text{in}}=B_0\frac{H_{\text{in}}}{H_0}=50\ \si{\mu T}\times9.7\times10^{-4}=
 
 \textbf{讨论：}
 
-60 dB 相当于把外场压到千分之一，对 50 $\si{\mu T}$ 的地磁场足够把腔内场降到几十 nT，这是精密磁强计、电子显微镜和心磁测量需要的量级。若壁厚减半（$t=0.5$ mm），屏蔽系数翻倍到 $1.9\times10^{-3}$，衰减降到 54 dB；若换成普通低碳钢（$\mu_r\sim500$），同样的壳只有 27 dB。\index{磁屏蔽}
+60 dB 相当于把外场压到千分之一，对 50 $\si{\mu T}$ 的地磁场足够把腔内场降到几十 nT，这是精密磁强计、电子显微镜和心磁测量需要的量级。若壁厚减半（$t=0.5$ mm），屏蔽系数翻倍到 $1.9\times10^{-3}$，衰减降到 54 dB；若换成普通低碳钢（$\mu_r\sim500$），同样的壳只有 17 dB。\index{磁屏蔽}
 \end{example}
 
 \begin{warning}{屏蔽不等于零场}{mag-shield-limit}
@@ -990,7 +990,7 @@ SmCo$_5$ & 永磁 & 1.05 & 1.0 & $1.5\times10^{3}$ \\
 
 \textbf{语言}：磁化强度 $\vect{M}$ 是单位体积的磁偶极矩；$\vecJ_M=\curl\vect{M}$ 与 $\vect{K}_M=\vect{M}\times\unitvec{n}$ 把介质响应折算成真实电流；$\vect{H}=\vecB/\muz-\vect{M}$ 使环路定理只数自由电流。磁多极展开没有单极项，这是 $\divg\vecB=0$ 的直接后果。
 
-\textbf{规则}：$B_{1n}=B_{2n}$ 与 $\unitvec{n}\times(\vect{H}_2-\vect{H}_1)=\vect{K}_f$ 分开处理 $\vecB$ 与 $\vect{H}$，由此得到折射定律 $\tan\theta_2/\tan\theta_1=\mu_1/\mu_2$。强磁介质把磁通"吸"进体内，铁磁体外磁场几乎垂直穿出表面。
+\textbf{规则}：$B_{1n}=B_{2n}$ 与 $\unitvec{n}\times(\vect{H}_2-\vect{H}_1)=\vect{K}_f$ 分开处理 $\vecB$ 与 $\vect{H}$，由此得到折射定律 $\tan\theta_2/\tan\theta_1=\mu_2/\mu_1$。强磁介质把磁通"吸"进体内并使其几乎平行于界面，铁磁体外磁场几乎垂直穿出表面。
 
 \textbf{应用}：磁路 $\Phi=NI/\sum\mathcal{R}$ 与气隙 $\Phi\approx\muz A NI/l_g$ 给出磁通与吸力；$\mu_r\delta$ 决定球壳屏蔽；磁滞回线的面积 $\oint H\diff B$ 给出损耗，$(BH)_{\max}$ 给出永磁体的价值。
 \end{summary}
@@ -998,7 +998,7 @@ SmCo$_5$ & 永磁 & 1.05 & 1.0 & $1.5\times10^{3}$ \\
 \begin{chapterreview}
 \begin{itemize}[nosep]
 \item \textbf{核心内容}：磁化的三个微观机制、磁化电流、$\vect{H}$ 的环路定理、磁学边界条件、磁路与气隙、磁畴与磁滞。
-\item \textbf{关键公式}：$\vecJ_M=\curl\vect{M}$、$\vect{K}_M=\vect{M}\times\unitvec{n}$、$\vect{H}=\vecB/\muz-\vect{M}$、$\Phi=NI/\mathcal{R}$、$\tan\theta_2/\tan\theta_1=\mu_1/\mu_2$、$w=\oint H\diff B$。
+\item \textbf{关键公式}：$\vecJ_M=\curl\vect{M}$、$\vect{K}_M=\vect{M}\times\unitvec{n}$、$\vect{H}=\vecB/\muz-\vect{M}$、$\Phi=NI/\mathcal{R}$、$\tan\theta_2/\tan\theta_1=\mu_2/\mu_1$、$w=\oint H\diff B$。
 \item \textbf{自检验}：能否由拉莫尔进动说明抗磁的负号？能否解释为什么 $\vect{H}$ 的切向条件只计自由电流？能否从磁滞回线读出软磁与硬磁的差别？能否用 $\mu_r\delta$ 估计屏蔽？
 \item \textbf{衔接}：第 7 章在 $\curl\vecB=\muz\vecJ+\muz\eps_0\partial\vecE/\partial t$ 中加入位移电流，使方程组对时变场自洽；磁介质的 $\vecB=\mu\vect{H}$ 就在那里进入波动方程，给出 $\vect{S}=\vecE\times\vecB/\mu$ 与介质中的光速。
 \end{itemize}
@@ -1025,7 +1025,7 @@ SmCo$_5$ & 永磁 & 1.05 & 1.0 & $1.5\times10^{3}$ \\
   \item $60^\circ$ \item $30^\circ$ \item $0.1^\circ$ \item $89.9^\circ$
   \end{enumerate}
 \begin{ocg}{答案}{ocg答案6}{off}
-  \textit{答案：C。$\tan\theta_2=(\mu_1/\mu_2)\tan\theta_1=(1/1000)\tan60^\circ=1.7\times10^{-3}$，$\theta_2\approx0.099^\circ$。磁通线出射时几乎垂直于界面。}
+  \textit{答案：C。$\tan\theta_2=(\mu_2/\mu_1)\tan\theta_1=(1/1000)\tan60^\circ=1.7\times10^{-3}$，$\theta_2\approx0.099^\circ$。磁通线出射时几乎垂直于界面。}
 \end{ocg}
 \item 一块无自由电流的永久磁铁内部：
   \begin{enumerate}[label=(\Alph*),nosep]
@@ -1093,7 +1093,7 @@ $M=\chi_mH_{\text{in}}=99\times2340=2.32\times10^{5}$ A/m。
 
 \textbf{题2解析：}[分析] 界面无自由面电流，用切向 $H$ 连续与法向 $B$ 连续。
 
-[解答] $\tan\theta_2=\dfrac{\mu_1}{\mu_2}\tan\theta_1=\dfrac{1}{5000}\tan30^\circ=1.15\times10^{-4}$，$\theta_2\approx0.0066^\circ$。
+[解答] $\tan\theta_2=\dfrac{\mu_2}{\mu_1}\tan\theta_1=\dfrac{1}{5000}\tan30^\circ=1.15\times10^{-4}$，$\theta_2\approx0.0066^\circ$。
 $B_1=\muz\mu_rH_1$，$B_2=\muz H_2\approx\muz H_1\mu_r\cos30^\circ$（$H_{2n}\gg H_{2t}$），故
 $B_2/B_1=\cos30^\circ=0.87$。磁通线几乎垂直于界面，$B$ 只减小 13\%。\qedsymbol
 
