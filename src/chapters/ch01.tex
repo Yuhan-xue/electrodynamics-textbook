@@ -11,7 +11,7 @@
 \epigraph{一尺之棰，日取其半，万世不竭。}{——《庄子·天下》}
 
 \chapterlead{%
-电场与磁场在每一点既有大小又有方向，还随时间变化。写出它们的局部规律，需要回答三个问题：沿哪个方向变化最快、哪里是源、哪里在打旋。本章建立回答这三个问题的三种导数——梯度、散度、旋度，用 Levi-Civita 符号把叉积与一切算子恒等式化为可机械验证的指标运算，再用高斯与斯托克斯两个积分定理把局部规律翻译成整体规律；点源用 Dirac $\delta$ 函数表示，球对称与轴对称问题用正交曲线坐标处理。本章的产出是一套记号：后续各章的场方程写成“$\grad$ 作用于场 $=$ 源”的紧凑形式，边界条件则写成积分定理在界面上的推论。%
+把一支箭头在桌面上转过 $30^\circ$：箭头还是那支，模长没变，可它的 $x$、$y$ 分量都换了数。哪些量在转坐标系时纹丝不动、哪些按固定规则重新分配，这个看似琐碎的问题，决定了一个等式在什么坐标系里才成立。接下来要回答三个更实在的问题：标量场朝哪个方向爬得最陡，矢量场从哪里冒出来、又绕哪里打旋。梯度、散度、旋度就是这三问的尺子；高斯与斯托克斯两个定理把它们从一点附近的局部量拼成整体规律，$\delta$ 函数把点电荷写成密度，球坐标与柱坐标则让对称问题能算到底。读完这一章，你应该能拿起一个陌生的场，说出它在哪里有源、哪里在打旋，并把这句话换成积分或坐标分量。%
 }
 
 \begin{goal}
@@ -34,7 +34,7 @@
 % ============================================================================
 \section{标量、矢量与张量}\label{sec:scalars}
 
-物理量按其在坐标旋转下的变换行为分成三类。标量只有一个数，旋转后不变；矢量有三个分量，旋转后按同一个旋转矩阵混合；二阶张量有九个分量，旋转时每一对指标各乘一个旋转矩阵。这个分类比“有没有方向”的口头描述可靠：它直接给出“哪些等式在任何坐标系中都成立”的判据。\index{标量场}\index{矢量场}
+还是那支箭头，还是那张桌子，只把坐标轴转过 $30^\circ$。箭头的长度一点没变，$x$、$y$ 两个分量却都换了值；把箭头换成一个温度读数，这次转动根本不会影响它。标量、矢量、张量的差别就在这儿：转坐标系时，有的数纹丝不动，有的按同一个旋转矩阵重新分配，二阶张量的九个分量则每一对指标各乘一个旋转矩阵。这个分类不是数学洁癖，它给出的是“哪些等式在任何坐标系里都成立”的判据。\index{标量场}\index{矢量场}
 
 \begin{definition}{标量场与矢量场}{field}
 标量场在空间每一点给出一个实数，$\phi=\phi(x,y,z)$；温度、电势与电荷密度都是标量场。矢量场在每一点给出一个矢量，
@@ -44,7 +44,7 @@
 电场、磁场与电流密度都是矢量场。两种场都可以依赖时间，记作 $\phi(\vecr,t)$ 与 $\vecA(\vecr,t)$。
 \end{definition}
 
-本章起采用\textbf{爱因斯坦求和约定}：同一项中重复出现的一对指标自动从 $1$ 到 $3$ 求和，例如 $A_iB_i\equiv\sum_{i=1}^{3}A_iB_i$；不参与求和的自由指标在等式两端必须成对出现。\index{爱因斯坦求和约定}
+后面所有指标运算都按\textbf{爱因斯坦求和约定}来读：同一项里重复出现的一对指标，自动从 $1$ 到 $3$ 求和，例如 $A_iB_i\equiv\sum_{i=1}^{3}A_iB_i$；只出现一次的自由指标，等式两端必须同名同数。刚接触时它像在偷懒，用熟之后会发现它把“求和”这件杂事从公式里赶了出去，剩下的全是结构。\index{爱因斯坦求和约定}
 
 设坐标轴绕原点旋转，旧基到新基的变换由正交矩阵 $R$ 给出，矢量分量按
 \begin{equation}\label{eq:rotation}
@@ -69,7 +69,7 @@ T_{[ij]}=\tfrac12\bigl(T_{ij}-T_{ji}\bigr)
 各自独立变换，迹 $T_{ii}$ 是标量。
 \end{definition}
 
-\textbf{指标的两条规则。}求和约定带来两条书写规则。同一项中出现两次的指标是哑指标，可以任意改名，$A_iB_i=A_jB_j$；只出现一次的指标是自由指标，等式两端的自由指标必须同名同数，否则两边不是同一类张量，等式无意义。违背任何一条，计算就会悄悄出错而不报错。检验张量等式的方法也在这里：两边自由指标一致、量纲一致，等式才可能成立；若某个指标在一项中出现三次，通常意味着求和约定用错了。\index{哑指标}\index{自由指标}
+\textbf{指标的两条规则。}求和约定带来两条书写规则。同一项中出现两次的指标是哑指标，可以任意改名，$A_iB_i=A_jB_j$；只出现一次的指标是自由指标，等式两端的自由指标必须同名同数，否则两边不是同一类张量，等式没有意义。这两条不是形式主义：违背任何一条，计算不会报错，只会悄悄给出错的结果。检查一个张量等式，先看两边自由指标是否一致、量纲是否一致；若某个指标在一项中出现三次，多半是求和约定用错了。\index{哑指标}\index{自由指标}
 
 \begin{example}{$\delta_{ij}$ 是各向同性张量}{kronecker-isotropy}
 \diffTag{提高}
@@ -148,7 +148,7 @@ R=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix},
 % ============================================================================
 \section{矢量代数}\label{sec:vector-algebra}
 
-矢量代数只有三种乘积：点积给出标量，叉积给出赝矢量，混合积给出有向体积。三种乘积都能用 $\epsilon_{ijk}$ 写成指标式；写开之后，几何上的“右手定则”变成符号运算，恒等式的证明也随之变成指标缩并。\index{点积}\index{叉积}\index{混合积}
+用扳手拧一颗螺母：手推在柄端，方向与柄垂直时最省劲，顺着柄的方向推则怎么使劲都转不动。前一种情形力对转轴的力矩最大，后一种为零——这个日常经验就是叉积模长里那个 $\sin\theta$ 的来源。矢量代数只有三种乘积：点积给出标量，叉积给出赝矢量，混合积给出有向体积。三种都能用 $\epsilon_{ijk}$ 写成指标式；写开之后，几何上的右手定则变成符号运算，恒等式的证明也随之变成指标缩并。\index{点积}\index{叉积}\index{混合积}
 
 两个矢量的点积定义为
 \begin{equation}\label{eq:dot}
@@ -183,7 +183,7 @@ B_x&B_y&B_z
 \qquad
 (\vecA\times\vecB)_i=\epsilon_{ijk}A_jB_k
 \end{equation}
-给出，模长为 $|\vecA|\,|\vecB|\sin\theta$，方向由右手定则确定。$|\vecA\times\vecB|$ 等于两矢量张成的平行四边形面积；$\vecA\times\vecB$ 同时垂直于 $\vecA$ 与 $\vecB$。\index{右手定则}
+给出，模长为 $|\vecA|\,|\vecB|\sin\theta$，方向由右手定则确定。$|\vecA\times\vecB|$ 等于两矢量张成的平行四边形面积，$\vecA\times\vecB$ 同时垂直于 $\vecA$ 与 $\vecB$。两个矢量张开的“面”被压成一个法向箭头，这正是叉积能描述力矩与角动量的原因。\index{右手定则}
 
 叉积还可以写成一个反对称矩阵作用在矢量上：
 \begin{equation}\label{eq:cross-matrix}
@@ -289,9 +289,9 @@ A_x&A_y&A_z\\B_x&B_y&B_z\\C_x&C_y&C_z
 % ============================================================================
 \section{梯度、散度与旋度}\label{sec:grad-div-curl}
 
-场在一点附近如何变化？标量场的变化率依赖方向，矢量场既可能从一点流出，也可能绕着一点打旋。三种导数把这三件事定量：梯度给出最陡方向与坡度，散度给出净流出，旋度给出环流密度。三者都是局部量，\cref{sec:integral-theorems} 再把它们累加成整体量。\index{梯度}\index{散度}\index{旋度}
+把一个正点电荷放在原点，它周围的电场线向四面八方散开；换成一根通电直导线，磁场线则一圈一圈绕着导线。同样是“箭头图”，一个在往外冒，一个在绕圈转，可只盯着图看很容易把两种行为混为一谈。梯度、散度、旋度就是三把尺子：梯度量标量场最陡的方向与坡度，散度量净流出，旋度量环流密度。三者都只描述一点附近，\cref{sec:integral-theorems} 再把它们累加成整体量。\index{梯度}\index{散度}\index{旋度}
 
-\textbf{梯度。}对标量场 $\phi(\vecr)$，沿单位矢量 $\unitvec{n}$ 的方向导数等于梯度在该方向上的投影：
+\textbf{梯度。}你站在山坡上，脚下每个方向都有一个坡度，其中总有一个方向最陡。对标量场 $\phi(\vecr)$，沿单位矢量 $\unitvec{n}$ 的方向导数就是该方向的坡度，它等于梯度在这个方向上的投影：
 \begin{equation}\label{eq:grad}
 \grad\phi=\frac{\partial\phi}{\partial x}\unitvec{x}+\frac{\partial\phi}{\partial y}\unitvec{y}+\frac{\partial\phi}{\partial z}\unitvec{z},
 \qquad
@@ -343,10 +343,10 @@ A_x&A_y&A_z\\B_x&B_y&B_z\\C_x&C_y&C_z
 
 (3) 最大变化率等于 $|\grad\phi|=\sqrt{26}\approx5.10$，方向沿 $\grad\phi$ 本身，即 $(4\unitvec{x}+\unitvec{y}+3\unitvec{z})/\sqrt{26}$。
 
-\textbf{讨论：}$7/3$ 小于 $\sqrt{26}$，因为 $\unitvec{n}$ 与 $\grad\phi$ 的夹角余弦小于 $1$；方向导数的最大值在 $\unitvec{n}\parallel\grad\phi$ 时取到，这正是“梯度指向最陡方向”的定量内容。等势面 $x^2y+z^3=\text{常数}$ 过 $P$ 点的法向就是 $\grad\phi$ 的方向，与\cref{fig:gradient}的几何图像一致。
+\textbf{讨论：}$7/3$ 小于 $\sqrt{26}$，因为 $\unitvec{n}$ 与 $\grad\phi$ 的夹角余弦小于 $1$。方向导数的最大值只在 $\unitvec{n}\parallel\grad\phi$ 时取到，这既是“梯度指向最陡方向”的定量内容，也是实际计算里找极值方向的依据。等势面 $x^2y+z^3=\text{常数}$ 过 $P$ 点的法向就是 $\grad\phi$ 的方向，与\cref{fig:gradient}的几何图像一致。
 \end{example}
 
-\textbf{散度。}矢量场的散度是通量的体密度：
+\textbf{散度。}想象在流场里放一个很小的、看不见的盒子：单位时间从盒子里净流出去的量，除以盒子体积，就是散度。矢量场的散度是通量的体密度：
 \begin{equation}\label{eq:div}
 \divg\vecA=\frac{\partial A_x}{\partial x}+\frac{\partial A_y}{\partial y}+\frac{\partial A_z}{\partial z}
 =\lim_{V\to0}\frac{1}{V}\oint_{\partial V}\vecA\cdot\diff\vect{S} .
@@ -382,12 +382,14 @@ $\divg\vecA>0$ 处场线从该点净流出，称为源；$\divg\vecA<0$ 处净�
 \label{fig:divergence}
 \end{figure}
 
-\textbf{从通量到导数。}把 \cref{eq:div} 的极限算出来，就得到直角坐标下的散度公式。取边长 $\diff x,\diff y,\diff z$、中心在 $P$ 的小长方体（\cref{fig:div-box}），六个面的外法向分别沿 $\pm\unitvec{x},\pm\unitvec{y},\pm\unitvec{z}$。先看沿 $x$ 方向的一对相对面：右侧面外法向为 $+\unitvec{x}$，通量约为 $A_x(x+\diff x/2,y,z)\,\diff y\diff z$；左侧面外法向为 $-\unitvec{x}$，通量约为 $-A_x(x-\diff x/2,y,z)\,\diff y\diff z$。两面之和为
+\textbf{从通量到导数。}把 \cref{eq:div} 的极限算出来，就得到直角坐标下的散度公式。取边长 $\diff x,\diff y,\diff z$、中心在 $P$ 的小长方体（\cref{fig:div-box}），六个面的外法向分别沿 $\pm\unitvec{x},\pm\unitvec{y},\pm\unitvec{z}$。
+
+先看沿 $x$ 方向的一对相对面。右侧面外法向为 $+\unitvec{x}$，通量约为 $A_x(x+\diff x/2,y,z)\,\diff y\diff z$；左侧面外法向为 $-\unitvec{x}$，通量约为 $-A_x(x-\diff x/2,y,z)\,\diff y\diff z$。两面之和为
 \[
 \Bigl[A_x\bigl(x+\tfrac{\diff x}{2}\bigr)-A_x\bigl(x-\tfrac{\diff x}{2}\bigr)\Bigr]\diff y\diff z
 \approx \frac{\partial A_x}{\partial x}\,\diff x\diff y\diff z .
 \]
-另两对相对面同理。六个面的通量相加，除以体积 $\diff x\diff y\diff z$，再令体积趋于零，即得 \cref{eq:div} 的直角分量式。\index{散度!直角坐标}
+另两对相对面同理。六个面的通量相加，除以体积 $\diff x\diff y\diff z$，再令体积趋于零，即得 \cref{eq:div} 的直角分量式。散度能写成一阶偏导之和，靠的就是相对面的通量差正好是一阶差分。\index{散度!直角坐标}
 
 这个推导与坐标选取无关：散度定义为通量的体密度，取任意形状的小体积、任意取向的小面，极限都相同；直角坐标只是让体积元与面积元的表达式最简单。曲线坐标下体积元多出 $h_1h_2h_3$，正是 \cref{sec:curvilinear} 中散度公式多出几何因子的来源。
 
@@ -487,7 +489,9 @@ A_x(x,y-\tfrac{\diff y}{2})\,\diff x+A_y(x+\tfrac{\diff x}{2},y)\,\diff y
 \label{fig:curl-loop}
 \end{figure}
 
-\textbf{场线。}矢量场的场线是处处与场相切的曲线，由 $\diff\vecr/\diff s=\vecA/|\vecA|$ 积分得到。场线的三个读法值得记住：场线密度正比于 $|\vecA|$（单位面积穿过的线数）；场线不能在 $|\vecA|\ne0$ 处相交，否则切线方向不唯一；无散场线没有端点（不能“发出”或“终止”），无旋场线不能闭合（否则环流不为零）。这三条都是积分的说法，局部版本就是散度与旋度；把“场线图”与“散度、旋度图”对上，是检查计算结果的最快办法。\index{场线}
+\textbf{场线。}矢量场的场线是处处与场相切的曲线，由 $\diff\vecr/\diff s=\vecA/|\vecA|$ 积分得到。看场线图时有三个读法最有用：场线密度正比于 $|\vecA|$，也就是单位面积穿过的线数；场线不能在 $|\vecA|\ne0$ 处相交，否则切线方向不唯一；无散场线没有端点（不能“发出”或“终止”），无旋场线不能闭合（否则环流不为零）。
+
+这三条都是积分的说法，局部版本就是散度与旋度。算完一个场，把“场线图”与“散度、旋度图”对起来看，是最快的自查办法：图对不上，多半是某个符号错了。\index{场线}
 
 \begin{example}{一个矢量场的散度与旋度}{divcurl}
 \diffTag{基础}
@@ -518,7 +522,7 @@ $\vecA=x^2\unitvec{x}+yz\unitvec{y}+xy\unitvec{z}$，求 $\divg\vecA$ 与 $\curl
 % ============================================================================
 \section{矢量微分算子的恒等式}\label{sec:identities}
 
-恒等式不是需要背的公式表，而是 $\epsilon_{ijk}$ 缩并的推论。\cref{tab:product-rules} 的每一条都能在几分钟内推完；记住推导方式比记住结果有用。\index{算子恒等式}
+后面推电磁波方程时，要对 $\curl\vecE$ 再取一次旋度：左边套公式展开，右边用 $\curl\vecB$ 的方程替换，中间抄反一个符号，结果就会多出一项或者差一个负号。这类“两步算子叠在一起”的计算靠的不是记忆力，而是几个固定恒等式：$\curl\grad$、$\divg\curl$、$\curl\curl$。它们全是 $\epsilon_{ijk}$ 缩并的推论，\cref{tab:product-rules} 的每一条都能在几分钟内推完；记住推导方式，比记住结果有用。\index{算子恒等式}
 
 二阶算子 $\lap$ 定义为先取梯度再取散度：
 \begin{equation}\label{eq:laplacian}
@@ -555,7 +559,9 @@ $\grad(\vecA\cdot\vecB)$ & $\vecA\times(\curl\vecB)+\vecB\times(\curl\vecA)$\\
 \end{align*}
 第一项用 $(\grad f\times\vecA)_i=\epsilon_{ijk}(\grad f)_jA_k$ 识别，第二项直接是 $f\curl\vecA$。其余几条的差别只在 $\epsilon$ 缩并后 $\delta$ 落在哪个指标上；\cref{tab:product-rules} 的六行可以在一页纸上推完，比背表格可靠。\index{乘积法则!证明}
 
-\textbf{三条检查。}写完一条恒等式，先做三个不花时间的检查。导数阶数：两边必须同为“至多一阶导数”；\cref{eq:curlgrad} 左边是二阶而右边为零，这不是反例，而是说恒等式成立时二阶项必然相消。退化情形：令 $\vecA=\vecr$、$\vecB=\vect{0}$ 或 $f=\text{const}$，两边都应退化为已知的简单结果；例如 $f=\text{const}$ 时 $\curl(f\vecA)=f\curl\vecA$，若某条恒等式在常数情形对不上，符号多半错了。指标结构：自由指标的位置（上标或下标）在两边必须一致，缩并的哑指标在两边同名即可，这能挡住“把点积写成叉积”一类错误。
+\textbf{三条检查。}写完一条恒等式，你先做三个不花时间的检查。导数阶数：两边必须同为“至多一阶导数”；\cref{eq:curlgrad} 左边是二阶而右边为零，这不是反例，而是说恒等式成立时二阶项必然相消。退化情形：令 $\vecA=\vecr$、$\vecB=\vect{0}$ 或 $f=\text{const}$，两边都应退化为已知的简单结果；例如 $f=\text{const}$ 时 $\curl(f\vecA)=f\curl\vecA$，若某条恒等式在常数情形对不上，符号多半错了。
+
+指标结构：自由指标的位置（上标或下标）在两边必须一致，缩并的哑指标在两边同名即可，这能挡住“把点积写成叉积”一类错误。三个检查花不了一分钟，挡住的多半是符号与指标错误——而这类错误，恰恰是算完之后最难回头找的。
 
 \[\vecA\times(\vecB\times\vect{C})=\vecB(\vecA\cdot\vect{C})-\vect{C}(\vecA\cdot\vecB)\]
 的算子版本直接给出两个零恒等式。把“矢量”换成“算子”，把点积换成散度、叉积换成旋度，并且让算子只作用在它后面的场上：
@@ -667,7 +673,7 @@ A_j(\partial_iB_j-\partial_jB_i)=\epsilon_{ijk}A_j\epsilon_{klm}\partial_lB_m
 % ============================================================================
 \section{矢量积分定理}\label{sec:integral-theorems}
 
-局部方程描述一点附近的规律，积分定理把它们累加成整体关系：闭合曲面上的净通量等于体内散度的体积分，闭合回路上的环流等于曲面上旋度的通量。两个定理是同一条微积分基本定理在高维的两种形式，也是把场方程从微分形式换成积分形式的唯一桥梁。\index{高斯定理}\index{斯托克斯定理}
+要算一个带电球壳在外部某点产生的电场，最笨的办法是把壳面切成无数小面元，逐个叠加库仑场。高斯定理说这一步可以整个跳过：穿过任一包围球壳的闭合曲面的总通量，只由面内总电荷决定；对这个球对称问题，通量一除以球面积就是场强。斯托克斯定理是它的“环流版”：沿闭合回路的环流，只由穿过回路的旋度通量决定。两个定理都是微积分基本定理在高维的翻版，也是微分形式的场方程与积分形式的场方程之间唯一的桥。\index{高斯定理}\index{斯托克斯定理}
 
 \begin{theorem}{高斯定理（散度定理）}{gauss}
 设 $V$ 是分片光滑闭曲面 $S=\partial V$ 围成的体积，$\vecA$ 在 $V$ 上连续可微，则
@@ -691,8 +697,9 @@ A_j(\partial_iB_j-\partial_jB_i)=\epsilon_{ijk}A_j\epsilon_{klm}\partial_lB_m
 把 $S$ 分成小片，每片近似为平面四边形。对每片，$\oint\vecA\cdot\diff\vect{l}$ 按边展开，内部公共边方向相反、线积分相消，只剩外边界；每片的环流与该片法向旋度分量之积求和，取极限即得面积分。
 \end{proof}
 
-高斯定理与斯托克斯定理的证明是同一个模式：把区域分割成小块，内部边界方向相反、贡献相消，只剩外边界；每块上的积分按一阶展开（差分）近似，求和取极限。一维的微积分基本定理 $\int_a^b f'(x)\diff x=f(b)-f(a)$ 就是这个模式的最简单情形，只是“边界”成了两个端点。分割论证同时解释了“可缩”条件：曲面上若有洞，小片回路求和会留下洞的边缘，环流不再等于外边界一项；有洞区域里的反例见本节末。
-\index{分割法}
+两个定理的证明是同一个模式：把区域分割成小块，内部边界方向相反、贡献相消，只剩外边界；每块上的积分按一阶展开（差分）近似，求和取极限。一维的微积分基本定理 $\int_a^b f'(x)\diff x=f(b)-f(a)$ 就是这个模式最简单的样子，只不过“边界”退化成了两个端点。
+
+分割论证也顺带解释了“可缩”条件：曲面上若有洞，小片回路求和会留下洞的边缘，环流不再等于外边界那一项；有洞区域的反例见本节末。\index{分割法}
 
 \begin{figure}[htbp]
 \centering
@@ -712,7 +719,7 @@ A_j(\partial_iB_j-\partial_jB_i)=\epsilon_{ijk}A_j\epsilon_{klm}\partial_lB_m
 \label{fig:stokes}
 \end{figure}
 
-两个定理的条件值得逐条记住：场在闭包上连续可微；曲面定向与边界绕行按右手定则匹配；曲面可缩（有洞的曲面要切开处理，见第~\ref{ch:magnetostatics}~章的磁通量守恒）。条件不满足时定理可能给出无穷大或错误符号，而不是“近似成立”。
+两个定理的条件值得逐条记住：场在闭包上连续可微；曲面定向与边界绕行按右手定则匹配；曲面可缩，有洞的曲面要切开处理（见第~\ref{ch:magnetostatics}~章的磁通量守恒）。这三条不是套话——条件不满足时，定理给出的可能是无穷大或一个错误的符号，而不是“稍微不准”。
 
 把 $\vecA=\phi\grad\psi$ 与 $\vecA=\psi\grad\phi$ 分别代入高斯定理并相减，得格林恒等式
 \begin{equation}\label{eq:green1}
@@ -734,7 +741,9 @@ A_j(\partial_iB_j-\partial_jB_i)=\epsilon_{ijk}A_j\epsilon_{klm}\partial_lB_m
 \[
 \divg\vecA(P)=\lim_{V\to0}\frac{1}{V}\oint_{\partial V}\vecA\cdot\diff\vect{S},
 \]
-这正是 \cref{eq:div} 的极限定义；取小长方体计算极限，就回到直角坐标分量式。斯托克斯定理同理给出 \cref{eq:curl} 的极限定义。场方程的两种形式因此完全等价：微分形式说“每一点的源密度”，积分形式说“有限区域内的总源”，二者由定理互相翻译。哪一形式方便就用哪一形式——对称问题用积分形式，边值问题用微分形式。
+这正是 \cref{eq:div} 的极限定义；取小长方体计算极限，就回到直角坐标分量式。斯托克斯定理同理给出 \cref{eq:curl} 的极限定义。
+
+场方程的两种形式因此完全等价：微分形式说“每一点的源密度”，积分形式说“有限区域内的总源”，二者由定理互相翻译。我们选哪个只看方便——对称问题用积分形式，边值问题用微分形式。
 
 \begin{example}{点电荷的通量：$4\pi$ 从哪来}{point-flux}
 \diffTag{基础}
@@ -746,7 +755,9 @@ A_j(\partial_iB_j-\partial_jB_i)=\epsilon_{ijk}A_j\epsilon_{klm}\partial_lB_m
 \]
 与 $R$ 无关。
 
-\textbf{讨论：}$\divg(\vecr/r^3)=0$（$r\ne0$），若对球体直接用高斯定理会得到 $0$，与 $4\pi$ 矛盾。原因在于被积函数在原点无定义，高斯定理要求场在闭区域上连续可微，原点必须挖掉。挖去半径 $\eps$ 的小球后，区域的内外两个边界上通量之和为零，于是外球通量等于内球通量，都等于 $4\pi$。这个“与半径无关的常数通量”正是原点处存在 $\delta$ 型源的表现，\cref{sec:delta} 把它写成 $\divg(\vecr/r^3)=4\pi\delta^{(3)}(\vecr)$。\index{通量}
+\textbf{讨论：}$\divg(\vecr/r^3)=0$（$r\ne0$），若对球体直接用高斯定理会得到 $0$，与 $4\pi$ 矛盾。矛盾不在定理，而在条件：被积函数在原点无定义，而高斯定理要求场在闭区域上连续可微，原点必须挖掉。挖去半径 $\eps$ 的小球后，区域的内外两个边界上通量之和为零，于是外球通量等于内球通量，都等于 $4\pi$。
+
+这个“与半径无关的常数通量”正是原点处存在 $\delta$ 型源的表现，\cref{sec:delta} 把它写成 $\divg(\vecr/r^3)=4\pi\delta^{(3)}(\vecr)$。\index{通量}
 \end{example}
 
 \textbf{唯一性定理的雏形。}格林恒等式 \cref{eq:green1} 取 $\phi=\psi$ 给出
@@ -789,7 +800,7 @@ A_j(\partial_iB_j-\partial_jB_i)=\epsilon_{ijk}A_j\epsilon_{klm}\partial_lB_m
 再证唯一。若两个场 $\vecA_1$、$\vecA_2$ 的散度与旋度相同，则 $\vecB=\vecA_1-\vecA_2$ 满足 $\divg\vecB=0$、$\curl\vecB=\vect0$ 且在无穷远处趋于零。由 $\curl\vecB=\vect0$ 与单连通性，$\vecB=\grad\psi$；再由 $\divg\vecB=0$ 得 $\lap\psi=0$。调和函数在无穷远处为零只能恒为零（最大值原理），故 $\vecB=\vect0$。\qedhere
 \end{proof}
 
-\textbf{怎么用。}静电场满足 $\curl\vecE=\vect0$、$\divg\vecE=\rho/\vac$，定理给出 $\vecE=-\grad\varphi$，且 $\lap\varphi=-\rho/\vac$——这就是第~\ref{ch:electrostatics}~章的出发点。静磁场满足 $\divg\vecB=0$、$\curl\vecB=\muz\vecJ$，定理给出 $\vecB=\curl\vecA$，再取库仑规范 $\divg\vecA=0$ 得 $\lap\vecA=-\muz\vecJ$（第~\ref{ch:magnetostatics}~章）。两个势不是“为了计算方便引入的技巧”，而是定理保证的分解：纵向部分来自散度，横向部分来自旋度。\index{亥姆霍兹定理}
+\textbf{怎么用。}把定理套到静场上，后面两章的出发点就出来了。静电场满足 $\curl\vecE=\vect0$、$\divg\vecE=\rho/\vac$，定理给出 $\vecE=-\grad\varphi$，且 $\lap\varphi=-\rho/\vac$（第~\ref{ch:electrostatics}~章）。静磁场满足 $\divg\vecB=0$、$\curl\vecB=\muz\vecJ$，定理给出 $\vecB=\curl\vecA$，再取库仑规范 $\divg\vecA=0$ 得 $\lap\vecA=-\muz\vecJ$（第~\ref{ch:magnetostatics}~章）。两个势不是“为了计算方便引入的技巧”，而是定理保证的分解：纵向部分来自散度，横向部分来自旋度。\index{亥姆霍兹定理}
 
 \textbf{四个场方程的积分形式。}把高斯定理与斯托克斯定理分别用到 $\vecE$、$\vecB$ 上，麦克斯韦方程组立刻写成积分形式：
 \begin{equation}\label{eq:maxwell-integral}
@@ -819,7 +830,7 @@ E(\rho)\cdot2\pi\rho L=\frac{\lambda_0L}{\vac},\qquad
 % ============================================================================
 \section{Dirac \texorpdfstring{$\delta$}{δ} 函数}\label{sec:delta}
 
-点电荷的电荷密度、点偶极子的极化强度、瞬时冲量，都不能用普通函数表示：它们在一点的值为无穷大，其余处为零，积分却是有限值。$\delta$ 函数给出这类“分布”的严格记法，电动力学的大量计算在它上面完成：点源的高斯定律、格林函数、镜像电荷。\index{Dirac δ 函数}
+把总电荷 $q$ 挤进一个半径越来越小的球：球的体积趋于零，平均电荷密度趋于无穷，可它乘上体积再积分，结果始终是 $q$。连续电荷密度 $\rho(\vecr)$ 在这类点源面前失效——它在一点取无穷大，在其余处为零，积分却是有限的；点偶极子的极化强度、瞬时冲量也属于同一类对象。$\delta$ 函数就是为这种“分布”准备的记法，点源的高斯定律、格林函数、镜像电荷，后面大量计算都要在它上面完成。\index{Dirac δ 函数}
 
 \begin{definition}{$\delta$ 函数}{delta}
 $\delta(x)$ 由筛选性质定义：对任意在 $x=0$ 处连续的函数 $f$，
@@ -838,7 +849,7 @@ f(\vecr_0), & \vecr_0\in V,\\
 \end{equation}
 \end{definition}
 
-筛选取值只依赖 $f$ 在 $x_0$ 处的值，因此 $\delta$ 只在积分号下有意义：单独写 $\delta(x)$ 表示“峰在原点、积分为 $1$ 的分布”，不表示某个函数值。取 $f\equiv1$ 得归一化 $\int\delta(x)\diff x=1$；取 $f$ 在 $[a,b]$ 外为零得
+筛选性质只用到 $f$ 在 $x_0$ 处的值，因此 $\delta$ 只在积分号下才有意义：单独写 $\delta(x)$，指的是“峰在原点、积分为 $1$ 的分布”，而不是某个函数值。你把它当普通函数约分，得到的就不是原来那个积分了。取 $f\equiv1$ 得归一化 $\int\delta(x)\diff x=1$；取 $f$ 在 $[a,b]$ 外为零得
 \begin{equation}\label{eq:delta-screen}
 \int_a^b f(x)\,\delta(x-x_0)\,\diff x=
 \begin{cases}
@@ -919,7 +930,7 @@ f(x_0), & a<x_0<b,\\
 \qquad
 \int_{-\infty}^{\infty}\delta_\eps(x)\,\diff x=1\quad(\eps>0).
 \end{equation}
-它的峰高 $\propto1/\eps$、半高宽 $2\eps$，$\eps\to0$ 时同样给出 $\delta$。两族逼近的差别只在尾部：高斯型指数衰减，洛伦兹型按 $1/x^2$ 衰减。物理上洛伦兹型来自阻尼振子的谱线，$\eps$ 是线宽；计算中选哪一族只影响中间步骤，极限结果相同。
+它的峰高 $\propto1/\eps$、半高宽 $2\eps$，$\eps\to0$ 时同样给出 $\delta$。两族逼近的差别只在尾部：高斯型指数衰减，洛伦兹型按 $1/x^2$ 衰减。物理上洛伦兹型来自阻尼振子的谱线，$\eps$ 就是线宽——选哪一族只影响中间步骤，极限结果相同，做题时挑好算的那一族即可。
 
 \begin{equation}\label{eq:delta-scale}
 \delta(ax)=\frac{1}{|a|}\delta(x)\quad(a\ne0),\qquad
@@ -977,14 +988,16 @@ r^2\sin\theta\,\diff r\diff\theta\diff\varphi=q .
 Q=\int\rho\,\diff V=\int_0^{2\pi}\int_0^{\pi}\int_0^{\infty}\sigma_0\,\delta(r-R)\,r^2\sin\theta\,\diff r\diff\theta\diff\varphi=4\pi R^2\sigma_0 .
 \]
 
-\textbf{讨论：}若把“球面上每一点有一个点电荷”写成 $\delta^{(3)}(\vecr-\vect{R})$，三维 $\delta$ 的量纲是 $1/L^3$，与面密度相乘后量纲不对；面分布必须写成径向 $\delta$ 乘面密度，靠 $\diff V$ 中的 $r^2\sin\theta$ 把面积权补回来。这个细节在计算带电球壳的场与能量时直接影响结果（第~\ref{ch:electrostatics}~章）。
+\textbf{讨论：}若把“球面上每一点有一个点电荷”写成 $\delta^{(3)}(\vecr-\vect{R})$，三维 $\delta$ 的量纲是 $1/L^3$，与面密度相乘后量纲就不对了。面分布必须写成径向 $\delta$ 乘面密度，靠 $\diff V$ 中的 $r^2\sin\theta$ 把面积权补回来。这个因子在算带电球壳的场与能量时直接进入结果；漏掉它不会报错，只会让答案差一个几何因子，而且量纲先露馅（第~\ref{ch:electrostatics}~章）。
 \end{example}
 
 \textbf{点源的高斯定律。}把点电荷的密度代入，散度方程在 $\vecr\ne\vecr_0$ 处处为零、在 $\vecr_0$ 处取 $\delta$：
 \begin{equation}\label{eq:point-gauss}
 \divg\vecE=\frac{q}{\vac}\,\delta^{(3)}(\vecr-\vecr_0).
 \end{equation}
-两边在包围 $\vecr_0$ 的体积上积分，用高斯定理得 $\oint_S\vecE\cdot\diff\vect{S}=q/\vac$，与库仑场 $\vecE=q(\vecr-\vecr_0)/(4\pi\vac|\vecr-\vecr_0|^3)$ 的球面通量一致。这里 $\delta$ 的归一化不再是“可选的约定”：三维 $\delta$ 的系数必须使 $\int\delta^{(3)}\diff V=1$，否则通量与库仑定律差一个常数。反过来说，高斯定律的微分形式之所以在原点成立，正是因为 $\lap(1/r)=-4\pi\delta^{(3)}$ 把“通量全从原点出来”写成了一个分布方程（\cref{eq:lap-inv-r}）；离散电荷、连续电荷与面电荷的场都可以用同一个 $\delta$ 记法统一处理（第~\ref{ch:electrostatics}~章）。
+两边在包围 $\vecr_0$ 的体积上积分，用高斯定理得 $\oint_S\vecE\cdot\diff\vect{S}=q/\vac$，与库仑场 $\vecE=q(\vecr-\vecr_0)/(4\pi\vac|\vecr-\vecr_0|^3)$ 的球面通量一致。
+
+这里的 $\delta$ 归一化不是“可选的约定”：三维 $\delta$ 的系数必须使 $\int\delta^{(3)}\diff V=1$，否则通量与库仑定律差一个常数。反过来说，高斯定律的微分形式之所以在原点成立，正是因为 $\lap(1/r)=-4\pi\delta^{(3)}$ 把“通量全从原点出来”写成了一个分布方程（\cref{eq:lap-inv-r}）；离散电荷、连续电荷与面电荷的场，都可以用同一个 $\delta$ 记法统一处理（第~\ref{ch:electrostatics}~章）。
 
 \begin{example}{电偶极子的电荷密度}{dipole-density}
 \diffTag{提高}
@@ -1035,7 +1048,7 @@ $\lap\varphi=-\rho/\vac$ 与 \cref{eq:lap-inv-r} 合起来给出
 % ============================================================================
 \section{正交曲线坐标}\label{sec:curvilinear}
 
-球对称问题取 $(r,\theta,\varphi)$，轴对称问题取 $(\rho,\varphi,z)$；两种坐标的基矢方向随位置改变，算子的表达式因此比直角坐标多出几何项。统一处理的办法是尺度因子：先写出线元，其余全是机械代入。\index{曲线坐标}\index{尺度因子}
+在地球仪上量一段“向东 $1^\circ$”的距离：赤道附近最长，越往两极越短，到了极点干脆缩成一个点。球坐标里的 $\unitvec{\varphi}$ 方向就是这条纬线方向，它的弧长因子 $r\sin\theta$ 随纬度变化——这是直角坐标里绝不会出现的几何项。球对称问题用 $(r,\theta,\varphi)$，轴对称问题用 $(\rho,\varphi,z)$，两套坐标的基矢方向都随位置转动。统一处理的办法是尺度因子 $h_i$：先写出线元，剩下的全是机械代入。\index{曲线坐标}\index{尺度因子}
 
 设曲线坐标 $(q_1,q_2,q_3)$ 与直角坐标一一对应，位置矢量 $\vecr(q_1,q_2,q_3)$。沿 $q_i$ 增加方向的长度增量与 $\diff q_i$ 之比称为尺度因子，
 \begin{equation}\label{eq:scale-factors}
@@ -1050,8 +1063,9 @@ h_i=\left|\frac{\partial\vecr}{\partial q_i}\right|,\qquad
 
 \textbf{为什么坚持正交。}任意曲线坐标下，线元要写成 $\diff l^2=\sum_{ij}g_{ij}\diff q_i\diff q_j$，$g_{ij}=\frac{\partial\vecr}{\partial q_i}\cdot\frac{\partial\vecr}{\partial q_j}$ 是度量张量。只有 $g_{ij}=h_i^2\delta_{ij}$ 时，体积元才是三个尺度因子之积、散度与旋度才有 \cref{eq:curv-div}、\cref{eq:curv-curl} 那样简洁的形式。非正交坐标（例如斜交的仿射坐标）需要同时处理协变与逆变分量，电动力学中除四维相对论外不必引入；度规张量的完整讨论见《数学基础》与第~\ref{ch:relativity}~章。\index{度规张量}
 
-\textbf{尺度因子的几何读法。}$h_i=\diff l_i/\diff q_i$ 是“坐标增加一个单位时走过的弧长”。球坐标中 $h_\theta=r$：$1$ 弧度的极角变化在半径 $r$ 的球面上对应弧长 $r$；$h_\varphi=r\sin\theta$：同样的 $1$ 弧度方位角变化，在赤道处弧长最大、在两极处退化为零。所以同一个坐标增量 $\diff\varphi$ 在不同纬度对应的实际距离不同——这就是 $\sin\theta$ 出现在体积元与拉普拉斯算子中的原因。极点 $\theta=0,\pi$ 处 $h_\varphi=0$，坐标映射退化，场在那里的分量要么光滑、要么必须用局部标架处理。
-\index{尺度因子}
+\textbf{尺度因子的几何读法。}$h_i=\diff l_i/\diff q_i$ 是“坐标增加一个单位时走过的弧长”。球坐标中 $h_\theta=r$：$1$ 弧度的极角变化，在半径 $r$ 的球面上对应弧长 $r$；$h_\varphi=r\sin\theta$：同样的 $1$ 弧度方位角变化，在赤道处弧长最长，在两极退化为零。地球仪上“向东走 $1^\circ$”越靠近两极越短，说的就是这件事；手机定位给出的经纬度，也正是球坐标里的两个角。
+
+所以同一个坐标增量 $\diff\varphi$ 在不同纬度对应不同距离——这就是 $\sin\theta$ 出现在体积元与拉普拉斯算子里的原因。极点 $\theta=0,\pi$ 处 $h_\varphi=0$，坐标映射退化，场在那里的分量要么光滑，要么只能用局部标架处理。\index{尺度因子}
 
 \textbf{体积元的三条边长。}曲线坐标中的“长方体”不是长方体：它的三条边沿三个基矢方向，长度分别为 $h_1\diff q_1$、$h_2\diff q_2$、$h_3\diff q_3$（\cref{fig:volume-element}）。三边两两正交，体积就是三者之积，即 \cref{eq:vol-element}。直角坐标中三个 $h_i=1$，故体积元退化为 $\diff x\diff y\diff z$。
 
@@ -1093,7 +1107,7 @@ h_i=\left|\frac{\partial\vecr}{\partial q_i}\right|,\qquad
 \end{tabular}
 \end{table}
 
-把 $h_i$ 代入定义，得到任意正交坐标下的四个算子：
+把 $h_i$ 代入定义，得到任意正交坐标下的四个算子；\cref{eq:curv-curl} 的 $(i,j,k)$ 取 $(1,2,3)$ 的循环排列：
 \begin{equation}\label{eq:curv-grad}
 \grad\psi=\sum_i\frac{1}{h_i}\frac{\partial\psi}{\partial q_i}\unitvec{q}_i ,
 \end{equation}
@@ -1106,21 +1120,21 @@ h_i=\left|\frac{\partial\vecr}{\partial q_i}\right|,\qquad
 \begin{equation}\label{eq:curv-lap}
 \lap\psi=\frac{1}{h_1h_2h_3}\sum_i\frac{\partial}{\partial q_i}\left(\frac{h_1h_2h_3}{h_i^2}\frac{\partial\psi}{\partial q_i}\right),
 \end{equation}
-把 $h_i$ 代入 \cref{eq:curv-lap} 的球坐标版即可，过程没有任何技巧：$h_1=1$、$h_2=r$、$h_3=r\sin\theta$，$h_1h_2h_3=r^2\sin\theta$，于是
+球坐标是最好的练习场：把 $h_i$ 代入 \cref{eq:curv-lap} 即可，过程没有技巧。$h_1=1$、$h_2=r$、$h_3=r\sin\theta$，$h_1h_2h_3=r^2\sin\theta$，于是
 \begin{equation}\label{eq:spherical-lap-derivation}
 \lap\psi=\frac{1}{r^2\sin\theta}\frac{\partial}{\partial r}\Bigl(r^2\sin\theta\frac{\partial\psi}{\partial r}\Bigr)
 +\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\Bigl(\frac{r^2\sin\theta}{r^2}\frac{\partial\psi}{\partial\theta}\Bigr)
 +\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\varphi}\Bigl(\frac{r^2\sin\theta}{r^2\sin^2\theta}\frac{\partial\psi}{\partial\varphi}\Bigr).
 \end{equation}
-第一项中 $\sin\theta$ 与 $r$ 无关，可移出 $\partial_r$；第二项中 $r^2$ 与 $\theta$ 无关，可移出 $\partial_\theta$；第三项先约去 $r^2\sin\theta$，得 $1/\sin\theta$ 乘 $\partial_\varphi^2\psi$。三项化简后就是
-
-其中 \cref{eq:curv-curl} 的 $(i,j,k)$ 取 $(1,2,3)$ 的循环排列。球坐标的拉普拉斯算子单独写出，因为分离变量（第~\ref{ch:boundary}~章）要在它上面做：
+第一项中 $\sin\theta$ 与 $r$ 无关，可移出 $\partial_r$；第二项中 $r^2$ 与 $\theta$ 无关，可移出 $\partial_\theta$；第三项先约去 $r^2\sin\theta$，得 $1/\sin\theta$ 乘 $\partial_\varphi^2\psi$。三项化简后就是下面的球坐标形式。它值得单独写出，因为分离变量（第~\ref{ch:boundary}~章）要在它上面做：
 \begin{equation}\label{eq:spherical-lap}
 \lap\psi=\frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial\psi}{\partial r}\right)
 +\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial\psi}{\partial\theta}\right)
 +\frac{1}{r^2\sin^2\theta}\frac{\partial^2\psi}{\partial\varphi^2}.
 \end{equation}
-两个极限检查能拦住绝大多数抄写错误。取 $\psi=1/r$：\cref{eq:spherical-lap} 只剩第一项，$\frac{1}{r^2}\frac{\partial}{\partial r}(r^2\cdot(-\frac{1}{r^2}))=0$（$r\ne0$），与 \cref{eq:lap-inv-r} 的分布形式一致。取 $\psi=r$：同样只剩第一项，$\frac{1}{r^2}\frac{\partial}{\partial r}(r^2\cdot1)=\frac{2}{r}$，与直角坐标下 $\lap\sqrt{x^2+y^2+z^2}$ 的结果一致。两项检查都只用到 $r$ 方向，所以它们不能代替对角度项的检查；角度项的正确性可用 $\psi=x=r\sin\theta\cos\varphi$ 核对：$\lap x=0$，而 $\psi$ 含 $\theta$、$\varphi$ 的全部依赖，这要求三项精确抵消。
+两个极限检查能拦住绝大多数抄写错误。取 $\psi=1/r$：\cref{eq:spherical-lap} 只剩第一项，$\frac{1}{r^2}\frac{\partial}{\partial r}(r^2\cdot(-\frac{1}{r^2}))=0$（$r\ne0$），与 \cref{eq:lap-inv-r} 的分布形式一致。取 $\psi=r$：同样只剩第一项，$\frac{1}{r^2}\frac{\partial}{\partial r}(r^2\cdot1)=\frac{2}{r}$，与直角坐标下 $\lap\sqrt{x^2+y^2+z^2}$ 的结果一致。
+
+两项检查都只动 $r$ 方向，所以它们管不到角度项。要查角度项，取 $\psi=x=r\sin\theta\cos\varphi$：$\lap x=0$，而 $\psi$ 含 $\theta$、$\varphi$ 的全部依赖，这要求三项精确抵消。抵消了，才说明抄下来的角度项没有漏掉 $\sin\theta$ 或 $r^2$。
 
 其余分量式不必另记：把 \cref{eq:scale-factors} 的 $h_i$ 代入 \cref{eq:curv-grad}--\cref{eq:curv-curl} 即得球坐标与柱坐标的 $\grad$、$\divg$、$\curl$，代入 \cref{eq:curv-lap} 即得 $\lap$；逐条复现一次，比查表三次可靠。附录 B 汇总了三种坐标的 $\lap$ 与体积元，可用来自查。
 
@@ -1183,7 +1197,7 @@ $\unitvec{\theta}=\partial\unitvec{r}/\partial\theta$、$\unitvec{\varphi}=(1/\s
 \]
 其余两个分量 $\partial_\varphi A_z-\partial_z(\rho A_\varphi)=0$、$\partial_zA_\rho-\partial_\rho A_z=0$，故 $\curl\vecA=2\unitvec{z}$。
 
-\textbf{讨论：}与 \cref{sec:integral-theorems} 的直角坐标计算（$\curl\vecA=2\unitvec{z}$、环流 $2\pi R^2$）完全一致；散度为零说明该场无源，场线是绕 $z$ 轴的同心圆、没有端点，与“无散场线无端点”的判据一致。柱坐标公式在 $\rho=0$ 处奇异，轴上的场要单独处理（用 $\delta$ 表示线源）。\index{柱坐标}
+\textbf{讨论：}与 \cref{sec:integral-theorems} 的直角坐标计算（$\curl\vecA=2\unitvec{z}$、环流 $2\pi R^2$）完全一致。散度为零说明该场无源，场线是绕 $z$ 轴的同心圆、没有端点，正好对上“无散场线无端点”的判据。柱坐标公式在 $\rho=0$ 处奇异，轴上的场要单独处理，用 $\delta$ 表示线源——线源正是 $\delta$ 的用武之地。\index{柱坐标}
 \end{example}
 
 % ============================================================================

@@ -1,9 +1,9 @@
 # 状态
 
-版本：3.1.0（第三版 · 紧凑排版）  
-分支：`v3-refactor`  
-基线：v2.16（`archive/v2/`，187 页）  
-最近构建：197 页，2,176,522 B，SHA-256 `9dfbab37…e426`
+版本：3.2.0（第三版 · 人味改写）
+分支：`v3-refactor`
+基线：v2.16（`archive/v2/`，187 页）
+最近构建：202 页，2,246,558 B，SHA-256 `bcc9dcf4…7e96`
 
 ## 已完成
 
@@ -18,12 +18,13 @@
 - [x] `scripts/build.sh`、`scripts/stats.py`、`scripts/check.py`。
 - [x] README、CHANGELOG、ERRATA、AGENTS、DESIGN/STYLE/QA/ARCHITECTURE 定稿。
 - [x] 质量门禁全绿：0 错误、0 未定义引用、0 重复标签、0 缺字、0 Overfull。
-- [x] 紧凑排版：10pt / 1.06 行距 / 1.65–1.95 cm 边距，275 → 197 页；3.0 宽松版 PDF 保留。
+- [x] 紧凑排版：10pt / 1.06 行距 / 1.65–1.95 cm 边距，275 → 197 → 202 页（人味改写增 5 页）；3.0 宽松版 PDF 保留。
 
 ## 进行中
 
-- [ ] 发布前视觉抽检（封面、编首页、章首页、索引、附录 B/F/J）。
-- [ ] 提交并推送 `v3-refactor`，开 PR 合并 `master`。
+- [x] 发布前视觉抽检（封面、编首页、章首页、索引、附录 B/F/J）。
+- [x] 10 章人味改写、前言重写、`docs/VOICE.md` 与 `scripts/voice_check.py`。
+- [ ] 提交并推送 `v3-refactor`，更新 PR。
 
 ## 待办
 

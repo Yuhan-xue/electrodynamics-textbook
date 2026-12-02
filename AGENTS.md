@@ -9,7 +9,8 @@
 3. `docs/ARCHITECTURE.md` — 目录、构建链、单一事实源。
 4. `docs/DESIGN.md` — 结构、页数预算、分章规格。
 5. `docs/STYLE.md` — 叙事、记号、图、盒、习题规范。
-6. `docs/QA.md` — 门禁与验收。
+6. `docs/VOICE.md` — 文风规则：先场景后定义、禁用脚手架句、人称密度。
+7. `docs/QA.md` — 门禁与验收。
 
 ## 硬约束
 

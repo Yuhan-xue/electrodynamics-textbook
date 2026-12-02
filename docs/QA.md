@@ -5,6 +5,7 @@
 ```bash
 bash scripts/build.sh          # 编译 + 统计
 python3 scripts/check.py       # 硬门禁，非 0 退出即失败
+python3 scripts/voice_check.py # 文风与结构不变量（禁用句、第二人称密度）
 ```
 
 `scripts/check.py` 检查项：
