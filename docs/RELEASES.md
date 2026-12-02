@@ -25,4 +25,4 @@
 - PDF：`pdf/电动力学_v<版本>.pdf`。
 - EPUB：`epub/电动力学_v<版本>.epub`。
 - 历史版本进 `archive/pdf/`，不覆盖；当前版本留在 `pdf/`。
-- 封面、书名页、版权页、PDF 元数据、EPUB `dc:identifier`/`dc:title` 都带同一版本号。
+- 封面、书名页、版权页都带同一版本号。
