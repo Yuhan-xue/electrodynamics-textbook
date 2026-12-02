@@ -1,0 +1,838 @@
+{
+ "total": 100,
+ "chapters": [
+  {
+   "kind": "ch",
+   "n": 1,
+   "title": "数学预备知识",
+   "items": [
+    {
+     "num": "1.1",
+     "title": "δ_ij 是各向同性张量",
+     "diff": "提高",
+     "page": "",
+     "label": "kronecker-isotropy"
+    },
+    {
+     "num": "1.2",
+     "title": "并矢的分量、迹与对称部分",
+     "diff": "基础",
+     "page": "",
+     "label": "dyadic"
+    },
+    {
+     "num": "1.3",
+     "title": "旋转下的不变量",
+     "diff": "基础",
+     "page": "",
+     "label": "rotation"
+    },
+    {
+     "num": "1.4",
+     "title": "点积：夹角、投影与做功",
+     "diff": "基础",
+     "page": "",
+     "label": "dot"
+    },
+    {
+     "num": "1.5",
+     "title": "拉格朗日恒等式与数值核对",
+     "diff": "提高",
+     "page": "",
+     "label": "lagrange"
+    },
+    {
+     "num": "1.6",
+     "title": "四面体的体积与混合积的定向",
+     "diff": "基础",
+     "page": "",
+     "label": "tetra"
+    },
+    {
+     "num": "1.7",
+     "title": "梯度与方向导数",
+     "diff": "基础",
+     "page": "",
+     "label": "gradient"
+    },
+    {
+     "num": "1.8",
+     "title": "一个矢量场的散度与旋度",
+     "diff": "基础",
+     "page": "",
+     "label": "divcurl"
+    },
+    {
+     "num": "1.9",
+     "title": "验证旋度的旋度恒等式",
+     "diff": "提高",
+     "page": "",
+     "label": "curlcurl-check"
+    },
+    {
+     "num": "1.10",
+     "title": "用指标法证明 (A·B) 的展开式",
+     "diff": "挑战",
+     "page": "",
+     "label": "grad-dot"
+    },
+    {
+     "num": "1.11",
+     "title": "点电荷的通量：4π 从哪来",
+     "diff": "基础",
+     "page": "",
+     "label": "point-flux"
+    },
+    {
+     "num": "1.12",
+     "title": "用两个定理各算一次",
+     "diff": "基础",
+     "page": "",
+     "label": "gauss-stokes"
+    },
+    {
+     "num": "1.13",
+     "title": "无限长均匀带电直线的场",
+     "diff": "基础",
+     "page": "",
+     "label": "line-charge-field"
+    },
+    {
+     "num": "1.14",
+     "title": "球坐标下的点电荷",
+     "diff": "基础",
+     "page": "",
+     "label": "point-charge-spherical"
+    },
+    {
+     "num": "1.15",
+     "title": "球壳上的面电荷分布",
+     "diff": "基础",
+     "page": "",
+     "label": "shell"
+    },
+    {
+     "num": "1.16",
+     "title": "电偶极子的电荷密度",
+     "diff": "提高",
+     "page": "",
+     "label": "dipole-density"
+    },
+    {
+     "num": "1.17",
+     "title": "用尺度因子复现球坐标梯度",
+     "diff": "提高",
+     "page": "",
+     "label": "spherical-grad"
+    },
+    {
+     "num": "1.18",
+     "title": "柱坐标公式的自洽性检查",
+     "diff": "提高",
+     "page": "",
+     "label": "cylindrical-check"
+    }
+   ]
+  },
+  {
+   "kind": "ch",
+   "n": 2,
+   "title": "静电学基础",
+   "items": [
+    {
+     "num": "2.1",
+     "title": "电偶极子的远场",
+     "diff": "提高",
+     "page": "",
+     "label": "ch2-dipole"
+    },
+    {
+     "num": "2.2",
+     "title": "均匀带电球体的电场与电势",
+     "diff": "基础",
+     "page": "",
+     "label": "ch2-sphere"
+    },
+    {
+     "num": "2.3",
+     "title": "均匀带电圆柱的内外场",
+     "diff": "基础",
+     "page": "",
+     "label": "ch2-solid-cylinder"
+    },
+    {
+     "num": "2.4",
+     "title": "带电圆盘轴线上的电势",
+     "diff": "提高",
+     "page": "",
+     "label": "ch2-disk"
+    },
+    {
+     "num": "2.5",
+     "title": "同心球壳：连接导线后的电荷重分布",
+     "diff": "提高",
+     "page": "",
+     "label": "ch2-shell-connect"
+    },
+    {
+     "num": "2.6",
+     "title": "同轴电缆的电容与最大场强",
+     "diff": "提高",
+     "page": "",
+     "label": "ch2-coax"
+    },
+    {
+     "num": "2.7",
+     "title": "球形电容器的储能：两种算法",
+     "diff": "基础",
+     "page": "",
+     "label": "ch2-cap-energy"
+    },
+    {
+     "num": "2.8",
+     "title": "带电半球壳的分离力",
+     "diff": "提高",
+     "page": "",
+     "label": "ch2-hemisphere"
+    },
+    {
+     "num": "2.9",
+     "title": "同轴电缆内导体受到的径向力",
+     "diff": "提高",
+     "page": "",
+     "label": "ch2-coax-force"
+    },
+    {
+     "num": "2.10",
+     "title": "用唯一性定理锁定场的形状",
+     "diff": "提高",
+     "page": "",
+     "label": "ch2-radial-uniqueness"
+    }
+   ]
+  },
+  {
+   "kind": "ch",
+   "n": 3,
+   "title": "电介质与静电边界条件",
+   "items": [
+    {
+     "num": "3.1",
+     "title": "均匀极化球的退极化场",
+     "diff": "基础",
+     "page": "",
+     "label": "ex:depolarization"
+    },
+    {
+     "num": "3.2",
+     "title": "平行板电容器中的场与电荷",
+     "diff": "基础",
+     "page": "",
+     "label": "ex:parallel-plate"
+    },
+    {
+     "num": "3.3",
+     "title": "双层介质电容器",
+     "diff": "基础",
+     "page": "",
+     "label": "ex:two-layer"
+    },
+    {
+     "num": "3.4",
+     "title": "斜入射到介质界面",
+     "diff": "基础",
+     "page": "",
+     "label": "ex:oblique"
+    },
+    {
+     "num": "3.5",
+     "title": "同轴电缆的场与电容",
+     "diff": "基础",
+     "page": "",
+     "label": "ex:coaxial"
+    },
+    {
+     "num": "3.6",
+     "title": "介质包裹的导体球",
+     "diff": "基础",
+     "page": "",
+     "label": "ex:coated-sphere"
+    },
+    {
+     "num": "3.7",
+     "title": "介质板被吸入电容器",
+     "diff": "基础",
+     "page": "",
+     "label": "ex:slab-force"
+    },
+    {
+     "num": "3.8",
+     "title": "由氩气的介电常数反推极化率",
+     "diff": "基础",
+     "page": "",
+     "label": "ex:argon"
+    }
+   ]
+  },
+  {
+   "kind": "ch",
+   "n": 4,
+   "title": "静电学边值问题",
+   "items": [
+    {
+     "num": "4.1",
+     "title": "点电荷与接地导体板：感应电荷、受力与自能",
+     "diff": "基础",
+     "page": "",
+     "label": "image-plane"
+    },
+    {
+     "num": "4.2",
+     "title": "接地导体球外的点电荷：感应电荷与受力",
+     "diff": "提高",
+     "page": "",
+     "label": "image-sphere"
+    },
+    {
+     "num": "4.3",
+     "title": "线电荷与接地导体圆柱",
+     "diff": "提高",
+     "page": "",
+     "label": "image-line"
+    },
+    {
+     "num": "4.4",
+     "title": "均匀外场中的接地导体球",
+     "diff": "提高",
+     "page": "",
+     "label": "conductor-sphere"
+    },
+    {
+     "num": "4.5",
+     "title": "接地圆柱管端面的电势分布",
+     "diff": "提高",
+     "page": "",
+     "label": "bessel-cylinder"
+    },
+    {
+     "num": "4.6",
+     "title": "接地导体球的格林函数",
+     "diff": "提高",
+     "page": "",
+     "label": "green-sphere"
+    }
+   ]
+  },
+  {
+   "kind": "ch",
+   "n": 5,
+   "title": "静磁学：电流、矢势与磁偶极",
+   "items": [
+    {
+     "num": "5.1",
+     "title": "无限长直导线的磁场",
+     "diff": "基础",
+     "page": "",
+     "label": "straight-wire"
+    },
+    {
+     "num": "5.2",
+     "title": "圆环电流轴线上的磁场",
+     "diff": "基础",
+     "page": "",
+     "label": "loop-axis"
+    },
+    {
+     "num": "5.3",
+     "title": "亥姆霍兹线圈中心的磁场",
+     "diff": "提高",
+     "page": "",
+     "label": "helmholtz"
+    },
+    {
+     "num": "5.4",
+     "title": "圆柱导线内外的磁场",
+     "diff": "基础",
+     "page": "",
+     "label": "cylinder-field"
+    },
+    {
+     "num": "5.5",
+     "title": "无限长直导线的矢势",
+     "diff": "提高",
+     "page": "",
+     "label": "wire-potential"
+    },
+    {
+     "num": "5.6",
+     "title": "圆环的偶极近似与误差",
+     "diff": "提高",
+     "page": "",
+     "label": "ring-multipole"
+    },
+    {
+     "num": "5.7",
+     "title": "磁矩的进动与磁共振频率",
+     "diff": "提高",
+     "page": "",
+     "label": "dipole-precession"
+    },
+    {
+     "num": "5.8",
+     "title": "非均匀场中的力：从磁矩到斯特恩--格拉赫实验",
+     "diff": "提高",
+     "page": "",
+     "label": "dipole-gradient-force"
+    },
+    {
+     "num": "5.9",
+     "title": "同轴电缆的自感与磁能",
+     "diff": "提高",
+     "page": "",
+     "label": "coax-inductance"
+    },
+    {
+     "num": "5.10",
+     "title": "长直螺线管的自感",
+     "diff": "基础",
+     "page": "",
+     "label": "solenoid-inductance"
+    },
+    {
+     "num": "5.11",
+     "title": "两个共轴圆环的互感与作用力",
+     "diff": "基础",
+     "page": "",
+     "label": "mutual-rings"
+    },
+    {
+     "num": "5.12",
+     "title": "铁磁平面上方导线的受力",
+     "diff": "基础",
+     "page": "",
+     "label": "image-wire-force"
+    }
+   ]
+  },
+  {
+   "kind": "ch",
+   "n": 6,
+   "title": "介质中的静磁学",
+   "items": [
+    {
+     "num": "6.1",
+     "title": "抗磁与顺磁磁化率的量级",
+     "diff": "基础",
+     "page": "",
+     "label": "mag-chi"
+    },
+    {
+     "num": "6.2",
+     "title": "磁化电流有多大",
+     "diff": "基础",
+     "page": "",
+     "label": "mag-solenoid"
+    },
+    {
+     "num": "6.3",
+     "title": "铁磁--空气界面的磁场",
+     "diff": "基础",
+     "page": "",
+     "label": "mag-refract"
+    },
+    {
+     "num": "6.4",
+     "title": "带气隙的磁路",
+     "diff": "提高",
+     "page": "",
+     "label": "mag-circuit"
+    },
+    {
+     "num": "6.5",
+     "title": "球壳磁屏蔽的衰减",
+     "diff": "基础",
+     "page": "",
+     "label": "mag-shield"
+    },
+    {
+     "num": "6.6",
+     "title": "磁滞回线的面积与损耗",
+     "diff": "提高",
+     "page": "",
+     "label": "mag-loss"
+    }
+   ]
+  },
+  {
+   "kind": "ch",
+   "n": 7,
+   "title": "时变电磁场与麦克斯韦方程组",
+   "items": [
+    {
+     "num": "7.1",
+     "title": "球对称电荷云衰减：位移电流从哪里来",
+     "diff": "基础",
+     "page": "",
+     "label": "sphere-decay-ex"
+    },
+    {
+     "num": "7.2",
+     "title": "旋转线圈中的感应电动势",
+     "diff": "基础",
+     "page": "",
+     "label": "rotating-coil-ex"
+    },
+    {
+     "num": "7.3",
+     "title": "圆形电容器极板间的位移电流与磁场",
+     "diff": "基础",
+     "page": "",
+     "label": "capacitor-displacement-ex"
+    },
+    {
+     "num": "7.4",
+     "title": "同轴电缆中的能流与焦耳损耗",
+     "diff": "基础",
+     "page": "",
+     "label": "coaxial-poynting-ex"
+    },
+    {
+     "num": "7.5",
+     "title": "平行板电容器极板间的吸引力",
+     "diff": "基础",
+     "page": "",
+     "label": "plate-attraction-ex"
+    },
+    {
+     "num": "7.6",
+     "title": "平面波的平均应力张量",
+     "diff": "基础",
+     "page": "",
+     "label": "plane-wave-stress-ex"
+    },
+    {
+     "num": "7.7",
+     "title": "同轴电缆中储存的电磁角动量",
+     "diff": "基础",
+     "page": "",
+     "label": "coax-angular-momentum-ex"
+    },
+    {
+     "num": "7.8",
+     "title": "同一个磁场的两种矢量势",
+     "diff": "基础",
+     "page": "",
+     "label": "gauge-function-ex"
+    }
+   ]
+  },
+  {
+   "kind": "ch",
+   "n": 8,
+   "title": "电磁波的传播",
+   "items": [
+    {
+     "num": "8.1",
+     "title": "太阳光与激光笔的场强",
+     "diff": "基础",
+     "page": "",
+     "label": "w8-sunlight"
+    },
+    {
+     "num": "8.2",
+     "title": "玻璃中的波长、阻抗与强度",
+     "diff": "基础",
+     "page": "",
+     "label": "w8-glass"
+    },
+    {
+     "num": "8.3",
+     "title": "铜屏蔽与海水通信",
+     "diff": "基础",
+     "page": "",
+     "label": "w8-copper"
+    },
+    {
+     "num": "8.4",
+     "title": "WR-90 波导的单模带宽与色散",
+     "diff": "基础",
+     "page": "",
+     "label": "w8-wr90"
+    },
+    {
+     "num": "8.5",
+     "title": "模式计数与简并",
+     "diff": "提高",
+     "page": "",
+     "label": "w8-modes"
+    },
+    {
+     "num": "8.6",
+     "title": "熔融石英的群速度",
+     "diff": "基础",
+     "page": "",
+     "label": "w8-silica"
+    },
+    {
+     "num": "8.7",
+     "title": "空气–玻璃界面的菲涅尔反射与布儒斯特角",
+     "diff": "基础",
+     "page": "",
+     "label": "w8-fresnel"
+    },
+    {
+     "num": "8.8",
+     "title": "玻璃–空气的全反射与倏逝波",
+     "diff": "提高",
+     "page": "",
+     "label": "w8-tir"
+    }
+   ]
+  },
+  {
+   "kind": "ch",
+   "n": 9,
+   "title": "电磁波的辐射",
+   "items": [
+    {
+     "num": "9.1",
+     "title": "验证推迟格林函数",
+     "diff": "基础",
+     "page": "",
+     "label": "rad-green-proof"
+    },
+    {
+     "num": "9.2",
+     "title": "短天线的功率、辐射电阻与远场强度",
+     "diff": "基础",
+     "page": "",
+     "label": "rad-short-antenna"
+    },
+    {
+     "num": "9.3",
+     "title": "近场与远场分量比",
+     "diff": "基础",
+     "page": "",
+     "label": "rad-near-far-ratio"
+    },
+    {
+     "num": "9.4",
+     "title": "经典振子的辐射功率与寿命",
+     "diff": "基础",
+     "page": "",
+     "label": "rad-classical-lifetime"
+    },
+    {
+     "num": "9.5",
+     "title": "同步辐射损失与聚束锥",
+     "diff": "基础",
+     "page": "",
+     "label": "rad-synchrotron"
+    },
+    {
+     "num": "9.6",
+     "title": "可见光振子的自然线宽",
+     "diff": "基础",
+     "page": "",
+     "label": "rad-natural-linewidth"
+    },
+    {
+     "num": "9.7",
+     "title": "两种天线的效率与场强比较",
+     "diff": "基础",
+     "page": "",
+     "label": "rad-antenna-compare"
+    },
+    {
+     "num": "9.8",
+     "title": "二元半波天线阵",
+     "diff": "基础",
+     "page": "",
+     "label": "rad-array-example"
+    },
+    {
+     "num": "9.9",
+     "title": "两副半波天线的链路预算",
+     "diff": "基础",
+     "page": "",
+     "label": "rad-link-budget"
+    }
+   ]
+  },
+  {
+   "kind": "ch",
+   "n": 10,
+   "title": "相对论电动力学",
+   "items": [
+    {
+     "num": "10.1",
+     "title": "从总能量反推动量与速度",
+     "diff": "基础",
+     "page": "",
+     "label": "four-momentum"
+    },
+    {
+     "num": "10.2",
+     "title": "同时性的相对性",
+     "diff": "基础",
+     "page": "",
+     "label": "simultaneity"
+    },
+    {
+     "num": "10.3",
+     "title": "运动带电体的电荷密度与电流密度",
+     "diff": "基础",
+     "page": "",
+     "label": "four-current-boost"
+    },
+    {
+     "num": "10.4",
+     "title": "从均匀电场的势构造场张量",
+     "diff": "基础",
+     "page": "",
+     "label": "potential-to-tensor"
+    },
+    {
+     "num": "10.5",
+     "title": "纯电场在运动系中生出磁场",
+     "diff": "基础",
+     "page": "",
+     "label": "pure-e-field"
+    },
+    {
+     "num": "10.6",
+     "title": "运动点电荷的横向与纵向场",
+     "diff": "提高",
+     "page": "",
+     "label": "moving-charge"
+    },
+    {
+     "num": "10.7",
+     "title": "消去磁场的参考系",
+     "diff": "提高",
+     "page": "",
+     "label": "kill-b"
+    },
+    {
+     "num": "10.8",
+     "title": "恒星光行差",
+     "diff": "基础",
+     "page": "",
+     "label": "aberration"
+    },
+    {
+     "num": "10.9",
+     "title": "喷流的视超光速与多普勒增亮",
+     "diff": "挑战",
+     "page": "",
+     "label": "jet"
+    },
+    {
+     "num": "10.10",
+     "title": "电子加速与质子回旋",
+     "diff": "基础",
+     "page": "",
+     "label": "uniform-fields"
+    }
+   ]
+  },
+  {
+   "kind": "ap",
+   "n": "A",
+   "title": "常用矢量恒等式",
+   "items": []
+  },
+  {
+   "kind": "ap",
+   "n": "B",
+   "title": "坐标系转换公式",
+   "items": [
+    {
+     "num": "B.1",
+     "title": "球坐标中的点电荷场",
+     "diff": "基础",
+     "page": "",
+     "label": "point-charge-spherical-b"
+    }
+   ]
+  },
+  {
+   "kind": "ap",
+   "n": "C",
+   "title": "基本物理常数",
+   "items": []
+  },
+  {
+   "kind": "ap",
+   "n": "D",
+   "title": "单位制转换手册",
+   "items": [
+    {
+     "num": "D.1",
+     "title": "SI单位与高斯单位的换算",
+     "diff": "基础",
+     "page": "",
+     "label": "unit-conversion-example"
+    }
+   ]
+  },
+  {
+   "kind": "ap",
+   "n": "E",
+   "title": "全书高频易错点汇总",
+   "items": []
+  },
+  {
+   "kind": "ap",
+   "n": "F",
+   "title": "学习计划建议",
+   "items": []
+  },
+  {
+   "kind": "ap",
+   "n": "G",
+   "title": "名词中英文对照表",
+   "items": []
+  },
+  {
+   "kind": "ap",
+   "n": "H",
+   "title": "随堂自测答案速查",
+   "items": []
+  },
+  {
+   "kind": "ap",
+   "n": "I",
+   "title": "延伸阅读与参考书目",
+   "items": []
+  },
+  {
+   "kind": "ap",
+   "n": "J",
+   "title": "特殊函数",
+   "items": [
+    {
+     "num": "J.1",
+     "title": "圆波导的单模带宽",
+     "diff": "基础",
+     "page": "",
+     "label": "waveguide-circular"
+    },
+    {
+     "num": "J.2",
+     "title": "圆柱散射宽度：两个极限之间",
+     "diff": "基础",
+     "page": "",
+     "label": "cyl-scatter"
+    },
+    {
+     "num": "J.3",
+     "title": "导体球在均匀电场中",
+     "diff": "基础",
+     "page": "",
+     "label": "sphere-uniform-field"
+    }
+   ]
+  }
+ ]
+}

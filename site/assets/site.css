@@ -400,3 +400,18 @@ table.data td.num, table.data th.num { text-align: right; }
   .reader-shell { grid-template-columns: 1fr; }
   .pdf-frame { display: none; }
 }
+
+
+/* 例题索引 */
+.examples-table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.examples-table thead th { text-align: left; padding: .55rem .6rem; border-bottom: 2px solid var(--rule); color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+.examples-table td { padding: .5rem .6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.examples-table tr.group td { background: var(--surface-2); font-weight: 600; color: var(--ink); padding-top: .7rem; padding-bottom: .55rem; }
+.examples-table td.num { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.examples-table td.page { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.examples-table a { text-decoration: none; }
+.examples-table a:hover { text-decoration: underline; }
+.diff { display: inline-block; padding: .08rem .42rem; border: 1px solid transparent; border-radius: 999px; font-size: .72rem; line-height: 1.5; white-space: nowrap; }
+.d-basic { background: color-mix(in srgb, var(--k-vector) 14%, transparent); color: var(--k-vector); border-color: color-mix(in srgb, var(--k-vector) 30%, transparent); }
+.d-mid   { background: color-mix(in srgb, var(--energy) 15%, transparent);   color: var(--energy);   border-color: color-mix(in srgb, var(--energy) 32%, transparent); }
+.d-hard  { background: color-mix(in srgb, var(--e-field) 14%, transparent);  color: var(--e-field);  border-color: color-mix(in srgb, var(--e-field) 30%, transparent); }

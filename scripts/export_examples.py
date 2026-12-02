@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""从 src/chapters/chNN.tex 抽 100 道例题，生成 site/examples.html。"""
+import re, html, json
+from pathlib import Path
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+AUX = (ROOT / "src" / "main.aux").read_text(encoding="utf-8")
+
+LABELS = {}
+for m in re.finditer(r"\\newlabel\{([^}]+)\}\{\{([^}]*)\}\{([^}]*)\}", AUX):
+    LABELS[m.group(1)] = (m.group(2), m.group(3))
+
+SYM = {
+    r"\delta":"δ", r"\Delta":"Δ", r"\omega":"ω", r"\Omega":"Ω", r"\mu":"μ",
+    r"\pi":"π", r"\theta":"θ", r"\phi":"φ", r"\varphi":"φ", r"\rho":"ρ",
+    r"\sigma":"σ", r"\tau":"τ", r"\lambda":"λ", r"\infty":"∞", r"\times":"×",
+    r"\cdot":"·", r"\pm":"±", r"\approx":"≈", r"\to":"→", r"\nabla":"∇",
+    r"\partial":"∂", r"\int":"∫", r"\sum":"∑", r"\sqrt":"√", r"\epsilon":"ε",
+    r"\varepsilon":"ε", r"\hbar":"ħ", r"\ell":"ℓ", r"\circ":"°", r"\%":"%",
+    r"\le":"≤", r"\ge":"≥", r"\neq":"≠", r"\equiv":"≡", r"\gg":"≫", r"\ll":"≪",
+}
+def plain(s: str) -> str:
+    s = s.replace("$", "")
+    for k in sorted(SYM, key=len, reverse=True):
+        s = s.replace(k, SYM[k])
+    s = re.sub(r"\\vec([A-Za-z])", r"\1", s)
+    s = re.sub(r"\\vect\{([^}]*)\}", r"\1", s)
+    s = re.sub(r"\\unitvec\{([^}]*)\}", r"\1̂", s)
+    s = re.sub(r"\\[a-zA-Z]+", "", s)
+    s = s.replace("{", "").replace("}", "").replace("\\", "")
+    s = re.sub(r"\s+", " ", s).strip()
+    return html.escape(s)
+
+def braced(s, i):
+    while i < len(s) and s[i] in " \t\n":
+        i += 1
+    if i >= len(s) or s[i] != "{":
+        return "", i
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] == "{": depth += 1
+        elif s[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return s[i+1:j], j+1
+    return "", len(s)
+
+chapters = []
+sources = [("ch", n, ROOT / "src" / "chapters" / f"ch{n:02d}.tex") for n in range(1, 11)]
+sources += [("ap", chr(ord("A") + i), ROOT / "src" / "appendices" / f"ap{chr(ord('A') + i)}.tex") for i in range(10)]
+for kind, n, p in sources:
+    s = p.read_text(encoding="utf-8")
+    mt = re.search(r"\\chapter\{(.+?)\}\s*(?:\\label\{[^}]*\})?", s, re.S)
+    default_title = f"第 {n} 章" if kind == "ch" else f"附录 {n}"
+    ch_title = plain(mt.group(1)) if mt else default_title
+    items = []
+    pos = 0; seq = 0
+    while True:
+        k = s.find(r"\begin{example}", pos)
+        if k < 0: break
+        i = k + len(r"\begin{example}")
+        title, i = braced(s, i)
+        label, i = braced(s, i)
+        end = s.find(r"\end{example}", i)
+        body = s[i:end if end >= 0 else len(s)]
+        m = re.search(r"\\diffTag\{([^}]*)\}", body)
+        diff = plain(m.group(1)) if m else "基础"
+        seq += 1
+        num, page = LABELS.get(label, (f"{n}.{seq}", ""))
+        items.append({"num": num, "title": plain(title), "diff": diff, "page": page, "label": label})
+        pos = end + len(r"\end{example}") if end >= 0 else len(s)
+    chapters.append({"kind": kind, "n": n, "title": ch_title, "items": items})
+
+total = sum(len(c["items"]) for c in chapters)
+pdf = "files/electrodynamics_v3.6.0.pdf"
+rows = []
+for c in chapters:
+    if not c["items"]:
+        continue
+    label = f'第 {c["n"]} 章' if c["kind"] == "ch" else f'附录 {c["n"]}'
+    rows.append(f'<tr class="group"><td colspan="4">{label} · {c["title"]}（{len(c["items"])} 道）</td></tr>')
+    for it in c["items"]:
+        page = it["page"]
+        link = f'{pdf}#page={page}' if page else pdf
+        dcls = {"基础": "basic", "提高": "mid", "挑战": "hard"}.get(it["diff"], "basic")
+        rows.append(
+            f'<tr><td class="num">{it["num"]}</td>'
+            f'<td><a href="{link}" target="_blank" rel="noopener">{it["title"]}</a></td>'
+            f'<td><span class="diff d-{dcls}">{it["diff"]}</span></td>'
+            f'<td class="page"><a href="{link}" target="_blank" rel="noopener">{page}</a></td></tr>'
+        )
+
+nav = '''<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="index.html"><span class="mark">电动力学</span><span class="sub">自学教材 · v3.6.0</span></a>
+    <nav class="site-nav" aria-label="站点导航"><ul>
+      <li><a href="index.html">首页</a></li><li><a href="reader.html">阅读</a></li>
+      <li><a href="examples.html" aria-current="page">例题</a></li>
+      <li><a href="roadmap.html">学习路线</a></li><li><a href="formulas.html">公式速查</a></li>
+      <li><a href="tools.html">计算工具</a></li><li><a href="errata.html">勘误</a></li>
+    </ul></nav>
+  </div>
+</header>'''
+
+page = f'''<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>例题索引 · 电动力学</title>
+<meta name="description" content="《电动力学》100 道例题索引：按章列出编号、题目、难度与 PDF 页码。">
+<link rel="stylesheet" href="assets/site.css"></head><body>
+<a class="skip-link" href="#main">跳转到主内容</a>
+{nav}
+<main id="main"><div class="wrap">
+<div class="page-head"><p class="eyebrow">100 道 · 基础 / 提高 / 挑战</p><h1>例题索引</h1>
+<p class="lede">按章列出全书例题。点题目或页码直接打开 PDF 对应页；难度标签与正文一致。</p></div>
+<div class="card table-scroll"><table class="examples-table"><thead><tr><th>编号</th><th>题目</th><th>难度</th><th>页</th></tr></thead>
+<tbody>{''.join(rows)}</tbody></table></div>
+<p class="note">共 {total} 道例题。页码为 PDF 物理页，与阅读器页码一致。</p>
+</div></main>
+<footer class="site-footer"><div class="wrap">电动力学 · 第三版 3.6.0 · 例题索引由 <code>scripts/export_examples.py</code> 生成</div></footer>
+<script src="assets/site.js"></script></body></html>'''
+(SITE / "examples.html").write_text(page, encoding="utf-8")
+(SITE / "examples.json").write_text(json.dumps({"total": total, "chapters": chapters}, ensure_ascii=False, indent=1), encoding="utf-8")
+print("examples", total, "-> site/examples.html")
