@@ -13,6 +13,7 @@
 ## 3.4.0 交付清单
 
 - PDF：`pdf/电动力学_v3.4.0.pdf`，202 页，2,235,178 B。
+- 发布页：http://zsyq.hxlab.tech:3000/yuhanxue/electrodynamics-textbook/releases/tag/v3.4.0
 - EPUB：`epub/电动力学_v3.4.0.epub`，固定版式 EPUB 3，202 页，202 张页图 + 封面，62.2 MiB，SHA-256 `5785692a1d5b9792…`。
 - 历史 PDF：`archive/pdf/电动力学_v3.0.0.pdf`（275 页宽松版）、`archive/pdf/电动力学_v3.3.0.pdf`（上一版）。
 - 站点：`site/` 数据由 3.4.0 PDF 书签重新生成；版本号与 PDF 链接同步。
