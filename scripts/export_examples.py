@@ -92,7 +92,7 @@ for c in chapters:
             f'<td class="page"><a href="{link}" target="_blank" rel="noopener">{page}</a></td></tr>'
         )
 
-nav = '''<header class="site-header">
+nav = f'''<header class="site-header">
   <div class="wrap inner">
     <a class="brand" href="index.html"><span class="mark">电动力学</span><span class="sub">自学教材 · v{_ver}</span></a>
     <nav class="site-nav" aria-label="站点导航"><ul>
@@ -109,7 +109,46 @@ chapter_options = ''.join(
      else f'<option value="{c["n"]}">附录 {c["n"]} · {c["title"]}</option>')
     for c in chapters if c["items"]
 )
-script = '<script src="assets/site.js"></script>\n<script>\n(function(){\n  var q=document.getElementById(\'exSearch\'), ch=document.getElementById(\'exChapter\'),\n      chips=[].slice.call(document.querySelectorAll(\'.chip\')),\n      rows=[].slice.call(document.querySelectorAll(\'.ex-row\')),\n      groups=[].slice.call(document.querySelectorAll(\'.examples-table tr.group\')),\n      diff=\'all\';\n  function apply(){\n    var needle=(q.value||\'\').trim().toLowerCase();\n    rows.forEach(function(r){\n      var ok=(diff===\'all\'||r.dataset.diff===diff) &&\n             (ch.value===\'all\'||r.dataset.ch===ch.value) &&\n             (!needle||r.dataset.title.toLowerCase().indexOf(needle)>=0);\n      r.hidden=!ok;\n    });\n    groups.forEach(function(g){\n      var n=g.nextElementSibling, any=false;\n      while(n && !n.classList.contains(\'group\')){ if(!n.hidden) any=true; n=n.nextElementSibling; }\n      g.hidden=!any;\n    });\n  }\n  q.addEventListener(\'input\',apply); ch.addEventListener(\'change\',apply);\n  chips.forEach(function(b){b.addEventListener(\'click\',function(){\n    chips.forEach(function(x){x.classList.remove(\'is-on\');}); b.classList.add(\'is-on\');\n    diff=b.dataset.diff; apply();\n  });});\n})();\n</script>\n'
+script = '''<script src="assets/site.js"></script>
+<script>
+(function(){
+  var q=document.getElementById('exSearch'), ch=document.getElementById('exChapter'),
+      chips=[].slice.call(document.querySelectorAll('.chip')),
+      rows=[].slice.call(document.querySelectorAll('.ex-row')),
+      groups=[].slice.call(document.querySelectorAll('.examples-table tr.group')),
+      diff='all';
+  function apply(){
+    var needle=(q.value||'').trim().toLowerCase();
+    rows.forEach(function(r){
+      var ok=(diff==='all'||r.dataset.diff===diff) &&
+             (ch.value==='all'||r.dataset.ch===ch.value) &&
+             (!needle||r.dataset.title.toLowerCase().indexOf(needle)>=0);
+      r.hidden=!ok;
+    });
+    groups.forEach(function(g){
+      var n=g.nextElementSibling, any=false;
+      while(n && !n.classList.contains('group')){ if(!n.hidden) any=true; n=n.nextElementSibling; }
+      g.hidden=!any;
+    });
+  }
+  q.addEventListener('input',apply); ch.addEventListener('change',apply);
+  chips.forEach(function(b){b.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('is-on');}); b.classList.add('is-on');
+    diff=b.dataset.diff; apply();
+  });});
+  var rnd=document.getElementById('exRandom'), hint=document.getElementById('exHint');
+  rnd.addEventListener('click',function(){
+    var vis=rows.filter(function(r){return !r.hidden;});
+    if(!vis.length){hint.textContent='当前筛选下没有题目';return;}
+    rows.forEach(function(x){x.classList.remove('is-picked');});
+    var r=vis[Math.floor(Math.random()*vis.length)];
+    r.classList.add('is-picked'); r.scrollIntoView({block:'center',behavior:'smooth'});
+    var num=r.querySelector('td.num').textContent.trim();
+    hint.textContent='抽到例题 '+num+'：点击题目打开 PDF 对应页。';
+  });
+})();
+</script>
+'''
 page = f'''<!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>例题索引 · 电动力学</title>
@@ -129,6 +168,7 @@ page = f'''<!DOCTYPE html>
     <button class="chip" data-diff="提高">提高</button>
     <button class="chip" data-diff="挑战">挑战</button>
   </div>
+  <div class="ex-random-row"><button id="exRandom" class="btn-random" type="button">随机抽一题</button><span id="exHint" class="ex-hint" aria-live="polite"></span></div>
 </div></div>
 <div class="card table-scroll"><table class="examples-table"><thead><tr><th>编号</th><th>题目</th><th>难度</th><th>页</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table></div>
