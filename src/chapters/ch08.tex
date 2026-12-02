@@ -364,7 +364,7 @@ $\kappa$ 有同样的表达式、根号内取减号。$\tilde n$ 称为\textbf{�
 =\sqrt{\frac{\mu}{\eps}}\left(1+\ii\frac{\sigma}{\omega\eps}\right)^{-1/2}.
 \label{eq:w8-complex-Z}
 \end{equation}
-它有一个重要推论：在良导体内部，$\tilde Z$ 的相位是 $45^\circ$，磁场比电场落后 $\pi/4$。这一点在 \cref{sec:w8-reflection} 计算金属反射率时要用到——金属的反射率接近 $1$ 而损耗很小，损耗主要发生在进入表面的那一层薄薄的电流里。\index{波阻抗!复}
+它有一个重要推论：在良导体内部，$\tilde Z$ 的相位是 $-45^\circ$，磁场比电场超前 $\pi/4$。这一点在 \cref{sec:w8-reflection} 计算金属反射率时要用到——金属的反射率接近 $1$ 而损耗很小，损耗主要发生在进入表面的那一层薄薄的电流里。\index{波阻抗!复}
 
 \subsection{良导体近似与趋肤深度}
 
@@ -392,15 +392,15 @@ $\kappa$ 有同样的表达式、根号内取减号。$\tilde n$ 称为\textbf{�
 
 三个推论直接由 \cref{eq:w8-skin} 读出：
 \begin{enumerate}
-\item $\delta\propto1/\sqrt{f}$：频率越高，穿透越浅。这解释了高频电流集中在导线表面（趋肤效应使有效截面减小、交流电阻上升），也解释了无线电波无法穿透海水。
+\item $\delta\propto1/\sqrt{f}$：频率越高，穿透越浅。这解释了高频电流集中在导线表面（趋肤效应使有效截面减小、交流电阻上升），也解释了频率高于约 \SI{1}{MHz} 的无线电波很难穿透海水。
 \item $\delta\propto1/\sqrt{\sigma}$：导电性越好，屏蔽越有效。铜、铝、银的 $\delta$ 都在微米量级（\cref{tab:w8-skin}）。
 \item $\delta\propto1/\sqrt{\mu}$：铁磁材料（$\mu_r$ 可达 $10^{3}$—$10^{4}$）的 $\delta$ 比同样电导率的非磁性金属小一到两个量级，这是坡莫合金屏蔽罩的物理基础。
 \end{enumerate}
 
 把 $\delta$ 代入复波阻抗的良导体极限，得到\textbf{表面电阻}：\index{表面电阻}
 \begin{equation}
-\tilde{Z}\approx\sqrt{\frac{\mu\omega}{2\sigma}}(1+\ii)
-=R_s(1+\ii),\qquad
+\tilde{Z}\approx\sqrt{\frac{\mu\omega}{2\sigma}}(1-\ii)
+=R_s(1-\ii),\qquad
 R_s=\frac{1}{\sigma\delta}=\sqrt{\frac{\mu\omega}{2\sigma}}.
 \label{eq:w8-surface-R}
 \end{equation}
@@ -454,14 +454,14 @@ $\vect{H}_{\rm surf}$ 是紧贴表面的磁场切向分量。微波工程里"镀
 \node[ink,font=\scriptsize,anchor=west,fill=white,fill opacity=0.85,text opacity=1,inner sep=1.5pt] at (axis cs:3e8,2.4e-3) {\SI{1}{mm}};
 \end{axis}
 \end{tikzpicture}
-\caption{三种介质的趋肤深度随频率的变化（双对数坐标）。三条直线斜率都是 $-1/2$，即 $\delta\propto f^{-1/2}$；同一频率下铜与铝的差别只来自 $\sqrt{\sigma}$，海水则比铜深约三个半量级（$\sqrt{\sigma_{\mathrm{Cu}}/\sigma_{\mathrm{sea}}}=3.8\times10^{3}$ 倍）。水平虚线标出 \SI{1}{mm}：铜在 \SI{4.4}{kHz} 以上就比它厚，海水要到 \SI{63}{GHz} 才降到这个厚度。}
+\caption{三种介质的趋肤深度随频率的变化（双对数坐标）。三条直线斜率都是 $-1/2$，即 $\delta\propto f^{-1/2}$；同一频率下铜与铝的差别只来自 $\sqrt{\sigma}$，海水则比铜深约三个半量级（$\sqrt{\sigma_{\mathrm{Cu}}/\sigma_{\mathrm{sea}}}=3.8\times10^{3}$ 倍）。水平虚线标出 \SI{1}{mm}：铜在 \SI{4.4}{kHz} 以上就比它薄，海水要到 \SI{63}{GHz} 才降到这个厚度。}
 \label{fig:w8-skin}
 \end{figure}
 
 \cref{fig:w8-skin} 把 \cref{tab:w8-skin} 的五列数据放到双对数坐标里：每条曲线都是一条直线，斜率 $-1/2$，即 \cref{eq:w8-skin} 的 $\delta\propto f^{-1/2}$。直线位置只由 $\sigma$ 决定，所以换材料相当于在图上平移；海水与铜之间差了三个半量级，直观地说明"导电"没有绝对标准，只有相对判据。
 
 \begin{warning}{良导体近似的适用边界}{w8-warn-cond}
-\cref{eq:w8-skin} 成立的前提是 $\sigma\gg\omega\eps$。对铜（$\sigma=5.8\times10^{7}\ \si{S/m}$），$\eps_r=1$ 时判据给出 $f\ll\sigma/(2\pi\eps_0)\approx1.04\times10^{18}\ \si{Hz}$，即从直流到硬 X 射线都算良导体——这个结论对金属在所有微波与光学频段都成立。但对海水（$\sigma\approx4\ \si{S/m}$，$\eps_r\approx81$），判据给出 $f\ll890\ \si{MHz}$；对电离层等离子体，$\sigma\propto n_e$，判据在 MHz 频段就可能反转。把"金属"的经验直接套到"稍导电的介质"上，是本题最常见的错。
+\cref{eq:w8-skin} 成立的前提是 $\sigma\gg\omega\eps$。对铜（$\sigma=5.8\times10^{7}\ \si{S/m}$），$\eps_r=1$ 时判据给出 $f\ll\sigma/(2\pi\eps_0)\approx1.04\times10^{18}\ \si{Hz}$，即从直流到约 $10^{17}\ \si{Hz}$（远紫外）都算良导体；到了硬 X 射线，$\sigma/(\omega\eps_0)$ 已降到 $1$ 以下，直流电导率模型本身也不再适用。但对海水（$\sigma\approx4\ \si{S/m}$，$\eps_r\approx81$），判据给出 $f\ll890\ \si{MHz}$；对电离层等离子体，$\sigma\propto n_e$，判据在 MHz 频段就可能反转。把"金属"的经验直接套到"稍导电的介质"上，是本题最常见的错。
 \end{warning}
 
 \begin{example}{铜屏蔽与海水通信}{w8-copper}
@@ -492,7 +492,7 @@ R_{\rm ac}=\frac{8.26\times10^{-3}}{2\pi\times5.0\times10^{-4}}=2.63\ \ensuremat
 \]
 振幅衰减 $\ee^{-z/\delta}$，强度衰减为 $\ee^{-2z/\delta}$，换成 dB：
 \[
-\mathrm{att}=20\lg\ee\cdot\frac{2z}{\delta}\cdot\frac{1}{\ln10}
+\mathrm{att}=10\lg\ee\cdot\frac{2z}{\delta}
 =\frac{8.686\,z}{\delta}=\frac{8.686\times100}{28.9}=30.1\ \si{dB}.
 \]
 (c) 频率提高 $263$ 倍，$\delta\propto f^{-1/2}$ 缩小 $16.2$ 倍，$\delta=1.78\ \si{m}$，衰减
@@ -502,7 +502,7 @@ R_{\rm ac}=\frac{8.26\times10^{-3}}{2\pi\times5.0\times10^{-4}}=2.63\ \ensuremat
 
 \textbf{讨论}\quad 同样 100 m，\SI{76}{Hz} 衰减 30 dB，功率剩千分之一，仍能收到；\SI{20}{kHz} 衰减 488 dB，功率剩 $10^{-49}$，什么也收不到。频率只提高 263 倍，衰减就差了 16 倍——$\delta\propto f^{-1/2}$ 这条平方根规律，在工程上就是“能不能通信”的分界。
 
-潜艇通信选极低频，正是把这个平方根用到了极限：频率低到 $\delta$ 与水深同量级，海水才从“屏蔽层”变成“半透明”。代价是波长长达数千公里、天线效率极低、数据率只有每分钟几个字符。反面例子是 GPS：\SI{1.5}{GHz} 在海水中的 $\delta\approx0.2\ \si{m}$，潜艇必须上浮到潜望深度才能定位。
+潜艇通信选极低频，正是把这个平方根用到了极限：频率低到 $\delta$ 与水深同量级，海水才从“屏蔽层”变成“半透明”。代价是波长长达数千公里、天线效率极低、数据率只有每分钟几个字符。反面例子是 GPS：\SI{1.5}{GHz} 在海水中的衰减长度只有约 \SI{12}{mm}（良导体估计 \SI{6.5}{mm}），潜艇必须把天线伸出水面才能定位。
 \end{example}
 
 \begin{insight}{三种倏逝波是同一件事}{w8-insight-evan}
@@ -517,7 +517,7 @@ R_{\rm ac}=\frac{8.26\times10^{-3}}{2\pi\times5.0\times10^{-4}}=2.63\ \ensuremat
 
 雷达机柜到天线之间常连着一根矩形铜管。它中间是空的，没有内导体，却能把 \SI{10}{GHz}、上百千瓦的功率送出去；同一根管子接上 \SI{1}{GHz} 的信号，功率几乎原封不动地反射回来。一根空心管为什么会有“通带”，又为什么只允许特定的场型通过？
 
-把电磁波关进空心金属管，管壁迫使场在横截面上满足边界条件，传播方向上的行为随之离散化。这就是\textbf{波导}（waveguide）。它不是一个“更粗的同轴电缆”：同轴电缆传输的是 TEM 模（可以低到直流），波导传输的是有截止频率的高次模，低于截止频率的信号根本无法进入。\index{波导}\index{截止频率}
+把电磁波关进空心金属管，管壁迫使场在横截面上满足边界条件，传播方向上的行为随之离散化。这就是\textbf{波导}（waveguide）。它不是一个“更粗的同轴电缆”：同轴电缆传输的是 TEM 模（可以低到直流），波导传输的是有截止频率的 TE/TM 模（TE$_{10}$ 是基模），低于截止频率的信号根本无法进入。\index{波导}\index{截止频率}
 
 设波导沿 $z$ 方向延伸，横截面上的坐标为 $(x,y)$。对单色场取
 \begin{equation}
@@ -586,7 +586,7 @@ f_{c,10}=\frac{c}{2a},\qquad
 B_z=B_0\cos\frac{\pi x}{a},
 \label{eq:w8-TE10}
 \end{equation}
-电场沿 $y$ 方向、在横截面中央最强、向两侧壁递减到零，磁场在横截面内形成闭合环（\cref{fig:w8-te10}）。$a>b$ 时 TE$_{10}$ 的截止频率低于所有其他模，因此存在一段只传 TE$_{10}$ 的\textbf{单模频段}：
+电场沿 $y$ 方向、在横截面中央最强、向两侧壁递减到零，磁场线在 $x$–$z$ 平面内形成闭合环，横截面上只显示反向的 $B_x$ 分量（\cref{fig:w8-te10}）。$a>b$ 时 TE$_{10}$ 的截止频率低于所有其他模，因此存在一段只传 TE$_{10}$ 的\textbf{单模频段}：
 \begin{equation}
 \frac{c}{2a}<f<\min\left\{\frac{c}{a},\ \frac{c}{2b}\right\}.
 \label{eq:w8-single-mode}
@@ -607,12 +607,12 @@ B_z=B_0\cos\frac{\pi x}{a},
     \draw[->,crimson,very thick] (\x,{\b/2-\len/2*\b}) -- (\x,{\b/2+\len/2*\b});
   }
   \node[crimson,anchor=south] at (\a/2,\b+0.30) {$\vecE=E_y\hat y$（TE$_{10}$）};
-  % B 场闭合环（xz 平面投影为横截面内的环）
-  \draw[primary,thick,->] (0.55,0.30) .. controls (1.4,0.10) and (2.8,0.10) .. (3.65,0.30);
-  \draw[primary,thick,->] (0.55,1.60) .. controls (1.4,1.80) and (2.8,1.80) .. (3.65,1.60);
-  \draw[primary,thick,->] (0.55,0.30) .. controls (0.35,0.75) and (0.35,1.15) .. (0.55,1.60);
-  \draw[primary,thick,->] (3.65,0.30) .. controls (3.85,0.75) and (3.85,1.15) .. (3.65,1.60);
-  \node[primary,anchor=north] at (\a/2,-0.34) {$\vecB$（横截面内闭合）};
+  % B_x 分量：横截面上左右反向；完整场线在 xz 平面闭合
+  \draw[primary,thick,->] (0.20,0.55) -- (1.80,0.55);
+  \draw[primary,thick,->] (4.00,0.55) -- (2.40,0.55);
+  \draw[primary,thick,->] (0.20,1.35) -- (1.80,1.35);
+  \draw[primary,thick,->] (4.00,1.35) -- (2.40,1.35);
+  \node[primary,anchor=north,font=\footnotesize] at (\a/2,-0.34) {$\vecB_x$（横截面上反向）};
   % 尺寸标注与传播方向
   \draw[ink,<->] (\a+0.15,0) -- (\a+0.15,\b);
   \node[ink,anchor=west] at (\a+0.2,\b/2) {$b$};
@@ -626,7 +626,7 @@ B_z=B_0\cos\frac{\pi x}{a},
     \node[crimson,anchor=west] at (5.4,0.55) {$\propto\cos(\omega t-k_zz)$};
   \end{scope}
 \end{tikzpicture}
-\caption{矩形波导 TE$_{10}$ 模。上：横截面内电场沿 $y$ 方向，中央最强、两侧壁为零，$\vecE\perp\vecB$，磁场在横截面内闭合；下：固定时刻沿 $z$ 的电场快照，空间周期即波导波长 $\lambda_g$（\cref{eq:w8-lambda-g}）。}
+\caption{矩形波导 TE$_{10}$ 模。上：横截面内电场沿 $y$ 方向，中央最强、两侧壁为零，$\vecE\perp\vecB$，磁场线位于 $x$–$z$ 平面，横截面上只显示 $B_x$ 分量；下：固定时刻沿 $z$ 的电场快照，空间周期即波导波长 $\lambda_g$（\cref{eq:w8-lambda-g}）。}
 \label{fig:w8-te10}
 \end{figure}
 
@@ -662,7 +662,7 @@ v_pv_g=c^{2},\qquad
 Z_{\rm TE}=\frac{E_t}{H_t}=\frac{\omega\mu}{k_z}=\frac{Z_0}{\sqrt{1-(f_c/f)^{2}}}=Z_0\frac{\lambda_g}{\lambda_0},
 \label{eq:w8-ZTE}
 \end{equation}
-TM 模则为 $Z_{\rm TM}=Z_0\sqrt{1-(f_c/f)^{2}}$。\cref{eq:w8-ZTE} 说明波导是一个\textbf{色散且随频率失配}的传输线：只在设计频带中心附近才能接近 $Z_0$，偏离中心就会产生反射。\index{波阻抗!波导}
+TM 模则为 $Z_{\rm TM}=Z_0\sqrt{1-(f_c/f)^{2}}$。\cref{eq:w8-ZTE} 说明波导是一个\textbf{色散且随频率失配}的传输线：频率越高越接近 $Z_0$；在截止频率附近 $Z_{\rm TE}\to\infty$，会产生强烈反射。\index{波阻抗!波导}
 
 功率容量是波导设计的另一半。$\mathrm{TE}_{10}$ 模的横向电场按 $\sin(\pi x/a)$ 分布，功率流对截面平均后为
 \begin{equation}
@@ -777,7 +777,7 @@ v_p=\frac{\omega}{k}.
 \label{eq:w8-group-velocity}
 \end{equation}
 
-\cref{eq:w8-packet-expanded} 的前提很重要：$\Delta\omega$ 足够小，使 $k(\omega)$ 的二阶项在传播距离内不显著。色散强的介质（如光纤的零色散点附近、波导截止点附近）里，二阶项 $k''\Delta\omega^{2}z$ 会随 $z$ 累积，包络会展宽、变形。这解释了光纤通信中"脉宽随距离增长"的现象——它不是损耗造成的，而是不同频率分量跑得快慢不同，超短脉冲在长距离传输后必须做色散补偿。\index{色散!脉冲展宽}
+\cref{eq:w8-packet-expanded} 的前提很重要：$\Delta\omega$ 足够小，使 $k(\omega)$ 的二阶项在传播距离内不显著。色散强的介质（如光纤远离零色散点的波段、波导截止点附近）里，二阶项 $k''\Delta\omega^{2}z$ 会随 $z$ 累积，包络会展宽、变形。这解释了光纤通信中"脉宽随距离增长"的现象——它不是损耗造成的，而是不同频率分量跑得快慢不同，超短脉冲在长距离传输后必须做色散补偿。\index{色散!脉冲展宽}
 
 \begin{definition}{正常色散与反常色散}{w8-normal-disp}
 若 $\dd n/\dd\lambda<0$（折射率随波长增大而减小），称\textbf{正常色散}；若 $\dd n/\dd\lambda>0$，称\textbf{反常色散}。对 $\lambda-\omega$ 关系 $\lambda=2\pi c/\omega$，$\dd\lambda/\dd\omega<0$，所以正常色散对应 $\dd n/\dd\omega>0$。
@@ -829,7 +829,7 @@ n(\omega)-1\approx\frac{\omega_p^{2}}{2(\omega_0^{2}-\omega^{2})}.
 \end{equation}
 共振两侧都为正：远离共振时折射率随频率单调增大，这就是正常色散——可见光在玻璃中属于这一类（玻璃的共振在紫外，$\omega<\omega_0$）。反常色散（$\dd n/\dd\omega<0$）只出现在共振吸收带内部，宽度约为阻尼 $\gamma$：\cref{eq:w8-n2-lorentz} 是无阻尼近似，在 $\omega\to\omega_0$ 处发散，无法描述带内行为，必须保留 \cref{eq:w8-lorentz-eps} 的虚部。材料手册里标注的"反常色散区"，指的就是吸收线两侧转折点之间的窄带，它总是与强吸收同时出现。\index{色散!共振}
 
-\cref{eq:w8-n2-lorentz} 还解释了 \cref{sec:w8-medium} 留下的疑问：水的静态 $\eps_r\approx80$ 与光频 $n^{2}\approx1.77$ 并不矛盾。$\omega\to0$ 时 \cref{eq:w8-n2-lorentz} 给 $n^{2}=1+\omega_p^{2}/\omega_0^{2}$，其中 $\omega_0$ 是分子的转动/振动共振频率，远低于光频；光频段 $\omega\gg\omega_0$，响应跟不上振荡，$\eps$ 退到 $1.77$。\index{介电常数!频率依赖}
+\cref{eq:w8-n2-lorentz} 还解释了 \cref{sec:w8-medium} 留下的疑问：水的静态 $\eps_r\approx80$ 与光频 $n^{2}\approx1.77$ 并不矛盾，但单个 Lorentz 振子解释不了：静态常数来自微波/红外的取向与振动极化，可见光折射率来自紫外电子跃迁。把多个振子叠加，低频振子给出 $\eps_r(0)\approx80$，高频电子振子给出 $n^{2}\approx1.77$；若只保留一个 $\omega_0$，$\omega\gg\omega_0$ 时只能得到 $n^{2}<1$。\index{介电常数!频率依赖}
 
 \begin{insight}{为什么玻璃是透明的，金属是不透明的}{w8-insight-metal}
 同样的洛伦兹模型，铜的 $\omega_0\to0$（自由电子没有回复力），对应 \cref{eq:w8-n2-lorentz} 的 $\omega_0=0$：$n^{2}=1-\omega_p^{2}/\omega^{2}$。当 $\omega<\omega_p$ 时 $n^{2}<0$，$k$ 变成纯虚数，波只能指数衰减——金属不透明。铜的 $\omega_p\approx1.6\times10^{16}\ \si{rad/s}$，对应 $\lambda\approx110\ \si{nm}$ 的紫外；波长比这更短的紫外光能穿透铜，这就是为什么金属在极紫外是"半透明"的，也是软 X 射线能穿透金属薄膜的原因。玻璃的 $\omega_0$ 在紫外而 $\omega_p$ 能动用的电子少，可见光低于所有共振区，因此透明。
@@ -872,7 +872,7 @@ n(\omega)-1\approx\frac{\omega_p^{2}}{2(\omega_0^{2}-\omega^{2})}.
 \label{fig:w8-dispersion}
 \end{figure}
 
-\cref{fig:w8-dispersion} 的几何读法值得记住：双曲线的每一点到原点的"割线斜率"是相速度，"切线斜率"是群速度；在截止点切线水平（$v_g=0$），远离截止时双曲线贴着光锥（$v_p\approx v_g\approx c$）。波导色散与材料色散的曲线形状不同，但 $v_pv_g=c^{2}$ 在波导里是恒等式，在材料里只是近似。
+\cref{fig:w8-dispersion} 的几何读法值得记住：双曲线的每一点到原点的"割线斜率"是相速度，"切线斜率"是群速度；在截止点切线水平（$v_g=0$），远离截止时双曲线贴着光锥（$v_p\approx v_g\approx c$）。波导色散与材料色散的曲线形状不同，但 在空波导里 $v_pv_g=c^{2}$ 是恒等式；填充介质时改为 $(c/n)^{2}$，在材料里则只是近似。
 
 \begin{example}{熔融石英的群速度}{w8-silica}
 \diffTag{基础}
@@ -901,7 +901,7 @@ v_g=\frac{c}{n_g}=2.012\times10^{8}\ \si{m/s}.
 \]
 写成色散系数，$D=\Delta t/(L\Delta\lambda)=0.54\ \si{ns/(km\cdot nm)}$。
 
-\textbf{讨论}\quad 54 ns 的展宽把这条链路的比特率限制在每秒两千万比特量级——而损耗在 100 km 上只有约 \SI{20}{dB}，两者不在同一量级上，说明短波端光纤的带宽瓶颈是色散而非损耗。这也解释了光通信的窗口选择：石英的零色散点在 \SI{1310}{nm}，最小损耗点在 \SI{1550}{nm}，长距离系统用后者加色散补偿光纤，或用前者与色散位移光纤折中。相速度与群速度的差别在做精密测距时同样不能忽略：同一段 4 km 光纤，脉冲的飞行时间比相位前沿慢 $0.37\ \si{\mu s}$，折合 \SI{111}{m} 的光程差，混用两个速度就会引入百米的系统误差。
+\textbf{讨论}\quad 54 ns 的展宽把这条链路的比特率限制在每秒两千万比特量级；这还没算 \SI{500}{nm} 处每公里几十 dB 的 Rayleigh 损耗。换到 \SI{1550}{nm} 窗口，100 km 损耗约 \SI{20}{dB}，但色散又不可忽略——光通信的窗口选择，就是在这两个限制之间折中：石英的零色散点在 \SI{1310}{nm}，最小损耗点在 \SI{1550}{nm}，长距离系统用后者加色散补偿光纤，或用前者与色散位移光纤折中。相速度与群速度的差别在做精密测距时同样不能忽略：同一段 4 km 光纤，脉冲的飞行时间比相位前沿慢 $0.37\ \si{\mu s}$，折合 \SI{111}{m} 的光程差，混用两个速度就会引入百米的系统误差。
 \end{example}
 
 \begin{series}{等离子体物理}
@@ -961,7 +961,7 @@ r_p&=\frac{n_2\cos\theta_i-n_1\cos\theta_t}{n_2\cos\theta_i+n_1\cos\theta_t},
 t_p&=\frac{2n_1\cos\theta_i}{n_2\cos\theta_i+n_1\cos\theta_t}.
 \label{eq:w8-fresnel-p}
 \end{align}
-用 $\cos\theta_t=\sqrt{1-(n_1\sin\theta_i/n_2)^{2}}$ 可以把它写成只含入射角的单变量函数，便于作图与求极值。\cref{eq:w8-fresnel-s}、\cref{eq:w8-fresnel-p} 的 $p$ 分量有两种等价写法（用 $n$ 与用 $\cos$），符号约定不同会导致 $r_p$ 差一个负号；本书约定 $p$ 分量取入射面内的切向分量方向为正，此时正入射极限 $r_p=(n_2-n_1)/(n_2+n_1)$ 与 \cref{eq:w8-normal-R} 一致。
+用 $\cos\theta_t=\sqrt{1-(n_1\sin\theta_i/n_2)^{2}}$ 可以把它写成只含入射角的单变量函数，便于作图与求极值。\cref{eq:w8-fresnel-s}、\cref{eq:w8-fresnel-p} 的 $p$ 分量有两种等价写法（用 $n$ 与用 $\cos$），符号约定不同会导致 $r_p$ 差一个负号；本书约定 $p$ 分量取入射面内的切向分量方向为正，此时正入射极限 $r_p=(n_2-n_1)/(n_2+n_1)$ 与 \cref{eq:w8-normal-R} 给出的 $R$ 一致（两者对 $r_s$、$r_p$ 的符号约定不同，振幅差一负号）。
 
 \paragraph{能量守恒} 反射率与透射率定义为能流之比：
 \begin{equation}
@@ -1358,7 +1358,7 @@ v_g=0.6850c=2.05\times10^{8}\ \si{m/s}.
 d=\frac{600\times10^{-9}}{2\pi\times0.3536}=2.70\times10^{-7}\ \si{m}=270\ \si{nm}.
 \]
 (b) $z=\SI{100}{nm}$ 时 $I/I_0\sim\ee^{-2\times100/270}=\ee^{-0.741}=0.477$，约一半能量能隧穿过去。
-(c) $\theta_i\to\theta_c^{+}$ 时 $d\to\infty$：倏逝波退化为沿界面的掠射波。三者比较：良导体 $\delta=\sqrt{2/\mu\sigma\omega}$ 由材料参数定，与入射角和波长无关；波导截止区衰减长度 $\gamma^{-1}=1/\sqrt{k_c^{2}-\omega^{2}/c^{2}}$ 由几何与频率决定；倏逝波的 $d$ 由入射角与波长共同决定，在临界角处发散。三者的共同点是 $k_z$（或 $k_\perp$）变纯虚。
+(c) $\theta_i\to\theta_c^{+}$ 时 $d\to\infty$：倏逝波退化为沿界面的掠射波。三者比较：良导体 $\delta=\sqrt{2/\mu\sigma\omega}$ 由材料参数与频率决定（$\delta\propto f^{-1/2}$），与入射角无关；波导截止区衰减长度 $\gamma^{-1}=1/\sqrt{k_c^{2}-\omega^{2}/c^{2}}$ 由几何与频率决定；倏逝波的 $d$ 由入射角与波长共同决定，在临界角处发散。三者的共同点是 $k_z$（或 $k_\perp$）变纯虚。
 
 \textbf{题8解析：}
 
