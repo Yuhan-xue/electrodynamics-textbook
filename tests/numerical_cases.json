@@ -1,0 +1,142 @@
+[
+ {
+  "id": "coulomb-1C",
+  "expr": "k_e*1**2/1**2",
+  "expected": 8987551787.368176,
+  "unit": "N",
+  "note": "两个 1 C 点电荷相距 1 m"
+ },
+ {
+  "id": "efield-1uC",
+  "expr": "k_e*1e-6/1**2",
+  "expected": 8987.551787368177,
+  "unit": "V/m",
+  "note": "1 μC 在 1 m 处"
+ },
+ {
+  "id": "potential-1uC",
+  "expr": "k_e*1e-6/1",
+  "expected": 8987.551787368177,
+  "unit": "V",
+  "note": "1 μC 在 1 m 处"
+ },
+ {
+  "id": "parallel-plate",
+  "expr": "eps0*1/1e-3",
+  "expected": 8.8541878128e-09,
+  "unit": "F",
+  "note": "1 m²、1 mm 平行板"
+ },
+ {
+  "id": "energy-density-1MV",
+  "expr": "0.5*eps0*(1e6)**2",
+  "expected": 4.4270939064,
+  "unit": "J/m³",
+  "note": "E=1 MV/m"
+ },
+ {
+  "id": "long-wire-B",
+  "expr": "mu0*10/(2*pi*1)",
+  "expected": 2e-06,
+  "unit": "T",
+  "note": "10 A 长直导线 1 m 处"
+ },
+ {
+  "id": "loop-center-B",
+  "expr": "mu0*1/(2*0.1)",
+  "expected": 6.283185307179586e-06,
+  "unit": "T",
+  "note": "1 A、半径 0.1 m 圆环中心"
+ },
+ {
+  "id": "solenoid-B",
+  "expr": "mu0*1000*1",
+  "expected": 0.0012566370614359172,
+  "unit": "T",
+  "note": "n=1000 m⁻¹、I=1 A"
+ },
+ {
+  "id": "light-speed",
+  "expr": "1/sqrt(mu0*eps0)",
+  "expected": 299792458.0,
+  "unit": "m/s",
+  "note": "真空光速"
+ },
+ {
+  "id": "wave-impedance",
+  "expr": "sqrt(mu0/eps0)",
+  "expected": 376.730313668,
+  "unit": "Ω",
+  "note": "真空波阻抗"
+ },
+ {
+  "id": "skin-depth-cu-1GHz",
+  "expr": "sqrt(2/(2*pi*1e9*mu0*5.96e7))",
+  "expected": 2.06e-06,
+  "unit": "m",
+  "note": "铜 1 GHz 趋肤深度，约 2.06 μm"
+ },
+ {
+  "id": "plasma-frequency-1e18",
+  "expr": "sqrt(1e18*1.602176634e-19**2/(eps0*9.1093837015e-31))/(2*pi)",
+  "expected": 8980000000.0,
+  "unit": "Hz",
+  "note": "n=1e18 m⁻³ 等离子体频率，约 8.98 GHz"
+ },
+ {
+  "id": "dipole-power",
+  "expr": "mu0*(1e-30)**2*(2*pi*1e9)**4/(12*pi*299792458)",
+  "expected": 1.73292e-37,
+  "unit": "W",
+  "note": "p0=1e-30 C·m、1 GHz 电偶极辐射，约 1.1e-31 W"
+ },
+ {
+  "id": "larmor-electron",
+  "expr": "1.602176634e-19**2*(1e18)**2/(6*pi*eps0*299792458**3)",
+  "expected": 5.708326765e-18,
+  "unit": "W",
+  "note": "a=1e18 m/s² 的电子"
+ },
+ {
+  "id": "fine-structure",
+  "expr": "1.602176634e-19**2/(4*pi*eps0*1.054571817e-34*299792458)",
+  "expected": 0.0072973525693,
+  "unit": "1",
+  "note": "精细结构常数"
+ },
+ {
+  "id": "bohr-radius",
+  "expr": "4*pi*eps0*1.054571817e-34**2/(9.1093837015e-31*1.602176634e-19**2)",
+  "expected": 5.29177210903e-11,
+  "unit": "m",
+  "note": "玻尔半径"
+ },
+ {
+  "id": "thomson-cross-section",
+  "expr": "8*pi/3*(1.602176634e-19**2/(4*pi*eps0*9.1093837015e-31*299792458**2))**2",
+  "expected": 6.6524587321e-29,
+  "unit": "m²",
+  "note": "汤姆孙截面"
+ },
+ {
+  "id": "compton-wavelength",
+  "expr": "6.62607015e-34/(9.1093837015e-31*299792458)",
+  "expected": 2.42631023867e-12,
+  "unit": "m",
+  "note": "电子康普顿波长"
+ },
+ {
+  "id": "hydrogen-ground",
+  "expr": "-9.1093837015e-31*1.602176634e-19**4/(8*eps0**2*6.62607015e-34**2)",
+  "expected": -2.1798723611e-18,
+  "unit": "J",
+  "note": "氢基态能量，约 -13.6 eV"
+ },
+ {
+  "id": "classical-electron-radius",
+  "expr": "1.602176634e-19**2/(4*pi*eps0*9.1093837015e-31*299792458**2)",
+  "expected": 2.8179403262e-15,
+  "unit": "m",
+  "note": "经典电子半径"
+ }
+]

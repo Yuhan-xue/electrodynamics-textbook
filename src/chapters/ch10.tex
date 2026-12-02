@@ -43,6 +43,12 @@
 \end{description}
 \end{route}
 
+\begin{prereq}
+\noindent\textbf{概念}：矢量与张量的指标记号、爱因斯坦求和（\cref{sec:scalars}、\cref{sec:vector-algebra}）；电荷守恒与位移电流（\cref{sec:charge-conservation}、\cref{sec:displacement}）；电磁势与规范变换（\cref{sec:vector-potential}、\cref{sec:gauge}）。\par\smallskip
+\noindent\textbf{工具}：梯度、散度、旋度与矢量积分定理（\cref{sec:grad-div-curl}、\cref{sec:integral-theorems}）；单色平面波的相位与波矢（\cref{sec:w8-plane}）。\par\smallskip
+\noindent\textbf{对照}：四维结论要逐条对回三维旧结果：库仑场见 \cref{sec:ch2-coulomb}，麦克斯韦方程组见 \cref{sec:maxwell-eqs}，场的能量与动量见 \cref{sec:energy}、\cref{sec:momentum}，运动电荷的辐射场见 \cref{sec:rad-lw}。
+\end{prereq}
+
 \section{时空的几何：四维记号}\label{sec:minkowski}
 
 宇宙线在大气层 10 km 高处撞出 μ 子，这种粒子的寿命只有 2.2 μs；即使以光速飞行，它也只能走 660 m，可地面的探测器每天都收到一大把。要么 μ 子的钟走慢了，要么 10 km 的路缩短了——两种说法都对，差别只在谁拿尺、谁拿表。要把这句话变成可计算的规则，先得承认时间与空间不是两把独立的尺，而是同一个几何对象的不同方向：事件用四维坐标标记，换参考系就是四维空间里的一次“转动”。这一节建立这套记号——度规、指标升降、四维速度与四维动量。
@@ -143,6 +149,10 @@ pc=\sqrt{E^2-m_p^2c^4}=\sqrt{1.00^2-0.938^2}\ \si{GeV}=0.347\ \si{GeV},
 \textbf{讨论：}$1\ \si{GeV}$ 的质子只有 $\beta\approx0.35$，仍处在“半相对论”区间：动能 $0.062\ \si{GeV}$ 远小于静止能量。要让 $\beta>0.9$ 需要 $\gamma>2.29$，即动能超过 $1.21\ \si{GeV}$——加速器把质子送到这个能区，非相对论公式就开始系统性偏低。
 \end{example}
 
+\begin{takeaway}
+四维记号的骨架是间隔的分类与指标的升降。间隔的符号把事件分成类时、类光、类空，分类不随参考系改变；度规只把空间分量变号，四维速度与动量则由固有时定义，缩并即得不变量。
+\end{takeaway}
+
 \section{洛伦兹变换}\label{sec:lorentz}
 
 GPS 卫星以约 3.9 km/s 绕地飞行，狭义相对论让星上的钟每天慢约 7 μs；轨道高约 20 200 km，引力效应又让它每天快约 45 μs。两条修正相抵，净剩约 38 μs——若不在导航电文里扣掉，定位每天会漂出十几公里。速度带来的那一条，根子在光速不变：光速在任何惯性系中都相同，等价于说若 $\dd s^2=0$ 则 $\dd s'^2=0$。保持二次型 \cref{eq:interval} 不变的线性变换就是\textbf{洛伦兹变换}（Lorentz transformation）\index{洛伦兹变换}。这一节给出沿 $x$ 轴的推进，再用双曲函数写成时空中的“转动”，并用它算速度合成与同时性的相对性。
@@ -232,6 +242,10 @@ $S'$ 中后发生的事件位于 $x$ 较大处（沿运动方向），时间差�
 
 \textbf{讨论：}间隔 $\Delta s^2=c^2\Delta t^2-\Delta x^2=-(3.00\times10^{5})^2<0$ 为类空，两事件不可能有因果联系，因此“谁先谁后”依赖参考系并不违反因果律。若把两个事件改成同一地点、相隔 $\Delta t$，则 $\Delta t'=\gamma\Delta t$——这就是时间膨胀；把 \cref{eq:lorentz-boost} 用到一把沿运动方向放置的尺子上，长度收缩 $L=L_0/\gamma$ 同样是一步代数。
 \end{example}
+
+\begin{takeaway}
+洛伦兹变换是保持时空间隔不变的线性变换，沿 $x$ 轴的推进只由 $\beta$ 与 $\gamma$ 决定。快度把共线推进变成可加的平移；速度合成不再简单相加，同时性也依赖参考系，但因果结构不变。
+\end{takeaway}
 
 \section{四维矢量与张量}\label{sec:tensor}
 
@@ -327,6 +341,11 @@ J_x=\gamma v\rho_0=1.25\times1.8\times10^{8}\times1.0\times10^{-6}\ \si{A/m^2}=2
 
 \textbf{讨论：}电荷密度增大 $\gamma$ 倍是长度收缩的直接结果——同样的电荷被压进更短的体积。只看 $\rho$ 会以为电荷总量变了，但体积也缩了 $\gamma$ 倍，总电荷 $Q=\rho V$ 不变，这正是 \cref{ins:charge-invariance} 的算术版本。电流密度是同一个四维矢量的空间分量，所以“运动使电荷密度变大”与“运动产生电流”不是两件事，而是一件事的两面。
 \end{example}
+
+\begin{takeaway}
+判断四维矢量的标准是分量按 $\Lambda$ 变换。四维电流把电荷密度与电流密度并成一体，连续性方程缩成一行；四维势把 $\phi$ 与 $\vecA$ 并成一体，洛伦兹规范让波动方程解耦。
+\end{takeaway}
+
 \section{电磁场张量}\label{sec:field-tensor}
 
 一个静止的电荷在桌上，只有电场；你从桌旁跑过，测量里却多出一份磁场。电荷没变，场也没变，变的只是“哪部分是电、哪部分是磁”的划分方式。四维势是矢量，它的四维旋度必然是反对称二阶张量；这个张量的六个独立分量正好是 $\vecE$ 的三个与 $\vecB$ 的三个。同一张矩阵在不同参考系中分块不同，这就是场必须统一的直接含义。这一节从 $A^\mu$ 算出 $F^{\mu\nu}$，写出它的矩阵，并给出把电场与磁场互换位置的对偶张量。
@@ -466,6 +485,10 @@ I_1=-\left(\frac{1.0\times10^{6}}{3.00\times10^{8}}\right)^{2}
 \textbf{讨论：}$F^{0i}$ 与 $F^{ij}$ 都是特斯拉量纲——这是 $A^0=\phi/c$ 的直接结果，也是矩阵里电场要除以 $c$ 的原因。$I_1<0$ 且 $I_2=0$ 说明这个场是“纯电场型”，见 \cref{sec:invariants} 的分类表。若把 $E_0$ 提高到 $3.0\ \si{MV/m}$，$I_1$ 变为 $-1.0\times10^{-4}\ \si{T^2}$：不变量按场强平方缩放。
 \end{example}
 
+\begin{takeaway}
+电磁场张量是四维势的四维旋度，反对称，六个独立分量正好装下 $\vecE/c$ 与 $\vecB$。对偶张量把两者互换，电场与磁场只是同一张量在不同参考系中的分块。
+\end{takeaway}
+
 \section{协变麦克斯韦方程组}\label{sec:covariant-maxwell}
 
 在第七章里，麦克斯韦方程组是四条实验规律的汇总：高斯定律、磁场无源、法拉第定律、安培--麦克斯韦定律，彼此独立。写成四维形式后只剩两个张量方程。第一个是把 $F^{\mu\nu}$ 对 $\mu$ 缩并，得到的四维矢量在低速极限下必须给出高斯定律与安培定律，所以它只能是电流的四维矢量；第二个来自 $F$ 由势构造这一事实，四维旋度的“旋度”恒为零，展开就是齐次方程。两个张量方程装下全部八个麦克斯韦方程。
@@ -543,6 +566,10 @@ $\partial_\mu F^{\mu\nu}=\muz j^\nu$ & $\nu=1,2,3$ & $\curl\vecB=\muz\vecJ+\muz\
 \item 若把度规换成 $(-,+,+,+)$，$I_1=B^2-E^2/c^2$ 的符号会怎样变化？物理结论是否改变？
 \end{enumerate}
 \end{checkpoint}
+
+\begin{takeaway}
+八个麦克斯韦方程压缩成两个张量方程：含源方程给出高斯定律与安培定律，比安基恒等式给出法拉第定律与磁场无源。对含源方程取四维散度，电荷守恒自动出现。
+\end{takeaway}
 
 \section{场的洛伦兹变换}\label{sec:field-transform}
 
@@ -672,6 +699,11 @@ B_\perp=\frac{0.80\times2.4\times10^{11}}{3.00\times10^{8}}=640\ \si{T}.
 
 \textbf{讨论：}比值 $E_\perp/E_\parallel=4.6=\gamma^3$，与 $\gamma=1.667$ 的立方一致（$1.667^3=4.63$）。作为对照，同距离的静止库仑场是 $1.4\times10^{11}\ \si{V/m}$——横向被放大到 $1.7$ 倍，纵向被压到 $0.36$ 倍。$640\ \si{T}$ 看似离谱，但这是原子尺度（$0.1\ \si{nm}$）上的场，质子在该尺度的库仑场本来就是 $10^{11}\ \si{V/m}$ 量级；把同样的 $\beta$ 用到宏观距离，场强会按 $1/r^2$ 迅速降到可测范围。
 \end{example}
+
+\begin{takeaway}
+场的变换只改横向分量：平行分量不变，横向分量按 $\gamma$ 与 $\vecv\times\vecB$ 混合。低速极限回到 $\vecE'=\vecE+\vecv\times\vecB$，匀速运动点电荷的场因此沿运动方向压低、垂直方向增强。
+\end{takeaway}
+
 \section{不变量与场的分类}\label{sec:invariants}
 
 上一节的计算都是“给定一个参考系，算出另一个参考系里的场”。一个纯电场，能不能换一个参考系把它整个消掉？答案不必逐分量试算：$F^{\mu\nu}$ 的全部指标缩并成标量，这些标量在任何惯性系里都取同一个值，它们把场分成有限的几类，也决定了哪些场可以被“变换掉”。
@@ -749,6 +781,10 @@ E'&=\gamma(E-vB)=1.25\,(1.0\times10^{6}-1.8\times10^{8}\times2.0\times10^{-3})\ 
 
 \textbf{讨论：}在 $S'$ 系中只剩下静电场，粒子在那里只受库仑力；回到实验室系，同一个力就是 $\vecE$ 与 $\vecB$ 联合作用的结果。这正是 \cref{ins:magnetic-force-projection} 的具体算例。若把 $E$ 调到 $0.50\ \si{MV/m}$，$I_1$ 变号，场变成磁场型，此时该消去的是 $\vecE$ 而不是 $\vecB$。
 \end{example}
+
+\begin{takeaway}
+两个不变量把场分成磁场型、电场型、波型与一般型四类。要消去 $\vecE$ 或 $\vecB$，先看 $\vecE\cdot\vecB$ 是否为零；波型的两个不变量都为零，任何惯性系都消不掉 $\vecE$ 或 $\vecB$。
+\end{takeaway}
 
 \section{相对论多普勒效应与光行差}\label{sec:doppler}
 
@@ -845,6 +881,10 @@ k^{\mu}k_{\mu}=\frac{\omega^{2}}{c^{2}}-k^{2}=0 .
 
 \textbf{讨论：}$\delta$ 对 $\theta$ 极其敏感：$\theta=5^\circ$ 时 $\delta=8.4$，$\theta=30^\circ$ 时 $\delta\approx1.1$，$\theta=90^\circ$ 时 $\delta=1/\gamma\approx0.2$。同一条喷流在视野中“朝向我们时亮、侧向时暗”，这就是射电天文中喷流一侧明显更亮的原因。$\beta_{\rm app}$ 的极大值出现在 $\cos\theta=\beta$ 处，为 $\gamma\beta$；$\beta=0.98$ 时约为 $5$。
 \end{example}
+
+\begin{takeaway}
+频率与方向是同一个四维波矢的时间与空间分量，必须一起变换：前者是多普勒效应，后者是光行差。横向多普勒要先写明角度是在哪个系里量的；地球公转造成的光行差约 $20.5''$。
+\end{takeaway}
 
 \section{带电粒子在均匀场中的相对论运动}\label{sec:particle-motion}
 
@@ -948,6 +988,10 @@ f=\frac{\omega_c}{2\pi}=\frac{qB}{2\pi\gamma m}
 
 \textbf{同一粒子在电磁场中的一般规律}：$\gamma$ 由电场决定，轨迹由磁场决定；$E\perp B$ 且 $E<cB$ 时，存在以 $\vecv=\vecE\times\vecB/B^2$ 运动的参考系使 $\vecE'=0$，粒子在该系中做纯圆周运动，实验室系中的轨迹是“圆周+匀速漂移”的叠加。
 \end{example}
+
+\begin{takeaway}
+四维力方程的时间分量给出 $\dd\mathcal{E}/\dd t=q\vecE\cdot\vecv$，磁场不做功。均匀电场中轨迹是双曲线，速度渐近 $c$ 而永不到达；均匀磁场中回旋频率含 $\gamma$，半径仍写成 $p/(qB)$。
+\end{takeaway}
 
 \begin{series}{力学}
 《力学》第五章从相对性原理与光速不变出发导出洛伦兹变换，并讨论时间膨胀、长度收缩与速度合成；本章把同样的结论翻译成四维张量的语言，不再重复推导。想补时间膨胀与孪生子佯谬的直观讨论，先读那一章的 §5.2--§5.4，再回到 \cref{sec:lorentz} 看它们在四维几何中的位置。

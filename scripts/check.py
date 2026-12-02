@@ -144,6 +144,12 @@ def main() -> int:
         if not (ROOT / "pdf" / f"电动力学_v{ver}.pdf").exists():
             warn(f"pdf/电动力学_v{ver}.pdf missing")
 
+    # --- numerical regression ---
+    num = subprocess.run([sys.executable, str(ROOT / "scripts" / "numerical_check.py")],
+                         text=True, capture_output=True)
+    if num.returncode != 0:
+        fail("numerical_check.py failed:\n" + (num.stdout + num.stderr)[-800:])
+
     # --- report ---
     print(f"pages={pages} labels={labels} cref={crefs} index={index} examples={examples} series={series}")
     for w in WARN:

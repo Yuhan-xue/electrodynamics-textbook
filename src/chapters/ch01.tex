@@ -31,6 +31,14 @@
 \end{description}
 \end{route}
 
+\begin{prereq}
+\begin{description}[leftmargin=2.6em,style=nextline,nosep]
+\item[概念] 标量、矢量与场的区别；点积、叉积与右手定则；偏导数与重积分的基本含义，以及通量、环流这两个物理图像。
+\item[工具] 会算偏导与全微分，会做重积分与分部积分，会用行列式与正交矩阵；张量分析不必先学——指标记号与 $\epsilon_{ijk}$ 在本章\cref{sec:vector-algebra} 从零建立。
+\item[对照] 无前置章，可先补矢量代数：点积、叉积或右手定则若不熟，先读\cref{sec:vector-algebra}；本章其余各节只用到这一节的运算。
+\end{description}
+\end{prereq}
+
 % ============================================================================
 \section{标量、矢量与张量}\label{sec:scalars}
 
@@ -144,6 +152,10 @@ R=\begin{pmatrix}0&-1&0\\1&0&0\\0&0&1\end{pmatrix},
 \begin{series}{数学基础}
 《数学基础》第 3 章给出指标代数的完整版本（协变与逆变指标、度量张量），第 5 章系统处理曲线坐标与张量分析。这里只借两样东西：$\epsilon_{ijk}$ 与 $\delta_{ij}$ 的缩并规则（\cref{eq:eps-contract}），以及用 $h_i$ 生成算子的方法（\cref{eq:scale-factors}）。不全搬的理由：电动力学只需要正交坐标下的直角分量，协变导数与联络留到本书第~\ref{ch:relativity}~章的四维形式再补。用在哪：\cref{sec:identities} 的恒等式证明、第~\ref{ch:dielectrics}~章的各向异性介电张量、第~\ref{ch:relativity}~章的场张量 $F^{\mu\nu}$。
 \end{series}
+
+\begin{takeaway}
+判断一个量是标量、矢量还是张量，看坐标系旋转时它的分量怎么变：分量重新分配，模长、点积与迹不变。张量等式因此在任何坐标系中都成立。
+\end{takeaway}
 
 % ============================================================================
 \section{矢量代数}\label{sec:vector-algebra}
@@ -285,6 +297,10 @@ A_x&A_y&A_z\\B_x&B_y&B_z\\C_x&C_y&C_z
 
 \textbf{讨论：}体积等于三棱混合积绝对值的 $1/6$：平行六面体体积是 $|\vecA\cdot(\vecB\times\vect{C})|$，四面体是它的一角、占 $1/6$。交换 $B$、$C$ 时混合积变号，体积取绝对值后不变；这说明“有向体积”依赖顶点顺序，体积本身不依赖。若顶点共面，混合积为零，这是四点共面的判据。\index{混合积}\index{体积}
 \end{example}
+
+\begin{takeaway}
+叉积不满足交换律，方向由右手定则给出，模长等于两矢量张成的平行四边形面积；点积、叉积与混合积都能写成 $\epsilon_{ijk}$ 的缩并，恒等式证明因此只剩指标运算。
+\end{takeaway}
 
 % ============================================================================
 \section{梯度、散度与旋度}\label{sec:grad-div-curl}
@@ -519,6 +535,10 @@ $\vecA=x^2\unitvec{x}+yz\unitvec{y}+xy\unitvec{z}$，求 $\divg\vecA$ 与 $\curl
 散度、旋度加上边界上的法向分量决定一个矢量场：这是亥姆霍兹定理。静电学因此只用一个标量 $\varphi$ 描述（$\curl\vecE=0$），静磁学用一个矢量势 $\vecA$ 加规范条件描述（$\divg\vecB=0$）。场方程为什么长成“散度 $=$ 源、旋度 $=$ 源”的样子，答案在这里：左侧是场的局部几何，右侧是物质分布，两者通过\cref{sec:integral-theorems}的积分定理一一对应。\index{亥姆霍兹定理}
 \end{insight}
 
+\begin{takeaway}
+梯度指向标量场最陡的方向，散度是通量的体密度，旋度是环流的面密度。三者都只描述一点附近；散度看净流出、旋度看环流，与场线是否弯曲无关。
+\end{takeaway}
+
 % ============================================================================
 \section{矢量微分算子的恒等式}\label{sec:identities}
 
@@ -669,6 +689,10 @@ A_j(\partial_iB_j-\partial_jB_i)=\epsilon_{ijk}A_j\epsilon_{klm}\partial_lB_m
 
 \textbf{讨论：}这个恒等式是“把标量梯度的点积展开”的标准结果，流体力学中的对流导数与电磁场的动量流都直接用到它。记忆方法：前两项是“叉积型”，后两项是“方向导数型”，两两成对、$\vecA$ 与 $\vecB$ 互换。用数值场 $\vecA=(1,2,3)$、$\vecB=(2,-1,1)$ 在点 $(1,1,1)$ 可以在几分钟内核对四项的系数。
 \end{example}
+
+\begin{takeaway}
+三条封口恒等式——梯度的旋度为零、旋度的散度为零、旋度的旋度展开——都来自 $\epsilon_{ijk}$ 与二阶导数的对称性；写完先查导数阶数、退化情形与自由指标，比背表格可靠。
+\end{takeaway}
 
 % ============================================================================
 \section{矢量积分定理}\label{sec:integral-theorems}
@@ -826,6 +850,10 @@ E(\rho)\cdot2\pi\rho L=\frac{\lambda_0L}{\vac},\qquad
 
 \textbf{讨论：}场按 $1/\rho$ 衰减，比点电荷的 $1/r^2$ 慢一阶，因为源在第三个方向上是无限延伸的。轴线 $\rho=0$ 处场发散，积分形式在源内部不适用；把源写成 $\delta$ 后，$\divg\vecE$ 在轴上是奇异的，必须用分布意义理解。这个例子说明积分形式的价值：只要对称性足够，不必解微分方程。
 \end{example}
+
+\begin{takeaway}
+高斯定理把闭合曲面的通量换成散度的体积分，斯托克斯定理把闭合回路的环流换成旋度的面积分。用之前核对三条：连续可微、定向匹配、曲面可缩。
+\end{takeaway}
 
 % ============================================================================
 \section{Dirac \texorpdfstring{$\delta$}{δ} 函数}\label{sec:delta}
@@ -1045,6 +1073,10 @@ $\lap\varphi=-\rho/\vac$ 与 \cref{eq:lap-inv-r} 合起来给出
 即库仑定律的叠加形式（第~\ref{ch:electrostatics}~章）；$1/(4\pi|\vecr-\vecr'|)$ 是 $\lap$ 算子的格林函数。边界条件改变时格林函数随之改变，镜像法（第~\ref{ch:boundary}~章）就是用对称位置的辅助点源构造满足边界条件的格林函数。\index{格林函数}\index{泊松方程}
 \end{insight}
 
+\begin{takeaway}
+$\delta$ 只在积分号下才有意义，筛选性质让它能表示点、线、面源的密度；曲线坐标中必须用 $h_1h_2h_3$ 归一，否则体积分不再是电荷。$\lap(1/r)=-4\pi\delta^{(3)}(\vecr)$ 是格林函数的起点。
+\end{takeaway}
+
 % ============================================================================
 \section{正交曲线坐标}\label{sec:curvilinear}
 
@@ -1199,6 +1231,10 @@ $\unitvec{\theta}=\partial\unitvec{r}/\partial\theta$、$\unitvec{\varphi}=(1/\s
 
 \textbf{讨论：}与 \cref{sec:integral-theorems} 的直角坐标计算（$\curl\vecA=2\unitvec{z}$、环流 $2\pi R^2$）完全一致。散度为零说明该场无源，场线是绕 $z$ 轴的同心圆、没有端点，正好对上“无散场线无端点”的判据。柱坐标公式在 $\rho=0$ 处奇异，轴上的场要单独处理，用 $\delta$ 表示线源——线源正是 $\delta$ 的用武之地。\index{柱坐标}
 \end{example}
+
+\begin{takeaway}
+正交曲线坐标只需三个尺度因子：$h_i$ 定出线元、体积元与四个算子，球坐标的 $h_\theta=r$、$h_\varphi=r\sin\theta$ 就是 $\sin\theta$ 出现在体积元与拉普拉斯算子里的原因；记住 $h_i$ 比背分量表可靠。
+\end{takeaway}
 
 % ============================================================================
 \begin{summary}

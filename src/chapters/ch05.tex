@@ -21,6 +21,14 @@
 \end{itemize}
 \end{route}
 
+\begin{prereq}
+\begin{itemize}[nosep,leftmargin=1.4em]
+\item \textbf{概念}：恒定电流满足 $\divg\vecJ=0$，电流线闭合；磁场由电流激发，磁场力 $q\vecv\times\vecB$ 不做功，只改变电荷的运动方向。
+\item \textbf{工具}：矢量微积分——梯度、散度、旋度，散度定理与斯托克斯定理（\cref{sec:grad-div-curl}、\cref{sec:integral-theorems}）；线积分与面积分的换元，以及量纲与数量级估算。
+\item \textbf{对照}：回看 \cref{sec:ch2-gauss} 的高斯定理与 \cref{sec:ch2-potential} 的电势：静电场是标量源、标量势，静磁场是矢量源、矢量势；镜像法可与 \cref{sec:image} 的静电版本对照。
+\end{itemize}
+\end{prereq}
+
 \begin{history}{静磁学的建立}{magnetostatics-history}
 磁石指南早于电学两千年，定量研究却晚于静电学。1820 年 7 月，奥斯特在课堂演示中发现通电导线使磁针偏转；同年 10 月，毕奥与萨伐尔用扭摆测出电流元磁场的定量规律；1820--1825 年，安培以四篇论文建立电流间作用力的完整理论，并提出"分子电流"假说解释磁性起源。1831 年法拉第发现电磁感应，1865 年麦克斯韦把恒定场与感应场统一为一组方程。
 \end{history}
@@ -88,6 +96,10 @@
 \label{eq:div-b-zero}
 \end{equation}
 式~\eqref{eq:div-b-zero} 与安培定理一起构成静磁学的全部方程。它的重要性不止于"没有磁单极"：正因为 $\vecB$ 无散，它才可以写成某个矢量场的旋度，这正是 \cref{sec:vector-potential} 引入矢势的出发点。
+
+\begin{takeaway}
+恒定电流的电流线必须闭合，$\divg\vecJ=0$ 是安培定理自洽的前提；$\divg\vecB=0$ 说明磁场无源、磁感线无头无尾，洛伦兹力不做功，磁场只改变电荷的运动方向。
+\end{takeaway}
 
 % ============================================================
 \section{毕奥--萨伐尔定律}\label{sec:biot-savart}
@@ -196,14 +208,10 @@ B=\frac{\muz NI}{R}\cdot\frac{1}{(5/4)^{3/2}}
 \end{example}
 
 % ============================================================
-\begin{review}{本节要点}{biot-savart-recap}
-\begin{itemize}[nosep,leftmargin=1.4em]
-\item 毕奥--萨伐尔定律 $\diff\vecB=\dfrac{\muz I}{4\pi}\dfrac{\diff\vect{l}\times\vect{R}}{R^{3}}$ 对任意闭合电流成立，是求场的出发点；它已包含 $\divg\vecB=0$。
-\item 积分前先定三件事：电流方向、场点位置、$\diff\vect{l}\times\vect{R}$ 的方向。方向判错是最常见的错误，大小往往反而算得对。
-\item 三个常用结果：无限长直导线 $B=\muz I/2\pi d$；圆环圆心 $B=\muz I/2R$；圆环轴线 $B=\muz IR^{2}/2(R^{2}+z^{2})^{3/2}$。
-\item 量级感：$10\,\si{A}$ 的导线在 $1\,\si{cm}$ 处给出 $2\times10^{-4}\,\si{T}$，是地磁场的数倍。
-\end{itemize}
-\end{review}
+
+\begin{takeaway}
+毕奥--萨伐尔积分对任意闭合电流都成立，方向由 $\diff\vect{l}'\times\unitvec{R}$ 决定，方向判错是最常见的失分点；直导线、圆环、圆环轴线三个结果要记住，并用远场极限校验。
+\end{takeaway}
 
 \section{安培环路定理}\label{sec:ampere-law}
 % ============================================================
@@ -320,6 +328,10 @@ B(r)=\frac{\muz NI}{2\pi r},
 \caption{高斯定理与安培环路定理的对照。两者都是"把通量/环流与源联系起来"的积分定理，但源的张量阶不同，导致对称性要求不同。最后一列提醒：安培定理给出的是环流，不是场；把 $B$ 提出积分号需要额外的对称性论证。}
 \label{tab:gauss-ampere}
 \end{table}
+
+\begin{takeaway}
+安培环路定理只对恒定闭合电流成立，给出的是环流而非场本身；只有对称性允许把 $B$ 提出积分号时才能求场，否则应回到毕奥--萨伐尔积分。
+\end{takeaway}
 
 % ============================================================
 \section{磁矢势与规范}\label{sec:vector-potential}
@@ -439,6 +451,10 @@ A_\phi=\frac{\muz nI a^2}{2\rho}\ (\rho>a).
 
 \textbf{误解三：}$\vecA$ 只是数学工具，没有物理意义。经典力学中它确实只作为中间量出现，但在量子力学中，闭合回路上的相位 $\frac{q}{\hbar}\oint\vecA\cdot\diff\vect{l}$ 直接进入干涉条纹；阿哈罗诺夫--玻姆实验测到的条纹移动，只能由 $\vecA$ 解释。这一点的完整讨论在 \cref{ch:maxwell}。
 \end{warning}
+
+\begin{takeaway}
+$\vecB=\curl\vecA$ 把无散条件变成恒等式；库仑规范 $\divg\vecA=0$ 让三个分量各解一个泊松方程，而 $\vecA$ 仍有 $\grad\chi$ 的规范自由度，$\vecB=0$ 处 $\vecA$ 未必为零；磁通量可用 $\oint\vecA\cdot\diff\vect{l}$ 直接计算。
+\end{takeaway}
 
 % ============================================================
 \section{磁偶极子：多极展开}\label{sec:magnetic-dipole}
@@ -626,14 +642,10 @@ $g\approx2$ 不是小修正，它把"自旋"与"轨道运动"区分开来：自�
 \end{insight}
 
 % ============================================================
-\begin{review}{本节要点}{dipole-recap}
-\begin{itemize}[nosep,leftmargin=1.4em]
-\item 多极展开把 $\vecA$ 按 $R_0/R$ 的幂次展开；磁单极项为零，首项是偶极项 \eqref{eq:a-dip}。判据不是"距离远"，而是 $R_0\ll R$。
-\item 偶极场 \eqref{eq:b-dip} 与电偶极场形式相同（$\vect{p}/\eps_0\leftrightarrow\muz\vect{m}$），但源的构成不同：磁偶极不能拆成两个磁荷。
-\item 三件套：力矩 $\vect{\tau}=\vect{m}\times\vecB$、能量 $U=-\vect{m}\cdot\vecB$、均匀场中合力为零；非均匀场中 $\vecF=\grad(\vect{m}\cdot\vecB)$，条件是 $\vect{m}$ 恒定。
-\item 磁矩是"面电流 $\times$ 面积"的宏观抽象，微观上来自轨道运动与自旋，后者带 $g\approx2$ 的因子。
-\end{itemize}
-\end{review}
+
+\begin{takeaway}
+磁多极展开没有单极项，领头项是偶极，判据是源尺度远小于距离；$\vect{m}=I\vect{S}$，远场按 $1/r^{3}$ 衰减，只有 $r\gg R$ 时偶极近似才可信。力矩、能量与力三件套都由 $\vect{m}$ 与外场决定。
+\end{takeaway}
 
 \section{磁能与电感}\label{sec:magnetic-energy}
 % ============================================================
@@ -798,6 +810,10 @@ M=\frac{\Phi_2}{I_1}=\frac{\muz\pi a_1^{2}a_2^{2}}{2\left(a_1^{2}+d^{2}\right)^{
 地球磁场在磁层尺度上近似为偶极场，式~\eqref{eq:b-dip} 是描述它的最低阶模型；磁层顶的 Chapman--Ferraro 电流、环电流与场向电流（Birkeland 电流）都可以看成"电流片 + 偶极场"的叠加。《空间物理》第 6 章用本章的安培环路定理估计电流片两侧的磁场跃变，用磁偶极矩的扰动解释 $D_{st}$ 指数：环电流增强时，地面赤道磁场按 $\Delta B=\muz\Delta m/(4\pi r^3)$ 下降。借的是三件工具——偶极场公式、安培环路、磁能密度；用它们把卫星测到的磁场与电流体系连起来。
 \end{series}
 
+\begin{takeaway}
+磁场能量储在场里，$W=\frac{1}{2\muz}\int B^{2}\diff V$；电感 $L=2W/I^{2}$ 只由几何与线性介质决定。求磁力前要先分清恒流还是恒磁通，两种情形的力公式差一个符号，量级可直接用场能估算。
+\end{takeaway}
+
 % ============================================================
 \section{静磁镜像法}\label{sec:magnetic-image}
 % ============================================================
@@ -835,6 +851,10 @@ B=\frac{\muz I}{\pi h}=4.0\times10^{-4}\,\si{T}=4\,\si{G},
 \item 若导线垂直于铁磁平面（而不是平行），镜像电流应取什么方向？提示：先写出边界上 $\vecB$ 的对称性。
 \end{enumerate}
 \end{checkpoint}
+
+\begin{takeaway}
+静磁镜像的符号由边界定：理想铁磁体（$\mu\to\infty$）取同向镜像电流，超导体取反向；两种情形下导线受力大小同为 $\muz I^{2}/(4\pi d)$，方向相反，有限 $\mu$ 的镜像略弱。
+\end{takeaway}
 
 % ============================================================
 \begin{summary}

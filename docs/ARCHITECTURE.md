@@ -48,7 +48,7 @@ electrodynamics-textbook/
 
 ## 单一事实源
 
-- 版本号：`src/electrodynamics.sty` 的 `\bookversion`（3.4.0）。README、STATUS、封面、版权页只引用，不另写。
+- 版本号：`src/electrodynamics.sty` 的 `\bookversion`（3.5.0）。README、STATUS、封面、版权页只引用，不另写。
 - 页数/例题数/索引数：`build/report.json`。README 的数字必须与它一致。
 - 版式：`src/electrodynamics.sty`。章节文件不得私自定义字体/颜色/盒子。
 - 章节编号：`src/main.tex` 的 `\input` 顺序。不要改文件名。

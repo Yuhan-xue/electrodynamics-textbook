@@ -1,6 +1,6 @@
 # EPUB 成品
 
-`电动力学_v3.4.0.epub` 是**流式（reflowable）EPUB 3 + MathML**：正文可重排、可检索，公式是可复制的 MathML，47 幅 TikZ 图按图注独立成图。它在 `src/` 的 LaTeX 上重建，不是 PDF 的截图版。
+`电动力学_v3.5.0.epub` 是**流式（reflowable）EPUB 3 + MathML**：正文可重排、可检索，公式是可复制的 MathML，47 幅 TikZ 图按图注独立成图。它在 `src/` 的 LaTeX 上重建，不是 PDF 的截图版。
 
 ## 构建
 
@@ -9,7 +9,7 @@ export PATH=/home/yuhanxue/GitBook/.tools/texlive/2026/bin/x86_64-linux:$PATH
 export FONTCONFIG_FILE=/home/yuhanxue/GitBook/.tools/fontconfig/fonts.conf
 PYTHONPATH=/home/yuhanxue/GitBook/.tools/pylibs python3 scripts/epub/figatlas.py
 PYTHONPATH=/home/yuhanxue/GitBook/.tools/pylibs python3 scripts/epub/build.py
-cp epub/.work/out/electrodynamics-textbook.epub epub/电动力学_v3.4.0.epub
+cp epub/.work/out/electrodynamics-textbook.epub epub/电动力学_v3.5.0.epub
 ```
 
 图集把每幅 TikZ 图单独编译、按内容裁切为 300 dpi PNG；正文转换读取 `src/main.aux` 的标签号，把 `\cref`/`\eqref` 解析成中文编号。`epub/.work/` 是中间产物，不入库。
@@ -23,7 +23,7 @@ cp epub/.work/out/electrodynamics-textbook.epub epub/电动力学_v3.4.0.epub
 
 ## 验收
 
-- `java -jar .../epubcheck.jar epub/电动力学_v3.4.0.epub`：0 fatals / 0 errors / 0 warnings。
+- `java -jar .../epubcheck.jar epub/电动力学_v3.5.0.epub`：0 fatals / 0 errors / 0 warnings。
 - 结构自检：mimetype 首存、manifest/spine 完整、内部链接与图片全部存在。
 - 文本检查：0 个 `??`、0 个未解析 `\命令`、0 个空标题。
 

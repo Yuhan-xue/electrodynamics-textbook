@@ -1,3 +1,14 @@
+## v3.5.0 — 先修表、节要点与数值门禁（2026-12）
+
+### Added
+- 十章章首新增“本章先修”盒，每章 3 条：概念、工具、对照。
+- 68 个“本节要点”盒，覆盖十章每个 section。
+- `tests/numerical_cases.json` 与 `scripts/numerical_check.py`：20 个关键数值/常量复算，已并入 `check.py`。
+
+### Changed
+- 页面 202 → 209 页；PDF/EPUB 更新为 3.5.0。
+- 站点改为自包含：`site/files/` 内置 PDF/EPUB，脱离仓库根也能打开。
+
 # 修改记录
 
 > 本文件记录本教材自生成以来的所有修改。
