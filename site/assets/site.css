@@ -415,3 +415,14 @@ table.data td.num, table.data th.num { text-align: right; }
 .d-basic { background: color-mix(in srgb, var(--k-vector) 14%, transparent); color: var(--k-vector); border-color: color-mix(in srgb, var(--k-vector) 30%, transparent); }
 .d-mid   { background: color-mix(in srgb, var(--energy) 15%, transparent);   color: var(--energy);   border-color: color-mix(in srgb, var(--energy) 32%, transparent); }
 .d-hard  { background: color-mix(in srgb, var(--e-field) 14%, transparent);  color: var(--e-field);  border-color: color-mix(in srgb, var(--e-field) 30%, transparent); }
+
+
+/* 例题筛选 */
+.filters { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1rem 0 1.2rem; }
+.filters input[type="search"], .filters select { font: inherit; padding: .48rem .7rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.filters input[type="search"] { flex: 1 1 20rem; min-width: 12rem; }
+.chips { display: flex; gap: .35rem; flex-wrap: wrap; }
+.chip { font: inherit; font-size: var(--step--1); padding: .32rem .72rem; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink-2); cursor: pointer; }
+.chip:hover { border-color: var(--primary); color: var(--primary); }
+.chip.is-on { background: var(--primary); border-color: var(--primary); color: #fff; }
+.examples-table tr[hidden] { display: none; }
