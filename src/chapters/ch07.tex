@@ -114,7 +114,7 @@
 \[
 I_1=\int_{S_1}\vecJ\cdot\diff\vect{S}=\frac{\rho}{3\tau}\int_0^r s\cdot2\pi s\,\diff s=\frac{2\pi\rho r^3}{9\tau},
 \]
-按 $\oint\vecB\cdot\diff\vect{l}=\muz I_1$ 得 $B=\muz\rho r^2/(9\tau)$，在 $r=\SI{5}{cm}$ 处为 \SI{2.1\times10^{-12}}{T}。但若改用向外鼓出、绕过整个电荷云的球冠 $S_2$ 张成同一条圆环，穿过的传导电流为零，于是 $B=0$。同一条圆环、两个曲面，给出两个答案，这就是缺项的证据。
+按 $\oint\vecB\cdot\diff\vect{l}=\muz I_1$ 得 $B=\muz\rho r^2/(9\tau)$，在 $r=\SI{5}{cm}$ 处为 \SI{3.5\times10^{-13}}{T}。但若改用向外鼓出、绕过整个电荷云的球冠 $S_2$ 张成同一条圆环，穿过的传导电流为零，于是 $B=0$。同一条圆环、两个曲面，给出两个答案，这就是缺项的证据。
 
 \textbf{第四步，补上位移电流。} 把 $\eps_0\partial\vecE/\partial t$ 加进安培定律后，$S_1$ 上的总电流为 $I_1+\eps_0\int_{S_1}\partial\vecE/\partial t\cdot\diff\vect{S}=I_1-I_1=0$，$S_2$ 上的传导电流与位移电流也各自为零，两个曲面终于给出同一个结果 $B=0$。这个结果与球对称性一致：球对称分布不可能支撑一个环向磁场。
 \par
@@ -427,7 +427,7 @@ B=\frac{4\pi\times10^{-7}\times2.5\times10^{2}\times0.020}{2}=\SI{3.1\times10^{-
 \end{equation}
 其中 $\tau_{\eps}$ 称为电荷弛豫时间：介质中自由电荷的分布以 $e^{-t/\tau_{\eps}}$ 衰减。\index{电荷弛豫时间}\index{位移电流!与传导电流比较}
 
-对铜，$\sigma_c=\SI{5.8\times10^{7}}{S/m}$，$\tau_{\eps}=8.85\times10^{-12}/5.8\times10^{7}=\SI{1.5\times10^{-19}}{s}$。在 \SI{50}{Hz} 的工频下 $\omega\tau_{\eps}\approx5\times10^{-17}$，位移电流比传导电流小十七个数量级，完全可以忽略——这就是为什么电路理论中线性的欧姆定律与基尔霍夫定律在低频下足够精确。转折发生在 $\omega\sim1/\tau_{\eps}$，即 $f\sim\SI{1e18}{Hz}$，远在可见光之上：在光频段，金属中的位移电流与传导电流同量级，金属不再表现为良导体，而表现出等离子体般的介电响应（这是金属在紫外波段变得“透明”的原因）。
+对铜，$\sigma_c=\SI{5.8\times10^{7}}{S/m}$，$\tau_{\eps}=8.85\times10^{-12}/5.8\times10^{7}=\SI{1.5\times10^{-19}}{s}$。在 \SI{50}{Hz} 的工频下 $\omega\tau_{\eps}\approx5\times10^{-17}$，位移电流比传导电流小十七个数量级，完全可以忽略——这就是为什么电路理论中线性的欧姆定律与基尔霍夫定律在低频下足够精确。转折发生在 $\omega\sim1/\tau_{\eps}$，即 $f\sim\SI{1e18}{Hz}$，远在可见光之上。可见光频率下铜的 $\omega\tau_{\eps}\sim5\times10^{-4}$，位移电流仍比传导电流小三个量级，金属依旧是良导体——这正是金属在可见光中反射的原因。金属在紫外变得“透明”的转折由等离子体频率 $\omega_p$（铜约 $1.6\times10^{16}$ rad/s）与带间跃迁决定，而不是 $\omega\tau_{\eps}\sim1$。
 
 对绝缘体情况相反。玻璃的 $\sigma_c\sim\SI{1e-12}{S/m}$、$\eps_r\approx3$，$\tau_{\eps}\approx\SI{27}{s}$，工频下 $\omega\tau_{\eps}\sim10^{4}\gg1$，位移电流占主导，这正是“绝缘体不能导通”的定量表述：不是没有电流，而是传导电流小到可以忽略。\Cref{eq:current-ratio} 给出了一个统一的判据：同一个材料在不同频率下可以表现得像导体，也可以表现得像介质，分界由 $\omega\tau_{\eps}$ 决定。
 
@@ -572,7 +572,7 @@ c=\frac{1}{\sqrt{\muz\eps_0}}=\frac{1}{\sqrt{4\pi\times10^{-7}\times8.85\times10
 \begin{equation}
 \vecE\cdot\vecJ
 =\frac{1}{\muz}\vecE\cdot(\curl\vecB)-\eps_0\vecE\cdot\frac{\partial\vecE}{\partial t}
-=-\frac{1}{\muz}\vecB\cdot(\curl\vecE)-\frac{1}{\muz}\divg(\vecE\times\vecB)-\eps_0\vecE\cdot\frac{\partial\vecE}{\partial t}.
+=+\frac{1}{\muz}\vecB\cdot(\curl\vecE)-\frac{1}{\muz}\divg(\vecE\times\vecB)-\eps_0\vecE\cdot\frac{\partial\vecE}{\partial t}.
 \label{eq:poynting-derivation}
 \end{equation}
 再用法拉第定律 $\curl\vecE=-\partial\vecB/\partial t$ 把第一项化为 $-\frac{1}{\muz}\vecB\cdot\partial\vecB/\partial t$，整理得
@@ -657,7 +657,7 @@ S_{\rm in}=\frac{1}{\muz}E_{\rm in}B_{\rm in}
 \par
 
 \par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
-这个例子给出两个反直觉但重要的结论。第一，能量并不“在导线里”传输：间隙中的能流密度高达 $10^6\,\si{W/m^2}$，而导体内部的能流只有几 $\si{W/m^2}$，且方向指向轴线——它的作用是抵消导体中的焦耳损耗。第二，能流与电压、电流的乘积直接对应：$P=VI$ 不是一个“电路公式”，而是坡印廷矢量在间隙截面上积分的结果。把电池与电阻用导线连接起来时，能量沿导线外部的空间从电池流向电阻，导线只起引导场的作用。极限检查：$b\to a$（间隙趋于零）时 $V$ 固定要求 $\lambda\to0$，$S$ 趋于零，因为间隙截面趋于零而功率仍为 $VI$——此时 $\lambda$ 与间隙宽度的比值保持有限，$P$ 不变。
+这个例子给出两个反直觉但重要的结论。第一，能量并不“在导线里”传输：间隙中的能流密度高达 $10^6\,\si{W/m^2}$，而导体内部的能流只有几 $\si{W/m^2}$，且方向指向轴线——它的作用是抵消导体中的焦耳损耗。第二，能流与电压、电流的乘积直接对应：$P=VI$ 不是一个“电路公式”，而是坡印廷矢量在间隙截面上积分的结果。把电池与电阻用导线连接起来时，能量沿导线外部的空间从电池流向电阻，导线只起引导场的作用。极限检查：$b\to a$（间隙趋于零）时 $\ln(b/a)\to0$，$\lambda\propto1/\ln(b/a)\to\infty$，固定 $r$ 处 $S\to\infty$；但积分功率仍是 $VI$——功率有限、截面趋零，能流密度必然发散。
 \par
 
 \subsection{用能量方法求力}
@@ -779,27 +779,29 @@ $T_{ij}=\eps_0(E_iE_j-\frac{1}{2}\delta_{ij}E^2)+\frac{1}{\muz}(B_iB_j-\frac{1}{
 \end{example}
 
 \par\smallskip\noindent\textbf{解：}\hspace{0.3em}\ignorespaces
-\textbf{第一步，能量密度与能流。} $\langle u\rangle=\frac{1}{2}\eps_0E_0^2+\frac{1}{2}\frac{B_0^2}{\muz}$，由 $B_0=E_0/c$ 与 $c^2=1/(\muz\eps_0)$ 得 $\frac{1}{2}B_0^2/\muz=\frac{1}{2}\eps_0E_0^2$，故
+\textbf{第一步，能量密度与能流。} $E_0$ 是峰值，周期平均为 $\langle E^2\rangle=E_0^2/2$。于是
 \[
-\langle u\rangle=\eps_0E_0^2=8.85\times10^{-12}\times10^{8}=\SI{8.9\times10^{-4}}{J/m^3},
+\langle u\rangle=\frac{1}{4}\eps_0E_0^2+\frac{1}{4}\frac{B_0^2}{\muz}
+=\frac{1}{2}\eps_0E_0^2
+=8.85\times10^{-12}\times10^{8}/2=\SI{4.4\times10^{-4}}{J/m^3},
 \]
 \[
-\langle S\rangle=\frac{\langle E^2\rangle}{\muz c}=\eps_0cE_0^2\approx3.0\times10^{8}\times8.9\times10^{-4}=\SI{2.7\times10^{5}}{W/m^2}.
+\langle S\rangle=\frac{\langle E^2\rangle}{\muz c}=\frac{1}{2}\eps_0cE_0^2\approx3.0\times10^{8}\times4.4\times10^{-4}=\SI{1.3\times10^{5}}{W/m^2}.
 \]
 \textbf{第二步，应力张量。} $E_z=B_z=0$，$E^2=E_0^2\cos^2$、$B^2=B_0^2\cos^2$，于是
 \[
 T_{zz}=-\frac{1}{2}\eps_0E^2-\frac{1}{2}\frac{B^2}{\muz}=-(u_E+u_B)=-u ,
 \]
-周期平均后 $\langle T_{zz}\rangle=-\langle u\rangle=-\SI{8.9\times10^{-4}}{Pa}$。负号表示“拉力”：场把包围它的界面沿 $-z$ 方向拉，或者说，场沿 $+z$ 方向对前方物体施加压力。
+周期平均后 $\langle T_{zz}\rangle=-\langle u\rangle=-\SI{4.4\times10^{-4}}{Pa}$。负号表示“拉力”：场把包围它的界面沿 $-z$ 方向拉，或者说，场沿 $+z$ 方向对前方物体施加压力。
 \textbf{第三步，辐射压强。} 完全吸收面上，单位面积受到的力为 $|\langle T_{zz}\rangle|$，故
 \[
-p_{\rm abs}=\langle u\rangle=\frac{\langle S\rangle}{c}=\SI{8.9\times10^{-4}}{Pa}.
+p_{\rm abs}=\langle u\rangle=\frac{\langle S\rangle}{c}=\SI{4.4\times10^{-4}}{Pa}.
 \]
-若面是理想反射面，入射与反射的动量流都会反转，压强加倍：$p_{\rm refl}=2\langle u\rangle=\SI{1.8\times10^{-3}}{Pa}$。
+若面是理想反射面，入射与反射的动量流都会反转，压强加倍：$p_{\rm refl}=2\langle u\rangle=\SI{8.8\times10^{-4}}{Pa}$。
 \par
 
 \par\smallskip\noindent\textbf{讨论：}\hspace{0.3em}\ignorespaces
-$\langle T_{zz}\rangle=-\langle u\rangle$ 与“光子气体”的物态方程 $p=u/3$ 不同：平面波是单向的，动量只沿一个方向输运，故沿传播方向的应力为 $-u$ 而非 $-u/3$；只有各向同性的辐射场（黑体辐射）才有 $p=u/3$。数值上，$10^{4}\,\si{V/m}$ 对应约 $2.7\times10^{5}\,\si{W/m^2}$，比太阳常数（\SI{1.36}{kW/m^2}）大两个量级，这样的光压仍只有 \SI{1e-3}{Pa} 量级，这就是为什么光压实验必须用极轻的反射膜或扭秤。极限检查：$E_0\to0$ 时压强趋于零；若波斜入射，应把 $\vect{S}$ 的垂直分量乘以 $\cos\theta$，压强降为 $u\cos^2\theta$。
+$\langle T_{zz}\rangle=-\langle u\rangle$ 与“光子气体”的物态方程 $p=u/3$ 不同：平面波是单向的，动量只沿一个方向输运，故沿传播方向的应力为 $-u$ 而非 $-u/3$；只有各向同性的辐射场（黑体辐射）才有 $p=u/3$。数值上，$10^{4}\,\si{V/m}$ 对应约 $1.3\times10^{5}\,\si{W/m^2}$，比太阳常数（\SI{1.36}{kW/m^2}）大两个量级，这样的光压仍只有 \SI{1e-3}{Pa} 量级，这就是为什么光压实验必须用极轻的反射膜或扭秤。极限检查：$E_0\to0$ 时压强趋于零；若波斜入射，应把 $\vect{S}$ 的垂直分量乘以 $\cos\theta$，压强降为 $u\cos^2\theta$。
 \par
 
 \subsection{静场中的隐藏角动量}
@@ -1107,7 +1109,7 @@ t_r=t-\frac{|\vecr-\vecr'|}{c}
 
 \textbf{2.} $I_D=\eps_0A\diff E/\diff t=\eps_0A(\diff V/\diff t)/d$。代入得 $I_D=8.85\times10^{-12}\times2.0\times10^{-2}\times1.0\times10^{6}/2.0\times10^{-3}=\SI{8.9\times10^{-5}}{A}$。也可以先算 $C=\eps_0A/d=\SI{8.9\times10^{-11}}{F}$，再算 $I_D=C\diff V/\diff t$，结果相同。
 
-\textbf{3.} $\divg\vecJ=\partial_x(kx)=k$，而 $-\partial\rho/\partial t=k$，故 $\divg\vecJ+\partial\rho/\partial t=2k\neq0$（$k\neq0$ 时）。这是因为题目所给 $\vecJ$ 与 $\rho$ 各自独立给出，没有耦合。若把 $\rho$ 改为 $\rho=\rho_0-kt/2$ 与 $\vecJ=(kx/2,0,0)$，则 $\divg\vecJ=k/2=-\partial\rho/\partial t$，满足连续性方程。
+\textbf{3.} $\divg\vecJ=\partial_x(kx)=k$，而 $\partial\rho/\partial t=-k$，故 $\divg\vecJ+\partial\rho/\partial t=k-k=0$，题给表达式满足连续性方程，无需修改。
 
 {\sloppy \textbf{4.} 平均能流 $\langle S\rangle=\frac{1}{2}\eps_0cE_0^2$，故 $E_0=\sqrt{2\langle S\rangle/(\eps_0c)}=\sqrt{2\times1360/(8.85\times10^{-12}\times3.0\times10^{8})}=\SI{1.0\times10^{3}}{V/m}$，$B_0=E_0/c=\SI{3.4\times10^{-6}}{T}$。\par}
 
@@ -1119,7 +1121,7 @@ t_r=t-\frac{|\vecr-\vecr'|}{c}
 
 \textbf{8.} 要求 $\vecA_2-\vecA_1=(-B_0y,\,-B_0x,\,0)=\grad\Lambda$，故 $\partial_x\Lambda=-B_0y$、$\partial_y\Lambda=-B_0x$，得 $\Lambda=-B_0xy$。两者散度：$\divg\vecA_1=\partial_y(B_0x)=0$，$\divg\vecA_2=\partial_x(-B_0y)=0$，故都在库仑规范内。$\Lambda=-B_0xy$ 满足 $\lap\Lambda=0$，这正说明库仑规范内仍有残余自由度（相差一个调和函数的梯度）。
 
-\textbf{9.} 完全反射面上 $p=2\langle S\rangle/c=2\times1360/(3.0\times10^{8})=\SI{9.1\times10^{-6}}{Pa}$，$F=pA=9.1\times10^{-6}\times1.0\times10^{3}=\SI{9.1\times10^{-3}}{N}$，$a=F/m=\SI{9.1\times10^{-4}}{m/s^2}$。与太阳引力加速度之比为 $9.1\times10^{-4}/5.9\times10^{-3}=0.15$，光压只有引力的 $15\%$。要超过引力需 $2\langle S\rangle(A/m)/c>g_\odot$，即 $A/m>g_\odot c/(2\langle S\rangle)=5.9\times10^{-3}\times3.0\times10^{8}/(2\times1360)=\SI{6.5\times10^{2}}{m^2/kg}$。实际太阳帆的面质比已达 $10^{4}\,\si{m^2/kg}$ 量级，故可以借光压加速。
+\textbf{9.} 完全反射面上 $p=2\langle S\rangle/c=2\times1360/(3.0\times10^{8})=\SI{9.1\times10^{-6}}{Pa}$，$F=pA=9.1\times10^{-6}\times1.0\times10^{3}=\SI{9.1\times10^{-3}}{N}$，$a=F/m=\SI{9.1\times10^{-4}}{m/s^2}$。与太阳引力加速度之比为 $9.1\times10^{-4}/5.9\times10^{-3}=0.15$，光压只有引力的 $15\%$。要超过引力需 $2\langle S\rangle(A/m)/c>g_\odot$，即 $A/m>g_\odot c/(2\langle S\rangle)=5.9\times10^{-3}\times3.0\times10^{8}/(2\times1360)=\SI{6.5\times10^{2}}{m^2/kg}$。实际太阳帆的面质比约 $1$--$10\,\si{m^2/kg}$，光压加速度只有太阳引力的百分之一量级；要压过引力需 $6.5\times10^{2}\,\si{m^2/kg}$，仍是轻质概念设计的目标。
 
 \textbf{10.} 间隙中 $\vecE=\frac{\lambda}{2\pi\eps_0r}\unitvec{r}$、$\vecB=B\unitvec{z}$，动量密度 $\vect{g}=\eps_0\vecE\times\vecB=-\frac{\lambda B}{2\pi r}\unitvec{\phi}$，角动量密度 $\vect{l}=\vecr\times\vect{g}=-\frac{\lambda B}{2\pi}\unitvec{z}$（与 $r$ 无关）。单位长度总角动量
 \[

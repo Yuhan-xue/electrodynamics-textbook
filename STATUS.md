@@ -1,10 +1,10 @@
 # 状态
 
-版本：3.6.3（第三版 · 先修表 + 节要点 + 流式 MathML EPUB）
+版本：3.6.4（第三版 · 先修表 + 节要点 + 流式 MathML EPUB + 全章物理审校）
 分支：`master`
 基线：v2.16（`archive/v2/`，187 页）
-最近构建：209 页，2,289,462 B，SHA-256 `3ba93bb863a521d8b4795fdb9f0a2796454ee216496bc73fc9acf6f50fd5868d`
-EPUB：2,222,349 B，SHA-256 `ff3bd066ce3f0b7803a9de7b001781946221fb05283b3285f6268aa0d64a6387`
+最近构建：209 页，2,290,314 B，SHA-256 `dda135de1376047004ffe28775b2aff313d4707a53ab6ebfd64fc71a03e0a59d`
+EPUB：2,222,735 B，SHA-256 `c4cad185545b0b3e8207741f128fa121a3faa161c7ae9ec7b3266c6861959611`
 
 ## 已完成
 
@@ -23,13 +23,15 @@ EPUB：2,222,349 B，SHA-256 `ff3bd066ce3f0b7803a9de7b001781946221fb05283b3285f6
 - [x] 3.6.0 站点部署包 `dist/electrodynamics-site-v3.6.0.zip`（4.5 MB，14 个文件），已挂 Release。
 - [x] 质量门禁全绿：0 错误、0 未定义引用、0 重复标签、0 缺字、0 Overfull；`voice_check.py` 0 failure。
 - [x] 3.6.3 物理审校：第 8 章 15 项、第 9 章 9 项，全部修正并复核；勘误台账 E-016–E-023。
-- [x] PDF/EPUB 文件名、封面、书名页、版权页统一带 3.6.3。
+- [x] 3.6.4 全章物理审校：第 1–7、10 章共 33 项修正，勘误台账 E-024–E-029；第 8、9 章 24 项保留在 E-016–E-023。
+- [x] PDF/EPUB 文件名、封面、书名页、版权页统一带 3.6.4。
 
 ## 待办
 
-- [x] 3.6.3 站点例题页新增“随机抽一题”：按当前筛选随机高亮并跳转，适合自测。
-- [x] 3.6.3 站点已部署到 Portal 密码页：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362 。对外分发前需确认原书授权（见 LICENSE）。
-- [x] 3.6.3 Release 已发布：http://zsyq.hxlab.tech:3000/yuhanxue/electrodynamics-textbook/releases/tag/v3.6.3 （PDF/EPUB/站点包，SHA 已复核）。
+- [x] 3.6.4 站点例题页新增“随机抽一题”：按当前筛选随机高亮并跳转，适合自测。
+- [x] 3.6.4 站点已部署到 Portal 密码页：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362 。对外分发前需确认原书授权（见 LICENSE）。
+- [x] 3.6.4 全章审校：第 1–7、10 章 33 项修正；勘误 E-024–E-029；PDF 209 页/EPUB 2.22 MB。
+- [x] 3.6.4 Release 已发布：http://zsyq.hxlab.tech:3000/yuhanxue/electrodynamics-textbook/releases/tag/v3.6.4 （PDF/EPUB/站点包，SHA 已复核）。
 - [-] 100 道例题全量答案 JSON：不纳入路线。多数是解析推导，强行 JSON 化会丢结构；20 个可复算结果已进门禁，答案以书内为准。
 - [-] 旧版 Kindle 的 MathML 回退：无设备可测，不纳入本轮；EPUB 已在 Thorium/Calibre 验证。
 

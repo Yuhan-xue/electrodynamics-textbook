@@ -323,7 +323,7 @@ f=-\frac{\lambda^2}{2\pi\eps_0\left(d-R^2/d\right)}
 =-\frac{\lambda^2d}{2\pi\eps_0\left(d^2-R^2\right)}
 =-1.9\times10^{-5}\ \si{N/m},
 \]
-指向柱轴。与平面情形的 $-\lambda^2/(2\pi\eps_0\cdot2d)=-1.8\times10^{-5}$ N/m 几乎相同——因为 $d\gg R$ 时圆柱在源附近近似为平面。
+指向柱轴。平面情形为 $-\lambda^2/(4\pi\eps_0d)=-9.0\times10^{-6}$ N/m，圆柱结果约为它的 2.1 倍；$d/R=5$ 还不够大，镜像被柱面拉得更近。
 
 柱面面密度由 $E_\rho(R)=-\partial\phi/\partial\rho$ 算出：
 \begin{equation}
@@ -564,7 +564,7 @@ P_l(\cos\gamma)=\frac{4\pi}{2l+1}\sum_{m=-l}^{l}Y_{lm}(\theta,\varphi)Y^*_{lm}(\
 \sigma(\varphi)=2\eps_0E_0\cos\varphi .
 \label{eq:cyl-transverse-sigma}
 \end{equation}
-与球面的 $3E_0$ 相比，增强因子从 3 降到 2。这个差别只取决于垂直于场的截面维数：二维圆是 2，三维球是 3，一般地增强因子等于截面维数。
+与球面的 $3E_0$ 相比，增强因子从 3 降到 2。圆截面柱给 2、球给 3；截面越扁或越尖，增强因子越大，没有上限——椭圆柱端部可达 $1+a/b$，刃口尖端更甚。
 
 \subsection{柱坐标（三维）：贝塞尔函数}\label{sec:bessel}
 
@@ -856,7 +856,7 @@ Q_{zz}=\int\left(3z'^2-r'^2\right)\sigma\dd S=-\int\rho'^2\sigma\dd S
 \]
 代入得 $\dfrac{1}{4\pi\eps_0}\dfrac{Q_{zz}}{2z^3}=-\dfrac{QR^2}{16\pi\eps_0z^3}$，与式 \eqref{eq:disk-multipole} 一致。
 
-数值：$Q=\SI{1.0}{nC}$、$R=\SI{3.0}{cm}$、$z=\SI{30}{cm}$ 时，单极项 $29.96$ V，四极项 $-0.075$ V，相对修正 $-0.25\%$；若换成同样总电荷、同样半径的细圆环，$Q_{zz}=-QR^2=-4.5\times10^{-13}\ \si{C\cdot m^2}$，是圆盘的两倍，因为全部电荷都落在 $\rho'=R$ 处。
+数值：$Q=\SI{1.0}{nC}$、$R=\SI{3.0}{cm}$、$z=\SI{30}{cm}$ 时，单极项 $29.96$ V，四极项 $-0.075$ V，相对修正 $-0.25\%$；若换成同样总电荷、同样半径的细圆环，$Q_{zz}=-QR^2=-9.0\times10^{-13}\ \si{C\cdot m^2}$，是圆盘的两倍，因为全部电荷都落在 $\rho'=R$ 处。
 
 高两阶的项可以顺手校验。展开 $\sqrt{R^2+z^2}=z\left(1+\frac{R^2}{2z^2}-\frac{R^4}{8z^4}+\frac{R^6}{16z^6}-\cdots\right)$，圆盘电势的下一项是 $+\dfrac{QR^4}{32\pi\eps_0z^5}$；而 $z^{-4}$ 项必须缺失——它对应八极矩（$l=3$），圆盘关于中平面 $z=0$ 反射对称，奇阶矩全为零。$z^{-5}$ 项来自十六极矩（$l=4$），与单极项之比为 $(R/z)^4/8$，上述数值下是 $1.25\times10^{-5}$，即 $3.7\times10^{-4}$ V，比四极修正又小两个量级。
 
@@ -949,7 +949,7 @@ $1/k^2$ 的逆变换正是库仑核，与 $\lap(1/r)=-4\pi\delta^{(3)}$ 是同�
 -\frac{1}{4\pi}\oint_S\phi(\vecr')\frac{\partial G_D}{\partial n'}\dd S'.
 \label{eq:green-dirichlet}
 \end{equation}
-第二项中的 $-\partial G_D/\partial n'$ 正是边界上的感应电荷面密度：边界如何"分摊"给定的电势，全由它决定。
+第二项的核 $-\partial G_D/\partial n'$ 决定边界上的感应电荷面密度：边界如何"分摊"给定的电势，全由它决定。
 
 \textbf{互易性。}$\lap$ 是自伴算符，把 \cref{eq:green-identity} 的场点与源点对调不会改变左边的值，故
 \begin{equation}
@@ -963,7 +963,7 @@ G(\vecr,\vecr')=G(\vecr',\vecr),
 G_D(\vecr,\vecr')=\frac{1}{|\vecr-\vecr'|}-\frac{1}{|\vecr-\vecr''|},\qquad \vecr''=(x',y',-z').
 \label{eq:green-halfspace}
 \end{equation}
-平面上两项相等，$G_D|_S=0$。把它代入 \cref{eq:green-dirichlet}，面项给出的正是 \cref{ex:image-plane} 的感应电荷分布：镜像法与格林函数法在半空间上逐点重合（习题 4.9）。
+平面上两项相等，$G_D|_S=0$。把它代入 \cref{eq:green-dirichlet}，核 $-\partial G_D/\partial n'$ 给出的正是 \cref{ex:image-plane} 的感应电荷分布：镜像法与格林函数法在半空间上逐点重合（习题 4.9）。
 
 \textbf{Neumann 条件}不能取 $\partial G_N/\partial n'|_S=0$。把 \cref{eq:green-def} 在 $V$ 上积分并用高斯定理，
 \begin{equation}
@@ -1216,9 +1216,9 @@ $n$ 很大时正负项两两相消，通项按 $1/n^2$ 衰减，级数一致收�
 \[
 \phi=\sum_{n\ \text{odd}}\frac{4V_0}{n\pi\sinh(n\pi a/b)}\sinh\frac{n\pi x}{b}\sin\frac{n\pi y}{b}.
 \]
-$a=b$、$V_0=\SI{100}{V}$、中心点 $(a/2,b/2)$：首项 $25.4$ V，次项 $-0.38$ V，第三项 $0.001$ V，合计 $25.0$ V，约为 $V_0/4$。
+$a=b$、$V_0=\SI{100}{V}$、中心点 $(a/2,b/2)$：首项 $25.4$ V，次项 $-0.38$ V，第三项 $0.0099$ V，合计 $25.0$ V，约为 $V_0/4$。
 
-\textbf{4.5} $\phi=-E_0\left(\rho-R^2/\rho\right)\cos\varphi$，$\sigma=2\eps_0E_0\cos\varphi$，最大场强 $E_{\max}=2E_0$（在迎风与背风两点）。导体球是 $3E_0$：增强因子恰等于垂直于外场的空间维数（柱面 2、球面 3）。
+\textbf{4.5} $\phi=-E_0\left(\rho-R^2/\rho\right)\cos\varphi$，$\sigma=2\eps_0E_0\cos\varphi$，最大场强 $E_{\max}=2E_0$（在迎风与背风两点）。导体球是 $3E_0$：圆截面柱为 2、球为 3；截面越尖，增强越大，不存在只由维数决定的一般规律。
 
 \textbf{4.6} 系数 $A_n=2V_0/\left[x_{0n}J_1(x_{0n})\right]$，$A_1=160.2$ V、$A_2=-106.5$ V。轴线上
 \[
@@ -1268,7 +1268,7 @@ A_n=\frac{2V_0}{a^2J_3^2(x_{2n})}\int_0^a\rho\left(\frac{\rho}{a}\right)^2J_2\!\
 U_{12}=\frac{q_1q_2}{4\pi\eps_0}\left[\frac1d-\frac{1}{\sqrt{d^2+4h^2}}\right],\qquad
 F_{12}=\frac{q_1q_2}{4\pi\eps_0}\left[\frac{1}{d^2}-\frac{d}{\left(d^2+4h^2\right)^{3/2}}\right].
 \]
-方括号恒为正，同号电荷的排斥被板"削弱"了；$d\gg h$ 时方括号 $\to 6h^2/d^2$，修正按 $h^2/d^2$ 衰减，力的修正是 $6h^2/d^4$。两块镜像是同一根板的两处感应，不是独立自由度，把 $U_{12}$ 再除以二会重复扣除自能，结果就错了。
+方括号恒为正，同号电荷的排斥被板"削弱"了；$d\gg h$ 时势的方括号 $\to 2h^2/d^3$，力的方括号 $\to 6h^2/d^4$，相对修正按 $h^2/d^2$ 衰减。两块镜像是同一根板的两处感应，不是独立自由度，把 $U_{12}$ 再除以二会重复扣除自能，结果就错了。
 
 \begin{warning}{第 4 章常见误区}{ch4-pitfalls}
 \begin{enumerate}[nosep]

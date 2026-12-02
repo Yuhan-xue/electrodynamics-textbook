@@ -8,6 +8,7 @@
 | 3.1.0 | 2026-12 | PDF | 197 | 2,176,522 B | `9dfbab37734f50d6` | 紧凑排版：10pt / 1.06 行距，275 → 197 页；3.0 宽松版保留 |
 | 3.2.0 | 2026-12 | PDF | 202 | — | `bcc9dcf…` | 人味改写：十章换场景化开头与短段落，新增 `docs/VOICE.md` |
 | 3.3.0 | 2026-12 | PDF | 201 | 2,231,930 B | `ae0673e07435f883` | 公式速查表压到 2 页；索引改拼音序；配套站升级 |
+| 3.6.4 | 2026-12 | PDF + EPUB | 209 | PDF 2,290,314 B；EPUB 2,222,735 B | PDF `dda135de13760470`；EPUB `c4cad185545b0b3e` | 全章物理审校：33 项修正；勘误 E-024–E-029 |
 | 3.4.0 | 2026-12 | PDF + EPUB | 202 | PDF 2,235,178 B；EPUB 2,210,815 B | PDF `dc6d3db1f9e7a28c`；EPUB `effe3d222290f8f4` | 章前依赖表；流式 MathML EPUB；仓库地图与发布台账 |
 
 ## 3.4.0 交付清单
@@ -52,6 +53,15 @@
 - EPUB：`epub/电动力学_v3.6.2.epub`，2,221,787 B，SHA-256 `16e224c0a7ee6bc4e6c685262b3e3fdbb8cf74e174ee369e6d022c080c5239ad`；含无障碍元数据。
 - 变更：PDF 四编书签补全；EPUB 无障碍元数据。
 - 站点包：`dist/electrodynamics-site-v3.6.2.zip`，4,537,221 B，SHA-256 `0a8d7e51e1bd2ec529bf62b683f3c0b44e61eaf04e331902a7d27458ed12914b`。
+
+## 3.6.4（2026-12）
+
+- PDF：`pdf/电动力学_v3.6.4.pdf`，209 页，2,290,314 B，SHA-256 `dda135de1376047004ffe28775b2aff313d4707a53ab6ebfd64fc71a03e0a59d`。
+- EPUB：`epub/电动力学_v3.6.4.epub`，2,222,735 B，SHA-256 `c4cad185545b0b3e8207741f128fa121a3faa161c7ae9ec7b3266c6861959611`；EPUBCheck 5.2.1 0/0/0/0。
+- 内容：第 1–7、10 章全章物理审校，33 项修正；第 8、9 章此前 24 项修正保留。勘误台账累计 29 条。
+- 站点包：`dist/electrodynamics-site-v3.6.4.zip`，4,543,067 B，SHA-256 `9a69f90fa4ac399093376c3896b123b0754d51b1c7d5f2871bb1ce434d36169c`；14 个文件。
+- 站点：`site/files/electrodynamics_v3.6.4.pdf|.epub`，例题索引 100 条同步指向 3.6.4，勘误页 29 条。
+- 门禁：`python3 scripts/check.py` PASS 0 failure；0 undefined / 0 Overfull / 0 缺字 / 0 `??`。
 
 ## 3.6.3（2026-12）
 - PDF：`pdf/电动力学_v3.6.3.pdf`，209 页，2,289,462 B，SHA-256 `3ba93bb863a521d8b4795fdb9f0a2796454ee216496bc73fc9acf6f50fd5868d`。
