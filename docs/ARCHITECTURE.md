@@ -27,9 +27,11 @@ electrodynamics-textbook/
 │   ├── stats.py              生成 build/report.json
 │   ├── check.py              硬门禁
 │   ├── pinyin_index.py       拼音排序键
-│   └── export_site.py        从 PDF 书签 + 统计生成站点数据
+│   ├── export_site.py        从 PDF 书签 + 统计生成站点数据
+│   └── build_epub.py         从 PDF 生成固定版式 EPUB
 │   └── check/                分项检查（可选）
-├── pdf/                      构建产物（发布版本入库）
+├── pdf/                      当前发布 PDF（入库）
+├── epub/                     当前发布 EPUB 与构建说明（入库）
 ├── build/                    中间统计（git 忽略）
 ├── archive/v2/               v2 基线（只读）
 └── site/                     PDF 阅读器配套站（数据脚本生成）
@@ -40,12 +42,13 @@ electrodynamics-textbook/
 1. `latexmk -xelatex` 第一遍：生成 `.aux/.toc/.idx`。
 2. `scripts/pinyin_index.py`：把 `main.idx` 的排序键改成拼音秩，输出 `main.pinyin.idx`；`makeindex -o main.ind main.pinyin.idx` 生成拼音序 `.ind`。
 3. `latexmk -xelatex` 第二遍：目录、交叉引用、索引稳定。
-4. 复制 `src/main.pdf` → `pdf/electrodynamics_v<version>.pdf`（版本号读自 `\bookversion`）。
+4. 复制 `src/main.pdf` → `pdf/电动力学_v<version>.pdf`（版本号读自 `\bookversion`）。
 5. `stats.py` 统计页数/字数/环境数/标签数 → `build/report.json`。
+6. 需要 EPUB 时：`python3 scripts/build_epub.py --pdf pdf/电动力学_v<version>.pdf --out epub/电动力学_v<version>.epub`；EPUB 只从 PDF 生成，不读 LaTeX。
 
 ## 单一事实源
 
-- 版本号：`src/electrodynamics.sty` 的 `\bookversion`（3.3.0）。README、STATUS、封面、版权页只引用，不另写。
+- 版本号：`src/electrodynamics.sty` 的 `\bookversion`（3.4.0）。README、STATUS、封面、版权页只引用，不另写。
 - 页数/例题数/索引数：`build/report.json`。README 的数字必须与它一致。
 - 版式：`src/electrodynamics.sty`。章节文件不得私自定义字体/颜色/盒子。
 - 章节编号：`src/main.tex` 的 `\input` 顺序。不要改文件名。
@@ -57,12 +60,18 @@ electrodynamics-textbook/
 |---|---|
 | `src/chapters/*.tex`、`src/appendices/*.tex`、`src/frontmatter/*.tex` | 手改 |
 | `src/main.tex`、`src/electrodynamics.sty` | 手改（lead 审批） |
-| `src/main.pdf`、`pdf/*.pdf` | 生成，不入库 |
+| `src/main.pdf` | 生成，不入库 |
+| `pdf/*.pdf`、`epub/*.epub` | 生成，发布版本入库 |
 | `build/report.json` | 生成，不入库 |
 | `site/book-data.js` | 由 `scripts/export_site.py` 生成，入库 |
+| `epub/README.md` | 手维护 |
 | `site/*.html`、`site/assets/*` | 手维护（PDF 阅读器配套页），入库 |
 | `archive/v2/*` | 只读 |
 
 ## 站点
 
 `site/` 是 PDF 阅读器配套站：首页、阅读、路线、公式速查、单位换算、勘误六个静态页。页面壳与样式是手维护的；目录/页数/例题数由 `python3 scripts/export_site.py` 从 PDF 书签和 `build/report.json` 生成到 `site/book-data.js`，不要手改这个数据文件。
+
+## EPUB
+
+`epub/` 只放固定版式 EPUB 3 与说明。EPUB 由 `scripts/build_epub.py` 从当前 PDF 逐页生成：202 个页面 XHTML、202 张 JPEG、封面、PDF 书签目录、页码表；构建末尾自检 mimetype/manifest/spine/链接/图片。它不替代 PDF：公式不可复制、不能重排，Kindle 系支持有限。流式 MathML EPUB 仍列为待办。

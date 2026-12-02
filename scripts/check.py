@@ -141,8 +141,8 @@ def main() -> int:
             warn(f"README.md does not mention version {ver}")
         if ver not in status:
             warn(f"STATUS.md does not mention version {ver}")
-        if not (ROOT / "pdf" / f"electrodynamics_v{ver}.pdf").exists():
-            warn(f"pdf/electrodynamics_v{ver}.pdf missing")
+        if not (ROOT / "pdf" / f"电动力学_v{ver}.pdf").exists():
+            warn(f"pdf/电动力学_v{ver}.pdf missing")
 
     # --- report ---
     print(f"pages={pages} labels={labels} cref={crefs} index={index} examples={examples} series={series}")

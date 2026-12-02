@@ -8,15 +8,16 @@
 
 | 项目 | 内容 |
 |---|---|
-| PDF | [`pdf/electrodynamics_v3.3.0.pdf`](pdf/electrodynamics_v3.3.0.pdf)（201 页，2.23 MB，紧凑排版 · 人味改写） |
+| PDF | [`pdf/电动力学_v3.4.0.pdf`](pdf/电动力学_v3.4.0.pdf)（202 页，2.24 MB，紧凑排版 · 人味改写） |
+| EPUB | [`epub/电动力学_v3.4.0.epub`](epub/电动力学_v3.4.0.epub)（固定版式，202 页，约 62 MiB；平板/Apple Books/Thorium） |
 | 规模 | 10 章 + 10 个附录（A–J），四编；正文 162 页，附录 21 页，索引 4 页 |
-| 版本 | 3.3.0（2026 年 12 月，第三版 · 人味改写） |
-| 排版 | 10pt 正文、1.06 行距、1.65–1.95 cm 页边距；3.0 宽松版（275 页）保留 |
+| 版本 | 3.4.0（2026 年 12 月，第三版 · 人味改写 + 固定版式 EPUB） |
+| 排版 | 10pt 正文、1.06 行距、1.65–1.95 cm 页边距；3.0 宽松版（275 页）存档 |
 | 源文件 | [`src/main.tex`](src/main.tex) |
 | 版式 | [`src/electrodynamics.sty`](src/electrodynamics.sty) |
 | 基线 | v2.16（187 页）存档于 [`archive/v2/`](archive/v2/) |
 | 构建统计 | [`build/report.json`](build/report.json)：页数、字节、SHA-256、例题/图/索引计数 |
-| 校验值 | SHA-256 `ae0673e07435f883271613496500fd2d5f99311c898adecb569c81dda43ce7c7` |
+| 校验值 | PDF SHA-256 `dc6d3db1f9e7a28cedea597bc8a527ac5319211860c1fb9ab674dd00b7d53c9f`；EPUB 见 `docs/RELEASES.md` |
 
 ## 这本书解决什么问题
 
@@ -49,7 +50,7 @@
 
 | 指标 | 第三版实际 |
 |---|---|
-| 全书 | 201 页（前置 14 页、十章正文、附录 A–J、索引 4 页） |
+| 全书 | 202 页（前置 15 页、十章正文、附录 A–J、索引 4 页） |
 | 例题 | 100 道，全部可复算，带讨论或极限检查 |
 | 定理/定义 | 40 条定理 + 27 条定义，编号并可交叉引用 |
 | 图/表 | 48 幅 TikZ 图、42 张表；图注含坐标、单位、参数、结论 |
@@ -57,6 +58,7 @@
 | 索引 | 501 条，按拼音排序，两栏排布 |
 | 交叉引用 | 737 处 `\cref`/`\eqref`；无手写“第 N 章”导航 |
 | 跨书接口 | 12 个“丛书接口”盒，指向丛书其余五本的具体章节 |
+| 章节依赖 | “三条阅读路线”页的十行先修/产出表，支持跳读 |
 | 质量门禁 | 0 编译错误、0 未定义引用、0 重复标签、0 缺字、0 Overfull |
 
 质量不是口号：`scripts/check.py` 把上表变成可执行的门禁，`docs/QA.md` 规定抽页与视觉检查。
@@ -79,7 +81,8 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 产物：
 
-- `pdf/electrodynamics_v3.3.0.pdf`
+- `pdf/电动力学_v3.4.0.pdf`
+- `epub/电动力学_v3.4.0.epub`（可选；`python3 scripts/build_epub.py`）
 - `build/report.json`（页数、字节、SHA-256、环境计数）
 
 本机 TeX Live 路径与字体配置见 `docs/ARCHITECTURE.md`；脚本已内置 PATH 与 `FONTCONFIG_FILE`。
@@ -101,11 +104,13 @@ src/                 唯一构建入口与正文
   parts/             四编编首页
   chapters/          ch01–ch10
   appendices/        apA–apJ
-scripts/             build.sh、stats.py、check.py、pinyin_index.py、export_site.py
+scripts/             build.sh、build_epub.py、stats.py、check.py、pinyin_index.py、export_site.py
 docs/                DESIGN、STYLE、QA、ARCHITECTURE、ERRATA
-pdf/                 构建产物（3.3.0 入库）
+pdf/                 当前发布 PDF（3.4.0）
+epub/                固定版式 EPUB 与构建说明
 site/                配套阅读站（book-data.js 自动生成）
 archive/v2/          v2.16 基线（只读）
+archive/pdf/         3.0.0 / 3.3.0 历史 PDF
 ```
 
 ## 引用与许可
@@ -118,4 +123,5 @@ archive/v2/          v2.16 基线（只读）
 
 - 只改分配到的章节文件；先读 `AGENTS.md` 与 `docs/STYLE.md`。
 - 物理修正必须给复算或文献依据；排版修正附前后页号。
-- 不提交构建产物；不 push `master`；分支开发，PR 合并。
+- PDF 与 EPUB 是发布产物，入库；`build/`、`src/main.pdf` 不入库。
+- 不 push `master`；分支开发，PR 合并。
