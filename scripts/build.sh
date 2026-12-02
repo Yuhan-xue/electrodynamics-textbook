@@ -9,8 +9,9 @@ cd "$ROOT/src"
 echo "[build] pass 1"
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 if [[ -f main.idx ]]; then
-  echo "[build] makeindex"
-  makeindex -q main.idx || true
+  echo "[build] pinyin index"
+  python3 "$ROOT/scripts/pinyin_index.py"
+  makeindex -q -o main.ind main.pinyin.idx || true
 fi
 echo "[build] pass 2"
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex

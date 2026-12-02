@@ -6,6 +6,17 @@
 
 ---
 
+## v3.3.0 — 速查表压缩与拼音索引（2026-12）
+
+### Changed
+
+- 全书高频公式速查表由 4 页压到 2 页：表体改用 `\small`、列距 4pt，公式与说明不变。
+- 索引从 Unicode 码位序改为拼音序：`scripts/pinyin_index.py` 用 glibc `zh_CN` 排序生成 `排序键@词条`，再交 makeindex 排版；501 条全部重排。
+
+### Added
+
+- `scripts/pinyin_index.py`；`scripts/build.sh` 在 pass 1 后生成拼音索引。
+
 ## v3.2.0 — 人味改写（2026-12）
 
 ### Changed

@@ -36,7 +36,7 @@ electrodynamics-textbook/
 ## 构建链
 
 1. `latexmk -xelatex` 第一遍：生成 `.aux/.toc/.idx`。
-2. `makeindex main.idx`：生成 `.ind`。
+2. `scripts/pinyin_index.py`：把 `main.idx` 的排序键改成拼音秩，输出 `main.pinyin.idx`；`makeindex -o main.ind main.pinyin.idx` 生成拼音序 `.ind`。
 3. `latexmk -xelatex` 第二遍：目录、交叉引用、索引稳定。
 4. 复制 `src/main.pdf` → `pdf/electrodynamics_v<version>.pdf`（版本号读自 `\bookversion`）。
 5. `stats.py` 统计页数/字数/环境数/标签数 → `build/report.json`。

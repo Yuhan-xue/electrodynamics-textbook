@@ -8,15 +8,15 @@
 
 | 项目 | 内容 |
 |---|---|
-| PDF | [`pdf/electrodynamics_v3.2.0.pdf`](pdf/electrodynamics_v3.2.0.pdf)（202 页，2.25 MB，紧凑排版 · 人味改写） |
-| 规模 | 10 章 + 10 个附录（A–J），四编；正文 158 页，附录 21 页，索引 4 页 |
-| 版本 | 3.2.0（2026 年 12 月，第三版 · 人味改写） |
+| PDF | [`pdf/electrodynamics_v3.3.0.pdf`](pdf/electrodynamics_v3.3.0.pdf)（201 页，2.23 MB，紧凑排版 · 人味改写） |
+| 规模 | 10 章 + 10 个附录（A–J），四编；正文 162 页，附录 21 页，索引 4 页 |
+| 版本 | 3.3.0（2026 年 12 月，第三版 · 人味改写） |
 | 排版 | 10pt 正文、1.06 行距、1.65–1.95 cm 页边距；3.0 宽松版（275 页）保留 |
 | 源文件 | [`src/main.tex`](src/main.tex) |
 | 版式 | [`src/electrodynamics.sty`](src/electrodynamics.sty) |
 | 基线 | v2.16（187 页）存档于 [`archive/v2/`](archive/v2/) |
 | 构建统计 | [`build/report.json`](build/report.json)：页数、字节、SHA-256、例题/图/索引计数 |
-| 校验值 | SHA-256 `bcc9dcf40de37cc6da1363ff6eb855c8a252acb2fca747599821de1909377e96` |
+| 校验值 | SHA-256 `ae0673e07435f883271613496500fd2d5f99311c898adecb569c81dda43ce7c7` |
 
 ## 这本书解决什么问题
 
@@ -49,12 +49,12 @@
 
 | 指标 | 第三版实际 |
 |---|---|
-| 全书 | 202 页（前置 14 页、十章正文、附录 A–J、索引 4 页） |
+| 全书 | 201 页（前置 14 页、十章正文、附录 A–J、索引 4 页） |
 | 例题 | 100 道，全部可复算，带讨论或极限检查 |
 | 定理/定义 | 40 条定理 + 27 条定义，编号并可交叉引用 |
 | 图/表 | 48 幅 TikZ 图、42 张表；图注含坐标、单位、参数、结论 |
 | 习题 | 每章 9–10 道综合练习，分基础/提高/挑战，附解答 |
-| 索引 | 501 条，两栏排布 |
+| 索引 | 501 条，按拼音排序，两栏排布 |
 | 交叉引用 | 737 处 `\cref`/`\eqref`；无手写“第 N 章”导航 |
 | 跨书接口 | 12 个“丛书接口”盒，指向丛书其余五本的具体章节 |
 | 质量门禁 | 0 编译错误、0 未定义引用、0 重复标签、0 缺字、0 Overfull |
@@ -79,7 +79,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 产物：
 
-- `pdf/electrodynamics_v3.2.0.pdf`
+- `pdf/electrodynamics_v3.3.0.pdf`
 - `build/report.json`（页数、字节、SHA-256、环境计数）
 
 本机 TeX Live 路径与字体配置见 `docs/ARCHITECTURE.md`；脚本已内置 PATH 与 `FONTCONFIG_FILE`。
