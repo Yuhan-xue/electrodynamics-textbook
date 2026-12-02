@@ -109,7 +109,7 @@ scripts/             build.sh、epub/build.py、stats.py、check.py、pinyin_ind
 docs/                DESIGN、STYLE、QA、ARCHITECTURE、ERRATA
 pdf/                 当前发布 PDF（3.6.2）
 epub/                流式 EPUB 与构建说明
-site/                配套阅读站（book-data.js 自动生成；含 100 道例题索引与筛选）
+site/                配套阅读站（book-data.js 自动生成；100 道例题索引、筛选与随机抽题）
 archive/v2/          v2.16 基线（只读）
 archive/pdf/         3.0.0 / 3.3.0 / 3.5.0 / 3.6.0 / 3.6.1 历史 PDF
 dist/                站点部署包（生成物，不入库）

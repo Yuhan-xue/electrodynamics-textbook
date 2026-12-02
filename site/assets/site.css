@@ -426,3 +426,12 @@ table.data td.num, table.data th.num { text-align: right; }
 .chip:hover { border-color: var(--primary); color: var(--primary); }
 .chip.is-on { background: var(--primary); border-color: var(--primary); color: #fff; }
 .examples-table tr[hidden] { display: none; }
+
+/* 例题页：随机抽题 */
+.ex-random-row { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin: .9rem 0 .2rem; }
+.btn-random { font: inherit; font-size: var(--step--1); padding: .4rem .9rem; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent); color: #fff; cursor: pointer; }
+.btn-random:hover { filter: brightness(1.08); }
+.btn-random:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ex-hint { font-size: var(--step--1); color: var(--ink-2); }
+.examples-table tr.is-picked td { background: var(--accent-soft); }
+.examples-table tr.is-picked td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
