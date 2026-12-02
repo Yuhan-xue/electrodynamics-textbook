@@ -67,7 +67,7 @@ pdftoppm -f N -l N -r 110 -png main.pdf /tmp/page
 
 - `README.md` 的数字与 `build/report.json` 一致。
 - `STATUS.md` 的阶段与真实状态一致。
-- `CHANGELOG.md` 有 3.1.0 条目。
+- `CHANGELOG.md` 有 3.3.0 条目。
 - `docs/ERRATA.md` 已登记本轮修正。
-- `pdf/electrodynamics_v3.1.0.pdf` 的 SHA-256 写入 README。
+- `pdf/electrodynamics_v3.3.0.pdf` 的 SHA-256 写入 README。
 - `git status` 干净；分支 `v3-refactor`；不 push master。

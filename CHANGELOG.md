@@ -16,6 +16,8 @@
 ### Added
 
 - `scripts/pinyin_index.py`；`scripts/build.sh` 在 pass 1 后生成拼音索引。
+- `site/` 升级到 3.3.0：目录/页数/例题数从 PDF 书签生成，新增 201 页、100 例题的实测数据；勘误页换成 v3 台账。
+- `scripts/export_site.py`。
 
 ## v3.2.0 — 人味改写（2026-12）
 

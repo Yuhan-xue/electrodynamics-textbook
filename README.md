@@ -101,9 +101,10 @@ src/                 唯一构建入口与正文
   parts/             四编编首页
   chapters/          ch01–ch10
   appendices/        apA–apJ
-scripts/             build.sh、stats.py、check.py
+scripts/             build.sh、stats.py、check.py、pinyin_index.py、export_site.py
 docs/                DESIGN、STYLE、QA、ARCHITECTURE、ERRATA
-pdf/                 构建产物
+pdf/                 构建产物（3.3.0 入库）
+site/                配套阅读站（book-data.js 自动生成）
 archive/v2/          v2.16 基线（只读）
 ```
 

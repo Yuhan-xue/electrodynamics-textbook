@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习路线 — 电动力学 · 自学教材</title>
+<meta name="description" content="《电动力学》自学教材的 10 章推进顺序、前置依赖、难度与建议学时。">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">跳转到主内容</a>
+
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="index.html">
+      <span class="mark">电动力学</span>
+      <span class="sub">自学教材 · v3.3.0</span>
+    </a>
+    <nav class="site-nav" aria-label="站点导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="reader.html">阅读</a></li>
+        <li><a href="roadmap.html" aria-current="page">学习路线</a></li>
+        <li><a href="formulas.html">公式速查</a></li>
+        <li><a href="tools.html">计算工具</a></li>
+        <li><a href="errata.html">勘误</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>学习路线</h1>
+      <p class="lede">
+        10 章内容之间存在真实的依赖关系——跳过前置章节会在后面付出更高代价。
+        下表按建议推进顺序排列，每章标注页码、规模、难度与建议学时。
+      </p>
+    </div>
+
+    <div class="note" style="margin-bottom:1.5rem">
+      <strong>关于学时：</strong>建议学时是按「逐节精读 + 做完课后综合练习」估算的。
+      标注「可延后」的小节在第一次通读时可以跳过，不影响后续章节的连贯性。
+    </div>
+
+    <!-- 进度 -->
+    <div class="card" style="margin-bottom:1.75rem">
+      <h3>我的进度</h3>
+      <p style="color:var(--ink-2);font-size:var(--step--1)">
+        勾选已完成的章节。进度保存在本机浏览器中，不上传。
+      </p>
+      <div class="progress-bar" id="progressBar" style="margin:.9rem 0"><span></span></div>
+      <p id="progressText" style="font-size:var(--step--1);color:var(--ink-3)">—</p>
+      <ul class="progress-list" id="progressList" style="margin-top:.8rem"></ul>
+    </div>
+
+    <h2 style="margin-bottom:1rem">推荐顺序</h2>
+
+    <!-- 本列表的静态内容即为完整的学习计划，无 JS 时同样可读。
+         site.js / 本页脚本只做「增强」：补充页码、节数、例题数与进度勾选。 -->
+    <ol class="roadmap" id="roadmap">
+      <li data-step="1">
+        <div class="r-head"><span class="r-title">数学预备知识</span>
+          <span class="badge badge-basic">基础</span>
+          <span class="badge badge-neutral">约 24 学时</span></div>
+        <div class="r-desc">全书地基。§1.2.4 并矢、§1.6.2–1.6.3 δ 函数复合与傅里叶表示可延后到用时再回看。</div>
+        <div class="r-deps">前置：无。但需自备：多元微积分（偏导、重积分）、矢量代数基础</div>
+      </li>
+      <li data-step="2">
+        <div class="r-head"><span class="r-title">静电学基础</span>
+          <span class="badge badge-basic">基础</span>
+          <span class="badge badge-neutral">约 16 学时</span></div>
+        <div class="r-desc">高斯定理的积分形式与微分形式必须都掌握；唯一性定理是第 4 章的理论前提。</div>
+        <div class="r-deps">前置：第 1 章（矢量分析、δ 函数、高斯定理）</div>
+      </li>
+      <li data-step="3">
+        <div class="r-head"><span class="r-title">电介质与静电边界条件</span>
+          <span class="badge badge-mid">提高</span>
+          <span class="badge badge-neutral">约 14 学时</span></div>
+        <div class="r-desc">核心是 D 场与束缚电荷。注意界面外法向的取向约定，这里最容易出错。</div>
+        <div class="r-deps">前置：第 2 章（电场、电势、边界条件的雏形）</div>
+      </li>
+      <li data-step="4">
+        <div class="r-head"><span class="r-title">静电学边值问题</span>
+          <span class="badge badge-mid">提高</span>
+          <span class="badge badge-neutral">约 26 学时</span></div>
+        <div class="r-desc">全书数学密度最高的一章。分离变量与多极展开是第 8–9 章的必备工具。</div>
+        <div class="r-deps">前置：第 1 章（曲线坐标系）+ 第 2–3 章（泊松方程与边界条件）</div>
+      </li>
+      <li data-step="5">
+        <div class="r-head"><span class="r-title">静磁学</span>
+          <span class="badge badge-basic">基础</span>
+          <span class="badge badge-neutral">约 16 学时</span></div>
+        <div class="r-desc">与第 2 章结构对称：毕奥-萨伐尔↔库仑，安培环路↔高斯，矢势↔电势。</div>
+        <div class="r-deps">前置：第 1 章（旋度、斯托克斯定理）</div>
+      </li>
+      <li data-step="6">
+        <div class="r-head"><span class="r-title">磁介质</span>
+          <span class="badge badge-mid">提高</span>
+          <span class="badge badge-neutral">约 12 学时</span></div>
+        <div class="r-desc">与第 3 章（电介质）对照学习效率最高；超导体的完全抗磁性是重要特例。</div>
+        <div class="r-deps">前置：第 5 章（H 场与磁化电流）</div>
+      </li>
+      <li data-step="7">
+        <div class="r-head"><span class="r-title">麦克斯韦方程组</span>
+          <span class="badge badge-mid">提高</span>
+          <span class="badge badge-neutral">约 22 学时</span></div>
+        <div class="r-desc">全书枢纽。位移电流的引入动机、坡印廷定理的能量解释必须吃透。</div>
+        <div class="r-deps">前置：第 2–6 章全部（四个方程的每一项都来自前面的章节）</div>
+      </li>
+      <li data-step="8">
+        <div class="r-head"><span class="r-title">电磁波的传播</span>
+          <span class="badge badge-hard">挑战</span>
+          <span class="badge badge-neutral">约 24 学时</span></div>
+        <div class="r-desc">菲涅耳公式的符号约定与 TE/TM 模式的场分量是两大难点。</div>
+        <div class="r-deps">前置：第 7 章（波动方程）+ 第 4 章（波导中的边值问题）</div>
+      </li>
+      <li data-step="9">
+        <div class="r-head"><span class="r-title">电磁波的辐射</span>
+          <span class="badge badge-hard">挑战</span>
+          <span class="badge badge-neutral">约 18 学时</span></div>
+        <div class="r-desc">李纳--维谢尔势属选学内容；电偶极辐射的角分布与功率公式是重点。</div>
+        <div class="r-deps">前置：第 7 章（推迟势）+ 第 5 章（磁偶极子）</div>
+      </li>
+      <li data-step="10">
+        <div class="r-head"><span class="r-title">相对论电动力学</span>
+          <span class="badge badge-hard">挑战</span>
+          <span class="badge badge-neutral">约 26 学时</span></div>
+        <div class="r-desc">指标运算需从头适应。度规约定与张量符号务必先固定下来再往下读。</div>
+        <div class="r-deps">前置：第 7 章（麦克斯韦方程组）+ 狭义相对论基础（需自备）</div>
+      </li>
+    </ol>
+
+    <p class="note" style="margin-top:1.4rem" id="totalHours">
+      <strong>全程合计约 198 学时。</strong>按每周 10 学时计，约需 5–6 个月。
+      若要压缩，优先砍掉第 8 章的波导细节与第 9 章的天线部分。
+    </p>
+
+    <!-- 三条路线 -->
+    <div class="card" style="margin-top:2rem">
+      <h2>三条可选路线</h2>
+      <p style="color:var(--ink-2);font-size:var(--step--1);margin-bottom:1rem">
+        目标不同，取舍不同。以下均以「上表顺序」为基础。
+      </p>
+      <div class="grid grid-3">
+        <div class="tile" style="cursor:default">
+          <div class="t-title">打好理论地基</div>
+          <div class="t-desc">
+            第 1–7 章逐节精读，重点在边值问题（第 4 章）的多极展开与分离变量——
+            这是后续辐射与波导计算的通用工具。
+          </div>
+          <div class="t-meta">第 1–7 章 · 约 110 学时</div>
+        </div>
+        <div class="tile" style="cursor:default">
+          <div class="t-title">先看到物理</div>
+          <div class="t-desc">
+            第 1–2 章打底后直接跳到第 7–8 章看麦克斯韦方程组与电磁波，
+            获得整体图像，再回头补第 3–6 章的介质与边值问题。
+          </div>
+          <div class="t-meta">第 1–2 → 7–8 → 3–6 → 9–10 章</div>
+        </div>
+        <div class="tile" style="cursor:default">
+          <div class="t-title">直奔相对论</div>
+          <div class="t-desc">
+            以第 7 章（麦克斯韦方程组）与第 10 章（协变形式）为主线。
+            需要额外自备狭义相对论基础（洛伦兹变换、四维矢量）。
+          </div>
+          <div class="t-meta">第 1、2、5、7、10 章</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>《电动力学》自学教材 · 学习路线 · 仅供个人学习使用</p>
+  </div>
+</footer>
+
+<script src="book-data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+/* 路线图的章节、难度、学时、前置依赖与要点说明都已写在 HTML 里（无 JS 也可读）。
+   本脚本只做增强：从 book-data.js 取实测数据，补上「页码链接」与「节数／例题数」，
+   并为「我的进度」生成勾选项。若 book-data.js 不可用，静态内容仍然完整。 */
+(function () {
+  if (!window.BOOK) return;
+
+  var byNumber = {};
+  window.BOOK.chapters.forEach(function (c) {
+    if (c.kind === 'chapter') byNumber[c.number] = c;
+  });
+
+  var rmHost = document.getElementById('roadmap');
+  var prHost = document.getElementById('progressList');
+  var items = rmHost ? rmHost.querySelectorAll('li[data-step]') : [];
+
+  // 进度勾选（JS 才能持久化，故随增强一起生成）
+  if (prHost) {
+    Array.prototype.forEach.call(items, function (li) {
+      var n = parseInt(li.dataset.step, 10);
+      var c = byNumber[n];
+      var item = document.createElement('li');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = 'prog' + n;
+      cb.dataset.progress = String(n);
+      var lab = document.createElement('label');
+      lab.htmlFor = cb.id;
+      lab.textContent = '第 ' + n + ' 章 ' + (c ? c.title : '');
+      item.appendChild(cb);
+      item.appendChild(lab);
+      prHost.appendChild(item);
+    });
+  }
+
+  // 逐项增强：补页码链接与规模数据
+  Array.prototype.forEach.call(items, function (li) {
+    var n = parseInt(li.dataset.step, 10);
+    var c = byNumber[n];
+    if (!c) return;
+
+    var head = li.querySelector('.r-head');
+    if (head && c.page) {
+      var a = document.createElement('a');
+      a.href = '../pdf/electrodynamics_v3.3.0.pdf#page=' + c.page;
+      a.style.fontSize = 'var(--step--1)';
+      a.textContent = 'p.' + c.page + ' ↗';
+      head.appendChild(a);
+    }
+
+    var desc = li.querySelector('.r-desc');
+    if (desc) {
+      var nSec = (c.sections || []).length;
+      var nEx = (c.examples || []).length;
+      var scale = nSec + ' 节 · ' + (nEx ? nEx + ' 道例题' : '无例题') + '　';
+      desc.innerHTML = '<span class="r-scale">' + scale + '</span>' + desc.innerHTML;
+    }
+  });
+
+  // 合计学时：按静态内容求和，避免与 HTML 写死的数字脱节
+  var total = 0;
+  Array.prototype.forEach.call(items, function (li) {
+    var b = li.querySelector('.badge-neutral');
+    if (!b) return;
+    var m = b.textContent.match(/(\d+)/);
+    if (m) total += parseInt(m[1], 10);
+  });
+  var tot = document.getElementById('totalHours');
+  if (tot && total) {
+    tot.innerHTML = '<strong>全程合计约 ' + total + ' 学时。</strong>' +
+      '按每周 10 学时计，约需 5–6 个月。若要压缩，优先砍掉第 8 章的波导细节与第 9 章的天线部分。';
+  }
+})();
+</script>
+</body>
+</html>
