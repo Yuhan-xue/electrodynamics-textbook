@@ -38,3 +38,6 @@ src/test*
 # EPUB build intermediates
 epub/.work/
 src/_atlas.tex
+
+# 站点部署包
+dist/
