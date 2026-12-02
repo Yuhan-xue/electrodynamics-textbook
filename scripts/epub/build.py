@@ -226,6 +226,10 @@ def write_opf(oebps: Path, docs: list[dict]) -> None:
 <dc:publisher>物理自学丛书</dc:publisher>
 <dc:description>电动力学教材，四编十章，含 MathML 公式与可重排图文。</dc:description>
 <meta property="dcterms:modified">{mod}</meta><meta name="cover" content="cover"/>
+<meta property="schema:accessMode">textual</meta><meta property="schema:accessMode">visual</meta>
+<meta property="schema:accessibilityFeature">MathML</meta><meta property="schema:accessibilityFeature">structuralNavigation</meta>
+<meta property="schema:accessibilityHazard">none</meta>
+<meta property="schema:accessibilitySummary">可重排文本、MathML 公式与 47 幅带替代文本的图。</meta>
 </metadata><manifest>
 {man}
 </manifest><spine>
