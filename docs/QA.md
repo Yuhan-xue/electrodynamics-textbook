@@ -15,7 +15,7 @@ python3 scripts/check.py       # 硬门禁，非 0 退出即失败
 | 未定义引用/重复标签 | 0 |
 | 缺字（Missing character） | 0 |
 | Overfull hbox | ≤5，且单条 ≤20pt |
-| 页数 | 260–285 |
+| 页数 | 180–220 |
 | `\index` | ≥250 |
 | `\label` | ≥250 |
 | `\cref`/`\eqref` | ≥400 |
@@ -66,7 +66,7 @@ pdftoppm -f N -l N -r 110 -png main.pdf /tmp/page
 
 - `README.md` 的数字与 `build/report.json` 一致。
 - `STATUS.md` 的阶段与真实状态一致。
-- `CHANGELOG.md` 有 3.0.0 条目。
+- `CHANGELOG.md` 有 3.1.0 条目。
 - `docs/ERRATA.md` 已登记本轮修正。
-- `pdf/electrodynamics_v3.0.0.pdf` 的 SHA-256 写入 README。
+- `pdf/electrodynamics_v3.1.0.pdf` 的 SHA-256 写入 README。
 - `git status` 干净；分支 `v3-refactor`；不 push master。

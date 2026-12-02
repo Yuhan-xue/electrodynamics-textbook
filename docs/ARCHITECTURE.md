@@ -38,12 +38,12 @@ electrodynamics-textbook/
 1. `latexmk -xelatex` 第一遍：生成 `.aux/.toc/.idx`。
 2. `makeindex main.idx`：生成 `.ind`。
 3. `latexmk -xelatex` 第二遍：目录、交叉引用、索引稳定。
-4. 复制 `src/main.pdf` → `pdf/electrodynamics_v3.0.0.pdf`。
+4. 复制 `src/main.pdf` → `pdf/electrodynamics_v<version>.pdf`（版本号读自 `\bookversion`）。
 5. `stats.py` 统计页数/字数/环境数/标签数 → `build/report.json`。
 
 ## 单一事实源
 
-- 版本号：`src/electrodynamics.sty` 的 `\bookversion`（3.0.0）。README、STATUS、封面、版权页只引用，不另写。
+- 版本号：`src/electrodynamics.sty` 的 `\bookversion`（3.1.0）。README、STATUS、封面、版权页只引用，不另写。
 - 页数/例题数/索引数：`build/report.json`。README 的数字必须与它一致。
 - 版式：`src/electrodynamics.sty`。章节文件不得私自定义字体/颜色/盒子。
 - 章节编号：`src/main.tex` 的 `\input` 顺序。不要改文件名。

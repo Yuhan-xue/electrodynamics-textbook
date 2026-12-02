@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 构建《电动力学》第三版：src/main.tex -> pdf/electrodynamics_v3.0.0.pdf
+# 构建《电动力学》第三版：src/main.tex -> pdf/electrodynamics_v<version>.pdf
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export PATH="$ROOT/../.tools/texlive/2026/bin/x86_64-linux:$PATH"
@@ -16,6 +16,8 @@ echo "[build] pass 2"
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
 mkdir -p "$ROOT/pdf" "$ROOT/build"
-cp main.pdf "$ROOT/pdf/electrodynamics_v3.0.0.pdf"
+VERSION="$(sed -n 's/^\\newcommand{\\bookversion}{\([^}]*\)}.*/\1/p' "$ROOT/src/electrodynamics.sty" | head -1)"
+OUT="$ROOT/pdf/electrodynamics_v${VERSION}.pdf"
+cp main.pdf "$OUT"
 python3 "$ROOT/scripts/stats.py" "$ROOT/src/main.pdf" "$ROOT/build/report.json"
-echo "[build] done: $ROOT/pdf/electrodynamics_v3.0.0.pdf"
+echo "[build] done: $OUT"

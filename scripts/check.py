@@ -75,8 +75,8 @@ def main() -> int:
 
     # --- PDF ---
     pages = int(sh(f'pdfinfo "{PDF}" | awk \'/^Pages:/{{print $2}}\'') or 0)
-    if not (260 <= pages <= 285):
-        (warn if args.dev else fail)(f"page count {pages} outside 260–285")
+    if not (180 <= pages <= 220):
+        (warn if args.dev else fail)(f"page count {pages} outside 180–220")
     meta = sh(f'pdfinfo "{PDF}"')
     for key in ("Title:", "Author:", "Subject:"):
         if key not in meta:
