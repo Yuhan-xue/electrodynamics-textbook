@@ -18,7 +18,7 @@
 
 ## 进行中
 
-- [x] 3.4.0 已提交并推送；PR #3 待合并。
+- [x] 3.4.0 已合并到 master（PR #3）；Forgejo Release v3.4.0 已发布 PDF/EPUB。
 
 ## 待办
 
