@@ -21,6 +21,7 @@ TEXT = EP / "text"
 FIGS = EP / "figures"
 SITE = ROOT / "site"
 OUT = ROOT / "web"
+ASSET_VER = "3.6.4-web2"
 X = "http://www.w3.org/1999/xhtml"
 NS = {"x": X}
 
@@ -307,7 +308,7 @@ def doc_page(m: dict, metas: dict, prev_m, next_m, facts: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(m["title"])} — 电动力学 · 研读本</title>
 <meta name="description" content="{esc(m["title"])}：{esc(m["lead"][:120])}">
-<link rel="stylesheet" href="assets/web.css">
+<link rel="stylesheet" href="assets/web.css?v={ASSET_VER}">
 <script>try{{var t=localStorage.getItem('edyn-web-v1:theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body class="doc-page" data-doc="{m["id"]}">
@@ -348,7 +349,7 @@ def doc_page(m: dict, metas: dict, prev_m, next_m, facts: dict) -> str:
   </aside>
 </div>
 {search_layer()}
-<script src="assets/web.js" defer></script>
+<script src="assets/web.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 '''
@@ -425,7 +426,7 @@ def landing(metas: dict, facts: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>电动力学 · 研读本 — 从矢量分析到相对论协变</title>
 <meta name="description" content="《电动力学》网页版：10 章正文、10 个附录、209 页、100 道分层例题。可检索、可重排、可在手机阅读。">
-<link rel="stylesheet" href="assets/web.css">
+<link rel="stylesheet" href="assets/web.css?v={ASSET_VER}">
 <script>try{{var t=localStorage.getItem('edyn-web-v1:theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body class="landing">
@@ -476,7 +477,7 @@ def landing(metas: dict, facts: dict) -> str:
   <a href="contents.html">目录</a><a href="examples.html">例题</a><a href="errata.html">勘误</a><a href="preface.html">开始阅读</a>
 </footer>
 {search_layer()}
-<script src="assets/web.js" defer></script>
+<script src="assets/web.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 '''
@@ -558,7 +559,7 @@ def simple_page(title: str, desc: str, content: str, facts: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} — 电动力学 · 研读本</title>
 <meta name="description" content="{esc(desc)}">
-<link rel="stylesheet" href="assets/web.css">
+<link rel="stylesheet" href="assets/web.css?v={ASSET_VER}">
 <script>try{{var t=localStorage.getItem('edyn-web-v1:theme');if(t)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 </head>
 <body class="index-page" data-doc="index">
@@ -568,7 +569,7 @@ def simple_page(title: str, desc: str, content: str, facts: dict) -> str:
 {content}
 </div></main></div>
 {search_layer()}
-<script src="assets/web.js" defer></script>
+<script src="assets/web.js?v={ASSET_VER}" defer></script>
 </body>
 </html>
 '''
