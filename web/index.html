@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电动力学 · 研读本 — 从矢量分析到相对论协变</title>
+<meta name="description" content="《电动力学》网页版：10 章正文、10 个附录、209 页、100 道分层例题。可检索、可重排、可在手机阅读。">
+<link rel="stylesheet" href="assets/web.css">
+<script>try{var t=localStorage.getItem('edyn-web-v1:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="landing">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="cn">电动力学</span><span class="en">ELECTRODYNAMICS · 研读本</span></a>
+  <span class="topbar-spacer"></span>
+  <nav class="landing-nav" aria-label="站点导航"><a href="contents.html">目录</a><a href="examples.html">例题</a><a href="errata.html">勘误</a><a href="preface.html">开始阅读</a></nav>
+  <span class="topbar-context"></span>
+  <button class="search-trigger" type="button" data-search-open aria-label="检索全书">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <span>检索</span><kbd>/</kbd>
+  </button>
+  <button class="icon-btn" type="button" data-font-toggle aria-label="切换字号" title="字号">
+    <span style="font-family:var(--serif);font-size:.9rem;letter-spacing:-.03em">Aa</span>
+  </button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深色模式" title="深色模式">
+    <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">研读本 · 第四版 · v3.6.4</p>
+      <h1>电动力学</h1>
+      <p class="en">From vector analysis to relativistic covariance</p>
+      <p class="lede">从一支箭头在桌面上的旋转开始，到麦克斯韦方程的四维写法结束。十个章节，一条从矢量分析、静场、介质、电磁波到相对论的主线；每个近似都写明条件，每个结论都能回到式子。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="preface.html">开始阅读 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="contents.html">查看完整目录</a>
+      </div>
+      <p class="hero-meta">10 章 · 10 个附录 · 209 页 · 100 道例题</p>
+    </div>
+    <div class="hero-art">
+      
+<svg viewBox="0 0 560 660" role="img" aria-label="电偶极子场线示意图">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="arrowN" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--navy)"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="var(--line)" stroke-width="1">
+    <rect x="28" y="24" width="504" height="612"/>
+    <path d="M28 520H532M84 24V636M476 24V636" stroke="var(--line-strong)" stroke-dasharray="1 6" opacity=".7"/>
+  </g>
+  <g fill="none" stroke="var(--navy)" stroke-width="1.15" opacity=".7">
+    <circle cx="280" cy="320" r="176"/>
+    <circle cx="280" cy="320" r="112" opacity=".65"/>
+    <circle cx="280" cy="320" r="52" opacity=".45"/>
+    <path d="M104 320C104 253 183 200 280 200s176 53 176 120"/>
+    <path d="M104 320c0 67 79 120 176 120s176-53 176-120"/>
+  </g>
+  <g stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow)">
+    <path d="M116 320C154 226 226 176 320 176"/>
+    <path d="M116 320c0 94 74 168 168 168"/>
+    <path d="M444 320c-38 94-110 144-204 144"/>
+  </g>
+  <g stroke="var(--navy)" stroke-width="1.5" fill="none" marker-end="url(#arrowN)">
+    <line x1="280" y1="320" x2="280" y2="188"/>
+    <line x1="280" y1="320" x2="412" y2="320"/>
+    <line x1="280" y1="320" x2="148" y2="452"/>
+  </g>
+  <g fill="var(--accent)">
+    <circle cx="280" cy="320" r="7"/>
+  </g>
+  <g font-family="var(--mono)" font-size="11" fill="var(--muted)" letter-spacing="1">
+    <text x="300" y="312">q</text>
+    <text x="294" y="180" fill="var(--navy)">E</text>
+    <text x="424" y="312" fill="var(--navy)">B</text>
+    <text x="60" y="60">FIELD / MATTER</text>
+    <text x="60" y="616">FIG. 0 — DIPOLE</text>
+  </g>
+  <g stroke="var(--accent)" stroke-width="1" opacity=".8">
+    <line x1="28" y1="566" x2="84" y2="566"/><line x1="28" y1="560" x2="28" y2="572"/>
+    <line x1="84" y1="560" x2="84" y2="572"/>
+  </g>
+  <text x="94" y="570" font-family="var(--mono)" font-size="9" fill="var(--muted)">λ</text>
+</svg>
+      <span class="fig-label">DRAWN IN TIKZ / REDRAWN FOR THE WEB</span>
+    </div>
+  </section>
+
+  <section class="specs" aria-label="全书规格">
+    <div class="spec"><span class="n">209<small>页</small></span><span class="l">A4 排版实测</span></div>
+    <div class="spec"><span class="n">100<small>道</small></span><span class="l">分层例题</span></div>
+    <div class="spec"><span class="n">47<small>幅</small></span><span class="l">TikZ 矢量图</span></div>
+    <div class="spec"><span class="n">34<small>条</small></span><span class="l">常见误区</span></div>
+  </section>
+
+  <section class="landing-section" id="toc">
+    <div class="section-head"><span class="no">01</span><h2>全书目录</h2><span class="note">点击章节直接进入网页版</span></div>
+    <div class="toc-parts"><div class="toc-part"><h3>卷首</h3><ul class="toc-list"><li class="toc-item">
+  <a class="toc-link" href="preface.html">
+    <span class="num">—</span>
+    <span class="name">前言</span>
+    <span class="pages">卷首</span>
+    <span class="lead">为什么写这本书，以及怎样使用它。</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="series-map.html">
+    <span class="num">—</span>
+    <span class="name">丛书地图</span>
+    <span class="pages">卷首</span>
+    <span class="lead">这套教材在五本书中的位置与接口。</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="reading-routes.html">
+    <span class="num">—</span>
+    <span class="name">三条阅读路线</span>
+    <span class="pages">卷首</span>
+    <span class="lead">三条不同时间预算的阅读路径。</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="notation.html">
+    <span class="num">—</span>
+    <span class="name">符号说明</span>
+    <span class="pages">卷首</span>
+    <span class="lead">全书符号、单位制与书写约定。</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="formula-map.html">
+    <span class="num">—</span>
+    <span class="name">全书高频公式速查表</span>
+    <span class="pages">卷首</span>
+    <span class="lead">按章汇总的高频公式与适用条件。</span>
+  </a>
+</li></ul></div><div class="toc-part"><h3>正文</h3><ul class="toc-list"><li class="toc-item">
+  <a class="toc-link" href="ch01.html">
+    <span class="num">01</span>
+    <span class="name">数学预备知识</span>
+    <span class="pages">第 1 章</span>
+    <span class="lead">把一支箭头在桌面上转过 30∘：箭头还是那支，模长没变，可它的 x、y 分量都换了数。哪些量在转坐标系时纹丝不动、哪些按固定规则重新分配，这个看似琐碎的问题，决定了一个等式在什么坐标系里才成立。接下来</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="ch02.html">
+    <span class="num">02</span>
+    <span class="name">静电学基础</span>
+    <span class="pages">第 2 章</span>
+    <span class="lead">冬天脱毛衣，黑暗里会看到细小的火花；气球在头发上蹭几下，就能贴在墙上不掉；雷雨云底与地面之间，电势差可以大到把空气击穿。三件事的起因相同：摩擦或起电让电荷分开，电荷在周围空间里布下一层看不见的力场。要</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="ch03.html">
+    <span class="num">03</span>
+    <span class="name">电介质与静电边界条件</span>
+    <span class="pages">第 3 章</span>
+    <span class="lead">冬天用塑料梳子梳几下头，再把梳子靠近一股细水流，水流会弯向梳子。梳子没有碰到水，水也没有把电荷搬到梳子上；弯折来自水分子被电场拉出的取向，是介质在分子尺度上对场的响应。微波炉把同一种响应用在另一个频段</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="ch04.html">
+    <span class="num">04</span>
+    <span class="name">静电学边值问题</span>
+    <span class="pages">第 4 章</span>
+    <span class="lead">把 1.0nC 的电荷放到一块接地铜板上方 1.0cm 处，板上立刻浮出一层感应电荷，把电荷往板的方向吸。想算这个吸力，先得知道那层电荷怎么分布；可这层电荷的分布又取决于电荷自己的场——泊松方程里的源</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="ch05.html">
+    <span class="num">05</span>
+    <span class="name">静磁学：电流、矢势与磁偶极</span>
+    <span class="pages">第 5 章</span>
+    <span class="lead">把两根平行导线接上电池，它们会互相推或拉；把指南针放到导线旁，指针立刻偏转——1820 年奥斯特在课堂上看到的就是后者。但运动电荷的磁场不能照抄静电：静电的源是标量电荷，场线从电荷出发、场强按 1/r</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="ch06.html">
+    <span class="num">06</span>
+    <span class="name">介质中的静磁学</span>
+    <span class="pages">第 6 章</span>
+    <span class="lead">冰箱门上那张磁贴没有电池、没有导线，却隔着一张纸把门板吸住；变压器铁芯上绕同样匝数的线圈，磁通比空心时大几百倍，把铁芯抽掉，磁通立刻塌回空气里的那一点点。它和电介质的逻辑像在同一条线上：外场让偶极子响</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="ch07.html">
+    <span class="num">07</span>
+    <span class="name">时变电磁场与麦克斯韦方程组</span>
+    <span class="pages">第 7 章</span>
+    <span class="lead">1831 年 8 月，法拉第把两根线圈绕在同一个铁环上，一根接电池，另一根接电流计。接通和断开电池的瞬间，电流计指针都会摆动；电池稳定通电时，指针却停在零。同一个磁场，稳定时不产生电流，变化时却产生电</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="ch08.html">
+    <span class="num">08</span>
+    <span class="name">电磁波的传播</span>
+    <span class="pages">第 8 章</span>
+    <span class="lead">微波炉关门后，2.45GHz 的波在金属腔里来回反射，几分钟就能把一碗水烧开；同一时刻，手机在电梯里却一格信号也没有，走出电梯，信号又回来了。同样是电磁波，为什么金属有时是镜子、有时是墙，玻璃和光纤却</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="ch09.html">
+    <span class="num">09</span>
+    <span class="name">电磁波的辐射</span>
+    <span class="pages">第 9 章</span>
+    <span class="lead">把手机举到耳边拨号，它内部的天线里，电子每秒来回翻转近十亿次；几十公里外的广播塔，则用一根几十米高的金属杆把同样性质的振荡送进空气。两者都在做同一件事：让电荷加速，再看能量怎样离开导线。可如果你把天线</span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="ch10.html">
+    <span class="num">10</span>
+    <span class="name">相对论电动力学</span>
+    <span class="pages">第 10 章</span>
+    <span class="lead">把磁铁插进线圈，线圈里出现电流；换成线圈去套磁铁，电流照样出现。前一种情形被解释为“变化的磁场生出了电场”，后一种被解释为“线圈里的电荷受到了磁场力”——同一个实验，两套理由。爱因斯坦 1905 年那</span>
+  </a>
+</li></ul></div><div class="toc-part"><h3>附录</h3><ul class="toc-list"><li class="toc-item">
+  <a class="toc-link" href="apA.html">
+    <span class="num">A</span>
+    <span class="name">常用矢量恒等式</span>
+    <span class="pages">附录 A</span>
+    <span class="lead"></span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="apB.html">
+    <span class="num">B</span>
+    <span class="name">坐标系转换公式</span>
+    <span class="pages">附录 B</span>
+    <span class="lead"></span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="apC.html">
+    <span class="num">C</span>
+    <span class="name">基本物理常数</span>
+    <span class="pages">附录 C</span>
+    <span class="lead"></span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="apD.html">
+    <span class="num">D</span>
+    <span class="name">单位制转换手册</span>
+    <span class="pages">附录 D</span>
+    <span class="lead"></span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="apE.html">
+    <span class="num">E</span>
+    <span class="name">全书高频易错点汇总</span>
+    <span class="pages">附录 E</span>
+    <span class="lead"></span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="apF.html">
+    <span class="num">F</span>
+    <span class="name">学习计划建议</span>
+    <span class="pages">附录 F</span>
+    <span class="lead"></span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="apG.html">
+    <span class="num">G</span>
+    <span class="name">名词中英文对照表</span>
+    <span class="pages">附录 G</span>
+    <span class="lead"></span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="apH.html">
+    <span class="num">H</span>
+    <span class="name">随堂自测答案速查</span>
+    <span class="pages">附录 H</span>
+    <span class="lead"></span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="apI.html">
+    <span class="num">I</span>
+    <span class="name">延伸阅读与参考书目</span>
+    <span class="pages">附录 I</span>
+    <span class="lead"></span>
+  </a>
+</li><li class="toc-item">
+  <a class="toc-link" href="apJ.html">
+    <span class="num">J</span>
+    <span class="name">特殊函数</span>
+    <span class="pages">附录 J</span>
+    <span class="lead">柱坐标与球坐标下的分离变量，最后都落在同一类方程上：二阶常微分方程的本征值问题。 它的解是两族函数——柱坐标的贝塞尔函数与球坐标的勒让德函数——加上它们在虚宗量与半整数阶下的变体。 本附录给出这四族函</span>
+  </a>
+</li></ul></div></div>
+  </section>
+
+  <section class="quote-band">
+    <blockquote>“一尺之棰，日取其半，万世不竭。”<cite>——《庄子·天下》 · 第 1 章题引</cite></blockquote>
+    <div class="side">
+      <p>网页版不是 PDF 的外框。正文按章节重排为 HTML，公式用 MathML 原生渲染，图可放大，检索覆盖全书小节。</p>
+      <p><a href="examples.html">按难度浏览 100 道例题</a><br><a href="errata.html">查看 29 条勘误记录</a></p>
+    </div>
+  </section>
+</main>
+<footer class="landing-footer">
+  <span>《电动力学》研读本 · v3.6.4 · 2026-12-07</span>
+  <span class="spacer"></span>
+  <a href="contents.html">目录</a><a href="examples.html">例题</a><a href="errata.html">勘误</a><a href="preface.html">开始阅读</a>
+</footer>
+
+<div class="search-layer" data-search-layer aria-hidden="true" role="dialog" aria-modal="true" aria-label="全书检索">
+  <div class="search-panel">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input type="search" placeholder="检索章节、小节、概念…" autocomplete="off" spellcheck="false" aria-label="检索全书">
+      <span class="esc">Esc</span>
+    </div>
+    <div class="search-results" data-search-results></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>/</kbd> 随时检索</span></div>
+  </div>
+</div>
+<script src="assets/web.js" defer></script>
+</body>
+</html>

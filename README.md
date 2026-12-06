@@ -84,7 +84,8 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 - `pdf/电动力学_v3.6.4.pdf`
 - `epub/电动力学_v3.6.4.epub`（`python3 scripts/epub/build.py`）
 - `build/report.json`（页数、字节、SHA-256、环境计数）
-- 在线站点：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362 （密码保护；密码与唯一码不入库）
+- 在线站点（无密码）：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362
+- 网页版（可重排 HTML，非 PDF 外框）：`python3 scripts/build_web.py` 生成 `web/`，含 25 个正文页、全书检索、主题与字号切换
 
 本机 TeX Live 路径与字体配置见 `docs/ARCHITECTURE.md`；脚本已内置 PATH 与 `FONTCONFIG_FILE`。
 
@@ -105,11 +106,12 @@ src/                 唯一构建入口与正文
   parts/             四编编首页
   chapters/          ch01–ch10
   appendices/        apA–apJ
-scripts/             build.sh、epub/build.py、stats.py、check.py、pinyin_index.py、export_site.py、export_examples.py、package_site.py
+scripts/             build.sh、epub/build.py、build_web.py、stats.py、check.py、pinyin_index.py、export_site.py、export_examples.py、package_site.py
 docs/                DESIGN、STYLE、QA、ARCHITECTURE、ERRATA
 pdf/                 当前发布 PDF（3.6.4）
 epub/                流式 EPUB 与构建说明
-site/                配套阅读站（book-data.js 自动生成；100 道例题索引、筛选与随机抽题）
+site/                旧配套阅读站（book-data.js；100 道例题索引、筛选与随机抽题）
+web/                 网页版阅读站（build_web.py 生成；MathML 原生排版、检索、深浅主题）
 archive/v2/          v2.16 基线（只读）
 archive/pdf/         3.0.0 / 3.3.0 / 3.5.0 / 3.6.0 / 3.6.1 历史 PDF
 dist/                站点部署包（生成物，不入库）

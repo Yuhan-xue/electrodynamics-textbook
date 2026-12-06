@@ -29,7 +29,7 @@ EPUB：2,222,735 B，SHA-256 `c4cad185545b0b3e8207741f128fa121a3faa161c7ae9ec7b3
 ## 待办
 
 - [x] 3.6.4 站点例题页新增“随机抽一题”：按当前筛选随机高亮并跳转，适合自测。
-- [x] 3.6.4 站点已部署到 Portal 密码页：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362 。对外分发前需确认原书授权（见 LICENSE）。
+- [x] 3.6.4 网页版已重写并部署到 Portal（无密码）：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362 。正文为 MathML 原生 HTML，支持全书检索、深浅主题与字号切换；对外分发前需确认原书授权（见 LICENSE）。
 - [x] 3.6.4 全章审校：第 1–7、10 章 33 项修正；勘误 E-024–E-029；PDF 209 页/EPUB 2.22 MB。
 - [x] 3.6.4 Release 已发布：http://zsyq.hxlab.tech:3000/yuhanxue/electrodynamics-textbook/releases/tag/v3.6.4 （PDF/EPUB/站点包，SHA 已复核）。
 - [-] 100 道例题全量答案 JSON：不纳入路线。多数是解析推导，强行 JSON 化会丢结构；20 个可复算结果已进门禁，答案以书内为准。

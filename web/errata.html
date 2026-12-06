@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勘误台账 — 电动力学 · 研读本</title>
+<meta name="description" content="全书已修复的物理、数值与排版问题。">
+<link rel="stylesheet" href="assets/web.css">
+<script>try{var t=localStorage.getItem('edyn-web-v1:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="index-page" data-doc="index">
+<a class="skip-link" href="#main">跳到正文</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-label="打开目录" aria-expanded="false" aria-controls="sidebar">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+  <a class="brand" href="index.html"><span class="cn">电动力学</span><span class="en">ELECTRODYNAMICS · 研读本</span></a>
+  <span class="topbar-spacer"></span>
+  
+  <span class="topbar-context"><b>勘误台账</b></span>
+  <button class="search-trigger" type="button" data-search-open aria-label="检索全书">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <span>检索</span><kbd>/</kbd>
+  </button>
+  <button class="icon-btn" type="button" data-font-toggle aria-label="切换字号" title="字号">
+    <span style="font-family:var(--serif);font-size:.9rem;letter-spacing:-.03em">Aa</span>
+  </button>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="切换深色模式" title="深色模式">
+    <svg class="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+<div class="shell"><main class="main" id="main"><div class="index-wrap">
+
+<div class="index-head"><p class="kicker">Errata</p><h1>勘误台账</h1><p>只记录已经修复并复核的条目；状态、证据与发现者保留在仓库的 <code>docs/ERRATA.md</code> 中。当前共 29 条。</p></div>
+<p class="errata-count">按编号倒序：E-029 — E-001</p>
+<div style="overflow-x:auto"><table class="errata-table">
+<colgroup><col style="width:8%"><col style="width:15%"><col style="width:27%"><col style="width:42%"><col style="width:8%"></colgroup>
+<thead><tr><th>编号</th><th>位置</th><th>问题</th><th>修正</th><th>状态</th></tr></thead><tbody><tr><td><code>E-029</code></td><td>第 10 章规范/I2/三重积/同时性/光行差/场线图/双曲线</td><td>符号、因子与叙述错误</td><td>A−∂χ；I2=−E·B/c；三重积 −E；改“先发生”；改 1.3；图注改灰虚线示意；改中心/顶点/渐近线</td><td>已修复</td></tr><tr><td><code>E-028</code></td><td>第 7 章峰值能密/坡印廷/连续性/光学/习题/太阳帆</td><td>平均、符号、判据与数量级错误</td><td>全部周期平均减半；改 +B·curlE/μ0；改为满足；改为 ωτε~5e-4；改 3.5e-13 T；改为发散；改 1–10 m²/kg、阈值 650</td><td>已修复</td></tr><tr><td><code>E-027</code></td><td>第 6 章磁通折射/水磁化/外斯场/屏蔽/超导自检</td><td>公式方向、数量级与边界条件错误</td><td>改 μ2/μ1；M 改 7 A/m；改“近两个数量级”；改 17 dB；改为 B1n=0、H1t=Kf</td><td>已修复</td></tr><tr><td><code>E-026</code></td><td>第 4 章线电荷力/电偶极/镜像势/尖端/两盘/Green 核</td><td>系数、数值与一般性表述错误</td><td>改 −9.0e-6 N/m（柱面 2.1 倍）；Qzz 改 −9.0e-13；第三项 0.0099 V；改为越尖越大；改为核 −∂G_D/∂n′ 决定感应电荷</td><td>已修复</td></tr><tr><td><code>E-025</code></td><td>第 1/3 章单连通/介质/极限/NaCl/洛伦兹腔</td><td>条件缺失、极限与计数错误、符号归属错误</td><td>补“单连通”与“介质充满全空间”；εr→1 改 4πε0a；N 改 2.2e28，α 减半；重写空腔场推导</td><td>已修复</td></tr><tr><td><code>E-024</code></td><td>第 2 章能量/场压/球壳/同轴题</td><td>系数、数量级与题面条件错误</td><td>能量差改 <code>1/a−1/b</code>；场压改 43 Pa；“集中在两半球极点”；题面改为 b 待定</td><td>已修复</td></tr><tr><td><code>E-023</code></td><td>第 8 章色散/光纤/导体/铜/δ/Fresnel/VLF/Z_TE/模式</td><td>逐条与标准结论不符</td><td>改为多共振解释；远离零色散点；1550 nm ~20 dB；到 ~1e17 Hz；铜板应“比 δ 薄”；δ∝f^{-1/2}；说明 r_p&lt;0；&gt;1 MHz 难穿透；Z_TE 随频率趋近 Z0；改 TE/TM 模（TE10 基模）</td><td>已修复</td></tr><tr><td><code>E-022</code></td><td>第 8 章 dB/TE10 图</td><td>单位换算多一个因子 ln10；TE10 的 B 线在 x–z 面，横截面只该有反向 Bx</td><td>改 <code>10 lg e·(2z/δ)=8.686 z/δ</code>；图改为反向 Bx 箭头，图注说明闭合线在 x–z 面</td><td>已修复</td></tr><tr><td><code>E-021</code></td><td>第 8 章海水/GPS</td><td>实际 δ≈1.1 mm、衰减长度约 12 mm，GPS 天线不能在水下工作</td><td>改为衰减长度 ~12 mm（良导体估计 6.5 mm），天线必须在水面以上</td><td>已修复</td></tr><tr><td><code>E-020</code></td><td>第 8 章 <code>Z̃</code></td><td>在 e^{-iωt} 约定下良导体 <code>Z̃=R_s(1−i)</code>，相位 −45°，H 超前 E</td><td>改符号与文字；保留 <code>E/H</code> 与损耗公式一致</td><td>已修复</td></tr><tr><td><code>E-019</code></td><td>第 9 章 21 cm/单位/四极/阿秒/零点</td><td>21 cm 还多 <code>(ω21/ωvis)³~1e-17</code> 频率压制；单位应为 <code>[A]=A</code>、<code>[H]=Wb/m</code>；只有非对角为零；单电子门是阿秒；<code>sin²θ</code> 在 z 轴为零</td><td>逐条改正并补频率抑制说明</td><td>已修复</td></tr><tr><td><code>E-018</code></td><td>第 9 章天线表/FM 段</td><td>短天线受 Chu 极限限制，带宽并不宽；FM 半波振子约 1.5 m，铁塔高</td><td>表改“窄（高 Q，受 Chu 极限限制）”；改为“半波振子约 1.5 m，架在几十米高铁塔顶端”</td><td>已修复</td></tr><tr><td><code>E-017</code></td><td>第 9 章同步辐射例题</td><td>量纲与数值都不对，实验值 26.5 keV 与公式对不上</td><td>改 <code>ΔE=e²γ⁴/(3ε₀R)</code>，<code>R=γmc/(eB)=3.34 m</code>，得 4.24e-15 J=26.5 keV，与 6.1e-8 W 自洽</td><td>已修复</td></tr><tr><td><code>E-016</code></td><td>第 9 章 <code>eq:rad-lienard</code></td><td>Liénard 公式的 γ 幂次写反，直线加速会得到 γ⁴ 而非 γ⁶</td><td>改为 <code>γ⁴a_⊥²+γ⁶a_∥²</code>；章末表与习题 9.21 同步</td><td>已修复</td></tr><tr><td><code>E-015</code></td><td>附录 F</td><td>阅读断点</td><td>改 <code>longtable</code>，允许跨页并重复表头</td><td>已修复</td></tr><tr><td><code>E-014</code></td><td>附录 B</td><td>坐标变换手册名不副实</td><td>扩为一般正交坐标 + 三系算子 + 单位矢量变换 + 例题</td><td>已修复</td></tr><tr><td><code>E-013</code></td><td>附录 B/J</td><td>交叉引用指向错页</td><td>附录侧加 <code>-b</code> 后缀</td><td>已修复</td></tr><tr><td><code>E-012</code></td><td>多处</td><td>版面右侧溢出一行</td><td>缩表列宽；长行加局部 <code>\sloppy</code></td><td>已修复</td></tr><tr><td><code>E-011</code></td><td>书名页</td><td>段首无缩进</td><td>书名页用 <code>\begingroup…\endgroup</code> 包住</td><td>已修复</td></tr><tr><td><code>E-010</code></td><td>第 1 章</td><td>数学预备压过物理主线</td><td>压到 25 页，坐标公式表移附录 B</td><td>已修复</td></tr><tr><td><code>E-009</code></td><td>v2 目录</td><td>目录多出 30 行，占 1 页</td><td>删除这些 <code>\addcontentsline</code>，保留正文标题</td><td>已修复</td></tr><tr><td><code>E-008</code></td><td>v2 节标题</td><td>两端对齐对 CJK 标题拉伸</td><td>标题样式加 <code>\raggedright</code></td><td>已修复</td></tr><tr><td><code>E-007</code></td><td>附录 C 表</td><td>表内 <code>\mathrm{\Omega}</code> 触发字体回退，把控制符当字形</td><td>改为 <code>\Omega</code>；全书缺字告警清零</td><td>已修复</td></tr><tr><td><code>E-006</code></td><td>封面/书名页</td><td>书签/页码异常</td><td>改为手写书名页，不重置页码</td><td>已修复</td></tr><tr><td><code>E-005</code></td><td>附录 H</td><td>读者无法自查</td><td>按新 10 章自测逐题重写，答案与题号一一对应</td><td>已修复</td></tr><tr><td><code>E-004</code></td><td>第 8 章</td><td>波导/色散/反射折射缺可复算例子</td><td>补至 8 道，覆盖趋肤深度、TE10、Brewster、群速</td><td>已修复</td></tr><tr><td><code>E-003</code></td><td>第 4 章</td><td>承诺未交付</td><td>新增 §4.2.4 柱坐标与贝塞尔函数；附录 J 补数学细节</td><td>已修复</td></tr><tr><td><code>E-002</code></td><td>v2 全文</td><td>交叉引用显示 <code>??</code></td><td>重写时统一 <code>\label</code>/<code>\cref</code>，逐条核对</td><td>已修复</td></tr><tr><td><code>E-001</code></td><td>v2 README</td><td>版本口径不一致，读者无法判断成品</td><td>v3 README 统一引用 <code>build/report.json</code></td><td>已修复</td></tr></tbody></table></div>
+</div></main></div>
+
+<div class="search-layer" data-search-layer aria-hidden="true" role="dialog" aria-modal="true" aria-label="全书检索">
+  <div class="search-panel">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input type="search" placeholder="检索章节、小节、概念…" autocomplete="off" spellcheck="false" aria-label="检索全书">
+      <span class="esc">Esc</span>
+    </div>
+    <div class="search-results" data-search-results></div>
+    <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>/</kbd> 随时检索</span></div>
+  </div>
+</div>
+<script src="assets/web.js" defer></script>
+</body>
+</html>

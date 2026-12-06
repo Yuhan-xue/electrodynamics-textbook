@@ -4,6 +4,7 @@
 - 勘误台账补 E-024–E-029，共 29 条。
 ### Artifacts
 - PDF 209 页，2,290,314 B；EPUB 2,222,735 B；EPUBCheck 0/0/0/0。
+- 网页版重写：`web/` 25 个正文页，MathML 原生排版、全书检索、深浅主题与字号切换；`scripts/build_web.py` 生成；Portal 无密码上线。
 
 ## v3.6.3 — 物理审校修正（2026-12）
 ### Fixed
