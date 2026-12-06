@@ -27,14 +27,16 @@ electrodynamics-textbook/
 │   ├── stats.py              生成 build/report.json
 │   ├── check.py              硬门禁
 │   ├── pinyin_index.py       拼音排序键
-│   ├── export_site.py、export_examples.py、package_site.py        从 PDF 书签 + 统计生成站点数据
+│   ├── export_site.py、export_examples.py、package_site.py        从 PDF 书签 + 统计生成旧站点数据
+│   ├── build_web.py          EPUB XHTML→独立网页版（web/）
 │   └── epub/build.py         LaTeX→XHTML+MathML 流式 EPUB
 │   └── check/                分项检查（可选）
 ├── pdf/                      当前发布 PDF（入库）
 ├── epub/                     当前发布 EPUB 与构建说明（入库）
 ├── build/                    中间统计（git 忽略）
 ├── archive/v2/               v2 基线（只读）
-└── site/                     PDF 阅读器配套站（数据脚本生成）
+├── site/                     旧 PDF 阅读器配套站（数据脚本生成，保留）
+└── web/                      网页版阅读站（build_web.py 生成，入库）
 ```
 
 ## 构建链
@@ -45,10 +47,11 @@ electrodynamics-textbook/
 4. 复制 `src/main.pdf` → `pdf/电动力学_v<version>.pdf`（版本号读自 `\bookversion`）。
 5. `stats.py` 统计页数/字数/环境数/标签数 → `build/report.json`。
 6. 需要 EPUB 时：`python3 scripts/epub/build.py`；先跑 `figatlas.py` 生成图集，再从 `src/` 转 XHTML+MathML。
+7. 需要网页版时：`python3 scripts/build_web.py`；读取 EPUB 的 25 个 XHTML，生成 `web/`（MathML 原生、全书检索、主题/字号切换）。
 
 ## 单一事实源
 
-- 版本号：`src/electrodynamics.sty` 的 `\bookversion`（3.6.1）。README、STATUS、封面、版权页只引用，不另写。
+- 版本号：`src/electrodynamics.sty` 的 `\bookversion`（3.6.4）。README、STATUS、封面、版权页只引用，不另写。
 - 页数/例题数/索引数：`build/report.json`。README 的数字必须与它一致。
 - 版式：`src/electrodynamics.sty`。章节文件不得私自定义字体/颜色/盒子。
 - 章节编号：`src/main.tex` 的 `\input` 顺序。不要改文件名。
@@ -65,12 +68,15 @@ electrodynamics-textbook/
 | `build/report.json` | 生成，不入库 |
 | `site/book-data.js` | 由 `scripts/export_site.py、export_examples.py、package_site.py` 生成，入库 |
 | `epub/README.md` | 手维护 |
-| `site/*.html`、`site/assets/*` | 手维护（PDF 阅读器配套页），入库 |
+| `site/*.html`、`site/assets/*` | 手维护（旧 PDF 阅读器配套页），入库 |
+| `web/*.html`、`web/assets/*`、`web/manifest.json` | 由 `scripts/build_web.py` 生成，入库 |
 | `archive/v2/*` | 只读 |
 
 ## 站点
 
-`site/` 是 PDF 阅读器配套站：首页、阅读、路线、公式速查、单位换算、勘误六个静态页。页面壳与样式是手维护的；目录/页数/例题数由 `python3 scripts/export_site.py、export_examples.py、package_site.py` 从 PDF 书签和 `build/report.json` 生成到 `site/book-data.js`，不要手改这个数据文件。
+`web/` 是当前网页版阅读站：25 个 XHTML 正文页（MathML 原生）、封面、完整目录、例题索引、勘误台账；无 PDF iframe。由 `python3 scripts/build_web.py` 从 EPUB 的 XHTML 生成，页面壳、样式与交互在生成器内维护；部署到 Portal 时不加密。
+
+`site/` 是旧 PDF 阅读器配套站，保留作历史入口；目录/页数/例题数由 `scripts/export_site.py、export_examples.py、package_site.py` 从 PDF 书签和 `build/report.json` 生成到 `site/book-data.js`，不要手改这个数据文件。
 
 ## EPUB
 
