@@ -41,7 +41,7 @@
   });
 
   /* ------------------------------------------------------------ font size */
-  const sizes = { s: '17px', m: '18px', l: '20px' };
+  const sizes = { s: '17px', m: '19px', l: '21px' };
   function setFont(size) {
     if (!sizes[size]) size = 'm';
     doc.style.setProperty('--reader', sizes[size]);

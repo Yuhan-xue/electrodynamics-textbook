@@ -21,7 +21,7 @@ TEXT = EP / "text"
 FIGS = EP / "figures"
 SITE = ROOT / "site"
 OUT = ROOT / "web"
-ASSET_VER = "3.6.4-web2"
+ASSET_VER = "3.6.4-web3"
 X = "http://www.w3.org/1999/xhtml"
 NS = {"x": X}
 
