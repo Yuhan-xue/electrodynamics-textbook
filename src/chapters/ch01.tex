@@ -26,8 +26,8 @@
 \begin{route}
 \begin{description}[leftmargin=3.4em,style=nextline,nosep]
 \item[最短路径] \S\ref{sec:scalars}、\S\ref{sec:grad-div-curl}、\S\ref{sec:integral-theorems}，然后进入第~\ref{ch:electrostatics}~章。曲线坐标先会用球坐标；遇到柱坐标再回看\cref{sec:curvilinear}。
-\item[标准路径] 七节顺序读完，边读边做章末 [B] 题，再用附录 B 的算子式与体积元核对\cref{sec:curvilinear}的推导。
-\item[深入路径] 补全\cref{sec:identities}的指标证明与\cref{sec:curvilinear}的单位矢量导数，加做 [A]、[C] 题；第~\ref{ch:relativity}~章的四维记号会用到这里的张量与 $\epsilon$ 符号。
+\item[标准路径] 七节顺序读完，边读边做章末 [B] 题，再用附录 B 的算子式与体积元核对\cref{sec:curvilinear} 的推导。
+\item[深入路径] 补全\cref{sec:identities} 的指标证明与\cref{sec:curvilinear} 的单位矢量导数，加做 [A]、[C] 题；第~\ref{ch:relativity}~章的四维记号会用到这里的张量与 $\epsilon$ 符号。
 \end{description}
 \end{route}
 
@@ -121,7 +121,7 @@ Gibbs 与 Heaviside 在 1880 年代把四元数的“数量部分”与“矢量
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.0,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=1.0,>=Stealth]
   \draw[->,slate] (-0.5,0) -- (3.7,0) node[right,font=\small] {$x$};
   \draw[->,slate] (0,-0.5) -- (0,3.0) node[above,font=\small] {$y$};
   \draw[->,primary,dashed] (0,0) -- (30:3.5) node[right,font=\small] {$x'$};
@@ -131,7 +131,7 @@ Gibbs 与 Heaviside 在 1880 年代把四元数的“数量部分”与“矢量
   \draw[densely dotted] (2.4,1.6) -- (0,1.6) node[left,font=\small] {$A_y$};
   \draw[->] (0.75,0) arc (0:30:0.75);
   \node[font=\small] at (1.02,0.20) {$\varphi$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{绕 $z$ 轴旋转 $\varphi=30^\circ$ 时矢量分量的变化。横、纵轴分别为 $x$、$y$（长度单位任意，示意）；矢量的模长固定，投影 $A_x$、$A_y$ 随基矢转动而改变。分量依赖坐标系，模长与点积不依赖。}
 \label{fig:rotation}
 \end{figure}
@@ -321,7 +321,7 @@ A_x&A_y&A_z\\B_x&B_y&B_z\\C_x&C_y&C_z
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.92,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.92,>=Stealth]
   \draw[primary!55,thick] (0,0) ellipse (1.6 and 1.0);
   \draw[primary!55,thick] (0,0) ellipse (2.4 and 1.5);
   \draw[primary!55,thick] (0,0) ellipse (3.2 and 2.0);
@@ -336,7 +336,7 @@ A_x&A_y&A_z\\B_x&B_y&B_z\\C_x&C_y&C_z
   \node[primary,font=\small] at (0,2.14) {$\phi_3$};
   \node[primary,font=\small] at (0,1.62) {$\phi_2$};
   \node[primary,font=\small] at (0,1.10) {$\phi_1$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{标量场 $\phi$ 的等势线与梯度。横、纵轴分别为 $x$、$y$（长度单位任意，示意）；三条曲线为 $\phi$ 的等值线，箭头为 $\grad\phi$ 与 $-\grad\phi$，虚线的方向为过 $P$ 点的等势线切线。梯度垂直于等势线并指向 $\phi$ 增大方向，故 $\vecE$ 指向电势降低方向。}
 \label{fig:gradient}
 \end{figure}
@@ -359,7 +359,7 @@ A_x&A_y&A_z\\B_x&B_y&B_z\\C_x&C_y&C_z
 
 (3) 最大变化率等于 $|\grad\phi|=\sqrt{26}\approx5.10$，方向沿 $\grad\phi$ 本身，即 $(4\unitvec{x}+\unitvec{y}+3\unitvec{z})/\sqrt{26}$。
 
-\textbf{讨论：}$7/3$ 小于 $\sqrt{26}$，因为 $\unitvec{n}$ 与 $\grad\phi$ 的夹角余弦小于 $1$。方向导数的最大值只在 $\unitvec{n}\parallel\grad\phi$ 时取到，这既是“梯度指向最陡方向”的定量内容，也是实际计算里找极值方向的依据。等势面 $x^2y+z^3=\text{常数}$ 过 $P$ 点的法向就是 $\grad\phi$ 的方向，与\cref{fig:gradient}的几何图像一致。
+\textbf{讨论：}$7/3$ 小于 $\sqrt{26}$，因为 $\unitvec{n}$ 与 $\grad\phi$ 的夹角余弦小于 $1$。方向导数的最大值只在 $\unitvec{n}\parallel\grad\phi$ 时取到，这既是“梯度指向最陡方向”的定量内容，也是实际计算里找极值方向的依据。等势面 $x^2y+z^3=\text{常数}$ 过 $P$ 点的法向就是 $\grad\phi$ 的方向，与\cref{fig:gradient} 的几何图像一致。
 \end{example}
 
 \textbf{散度。}想象在流场里放一个很小的、看不见的盒子：单位时间从盒子里净流出去的量，除以盒子体积，就是散度。矢量场的散度是通量的体密度：
@@ -377,7 +377,7 @@ $\divg\vecA>0$ 处场线从该点净流出，称为源；$\divg\vecA<0$ 处净�
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.9,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.9,>=Stealth]
   \begin{scope}
     \draw[dashed,primary!70,thick] (0,0) circle (1.25);
     \foreach \a in {0,45,...,315}{\draw[->,thick,slate] (0.18,0) -- (\a:1.55);}
@@ -393,7 +393,7 @@ $\divg\vecA>0$ 处场线从该点净流出，称为源；$\divg\vecA<0$ 处净�
     \foreach \y in {-0.62,0,0.62}{\draw[->,thick,slate] (-1.55,\y) -- (1.55,\y);}
     \node[font=\small] at (0,-1.78) {$\divg\vecA=0$（无源）};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{散度的三种局部形态。三个虚线圆为包围同一点的小闭合曲面，箭头为矢量场场线；左：源，净通量为正；中：汇，净通量为负；右：无源，场线平行穿过，进入与离开的通量相等。散度的符号只由净通量决定，与场线是否弯曲无关。}
 \label{fig:divergence}
 \end{figure}
@@ -411,7 +411,7 @@ $\divg\vecA>0$ 处场线从该点净流出，称为源；$\divg\vecA<0$ 处净�
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.0,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=1.0,>=Stealth]
   \coordinate (A) at (0,0); \coordinate (B) at (2.2,0);
   \coordinate (C) at (2.2,1.6); \coordinate (D) at (0,1.6);
   \draw[thick,primary] (A)--(B)--(C)--(D)--cycle;
@@ -429,7 +429,7 @@ $\divg\vecA>0$ 处场线从该点净流出，称为源；$\divg\vecA<0$ 处净�
   \draw[<->,slate] (-0.28,0) -- (-0.28,1.6) node[midway,left,font=\small] {$\diff y$};
   \draw[<->,slate] (2.32,1.72) -- (3.12,2.42) node[midway,above right,font=\small] {$\diff z$};
   \fill[ink] (1.1,0.8) circle (1.6pt) node[below,font=\small] {$P$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{直角坐标下散度公式的推导用小体积。长方体边长 $\diff x,\diff y,\diff z$、中心为 $P$；左右两个面外法向分别为 $-\unitvec{x}$ 与 $+\unitvec{x}$，穿过两面的通量之差给出 $\partial A_x/\partial x\,\diff V$。其余两对相对面同理；六面通量求和再除以 $\diff V$ 即为 $\divg\vecA$。}
 \label{fig:div-box}
 \end{figure}
@@ -455,7 +455,7 @@ A_x&A_y&A_z
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.0,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=1.0,>=Stealth]
   \draw[->,thick,slate] (45:1.15) arc (45:135:1.15);
   \draw[->,thick,slate] (225:1.15) arc (225:315:1.15);
   \draw[primary,thick] (0,0) circle (0.26);
@@ -472,7 +472,7 @@ A_x&A_y&A_z
     \foreach \a in {90,210,330}{\draw[primary] (0,0) -- (\a:0.26);}
     \node[font=\small] at (0,-1.85) {(b) $\curl\vecA=\vect{0}$：叶轮不转};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{旋度的叶轮判据。虚线圆为回路 $C$，箭头为局部流场；(a) 场沿回路环流，叶轮转动，转轴沿 $\curl\vecA$；(b) 均匀场中环流为零，叶轮不转。旋度衡量的是环流的面密度，不是场线的弯曲程度。}
 \label{fig:curl}
 \end{figure}
@@ -491,7 +491,7 @@ A_x(x,y-\tfrac{\diff y}{2})\,\diff x+A_y(x+\tfrac{\diff x}{2},y)\,\diff y
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.15,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=1.15,>=Stealth]
   \draw[->,thick,primary] (0,0) -- (0,1.7) -- (2.4,1.7) -- (2.4,0) -- cycle;
   \draw[->,very thick,crimson] (0.05,0.12) -- (0.05,1.55) node[midway,left,font=\small] {$A_y$};
   \node[font=\small,slate] at (1.2,-0.22) {$\diff x$};
@@ -500,7 +500,7 @@ A_x(x,y-\tfrac{\diff y}{2})\,\diff x+A_y(x+\tfrac{\diff x}{2},y)\,\diff y
   \draw[->,thick,slate] (3.0,0.85) -- (3.55,0.85) node[right,font=\small] {$\unitvec{z}$};
   \draw[->,slate] (0,-0.45) -- (2.6,-0.45) node[right,font=\small] {$x$};
   \draw[->,slate] (-0.45,0) -- (-0.45,1.9) node[above,font=\small] {$y$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{旋度 $z$ 分量的推导用回路。逆时针绕行的矩形边长 $\diff x,\diff y$，回路方向与法向 $\unitvec{z}$ 成右手关系。沿上下两边 $\diff\vect{l}$ 沿 $\pm\unitvec{x}$、沿左右两边沿 $\mp\unitvec{y}$，四项相加并除以面积即得 $\partial_xA_y-\partial_yA_x$。}
 \label{fig:curl-loop}
 \end{figure}
@@ -532,7 +532,7 @@ $\vecA=x^2\unitvec{x}+yz\unitvec{y}+xy\unitvec{z}$，求 $\divg\vecA$ 与 $\curl
 \end{example}
 
 \begin{insight}{三个局部问题与亥姆霍兹分解}{helmholtz}
-散度、旋度加上边界上的法向分量决定一个矢量场：这是亥姆霍兹定理。静电学因此只用一个标量 $\varphi$ 描述（$\curl\vecE=0$），静磁学用一个矢量势 $\vecA$ 加规范条件描述（$\divg\vecB=0$）。场方程为什么长成“散度 $=$ 源、旋度 $=$ 源”的样子，答案在这里：左侧是场的局部几何，右侧是物质分布，两者通过\cref{sec:integral-theorems}的积分定理一一对应。\index{亥姆霍兹定理}
+散度、旋度加上边界上的法向分量决定一个矢量场：这是亥姆霍兹定理。静电学因此只用一个标量 $\varphi$ 描述（$\curl\vecE=0$），静磁学用一个矢量势 $\vecA$ 加规范条件描述（$\divg\vecB=0$）。场方程为什么长成“散度 $=$ 源、旋度 $=$ 源”的样子，答案在这里：左侧是场的局部几何，右侧是物质分布，两者通过\cref{sec:integral-theorems} 的积分定理一一对应。\index{亥姆霍兹定理}
 \end{insight}
 
 \begin{takeaway}
@@ -552,7 +552,7 @@ $\vecA=x^2\unitvec{x}+yz\unitvec{y}+xy\unitvec{z}$，求 $\divg\vecA$ 与 $\curl
 
 \begin{table}[htbp]
 \centering
-\small
+\tablefont
 \caption{矢量微分算子的乘积法则。$f$、$g$ 为标量场，$\vecA$、$\vecB$ 为矢量场；每一条都可用 $\epsilon_{ijk}$ 与乘积求导法则验证。}
 \label{tab:product-rules}
 \begin{tabular}{@{}ll@{}}
@@ -622,7 +622,7 @@ $[\curl(\curl\vecA)]_i=\epsilon_{ijk}\partial_j(\curl\vecA)_k=\epsilon_{ijk}\eps
 
 \begin{table}[htbp]
 \centering
-\small
+\tablefont
 \caption{二阶导数的常用恒等式。$\phi$、$\psi$ 为标量场，$\vecA$ 为矢量场；带 $\lap$ 的行要求二阶导数连续。}
 \label{tab:second-derivatives}
 \begin{tabular}{@{}ll@{}}
@@ -727,7 +727,7 @@ A_j(\partial_iB_j-\partial_jB_i)=\epsilon_{ijk}A_j\epsilon_{klm}\partial_lB_m
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.0,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=1.0,>=Stealth]
   \fill[primary!8] (0,0) ellipse (2.3 and 1.05);
   \draw[thick,primary] (0,0) ellipse (2.3 and 1.05);
   \draw[->,very thick,primary] (0.55,1.03) -- (-0.45,1.02);
@@ -738,7 +738,7 @@ A_j(\partial_iB_j-\partial_jB_i)=\epsilon_{ijk}A_j\epsilon_{klm}\partial_lB_m
   \node[primary,font=\small] at (0.30,0.38) {$S$};
   \draw[->,slate] (-3.1,0) -- (3.2,0) node[right,font=\small] {$x$};
   \draw[->,slate] (0,-1.9) -- (0,2.3) node[above,font=\small] {$y$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{斯托克斯定理的定向约定。曲面 $S$ 是一条有向边界 $C$ 围成的曲面（图中画成平面圆盘，实际曲面可以是任意可缩曲面），$\unitvec{n}$ 为曲面法向；右手四指沿 $C$ 绕行时拇指指向 $\unitvec{n}$。定向反了，两边的积分同时变号，等式仍成立。}
 \label{fig:stokes}
 \end{figure}
@@ -913,7 +913,7 @@ f(x_0), & a<x_0<b,\\
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.95,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.95,>=Stealth]
   \draw[->,slate] (-1.6,0) -- (1.9,0) node[right,font=\small] {$x$};
   \draw[->,slate] (0,-0.3) -- (0,1.85) node[above,font=\small] {$\theta(x)$};
   \draw[very thick,primary] (-1.5,0) -- (0,0);
@@ -929,7 +929,7 @@ f(x_0), & a<x_0<b,\\
     \draw[very thick,crimson,domain=-1.2:1.2,samples=120,smooth] plot (\x,{1.15*exp(-\x*\x/(2*0.09))});
     \node[font=\small] at (0.35,1.55) {峰面积 $1$};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{阶跃函数与 $\delta$ 的关系。左：$\theta(x)$ 在 $x=0$ 处从 $0$ 跳到 $1$；右：$\delta(x)=\diff\theta/\diff x$ 在 $x=0$ 处是一根面积为 $1$ 的尖峰（图中画成窄高斯以便看清）。$\int_a^b\delta\,\diff x=\theta(b)-\theta(a)$ 是微积分基本定理的分布版本。}
 \label{fig:step}
 \end{figure}
@@ -938,16 +938,16 @@ f(x_0), & a<x_0<b,\\
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.95,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.95,>=Stealth]
   \draw[->,slate] (-1.55,0) -- (1.85,0) node[right,font=\small] {$x$};
   \draw[->,slate] (0,-0.25) -- (0,3.9) node[above,font=\small] {$\delta_\eps(x)$};
   \draw[very thick,primary,domain=-1.45:1.45,samples=120,smooth] plot (\x,{0.8*exp(-\x*\x/(2*0.25))});
   \draw[very thick,accent,domain=-1.1:1.1,samples=160,smooth] plot (\x,{1.6*exp(-\x*\x/(2*0.0625))});
   \draw[very thick,crimson,dashed,domain=-0.75:0.75,samples=160,smooth] plot (\x,{3.2*exp(-\x*\x/(2*0.015625))});
-  \draw[very thick,primary] (1.05,3.45) -- (1.35,3.45) node[right,font=\scriptsize] {$\eps=0.5$};
-  \draw[very thick,accent] (1.05,3.05) -- (1.35,3.05) node[right,font=\scriptsize] {$\eps=0.25$};
-  \draw[very thick,crimson,dashed] (1.05,2.65) -- (1.35,2.65) node[right,font=\scriptsize] {$\eps=0.125$};
-\end{tikzpicture}
+  \draw[very thick,primary] (1.05,3.45) -- (1.35,3.45) node[right,font=\footnotesize] {$\eps=0.5$};
+  \draw[very thick,accent] (1.05,3.05) -- (1.35,3.05) node[right,font=\footnotesize] {$\eps=0.25$};
+  \draw[very thick,crimson,dashed] (1.05,2.65) -- (1.35,2.65) node[right,font=\footnotesize] {$\eps=0.125$};
+\end{tikzpicture}}
 \caption{$\delta$ 函数的高斯逼近。横轴为 $x$（任意单位），纵轴为 $\delta_\eps(x)=\ee^{-x^2/2\eps^2}/(\sqrt{2\pi}\eps)$（任意单位）；三条曲线对应 $\eps=0.5,\,0.25,\,0.125$，面积均为 $1$。$\eps\to0$ 时峰高 $\propto1/\eps$、宽度 $\propto\eps$，极限即 $\delta(x)$。}
 \label{fig:delta}
 \end{figure}
@@ -1103,7 +1103,7 @@ h_i=\left|\frac{\partial\vecr}{\partial q_i}\right|,\qquad
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.0,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=1.0,>=Stealth]
   \coordinate (O) at (0,0);
   \coordinate (P) at (2.0,1.2);
   \draw[dashed,slate] (O) -- (P);
@@ -1118,14 +1118,14 @@ h_i=\left|\frac{\partial\vecr}{\partial q_i}\right|,\qquad
   \node[font=\small,slate] at (2.55,1.15) {$\unitvec{\theta}$};
   \node[font=\small,slate] at (2.16,0.95) {$\unitvec{r}$};
   \node[font=\small,slate] at (1.35,1.15) {$\unitvec{\varphi}$（出纸面）};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{曲线坐标体积元的示意。$P$ 处三个基矢 $\unitvec{r},\unitvec{\theta},\unitvec{\varphi}$ 两两正交，沿三方向的边长分别为 $\diff r$、$r\,\diff\theta$、$r\sin\theta\,\diff\varphi$，体积为三者之积 $r^2\sin\theta\,\diff r\diff\theta\diff\varphi$。图中把 $\unitvec{\varphi}$ 方向画成出纸面（$\odot$ 标记），实际图形是球坐标下的一段弯曲“砖块”。}
 \label{fig:volume-element}
 \end{figure}
 
 \begin{table}[htbp]
 \centering
-\small
+\tablefont
 \caption{三种正交坐标的尺度因子与体积元。$h_i$ 由 \cref{eq:scale-factors} 定义；把 $h_i$ 代入 \cref{eq:curv-grad}--\cref{eq:curv-lap} 即得全部分量式，三种坐标的 $\lap$ 与体积元汇总于附录 B。}
 \label{tab:scale-factors}
 \begin{tabular}{@{}lccc@{}}

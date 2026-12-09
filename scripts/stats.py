@@ -5,7 +5,7 @@ import json, re, subprocess, sys, hashlib, pathlib
 def sh(cmd):
     return subprocess.run(cmd, shell=True, text=True, capture_output=True).stdout.strip()
 
-pdf = pathlib.Path(sys.argv[1])
+pdf = pathlib.Path(sys.argv[1]).resolve()
 out = pathlib.Path(sys.argv[2])
 root = pathlib.Path(__file__).resolve().parent.parent
 src = root / "src"
@@ -37,7 +37,7 @@ chapters = len(re.findall(r"^\\chapter\{", text, re.MULTILINE))
 appendices = len(re.findall(r"^\\chapter\{", app, re.MULTILINE))
 
 report = {
-    "pdf": str(pdf.relative_to(root)),
+    "pdf": (str(pdf.relative_to(root)) if str(pdf).startswith(str(root) + "/") else str(pdf)),
     "pages": pages,
     "bytes": size,
     "sha256": sha,

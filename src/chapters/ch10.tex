@@ -186,10 +186,10 @@ x' = \gamma\,(x-\beta ct),\qquad y'=y,\qquad z'=z,
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.12,>=Stealth,font=\small]
+\scalebox{0.9}{\begin{tikzpicture}[scale=1.12,>=Stealth,font=\small]
   % 光锥
-  \draw[rulegray,dashed,line width=0.5pt] (-2.55,-2.55)--(2.7,2.7);
-  \draw[rulegray,dashed,line width=0.5pt] (-2.55,2.55)--(2.7,-2.7);
+  \draw[rulegray,dashed,line width=0.6pt] (-2.55,-2.55)--(2.7,2.7);
+  \draw[rulegray,dashed,line width=0.6pt] (-2.55,2.55)--(2.7,-2.7);
   % S 轴
   \draw[->,thick] (-2.75,0)--(2.95,0) node[right] {$x$};
   \draw[->,thick] (0,-2.75)--(0,2.95) node[above] {$ct$};
@@ -201,15 +201,15 @@ x' = \gamma\,(x-\beta ct),\qquad y'=y,\qquad z'=z,
   \node[accent,font=\small] at (1.95,2.55) {$c^2t^2-x^2=1$};
   % 同时线
   \draw[slate,dashed] (0.35,1.00)--(2.10,1.00);
-  \node[slate,font=\scriptsize,above] at (1.05,1.00) {$t=$ 常数};
-  \draw[slate,dotted,line width=0.9pt] (0.35,1.00)--(1.55,1.60);
-  \node[slate,font=\scriptsize,above left] at (1.15,1.35) {$t'=$ 常数};
+  \node[slate,font=\footnotesize,above] at (1.05,1.00) {$t=$ 常数};
+  \draw[slate,dotted,line width=1.1pt] (0.35,1.00)--(1.55,1.60);
+  \node[slate,font=\footnotesize,above left] at (1.15,1.35) {$t'=$ 常数};
   % 事件
   \fill[ink] (0.35,1.00) circle (1.7pt);
   \node[below right,font=\small] at (0.35,0.98) {$P$};
   \fill[ink] (1.55,1.60) circle (1.7pt);
   \node[above left,font=\small] at (1.58,1.62) {$Q$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{闵可夫斯基图：横轴为空间坐标 $x$（m），纵轴为 $ct$（m），两者同量纲同比例，故光锥是 $45^\circ$ 直线（灰色虚线）。蓝色为 $S'$ 系的 $ct'$ 与 $x'$ 轴（$\beta=0.5$），它们向光锥倾斜且张角对称。绿色双曲线 $c^2t^2-x^2=1$ 上的事件与原点的间隔都相同，是“单位间隔”的几何轨迹。过 $P$ 的两条虚线分别是 $S$ 的同时线（水平）与 $S'$ 的同时线（平行于 $x'$）：同一对事件 $P$、$Q$ 在 $S'$ 中同时、在 $S$ 中不同时，同时性依赖参考系；而双曲线给出与参考系无关的间隔。}
 \label{fig:minkowski}
 \end{figure}
@@ -296,7 +296,7 @@ A^\mu = \left(\frac{\phi}{c},\,\vecA\right).
 
 \begin{table}[htbp]
 \centering
-\small
+\tablefont
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}lll@{}}
@@ -382,7 +382,7 @@ E_z/c & -B_y & B_x & 0
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.98,every node/.style={font=\small}]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.98,every node/.style={font=\small}]
   \def\cw{1.34}
   % 底色：电场块（第 0 行 + 第 0 列）与磁场块（3x3 空间块）
   \fill[crimson!12] (0,{3*\cw}) rectangle ({4*\cw},{4*\cw});
@@ -420,12 +420,12 @@ E_z/c & -B_y & B_x & 0
   \node[above left,font=\small] at (0,{4*\cw+0.32}) {$\mu\backslash\nu$};
   % 图例
   \fill[crimson!25] ({4.35*\cw},{2.55*\cw}) rectangle ({4.75*\cw},{2.95*\cw});
-  \node[right,font=\scriptsize] at ({4.80*\cw},{2.75*\cw}) {电场分量（6 个）};
+  \node[right,font=\footnotesize] at ({4.80*\cw},{2.75*\cw}) {电场分量（6 个）};
   \fill[primary!25] ({4.35*\cw},{1.55*\cw}) rectangle ({4.75*\cw},{1.95*\cw});
-  \node[right,font=\scriptsize] at ({4.80*\cw},{1.75*\cw}) {磁场分量（6 个）};
-  \node[right,font=\scriptsize,align=left] at ({4.35*\cw},{0.85*\cw})
+  \node[right,font=\footnotesize] at ({4.80*\cw},{1.75*\cw}) {磁场分量（6 个）};
+  \node[right,font=\footnotesize,align=left] at ({4.35*\cw},{0.85*\cw})
     {反对称：$F^{\mu\nu}=-F^{\nu\mu}$\\ 对角为零：$F^{00}=F^{ii}=0$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{电磁场张量 $F^{\mu\nu}$ 的分块结构。行标 $\mu$、列标 $\nu$ 取 $0,1,2,3$；第 0 行与第 0 列的六个格子（红色）装电场分量，除以 $c$ 后与磁场同量纲；$1$–$3$ 的 $3\times3$ 空间块（蓝色）装磁场分量。六个独立分量的另一半由反对称性填出，所以 16 个格子里只有 6 个是独立的。读图结论：$E$ 与 $B$ 在同一张矩阵里占据互补的两块，任何把时间轴与空间轴混合的洛伦兹变换都会把一块的内容搬到另一块——这就是电场与磁场互相转化的矩阵图像。}
 \label{fig:field-tensor}
 \end{figure}
@@ -522,7 +522,7 @@ I_1=-\left(\frac{1.0\times10^{6}}{3.00\times10^{8}}\right)^{2}
 
 \begin{table}[htbp]
 \centering
-\small
+\tablefont
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.22}
 \begin{tabular}{@{}llll@{}}
@@ -654,24 +654,24 @@ B'&=\frac{1.25\times0.60\times3.00\times10^{8}\times1.0\times10^{6}}{(3.00\times
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.86,>=Stealth]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.86,>=Stealth]
   % 静止系：32 条均匀虚线
   \foreach \a in {0,11.25,...,348.75}{
-    \draw[slate!55,dashed,line width=0.4pt] (\a:1.72)--(\a:0.18);}
+    \draw[slate!55,dashed,line width=0.6pt] (\a:1.72)--(\a:0.18);}
   % 实验室系：等通量角（beta=0.8）
   \foreach \a in {0,42.68,55.77,64.34,70.89,76.36,81.19,85.68,90,94.32,98.81,
                   103.64,109.11,115.66,124.23,137.32,180,222.68,235.77,244.34,
                   250.89,256.36,261.19,265.68,270,274.32,278.81,283.64,289.11,
                   295.66,304.23,317.32}{
-    \draw[crimson,line width=0.75pt] (\a:1.52)--(\a:0.18);}
+    \draw[crimson,line width=1.1pt] (\a:1.52)--(\a:0.18);}
   % 电荷与速度
   \fill[ink] (0,0) circle (2.4pt);
   \node[below left,font=\small] at (0,0) {$q$};
   \draw[->,warm,thick] (1.95,0)--(2.75,0) node[right,font=\small] {$\vecv$};
-  \node[warm,font=\scriptsize,below] at (2.35,-0.02) {$\beta=0.8$};
-  \node[slate,font=\scriptsize] at (0,-2.12) {灰虚线：静止系（每 $11.25^\circ$）};
-  \node[crimson,font=\scriptsize] at (0,-2.40) {红实线：实验室系（等通量）};
-\end{tikzpicture}
+  \node[warm,font=\footnotesize,below] at (2.35,-0.02) {$\beta=0.8$};
+  \node[slate,font=\footnotesize] at (0,-2.12) {灰虚线：静止系（每 $11.25^\circ$）};
+  \node[crimson,font=\footnotesize] at (0,-2.40) {红实线：实验室系（等通量）};
+\end{tikzpicture}}
 \caption{匀速运动点电荷的场线。圆心为电荷的瞬时位置，橙色箭头标出速度方向（$\beta=0.8$）。灰色虚线是静止系中按角度均匀分布的 32 条场线（示意）；红色实线是实验室系中等通量的场线位置，由积分 $\int\sin\theta\,\dd\theta/(1-\beta^2\sin^2\theta)^{3/2}$ 等分得到。半径只示意场线的伸延，物理量是角度：场线向 $\theta=90^\circ$（垂直于运动）堆积，沿运动方向变稀，对应 \cref{eq:moving-charge-e} 的角因子；$\beta\to1$ 时全部场线压进一张垂直于速度的薄饼。}
 \label{fig:moving-charge}
 \end{figure}
@@ -725,7 +725,7 @@ $I_1$ 与 $I_2$ 都是“张量乘张量、指标全缩并”的结果，因此�
 
 \begin{table}[htbp]
 \centering
-\small
+\tablefont
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{@{}llll@{}}

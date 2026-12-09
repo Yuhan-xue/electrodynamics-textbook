@@ -35,7 +35,7 @@
 
 \setlength{\leftskip}{0pt}\setlength{\rightskip}{0pt}\setlength{\parfillskip}{0pt plus 1fil}\relax
 
-先划一条适用边界：静电学假定电荷不动。真实器件里的电荷总在动，这条假定却能用在很大的范围里——判据不是电荷是否静止，而是系统尺寸 $L$ 是否远小于电磁波波长 $\lambda=c/f$。50 Hz 市电的波长是 \SI{6000}{km}，一块实验电路板上的电压变化几乎同时传遍导线，按静电处理足够；\SI{1}{GHz} 微波的波长只有 \SI{30}{cm}，同一块板上的相位已经不能忽略，必须回到\cref{ch:maxwell}的麦克斯韦方程组。后面所有结论都默认 $L\ll\lambda$。
+先划一条适用边界：静电学假定电荷不动。真实器件里的电荷总在动，这条假定却能用在很大的范围里——判据不是电荷是否静止，而是系统尺寸 $L$ 是否远小于电磁波波长 $\lambda=c/f$。50 Hz 市电的波长是 \SI{6000}{km}，一块实验电路板上的电压变化几乎同时传遍导线，按静电处理足够；\SI{1}{GHz} 微波的波长只有 \SI{30}{cm}，同一块板上的相位已经不能忽略，必须回到\cref{ch:maxwell} 的麦克斯韦方程组。后面所有结论都默认 $L\ll\lambda$。
 
 \section{库仑定律与电场}\label{sec:ch2-coulomb}
 
@@ -82,13 +82,13 @@
 
 叠加原理来自麦克斯韦方程的线性性：场可以逐项相加，任意电荷分布的 $\vecE$ 原则上都能写成一个积分。写得出不等于算得出——只有球、柱、面这类高对称分布才化简成初等函数，其余得靠数值积分或多极展开（\cref{ch:boundary}）。这不是数学上的偷懒：场的叠加本来就要比力的叠加多一层空间积分。
 
-把铁屑撒在油里，铁屑会沿场的方向排成一条条线——电场线就是这些线的抽象。线上每点的切线方向是 $\vecE$ 的方向，线密度正比于场强。三条性质后面反复用到：场线始于正电荷、终于负电荷（或伸向无穷远），不会凭空出现；静止电荷的场线不会闭合，否则沿闭合场线的环量非零，与\cref{sec:ch2-potential}的 $\curl\vecE=\vect{0}$ 矛盾；场线不能相交，否则交点处场的方向不唯一。\index{电场线}
+把铁屑撒在油里，铁屑会沿场的方向排成一条条线——电场线就是这些线的抽象。线上每点的切线方向是 $\vecE$ 的方向，线密度正比于场强。三条性质后面反复用到：场线始于正电荷、终于负电荷（或伸向无穷远），不会凭空出现；静止电荷的场线不会闭合，否则沿闭合场线的环量非零，与\cref{sec:ch2-potential} 的 $\curl\vecE=\vect{0}$ 矛盾；场线不能相交，否则交点处场的方向不唯一。\index{电场线}
 
 \begin{example}{电偶极子的远场}{ch2-dipole}
 \diffTag{提高}
 两个等量异号电荷 $+q$、$-q$ 相距 $d$，构成电偶极子，偶极矩 $\vecp=q\vect{d}$，方向从 $-q$ 指向 $+q$。求 $r\gg d$ 处的电场，并估算水分子（$p=\SI{6.2\times10^{-30}}{C\cdot m}$）在 $r=\SI{1.0}{nm}$ 处的场强。
 \tcblower
-\textbf{解}\quad 取原点在偶极子中心，$+q$ 位于 $\vect{d}/2$。把\cref{eq:ch2-superposition}的两项合并：
+\textbf{解}\quad 取原点在偶极子中心，$+q$ 位于 $\vect{d}/2$。把\cref{eq:ch2-superposition} 的两项合并：
 \[
 \vecE(\vecr)=\frac{q}{4\pi\eps_0}\left[\frac{\vecr-\vect{d}/2}{|\vecr-\vect{d}/2|^{3}}-\frac{\vecr+\vect{d}/2}{|\vecr+\vect{d}/2|^{3}}\right].
 \]
@@ -152,7 +152,7 @@ $\diff\vect{S}=\unitvec{n}\,\diff S$。对闭合曲面约定 $\unitvec{n}$ 指�
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[font=\small,>=Stealth,scale=0.98]
+\scalebox{0.9}{\begin{tikzpicture}[font=\small,>=Stealth,scale=0.98]
   % (a) 球对称
   \begin{scope}
     \draw[dashed,slate,thick] (0,0) circle (0.95);
@@ -176,7 +176,10 @@ $\diff\vect{S}=\unitvec{n}\,\diff S$。对闭合曲面约定 $\unitvec{n}$ 指�
   \end{scope}
   % (c) 平面对称
   \begin{scope}[shift={(8.9,0)}]
-    \fill[pattern=north east lines,pattern color=slate!60] (-0.95,-0.05) rectangle (0.95,0.05);
+    \begin{scope}
+      \clip (-0.95,-0.05) rectangle (0.95,0.05);
+      \foreach \hx in {-1.05,-0.93,...,1.05}{\draw[slate!60,line width=0.6pt] (\hx,-0.07) -- ++(0.12,0.12);}
+    \end{scope}
     \draw[slate,thick] (-0.95,0.05) -- (0.95,0.05);
     \draw[dashed,primary] (-0.42,-0.72) rectangle (0.42,0.72);
     \draw[->,crimson,thick] (0,0.07) -- (0,0.66);
@@ -185,7 +188,7 @@ $\diff\vect{S}=\unitvec{n}\,\diff S$。对闭合曲面约定 $\unitvec{n}$ 指�
     \node[text=slate,above right] at (0.62,0.06) {$\sigma$};
     \node[text=slate,below] at (0,-1.15) {(c) 平面对称};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{三类对称匹配的高斯面。虚线为高斯面：球对称取同心球面（半径 $r$），柱对称取同轴圆柱面（半径 $\rho$、高 $h$），平面对称取跨越带电平面的药盒（底面积 $A$）；红色箭头为电场，$\lambda$、$\sigma$ 为线电荷密度与面电荷密度。三种情形都能把 $\oint\vecE\cdot\diff\vect{S}$ 化为 $E$ 与面积的乘积，从而由高斯定理直接解出场强。}
 \label{fig:ch2-gauss-surfaces}
 \end{figure}
@@ -335,7 +338,7 @@ E_z=\SI{5.65e4}{V/m}\times\left(1-\frac{1}{\sqrt2}\right)=\SI{1.7\times10^{4}}{V
 
 \begin{warning}{电势零点的三个陷阱}{ch2-potential-warning}
 \begin{enumerate}[nosep]
-\item \textbf{无限长线电荷不能取无穷远为零势点。} \cref{eq:ch2-line-field}的 $\phi$ 随 $\rho\to\infty$ 发散，硬取无穷远为参考点只会得到无穷大；零点必须落在某个有限的参考半径 $\rho_0$ 上。
+\item \textbf{无限长线电荷不能取无穷远为零势点。} \cref{eq:ch2-line-field} 的 $\phi$ 随 $\rho\to\infty$ 发散，硬取无穷远为参考点只会得到无穷大；零点必须落在某个有限的参考半径 $\rho_0$ 上。
 \item \textbf{把“接地”当成“绝对零电势”。} 接地只是把导体接到一个约定为零电势的物体（大地）；如果大地本身带净电荷，这个零只是一个基准，不是“没有电势”。
 \item \textbf{$E=0$ 不等于 $\phi=0$。} 导体内部 $E=0$，电势却是常数且一般不为零；空腔内的电势等于腔壁的电势。
 \end{enumerate}
@@ -401,7 +404,7 @@ E_z=\SI{5.65e4}{V/m}\times\left(1-\frac{1}{\sqrt2}\right)=\SI{1.7\times10^{4}}{V
 \item \textbf{Dirichlet 条件}：边界上给定 $\phi$ 的值；\index{狄利克雷边界条件}
 \item \textbf{Neumann 条件}：边界上给定法向导数 $\partial\phi/\partial n$。\index{诺伊曼边界条件}
 \end{itemize}
-实际碰到的边界条件多半是导体：表面 $\phi$ 为常数，数值由所带电荷或外电路决定。只给“导体带总电荷 $Q$”时是混合条件——表面 $\phi$ 为常数但数值待定，$\oint\sigma\,\diff S=Q$ 充当额外约束。这些条件为什么足够，由\cref{sec:ch2-uniqueness}的唯一性定理回答。
+实际碰到的边界条件多半是导体：表面 $\phi$ 为常数，数值由所带电荷或外电路决定。只给“导体带总电荷 $Q$”时是混合条件——表面 $\phi$ 为常数但数值待定，$\oint\sigma\,\diff S=Q$ 充当额外约束。这些条件为什么足够，由\cref{sec:ch2-uniqueness} 的唯一性定理回答。
 
 \subsection{一维泊松方程：带电平板}
 
@@ -428,7 +431,7 @@ E_{\text{表面}}=\frac{10^{-4}\times2.0\times10^{-3}}{2\times8.854\times10^{-12
 \qquad
 \Delta\phi=\frac{10^{-4}\times(2.0\times10^{-3})^{2}}{8\times8.854\times10^{-12}}=\SI{5.6}{V}.
 \]
-这里出现了两个不同的“边界”：几何对称性给出一个积分常数，场强连续给出另一个；二阶方程正好需要两个条件，与\cref{sec:ch2-poisson}的计数一致。$E$ 在表面连续，而 $\diff E/\diff x$ 在表面跳变 $\rho_0/\eps_0$——泊松方程把“体电荷的边界”翻译成“场强导数的跳变”，与导体表面的情形（$E$ 本身跳变 $\sigma/\eps_0$）形成对照。\index{泊松方程}\index{边界条件}
+这里出现了两个不同的“边界”：几何对称性给出一个积分常数，场强连续给出另一个；二阶方程正好需要两个条件，与\cref{sec:ch2-poisson} 的计数一致。$E$ 在表面连续，而 $\diff E/\diff x$ 在表面跳变 $\rho_0/\eps_0$——泊松方程把“体电荷的边界”翻译成“场强导数的跳变”，与导体表面的情形（$E$ 本身跳变 $\sigma/\eps_0$）形成对照。\index{泊松方程}\index{边界条件}
 
 \begin{takeaway}
 把 $\vecE=-\grad\phi$ 代入高斯定理，得到泊松方程 $\lap\phi=-\rho/\eps_0$；无电荷区退化为拉普拉斯方程。二阶方程需要两个边界条件——边界上给电势（Dirichlet）或给法向导数（Neumann）——才谈得上定解。
@@ -472,7 +475,7 @@ $\unitvec{n}$ 为外法向；$\sigma>0$ 时场指向外，$\sigma<0$ 时指向�
 \approx \SI{7.4}{\mu m}\left(\frac{T}{1\ \si{eV}}\right)^{1/2}
 \left(\frac{10^{18}\ \si{m^{-3}}}{n}\right)^{1/2}.
 \]
-$n=10^{18}\ \si{m^{-3}}$、$T=1\ \si{eV}$ 的实验室等离子体，$\lambda_D\approx\SI{7.4}{\mu m}$。把 $\lambda_D\to0$ 就回到导体；比较 $\lambda_D$ 与器件尺度，决定等离子体是“准中性”还是“被电场穿透”。这条判据在\cref{ch:waves}的波与\cref{ch:radiation}的辐射里反复出现。\index{德拜长度}
+$n=10^{18}\ \si{m^{-3}}$、$T=1\ \si{eV}$ 的实验室等离子体，$\lambda_D\approx\SI{7.4}{\mu m}$。把 $\lambda_D\to0$ 就回到导体；比较 $\lambda_D$ 与器件尺度，决定等离子体是“准中性”还是“被电场穿透”。这条判据在\cref{ch:waves} 的波与\cref{ch:radiation} 的辐射里反复出现。\index{德拜长度}
 \end{series}
 
 \subsection{电容与三类电容器}
@@ -497,7 +500,7 @@ C=\frac{Q}{U}
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[font=\small,>=Stealth,scale=0.95]
+\scalebox{0.9}{\begin{tikzpicture}[font=\small,>=Stealth,scale=0.95]
   \fill[primary!14] (-2.4,0.80) rectangle (2.4,0.94);
   \fill[primary!14] (-2.4,-0.94) rectangle (2.4,-0.80);
   \foreach \x in {-2.1,-1.5,-0.9,-0.3,0.3,0.9,1.5,2.1} {
@@ -513,7 +516,7 @@ C=\frac{Q}{U}
   \node[text=crimson] at (1.35,1.22) {$+\sigma$};
   \node[text=primary] at (1.35,-1.22) {$-\sigma$};
   \node[text=accent] at (-0.55,1.22) {$U=Ed$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{平行板电容器的截面。上极板带 $+\sigma$、下极板带 $-\sigma$，板面积 $A$、间距 $d$；青色箭头为板间电场，边缘处场线外凸形成边缘效应。$d\ll\sqrt{A}$ 时板间场均匀、$E=U/d$，$C=\eps_0A/d$ 精确到边缘修正；图中把 $d$ 放大以便看清场线。}
 \label{fig:ch2-capacitor}
 \end{figure}
@@ -612,7 +615,7 @@ u=\frac{\eps_0}{2}E^{2}.
 \end{equation}
 \index{场能密度}
 
-\cref{eq:ch2-energy-assembly}的求和把每个电荷的自能也算了进去。单个点电荷的自能发散（综合练习第 8 题）；好在真正可测的是差值——把电荷从无穷远搬到一起所做的功——它有限，而且与自能无关。讨论多体相互作用时，约定扣掉自能，只保留互能
+\cref{eq:ch2-energy-assembly} 的求和把每个电荷的自能也算了进去。单个点电荷的自能发散（综合练习第 8 题）；好在真正可测的是差值——把电荷从无穷远搬到一起所做的功——它有限，而且与自能无关。讨论多体相互作用时，约定扣掉自能，只保留互能
 \[
 W_{\text{int}}=\frac{1}{4\pi\eps_0}\sum_{i<j}\frac{q_iq_j}{r_{ij}} .
 \]
@@ -642,11 +645,11 @@ W=\frac{\eps_0}{2}\int_a^b E^{2}\,4\pi r^{2}\diff r
 \end{example}
 
 \begin{series}{力学}
-静电能与重力势能是同一套记账：把电荷从无穷远搬到 $\vecr$，外力做功等于系统势能的增加。差别在多体系统按对计数，因子 $1/2$ 不可丢。场能密度 $u=\frac{\eps_0}{2}E^{2}$ 与弹簧的 $\frac12kx^{2}$ 形式相同——都是“强度量的平方乘一个系数”；但场能分布在空间里，可以脱离电荷独立传播，这一点在\cref{ch:waves}的电磁波里成为主角。
+静电能与重力势能是同一套记账：把电荷从无穷远搬到 $\vecr$，外力做功等于系统势能的增加。差别在多体系统按对计数，因子 $1/2$ 不可丢。场能密度 $u=\frac{\eps_0}{2}E^{2}$ 与弹簧的 $\frac12kx^{2}$ 形式相同——都是“强度量的平方乘一个系数”；但场能分布在空间里，可以脱离电荷独立传播，这一点在\cref{ch:waves} 的电磁波里成为主角。
 \end{series}
 
 \begin{insight}{能量存储在场中}{ch2-field-energy-insight}
-$W=\frac{\eps_0}{2}\int E^{2}\diff V$ 不只是数学变形。电磁波里，电荷可以远在千里之外，能量却随波以 $c$ 传播；若能量只记在电荷上，这一点无法解释。把能量密度赋给场，“场”才从计算工具变成物理实体。\cref{ch:maxwell}的坡印廷矢量 $\vect{S}=\vecE\times\vect{H}$ 与这里的 $u$ 是同一思路的推广：能量密度与能流密度都由场量局部定义。
+$W=\frac{\eps_0}{2}\int E^{2}\diff V$ 不只是数学变形。电磁波里，电荷可以远在千里之外，能量却随波以 $c$ 传播；若能量只记在电荷上，这一点无法解释。把能量密度赋给场，“场”才从计算工具变成物理实体。\cref{ch:maxwell} 的坡印廷矢量 $\vect{S}=\vecE\times\vect{H}$ 与这里的 $u$ 是同一思路的推广：能量密度与能流密度都由场量局部定义。
 \end{insight}
 
 \begin{takeaway}
@@ -764,7 +767,7 @@ Neumann 条件还有一个附加约束。对 $\lap\phi=-\rho/\eps_0$ 在 $V$ 上
 唯一性定理把“求解”变成“构造”：只要找到一个满足泊松方程、并且在边界上取正确值的函数，它就是答案，不必再论证“没有别的解”。镜像法把这个逻辑用到极致——镜像电荷是虚构的，但“真实电荷 + 镜像电荷”在求解区域内满足泊松方程（区域内没有镜像电荷），在边界上又恰好给出导体表面的等势条件；两条都满足，虚构的图像就给出真实的场。没有唯一性定理，镜像法只是碰运气。
 \end{insight}
 
-由此得到三条常用结论：镜像法只需验证边界条件与区域内的方程；分离变量法只需证明级数在边界上收敛到给定值；数值解必须给足边界条件，否则矩阵奇异或解不唯一。这三条理由都在\cref{ch:boundary}的边值问题里展开，那里把边界条件当作方法论的骨架。
+由此得到三条常用结论：镜像法只需验证边界条件与区域内的方程；分离变量法只需证明级数在边界上收敛到给定值；数值解必须给足边界条件，否则矩阵奇异或解不唯一。这三条理由都在\cref{ch:boundary} 的边值问题里展开，那里把边界条件当作方法论的骨架。
 
 \begin{example}{用唯一性定理锁定场的形状}{ch2-radial-uniqueness}
 \diffTag{提高}

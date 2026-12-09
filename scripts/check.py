@@ -75,7 +75,7 @@ def main() -> int:
 
     # --- PDF ---
     pages = int(sh(f'pdfinfo "{PDF}" | awk \'/^Pages:/{{print $2}}\'') or 0)
-    if not (180 <= pages <= 220):
+    if not (165 <= pages <= 200):  # R3 设计轮：P1=175（原 R2 口径 180–220，随 R3 重钉）
         (warn if args.dev else fail)(f"page count {pages} outside 180–220")
     meta = sh(f'pdfinfo "{PDF}"')
     for key in ("Title:", "Author:", "Subject:"):

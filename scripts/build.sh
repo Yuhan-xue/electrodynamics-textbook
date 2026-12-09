@@ -16,6 +16,20 @@ fi
 echo "[build] pass 2"
 latexmk -xelatex -interaction=nonstopmode -halt-on-error -file-line-error main.tex
 
+# --- 页数门（R2 压页回归保护）：PLAN-24H-R2 对电动力学的验收上限 = 196 页 ---
+PAGE_MAX="${PAGE_MAX:-196}"
+PAGES="$(pdfinfo main.pdf | awk '/^Pages:/{print $2}')"
+if [[ "${PAGES:-0}" -gt "$PAGE_MAX" ]]; then
+  echo "[build] page gate FAILED: ${PAGES} 页 > 上限 ${PAGE_MAX} 页（PAGE_MAX 可覆盖）" >&2
+  exit 1
+fi
+echo "[build] page gate ok: ${PAGES} 页 ≤ ${PAGE_MAX} 页"
+
+if ! python3 "$ROOT/scripts/check.py"; then
+  echo "[build] check.py FAILED — publish artifact not updated" >&2
+  exit 1
+fi
+
 mkdir -p "$ROOT/pdf" "$ROOT/build"
 VERSION="$(sed -n 's/^\\newcommand{\\bookversion}{\([^}]*\)}.*/\1/p' "$ROOT/src/electrodynamics.sty" | head -1)"
 OUT="$ROOT/pdf/电动力学_v${VERSION}.pdf"

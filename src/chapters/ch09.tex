@@ -89,7 +89,7 @@ t_r=t-\frac{R}{c}=t-\frac{|\vecr-\vecr'|}{c},
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.0,>=Latex]
+\scalebox{0.9}{\begin{tikzpicture}[scale=1.0,>=Latex]
   % axes
   \draw[->,thick] (-0.2,0) -- (9.7,0) node[right,font=\small] {$x$};
   \draw[->,thick] (0,-0.2) -- (0,6.9) node[above,font=\small] {$ct$};
@@ -114,7 +114,7 @@ t_r=t-\frac{R}{c}=t-\frac{|\vecr-\vecr'|}{c},
   % time interval
   \draw[<->,thick,accent] (0.9,1.0) -- (0.9,5.5);
   \node[accent,font=\small,anchor=west] at (1.05,3.25) {$c(t-t_r)$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{推迟时间的时空图。横轴为空间坐标 $x$，纵轴为 $ct$（取 $c=1$ 的作图单位）；实线为电荷的世界线，虚线为场点 $P$ 的过去光锥，两者交点 $Q$ 给出唯一推迟时刻 $t_r$，光程 $R=c(t-t_r)$。$P$ 时刻电荷的当前位置由水平虚线与世界线交点标出，但它此刻发出的信号尚未到达 $P$。因此 $P$ 处的场只由 $Q$ 附近的源状态决定。}
 \label{fig:rad-retarded-cone}
 \end{figure}
@@ -154,7 +154,7 @@ d\ll\lambda,\qquad r\gg\lambda
 \end{equation}
 时，势与场按距离分层：$1/r$ 项是辐射场\index{辐射场}，$1/r^2$ 项是感应场\index{感应场}，$1/r^3$ 项是准静态场。分层的判据是能流：坡印廷矢量\index{坡印廷矢量}的辐射项正比于 $1/r^2$，穿过半径 $r$ 的球面的总功率与 $r$ 无关；感应场与准静态场的能流正比于更高的幂次，在无穷远球面上贡献为零。
 
-实际使用中把远场条件写成 $r\gg\lambda/(2\pi)$ 更贴近数值：$r=\lambda/(2\pi)$ 处 $1/r$ 项与 $1/r^2$ 项同量级，再近就必须保留全部项。多极展开的合法性则要求 $d\ll\lambda$；当 $d$ 与 $\lambda$ 可比时，展开逐项不收敛，必须回到精确的电流积分（\cref{sec:rad-antenna}的半波天线就是这种情形）。
+实际使用中把远场条件写成 $r\gg\lambda/(2\pi)$ 更贴近数值：$r=\lambda/(2\pi)$ 处 $1/r$ 项与 $1/r^2$ 项同量级，再近就必须保留全部项。多极展开的合法性则要求 $d\ll\lambda$；当 $d$ 与 $\lambda$ 可比时，展开逐项不收敛，必须回到精确的电流积分（\cref{sec:rad-antenna} 的半波天线就是这种情形）。
 
 \subsection{辐射条件与解的唯一性}
 
@@ -219,11 +219,11 @@ B_\phi&=\frac{E_\theta}{c},\qquad \vecE=c\vecB\times\unitvec{n}.
 \end{align}
 \end{theorem}
 
-负号只表示整体相位差 $\pi$；$E_\theta$ 与 $B_\phi$ 同号同相，\cref{eq:rad-dipole-Etheta}的振幅取绝对值即可用于功率计算。场的三个特征——$1/r$ 衰减、$\sin\theta$ 角分布、$\vecE\perp\vecB\perp\unitvec{n}$——都写在\cref{eq:rad-dipole-E}里：投影 $[\cdots]_\perp$ 保证横波性，$1/r$ 保证能量不丢，$\sin\theta$ 来自偶极矩与视线方向的夹角。
+负号只表示整体相位差 $\pi$；$E_\theta$ 与 $B_\phi$ 同号同相，\cref{eq:rad-dipole-Etheta} 的振幅取绝对值即可用于功率计算。场的三个特征——$1/r$ 衰减、$\sin\theta$ 角分布、$\vecE\perp\vecB\perp\unitvec{n}$——都写在\cref{eq:rad-dipole-E}里：投影 $[\cdots]_\perp$ 保证横波性，$1/r$ 保证能量不丢，$\sin\theta$ 来自偶极矩与视线方向的夹角。
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=2.05,>=Latex]
+\scalebox{0.9}{\begin{tikzpicture}[scale=2.05,>=Latex]
   \foreach \r in {0.5,1.0} {\draw[rulegray] (0,0) circle (\r);}
   \draw[rulegray] (-1.25,0) -- (1.35,0);
   \draw[rulegray] (0,-1.25) -- (0,1.35);
@@ -238,8 +238,8 @@ B_\phi&=\frac{E_\theta}{c},\qquad \vecE=c\vecB\times\unitvec{n}.
   \node[font=\small,slate] at (0.82,-0.86) {$\theta=90^\circ$};
   \node[font=\small,slate,anchor=east] at (-0.14,1.14) {$\theta=0$};
   \draw[densely dashed,slate] (0,0) -- (45:0.86);
-  \node[font=\scriptsize,slate,anchor=south west] at (0.50,0.52) {$F=\tfrac12$};
-\end{tikzpicture}
+  \node[font=\footnotesize,slate,anchor=south west] at (0.50,0.52) {$F=\tfrac12$};
+\end{tikzpicture}}
 \caption{电偶极辐射的归一化功率方向图。极坐标半径正比于 $\diff P/\diff\Omega$（最大值归一为 $1$），极角 $\theta$ 从偶极轴 $z$ 量起；曲线为 $\sin^2\theta$。赤道面（$\theta=90^\circ$）最强，偶极轴方向为零；半功率点位于 $\theta=45^\circ$ 与 $135^\circ$，波束宽度 $90^\circ$。各向同性辐射的圆会填满整个单位圆，而偶极图只占两个扁瓣。}
 \label{fig:rad-dipole-pattern}
 \end{figure}
@@ -487,13 +487,13 @@ P=\frac{\muz\omega^4p_0^2}{12\pi c}
 \end{align}
 \end{theorem}
 
-第一项是速度场：按 $1/R^2$ 衰减，随电荷一起平移，$v\to0$ 时退化为库仑场。第二项是加速度场：按 $1/R$ 衰减，正比于 $\dot{\bm{\beta}}$，垂直于 $\unitvec{n}$，正是辐射场。\cref{eq:rad-lw-E}的两个分母都含 $(1-\unitvec{n}\cdot\bm{\beta})^3$：对同一段轨迹，观测者接收到的能量被压缩到更短的时间窗口，功率相应放大。这个“$1/(1-\beta\cos\theta)^3$”与多普勒因子是同一个几何效应的两种表现。
+第一项是速度场：按 $1/R^2$ 衰减，随电荷一起平移，$v\to0$ 时退化为库仑场。第二项是加速度场：按 $1/R$ 衰减，正比于 $\dot{\bm{\beta}}$，垂直于 $\unitvec{n}$，正是辐射场。\cref{eq:rad-lw-E} 的两个分母都含 $(1-\unitvec{n}\cdot\bm{\beta})^3$：对同一段轨迹，观测者接收到的能量被压缩到更短的时间窗口，功率相应放大。这个“$1/(1-\beta\cos\theta)^3$”与多普勒因子是同一个几何效应的两种表现。
 
 \begin{figure}[htbp]
 \centering
 \begin{minipage}{0.47\textwidth}
 \centering
-\begin{tikzpicture}[scale=0.92,>=Latex]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.92,>=Latex]
   \coordinate (Q) at (0,0);
   \coordinate (P) at (3.3,2.3);
   \fill[primary] (Q) circle (2.3pt) node[below left,font=\small] {$Q(t_r)$};
@@ -501,26 +501,26 @@ P=\frac{\muz\omega^4p_0^2}{12\pi c}
   \draw[->,thick,slate] (Q) -- (P) node[midway,above,font=\small,sloped] {$R$};
   \draw[->,very thick,accent] (Q) -- ++(1.7,0.5) node[above,font=\small] {$\vecv(t_r)$};
   \draw[densely dashed,slate,->] (Q)++(1.7,0.5) -- ++(1.6,0.47);
-  \node[font=\scriptsize,slate,align=center] at (3.3,0.35) {当前位置\\$Q(t)$};
+  \node[font=\footnotesize,slate,align=center] at (3.3,0.35) {当前位置\\$Q(t)$};
   \node[font=\small,slate] at (1.35,-0.5) {$\unitvec{n}$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption*{(a) 推迟几何：$R$ 与 $\unitvec{n}$ 从推迟位置量起。}
 \end{minipage}\hfill
 \begin{minipage}{0.49\textwidth}
 \centering
-\begin{tikzpicture}[scale=0.92,>=Latex]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.92,>=Latex]
   \fill[accent!16] (0,0) -- (2.7,0.98) -- (2.7,-0.98) -- cycle;
   \draw[accent,thick] (0,0) -- (2.7,0.98);
   \draw[accent,thick] (0,0) -- (2.7,-0.98);
   \fill[primary] (0,0) circle (2.3pt);
-  \draw[->,very thick,accent] (0,0) -- (1.5,0) node[below,font=\small] {$\vecv\approx c$};
+  \draw[->,very thick,accent] (0,0) -- (1.5,0) node[below,font=\small,text=ink] {$\vecv\approx c$};
   \draw[->,warm,thick] (0,0) -- (2.1,0.1);
   \draw[->,warm,thick] (0,0) -- (1.6,0.55);
   \draw[->,warm,thick] (0,0) -- (1.4,-0.6);
   \draw[<->,thick,slate] (1.05,0.38) arc[start angle=20,end angle=-20,radius=1.05];
-  \node[slate,font=\scriptsize] at (1.35,0.72) {$1/\gamma$};
-  \node[font=\scriptsize,align=center] at (1.95,-1.35) {辐射锥};
-\end{tikzpicture}
+  \node[slate,font=\footnotesize] at (1.35,0.72) {$1/\gamma$};
+  \node[font=\footnotesize,align=center] at (1.95,-1.35) {辐射锥};
+\end{tikzpicture}}
 \caption*{(b) 聚束：$v\to c$ 时辐射集中在半角 $\sim1/\gamma$ 的锥内。}
 \end{minipage}
 \caption{李纳--维谢尔几何与聚束。（a）场的推迟量从推迟位置 $Q(t_r)$ 量起，$\unitvec{n}$ 指向场点 $P$，虚线为电荷的当前位置。（b）速度接近光速时，等时面上的辐射被压缩进半角 $1/\gamma$ 的锥；$\gamma=5$ 对应 $11^\circ$，$\gamma=2000$ 对应 $0.5\ \si{mrad}$。锥外的观测者只在极短的时间内看到电荷扫过。}
@@ -529,7 +529,7 @@ P=\frac{\muz\omega^4p_0^2}{12\pi c}
 
 \subsection{李纳公式与同步辐射}
 
-把\cref{eq:rad-lw-E}的加速度场代入坡印廷矢量并对球面积分，同时把推迟时间换成观测者时间（雅可比因子再乘一次 $(1-\unitvec{n}\cdot\bm{\beta})^{-1}$），得到
+把\cref{eq:rad-lw-E} 的加速度场代入坡印廷矢量并对球面积分，同时把推迟时间换成观测者时间（雅可比因子再乘一次 $(1-\unitvec{n}\cdot\bm{\beta})^{-1}$），得到
 
 \begin{theorem}{李纳公式}{rad-lienard-formula}
 点电荷的辐射功率（对观测者时间平均）为
@@ -672,7 +672,7 @@ R=\frac{\gamma mc}{eB}=\SI{3.34}{m},\qquad
 
 辐射阻尼在三个尺度上出现，含义各不相同。在天线工程中，它就是辐射电阻：输入功率的一部分被“消耗”为辐射，$Q_{\text{rad}}=\omega U/P$ 描述辐射带宽。在储存环中，它是束流冷却机制：纵向与横向的阻尼时间决定了发射度平衡，量子激发与阻尼的竞争给出同步辐射的平衡能散。在原子物理中，它是自然线宽与自发辐射的经典对应。
 
-经典理论的边界由两个无量纲量标定。第一个是 $\tau\omega$：只有当 $\tau\omega\ll1$ 时，反作用才可作为微扰，否则\cref{eq:rad-al-force}的病态解无法回避。第二个是 $\hbar\omega/(mc^2)$ 或光子数：当单个光子的反冲不可忽略时，必须用量子电动力学；强场下还有施温格临界场 $E_{\text{cr}}=m^2c^3/(e\hbar)=\SI{1.3e18}{V/m}$，超过它真空本身开始配对。经典辐射反作用在 $\tau\omega\ll1$ 且 $E\ll E_{\text{cr}}$ 的区间内是可靠的。
+经典理论的边界由两个无量纲量标定。第一个是 $\tau\omega$：只有当 $\tau\omega\ll1$ 时，反作用才可作为微扰，否则\cref{eq:rad-al-force} 的病态解无法回避。第二个是 $\hbar\omega/(mc^2)$ 或光子数：当单个光子的反冲不可忽略时，必须用量子电动力学；强场下还有施温格临界场 $E_{\text{cr}}=m^2c^3/(e\hbar)=\SI{1.3e18}{V/m}$，超过它真空本身开始配对。经典辐射反作用在 $\tau\omega\ll1$ 且 $E\ll E_{\text{cr}}$ 的区间内是可靠的。
 
 还有一个更深的困难：点电荷的自能。把电子看成半径 $a$ 的带电球壳，电磁质量 $m_{\text{em}}\propto q^2/(4\pi\eps_0ac^2)$ 随 $a\to0$ 发散；经典理论无法自洽地给出电子的半径，$r_e$ 只是量级标记。这个发散在量子电动力学中通过质量重正化处理，而经典辐射反作用公式\cref{eq:rad-al-force}保留为它的低能极限。
 
@@ -739,7 +739,7 @@ R_{\text{rad}}=\frac{2P}{I_0^2}=73\ \si{\mathrm{\char"3A9}}.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=2.05,>=Latex]
+\scalebox{0.9}{\begin{tikzpicture}[scale=2.05,>=Latex]
   \foreach \r in {0.5,1.0} {\draw[rulegray] (0,0) circle (\r);}
   \draw[rulegray] (-1.25,0) -- (1.3,0);
   \draw[rulegray] (0,-1.25) -- (0,1.3);
@@ -752,9 +752,9 @@ R_{\text{rad}}=\frac{2P}{I_0^2}=73\ \si{\mathrm{\char"3A9}}.
   \draw[->,thick,slate] (0,-0.72) -- (0,1.28) node[above,font=\small] {$z$};
   \node[primary,font=\small] at (0.52,-0.78) {短偶极};
   \node[warm,font=\small] at (0.95,0.62) {半波};
-  \node[font=\scriptsize,slate] at (1.02,-0.27) {$\theta=90^\circ$};
-  \node[font=\scriptsize,slate,rotate=90] at (-1.12,0.0) {$\diff P/\diff\Omega$};
-\end{tikzpicture}
+  \node[font=\footnotesize,slate] at (1.02,-0.27) {$\theta=90^\circ$};
+  \node[font=\footnotesize,slate,rotate=90] at (-1.12,0.0) {$\diff P/\diff\Omega$};
+\end{tikzpicture}}
 \caption{两种天线的归一化功率方向图。实线为短偶极的 $\sin^2\theta$，虚线为半波天线的 $\cos^2(\frac{\pi}{2}\cos\theta)/\sin^2\theta$；极角 $\theta$ 从天线轴 $z$ 量起，半径归一为峰值 1。两者都在赤道面最强、沿轴向为零；半波天线的双瓣更窄（半功率宽度 $78^\circ$ 对 $90^\circ$），方向性系数 $1.64$ 对 $1.5$。}
 \label{fig:rad-antennas}
 \end{figure}
@@ -822,19 +822,19 @@ $d=\lambda/2$ 时 $kd/2=\pi/2$，阵因子在 $\varphi=0,\pi$（沿阵轴）为�
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=1.15,>=Latex]
+\scalebox{0.9}{\begin{tikzpicture}[scale=1.15,>=Latex]
   \begin{scope}[xshift=-2.45cm]
-    \draw[->,thick,slate] (-1.75,0) -- (1.85,0) node[right,font=\scriptsize] {$x$};
-    \draw[->,thick,slate] (0,-0.22) -- (0,1.18) node[above,font=\scriptsize] {$y$};
+    \draw[->,thick,slate] (-1.75,0) -- (1.85,0) node[right,font=\footnotesize] {$x$};
+    \draw[->,thick,slate] (0,-0.22) -- (0,1.18) node[above,font=\footnotesize] {$y$};
     \foreach \x in {-0.7,0.7} {
       \draw[primary,thick,fill=white] (\x,0) circle (0.13);
       \fill[primary] (\x,0) circle (0.032);
-      \node[font=\scriptsize,primary,anchor=north] at (\x,-0.19) {$I_0$};
+      \node[font=\footnotesize,primary,anchor=north] at (\x,-0.19) {$I_0$};
     }
-    \draw[<->,slate] (-0.7,-0.62) -- (0.7,-0.62) node[midway,below,font=\scriptsize] {$d$};
-    \draw[->,thick,ink] (0,0) -- (1.22,0.76) node[right,font=\scriptsize] {$\vecn$};
+    \draw[<->,slate] (-0.7,-0.62) -- (0.7,-0.62) node[midway,below,font=\footnotesize] {$d$};
+    \draw[->,thick,ink] (0,0) -- (1.22,0.76) node[right,font=\footnotesize] {$\vecn$};
     \draw[slate] (0.45,0) arc (0:32:0.45);
-    \node[font=\scriptsize,slate] at (0.55,0.12) {$\varphi$};
+    \node[font=\footnotesize,slate] at (0.55,0.12) {$\varphi$};
   \end{scope}
   \begin{scope}[xshift=2.55cm]
     \foreach \r in {0.5,1.0} {\draw[rulegray] (0,0) circle (\r);}
@@ -842,12 +842,12 @@ $d=\lambda/2$ 时 $kd/2=\pi/2$，阵因子在 $\varphi=0,\pi$（沿阵轴）为�
     \draw[rulegray] (0,-1.2) -- (0,1.2);
     \draw[primary,very thick] plot[domain=0:360,samples=181,smooth]
       ({cos(90*cos(\x))^2*cos(\x)},{cos(90*cos(\x))^2*sin(\x)});
-    \draw[->,thick,slate] (1.15,0) -- (1.34,0) node[right,font=\scriptsize] {$x$};
-    \draw[->,thick,slate] (0,1.15) -- (0,1.34) node[above,font=\scriptsize] {$y$};
-    \node[font=\scriptsize,slate,anchor=west] at (0.38,0.18) {零点};
-    \node[font=\scriptsize,slate] at (-0.95,0.55) {最大};
+    \draw[->,thick,slate] (1.15,0) -- (1.34,0) node[right,font=\footnotesize] {$x$};
+    \draw[->,thick,slate] (0,1.15) -- (0,1.34) node[above,font=\footnotesize] {$y$};
+    \node[font=\footnotesize,slate,anchor=west] at (0.38,0.18) {零点};
+    \node[font=\footnotesize,slate] at (-0.95,0.55) {最大};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{二元天线阵。左：两副半波天线沿 $x$ 轴相距 $d$，阵元电流沿 $z$ 轴（垂直纸面），$\odot$ 表示电流指向读者，$I_0$ 为电流峰值；观察方向 $\vecn$ 在 $xy$ 面内，与阵轴夹角 $\varphi$，两阵元到远处的程差 $d\cos\varphi$。右：$xy$ 面内归一化阵因子 $\cos^2(\frac{\pi}{2}\cos\varphi)$ 的极坐标图（$d=\lambda/2$，外圆半径归一为 1）：沿阵轴（$x$ 方向）为零点，垂直阵轴（$y$ 方向）为最大，波束宽度 $60^\circ$。}
 \label{fig:rad-array}
 \end{figure}
@@ -1090,6 +1090,6 @@ F(\theta,\phi)=\sin^2\theta\cos^2\!\left(\frac{\pi}{2}\sin\theta\cos\phi\right).
 
 (2) 带宽内积分通量 $S\Delta\nu=\SI{1e-12}{W/m^2}$，光度 $L=4\pi r^2S\Delta\nu=4\pi(1.5\times10^{11})^2(1.0\times10^{-12})=\SI{2.8e11}{W}$。
 
-(3) $\nu_B=\SI{2.8}{MHz/G}\times100=\SI{280}{MHz}$，\SI{1}{GHz} 约为 $3.6\nu_B$。等离子体基频与二次谐波发射应落在 $280$、$\SI{560}{MHz}$ 附近；\SI{1}{GHz} 的宽频连续谱更可能来自几十 keV 至 MeV 电子的回旋同步辐射，其谱形由\cref{eq:rad-critical-frequency}的临界频率决定，线偏振度可达 $70\%$ 左右。这正是“射电波段看日冕磁场与高能电子”的依据。
+(3) $\nu_B=\SI{2.8}{MHz/G}\times100=\SI{280}{MHz}$，\SI{1}{GHz} 约为 $3.6\nu_B$。等离子体基频与二次谐波发射应落在 $280$、$\SI{560}{MHz}$ 附近；\SI{1}{GHz} 的宽频连续谱更可能来自几十 keV 至 MeV 电子的回旋同步辐射，其谱形由\cref{eq:rad-critical-frequency} 的临界频率决定，线偏振度可达 $70\%$ 左右。这正是“射电波段看日冕磁场与高能电子”的依据。
 
 \textbf{讨论}\quad 这条链把射电观测与粒子加速接起来：耀斑加速的电子束沿磁力线逃逸，激发朗缪尔波，并在等离子体频率 $\nu_p=\frac{1}{2\pi}\sqrt{n_ee^2/(\eps_0m_e)}$ 及其二次谐波处转换成射电波——即太阳 II 型、III 型暴的基频与谐波带，属相干辐射，亮温度可达 $10^{9}$ K 以上，带宽窄、偏振强；而被磁场捕获的电子给出宽频的回旋同步连续谱，偏振中等。带宽与偏振因此成为判别辐射机制的直接观测判据。

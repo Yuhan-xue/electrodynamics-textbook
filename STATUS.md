@@ -3,7 +3,8 @@
 版本：3.6.4（第三版 · 先修表 + 节要点 + 流式 MathML EPUB + 全章物理审校）
 分支：`master`
 基线：v2.16（`archive/v2/`，187 页）
-最近构建：209 页，2,290,314 B，SHA-256 `dda135de1376047004ffe28775b2aff313d4707a53ab6ebfd64fc71a03e0a59d`
+最近构建（2026-12-09，R3 版式设计轮，r3f）：175 页，2,189,830 B，SHA-256 `9c560b51de8bb172b510012889e6cdb7c12500f77f83ef520c358dadd3ff64b5`；屏幕版 2,708,367 B（`2ff34bfb…`）、印刷版 2,692,062 B（`c3ef1cdb…`）见 `print/`，`pixel_parity` 175/175 页 PASS
+发布件（2026-12-03，历史）：209 页，2,290,314 B，SHA-256 `dda135de1376047004ffe28775b2aff313d4707a53ab6ebfd64fc71a03e0a59d`
 EPUB：2,222,735 B，SHA-256 `c4cad185545b0b3e8207741f128fa121a3faa161c7ae9ec7b3266c6861959611`
 
 ## 已完成
@@ -25,6 +26,10 @@ EPUB：2,222,735 B，SHA-256 `c4cad185545b0b3e8207741f128fa121a3faa161c7ae9ec7b3
 - [x] 3.6.3 物理审校：第 8 章 15 项、第 9 章 9 项，全部修正并复核；勘误台账 E-016–E-023。
 - [x] 3.6.4 全章物理审校：第 1–7、10 章共 33 项修正，勘误台账 E-024–E-029；第 8、9 章 24 项保留在 E-016–E-023。
 - [x] PDF/EPUB 文件名、封面、书名页、版权页统一带 3.6.4。
+- [x] R3 设计轮·版式：194 → 175 页（−19，−9.8%），9.5pt/11.5pt、边距 16/17/15/14mm、表 8.5pt、浮动 2pt；图线宽全局 0.8pt、箭头 Stealth、刻度朝内、去 top/right 框、图内字体随正文，46 幅图与 2 幅 pgfplots 只改全局样式不重画；结构计数不变（例题 100、定理 40、图 48、表 43、标签 686、交叉引用 797、索引 501）；两版门禁 10/10 与 7/7、像素 parity 175/175 PASS；正文文本层 276,105 字符两版一致、CJK 字符多重集 153,604 = 153,604。
+- [x] 压缩阶段·版式压页：209 → 194 页（−15，−7.2%），10pt/1.06 与页边距冻结；结构计数不变（例题 100、定理 40、图 48、表 43、标签 686、交叉引用 797、索引 501）；改动=浮动/盒/公式间距收紧、46 幅 TikZ 图 0.9 缩放、删除 6 处无意义分页，未删任何正文/推导/例题。
+- [x] 构建门禁接线：`scripts/build.sh` 在拷贝发布件前运行 `scripts/check.py`，失败即非零退出且不替换发布件；2026-12-08 构建 PASS 0 failure 0 warning（见 `build/report.json`）。
+- [-] 站点资产**未同步**（lead 裁决：发布面不在本轮范围，`web/`、`site/`、`scripts/build_web.py` 已回滚到 HEAD）：`site/files/电动力学_v3.6.4.pdf` 仍是 2026-12-03 发布件（209 页，`dda135de…`），与 `pdf/` 下 194 页构建件不同步；EPUB 未重建（源文本零改动）。
 
 ## 待办
 
@@ -34,10 +39,11 @@ EPUB：2,222,735 B，SHA-256 `c4cad185545b0b3e8207741f128fa121a3faa161c7ae9ec7b3
 - [x] 3.6.4 Release 已发布：http://zsyq.hxlab.tech:3000/yuhanxue/electrodynamics-textbook/releases/tag/v3.6.4 （PDF/EPUB/站点包，SHA 已复核）。
 - [-] 100 道例题全量答案 JSON：不纳入路线。多数是解析推导，强行 JSON 化会丢结构；20 个可复算结果已进门禁，答案以书内为准。
 - [-] 旧版 Kindle 的 MathML 回退：无设备可测，不纳入本轮；EPUB 已在 Thorium/Calibre 验证。
+- [-] 彩色阶段（t15）将再次重建 PDF：届时需再同步 `site/files`、站点计数与 `build/metrics.json`（本轮 metrics.json 由 `tools/print/pdf_metrics.py` 生成，尚无 OutputIntent/CMYK 印刷版）。
 
 ## 风险
 
-- 10pt / 1.06 行距偏紧，长时间纸面阅读可能疲劳；`archive/pdf/电动力学_v3.0.0.pdf` 保留为宽松对照版。
+- 9.5 pt / 11.5 pt 行距是本轮 P1 档（实测边距 14.1/14.3/16.3/14.9 mm）；`archive/pdf/电动力学_v3.0.0.pdf` 保留为 10 pt 宽松对照版。
 - 流式 EPUB 的 MathML 在旧版 Kindle 上回退为纯文本；建议 Thorium / Calibre / Apple Books 阅读。
 - 索引按 glibc `zh_CN` 排序；跨平台构建需保证该 locale 存在。
 - 派生资料版权边界见 LICENSE；对外分发前需再次确认原书授权。

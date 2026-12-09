@@ -182,7 +182,7 @@ I_1=\int_{S_1}\vecJ\cdot\diff\vect{S}=\frac{\rho}{3\tau}\int_0^r s\cdot2\pi s\,\
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.92,>=Stealth,font=\small]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.92,>=Stealth,font=\small]
   % ------------------------- (a) 磁通量增大 -------------------------
   \begin{scope}[shift={(-3.9,0)}]
     \draw[thick,primary] (0,0) circle (1.30);
@@ -203,7 +203,7 @@ I_1=\int_{S_1}\vecJ\cdot\diff\vect{S}=\frac{\rho}{3\tau}\int_0^r s\cdot2\pi s\,\
     \node[align=center,font=\footnotesize] at (0,-1.92) {(b) $\vecB$ 入纸面且减小};
     \node[align=center,font=\footnotesize,accent] at (0,1.78) {感应电流顺时针，$\vecB'$ 入纸面};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{楞次定律的两种情形（示意图，纸面内半径为示意图单位的圆形回路，$\otimes$ 表示外场 $\vecB$ 垂直纸面向里）。(a) 磁通量增大：感应电流逆时针，它在回路内产生的磁场 $\vecB'$ 指向纸面外，与原磁场反向；(b) 磁通量减小：感应电流顺时针，$\vecB'$ 指向纸面内，与原磁场同向。两种情形下 $\vecB'$ 都反抗磁通量的变化，故回路中感应电动势的符号始终由 $-\diff\Phi_B/\diff t$ 决定。}
 \label{fig:lenz}
 \end{figure}
@@ -334,7 +334,7 @@ I_D=\eps_0\frac{\diff\Phi_E}{\diff t}
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.85,>=Stealth,font=\small]
   % ================= 面板 (a)：平直曲面 S1 =================
   \begin{scope}
     % 极板
@@ -380,7 +380,7 @@ I_D=\eps_0\frac{\diff\Phi_E}{\diff t}
     \node[font=\footnotesize,text=warm] at (0,-0.82) {$I_{\mathrm{cond}}=0$};
     \node[font=\footnotesize] at (0,-3.45) {(b)};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{安培环路定理的两个张成曲面（示意图，圆形极板与导线位于同一竖直平面内）。(a) 平直圆盘 $S_1$ 被导线穿过，穿过它的传导电流为 $I$；(b) 虚线曲面 $S_2$ 从极板间隙中鼓过，穿过的传导电流为零，只有位移电流 $I_D=\eps_0\diff\Phi_E/\diff t$ 贡献环流。两个曲面以同一条环路 $C$ 为边界，必须给出相同的环流，故 $I_D=I$；若安培定律不含位移电流项，两个曲面将给出相互矛盾的磁场。图中 $\vecE$ 由上极板（正）指向下极板（负），与充电时极板间电场增强的方向一致。}
 \label{fig:displacement-capacitor}
 \end{figure}
@@ -736,7 +736,7 @@ $T_{ij}=\eps_0(E_iE_j-\frac{1}{2}\delta_{ij}E^2)+\frac{1}{\muz}(B_iB_j-\frac{1}{
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
+\scalebox{0.9}{\begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
   % 坐标轴
   \draw[->,slate] (-3.0,0) -- (3.0,0) node[right,font=\footnotesize] {$z$};
   % 内导体
@@ -756,12 +756,12 @@ $T_{ij}=\eps_0(E_iE_j-\frac{1}{2}\delta_{ij}E^2)+\frac{1}{\muz}(B_iB_j-\frac{1}{
   \node[crimson,font=\footnotesize,anchor=west] at (2.25,1.05) {$\vecE$};
   % 磁场（环向，用 ⊙ 表示，与 E 箭头错开分布）
   \foreach \z in {-1.65,-0.55,0.55,1.65}
-    \node[primary,font=\scriptsize] at (\z,0.86) {$\odot$};
+    \node[primary,font=\footnotesize] at (\z,0.86) {$\odot$};
   \node[primary,font=\footnotesize,anchor=east] at (-2.72,0.86) {$\vecB$ 环向};
   % 坡印廷矢量
   \draw[->,line width=1.8pt,warm] (0.85,-0.76) -- (1.85,-0.76);
   \node[warm,font=\footnotesize,anchor=north] at (1.35,-0.84) {$\vect{S}=\vecE\times\vecB/\muz$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{同轴电缆纵剖面上的场（示意图：水平方向为电缆轴向 $z$，竖直方向为径向；内导体半径 $a$，外导体半径 $b$）。介质间隙中 $\vecE$ 沿径向由内导体指向外导体（红色箭头），$\vecB$ 沿环向（$\odot$ 表示穿出纸面的部分），二者叉乘得到沿 $+z$ 的坡印廷矢量 $\vect{S}$（橙色箭头，画在下侧间隙中）。若内导体带正电、电流沿 $+z$ 流出，则 $|\vecE|=|\lambda|/(2\pi\eps_0r)$、$|\vecB|=\muz|I|/(2\pi r)$、$|\vect{S}|=\lambda I/(4\pi^2\eps_0r^2)$，能量沿导线外部的间隙传输。}
 \label{fig:coax-fields}
 \end{figure}

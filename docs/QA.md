@@ -3,8 +3,8 @@
 ## 1. 自动门禁
 
 ```bash
-bash scripts/build.sh          # 编译 + 统计
-python3 scripts/check.py       # 硬门禁，非 0 退出即失败
+bash scripts/build.sh          # 编译 + 索引 + check.py 门禁（失败不产出发布件）+ 统计
+python3 scripts/check.py       # 硬门禁，非 0 退出即失败（build.sh 已内含，可单独复跑）
 python3 scripts/voice_check.py # 文风与结构不变量（禁用句、第二人称密度）
 ```
 
@@ -16,7 +16,7 @@ python3 scripts/voice_check.py # 文风与结构不变量（禁用句、第二�
 | 未定义引用/重复标签 | 0 |
 | 缺字（Missing character） | 0 |
 | Overfull hbox | ≤5，且单条 ≤20pt |
-| 页数 | 180–220 |
+| 页数 | 165–200（R3 口径：P1=175；R2 为 ≤196、历史门 180–220） |
 | `\index` | ≥250 |
 | `\label` | ≥250 |
 | `\cref`/`\eqref` | ≥400 |

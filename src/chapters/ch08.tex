@@ -37,7 +37,7 @@
 \divg\vecE &= 0, & \curl\vecE &= -\frac{\partial\vecB}{\partial t}, \label{eq:w8-vac-faraday}\\
 \divg\vecB &= 0, & \curl\vecB &= \muz\vac\frac{\partial\vecE}{\partial t}. \label{eq:w8-vac-ampere}
 \end{align}
-变化的磁场产生涡旋电场（\cref{eq:w8-vac-faraday}），变化的电场产生涡旋磁场（\cref{eq:w8-vac-ampere}）：两个方程互为源项。把这种"互生"关系写成一个只含 $\vecE$ 的方程，就得到波动方程。\index{电磁波}\index{麦克斯韦方程组!无源形式}
+变化的磁场产生涡旋电场（\cref{eq:w8-vac-faraday}），变化的电场产生涡旋磁场（\cref{eq:w8-vac-ampere}）：两个方程互为源项。把这种“互生”关系写成一个只含 $\vecE$ 的方程，就得到波动方程。\index{电磁波}\index{麦克斯韦方程组!无源形式}
 
 对 \cref{eq:w8-vac-faraday} 两边取旋度，用矢量恒等式 $\curl(\curl\vecE)=\grad(\divg\vecE)-\lap\vecE$，并代入 $\divg\vecE=0$ 与 \cref{eq:w8-vac-ampere}：
 \begin{equation}
@@ -67,7 +67,7 @@
 \psi(z,t)=f(z-vt)+g(z+vt),
 \label{eq:w8-dalembert-sol}
 \end{equation}
-即任意波形以速度 $v$ 沿 $\pm z$ 平移而不变形。三维情形没有这种"任意波形"的通解，\cref{eq:w8-plane} 的平面波是最简单的一类特解。
+即任意波形以速度 $v$ 沿 $\pm z$ 平移而不变形。三维情形没有这种“任意波形”的通解，\cref{eq:w8-plane} 的平面波是最简单的一类特解。
 \end{definition}
 
 \cref{eq:w8-dalembert-sol} 的形状包含两条信息。
@@ -92,7 +92,7 @@ c=\frac{1}{\sqrt{4\pi\times10^{-7}\times8.854\times10^{-12}}}
 这个数与当时光速测量的符合，是 19 世纪物理学最有力的统一证据之一。2019 年 SI 修订后 $c$ 被定义为精确值 \SI{299792458}{m/s}，$\muz$ 与 $\vac$ 改为实验测定，但 $c^{2}\muz\vac=1$ 仍是恒等式，\cref{eq:w8-c-value} 的物理内容不变。\index{光速}
 
 \begin{history}{从方程到电波}{w8-history}
-1865 年，麦克斯韦在《电磁场的动力学理论》中把位移电流补进安培定律，算出电磁扰动的传播速度等于光速，并写下"光就是电磁波"。1887 年，赫兹用火花隙发射器与谐振环接收器在实验室里激发了波长约 \SI{3}{m} 的电磁波，验证了反射、折射、偏振与有限传播速度；1888 年的论文把麦克斯韦的预言变成实验事实。七年后，马可尼把火花隙换成天线，无线电报进入实用。
+1865 年，麦克斯韦在《电磁场的动力学理论》中把位移电流补进安培定律，算出电磁扰动的传播速度等于光速，并写下“光就是电磁波”。1887 年，赫兹用火花隙发射器与谐振环接收器在实验室里激发了波长约 \SI{3}{m} 的电磁波，验证了反射、折射、偏振与有限传播速度；1888 年的论文把麦克斯韦的预言变成实验事实。七年后，马可尼把火花隙换成天线，无线电报进入实用。
 \end{history}
 
 \begin{takeaway}
@@ -133,7 +133,7 @@ k^{2}=\frac{\omega^{2}}{c^{2}},\qquad k=\frac{\omega}{c}.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth,font=\small]
+\scalebox{0.9}{\begin{tikzpicture}[>=Stealth,font=\small]
   \def\A{1.15}
   \def\K{1.4}
   % 坐标轴
@@ -161,7 +161,7 @@ k^{2}=\frac{\omega^{2}}{c^{2}},\qquad k=\frac{\omega}{c}.
   \node[crimson,anchor=west] at (5.35,1.55) {$\vecE$（沿 $x$）};
   \node[primary,anchor=west] at (4.15,-1.35) {$\vecB$（沿 $y$）};
   \node[ink,anchor=west] at (5.6,0.28) {$\veck$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{单色平面波的瞬时场结构（示意，未按比例）。横轴 $z$ 为传播方向，纵轴 $x$ 为电场方向，磁场沿 $y$ 轴、以斜投影画出；取 $E_0=1\ \si{V/m}$。电场与磁场同相、互相垂直，$\vecE\times\vecB$ 指向 $+z$，两个场矢量在波前内各自振荡。}
 \label{fig:w8-plane}
 \end{figure}
@@ -171,7 +171,7 @@ k^{2}=\frac{\omega^{2}}{c^{2}},\qquad k=\frac{\omega}{c}.
 Z_0=\frac{E_0}{H_0}=\muz c=\sqrt{\frac{\muz}{\vac}}\approx376.730\ \ensuremath{\Omega},
 \label{eq:w8-impedance}
 \end{equation}
-它只由真空的两个常数决定。天线工程里"自由空间阻抗 377 $\ensuremath{\Omega}$"就是 \cref{eq:w8-impedance}，它决定了自由空间与传输线之间的匹配条件。\index{波阻抗}
+它只由真空的两个常数决定。天线工程里“自由空间阻抗 377 $\ensuremath{\Omega}$”就是 \cref{eq:w8-impedance}，它决定了自由空间与传输线之间的匹配条件。\index{波阻抗}
 
 电磁波携带能量与动量。能量密度由电场与磁场两部分组成，能流密度是坡印廷矢量：
 \begin{equation}
@@ -210,7 +210,7 @@ $\chi=0$ 对应线偏振，$|\chi|=\pi/4$ 对应圆偏振。实验中无须重�
 自然光完全非偏振（$Q=U=V=0$），太阳光近似如此；经布儒斯特角反射或大气散射后带上部分偏振，偏振太阳镜依赖的正是这个差别；\cref{sec:w8-reflection} 给出反射光偏振度随入射角变化的定量结果。
 
 \begin{insight}{光速为什么只由两个静电常数决定}{w8-insight-c}
-$\muz$ 来自安培力实验，$\vac$ 来自库仑力实验，两者本来与波无关；它们的组合却精确等于光速。这件事的含义不是"巧合"，而是电场与磁场在同一个四维结构中互为分量：$\muz\vac$ 不是两个介质的参数，而是时空度规的换算因子。沿着这条线索改换参考系，就会得到 \cref{ch:relativity} 的洛伦兹变换——相对论不是电磁理论的补丁，而是它的必然推论。
+$\muz$ 来自安培力实验，$\vac$ 来自库仑力实验，两者本来与波无关；它们的组合却精确等于光速。这件事的含义不是“巧合”，而是电场与磁场在同一个四维结构中互为分量：$\muz\vac$ 不是两个介质的参数，而是时空度规的换算因子。沿着这条线索改换参考系，就会得到 \cref{ch:relativity} 的洛伦兹变换——相对论不是电磁理论的补丁，而是它的必然推论。
 \end{insight}
 
 \begin{example}{太阳光与激光笔的场强}{w8-sunlight}
@@ -409,13 +409,13 @@ $R_s$ 的量纲是欧姆，它等于一块厚 $\delta$、面积一个方块的�
 \frac{\dd P}{\dd A}=\frac{1}{2}R_s|\vect{H}_{\rm surf}|^{2},
 \label{eq:w8-surface-loss}
 \end{equation}
-$\vect{H}_{\rm surf}$ 是紧贴表面的磁场切向分量。微波工程里"镀银腔体的表面电阻"、"微带线的导体损耗"都用 \cref{eq:w8-surface-R} 估算。
+$\vect{H}_{\rm surf}$ 是紧贴表面的磁场切向分量。微波工程里“镀银腔体的表面电阻”、“微带线的导体损耗”都用 \cref{eq:w8-surface-R} 估算。
 
 \begin{table}[htbp]
 \centering
 \caption{铜（$\sigma=5.8\times10^{7}\ \si{S/m}$，$\mu_r=1$）在不同频率下的趋肤深度与屏蔽效能。$-60$ dB 指强度衰减 $10^{-6}$，需穿过 $6.908\delta$。}
 \label{tab:w8-skin}
-\small
+\tablefont
 \begin{tabular}{rrrr}
 \toprule
 {$f$ / \si{Hz}} & {$\delta$ / \si{mm}} & {$R_s$ / \ensuremath{\mathrm{m}\Omega}} & {$60$ dB 所需厚度 / \si{mm}}\\
@@ -433,15 +433,16 @@ $\vect{H}_{\rm surf}$ 是紧贴表面的磁场切向分量。微波工程里"镀
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}
+\scalebox{0.9}{\begin{tikzpicture}
 \begin{axis}[
   width=0.88\linewidth,height=0.46\linewidth,
+  axis lines=left,
   xmode=log,ymode=log,
   xlabel={频率 $f$ / \si{Hz}},ylabel={趋肤深度 $\delta$ / \si{m}},
   xmin=1,xmax=1e11,ymin=1e-7,ymax=1e4,
   grid=both,grid style={ink!12},
-  tick label style={font=\scriptsize},label style={font=\small},
-  legend style={font=\scriptsize,at={(0.03,0.05)},anchor=south west,draw=ink!25,fill=white,fill opacity=0.9,text opacity=1},
+  tick label style={font=\footnotesize},label style={font=\small},
+  legend style={font=\footnotesize,at={(0.03,0.05)},anchor=south west,draw=ink!25,fill=white,fill opacity=0.9,text opacity=1},
   legend cell align=left,
 ]
 \addplot[crimson,very thick,domain=1:1e10,samples=120] {0.0661/sqrt(x)};
@@ -451,17 +452,17 @@ $\vect{H}_{\rm surf}$ 是紧贴表面的磁场切向分量。微波工程里"镀
 \addplot[teal,thick,domain=1:1e10,samples=120] {251.6/sqrt(x)};
 \addlegendentry{海水 $\sigma=4\ \si{S/m}$}
 \addplot[ink,densely dashed,domain=1:1e11] {1e-3};
-\node[ink,font=\scriptsize,anchor=west,fill=white,fill opacity=0.85,text opacity=1,inner sep=1.5pt] at (axis cs:3e8,2.4e-3) {\SI{1}{mm}};
+\node[ink,font=\footnotesize,anchor=west,fill=white,fill opacity=0.85,text opacity=1,inner sep=1.5pt] at (axis cs:3e8,2.4e-3) {\SI{1}{mm}};
 \end{axis}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{三种介质的趋肤深度随频率的变化（双对数坐标）。三条直线斜率都是 $-1/2$，即 $\delta\propto f^{-1/2}$；同一频率下铜与铝的差别只来自 $\sqrt{\sigma}$，海水则比铜深约三个半量级（$\sqrt{\sigma_{\mathrm{Cu}}/\sigma_{\mathrm{sea}}}=3.8\times10^{3}$ 倍）。水平虚线标出 \SI{1}{mm}：铜在 \SI{4.4}{kHz} 以上就比它薄，海水要到 \SI{63}{GHz} 才降到这个厚度。}
 \label{fig:w8-skin}
 \end{figure}
 
-\cref{fig:w8-skin} 把 \cref{tab:w8-skin} 的五列数据放到双对数坐标里：每条曲线都是一条直线，斜率 $-1/2$，即 \cref{eq:w8-skin} 的 $\delta\propto f^{-1/2}$。直线位置只由 $\sigma$ 决定，所以换材料相当于在图上平移；海水与铜之间差了三个半量级，直观地说明"导电"没有绝对标准，只有相对判据。
+\cref{fig:w8-skin} 把 \cref{tab:w8-skin} 的五列数据放到双对数坐标里：每条曲线都是一条直线，斜率 $-1/2$，即 \cref{eq:w8-skin} 的 $\delta\propto f^{-1/2}$。直线位置只由 $\sigma$ 决定，所以换材料相当于在图上平移；海水与铜之间差了三个半量级，直观地说明“导电”没有绝对标准，只有相对判据。
 
 \begin{warning}{良导体近似的适用边界}{w8-warn-cond}
-\cref{eq:w8-skin} 成立的前提是 $\sigma\gg\omega\eps$。对铜（$\sigma=5.8\times10^{7}\ \si{S/m}$），$\eps_r=1$ 时判据给出 $f\ll\sigma/(2\pi\eps_0)\approx1.04\times10^{18}\ \si{Hz}$，即从直流到约 $10^{17}\ \si{Hz}$（远紫外）都算良导体；到了硬 X 射线，$\sigma/(\omega\eps_0)$ 已降到 $1$ 以下，直流电导率模型本身也不再适用。但对海水（$\sigma\approx4\ \si{S/m}$，$\eps_r\approx81$），判据给出 $f\ll890\ \si{MHz}$；对电离层等离子体，$\sigma\propto n_e$，判据在 MHz 频段就可能反转。把"金属"的经验直接套到"稍导电的介质"上，是本题最常见的错。
+\cref{eq:w8-skin} 成立的前提是 $\sigma\gg\omega\eps$。对铜（$\sigma=5.8\times10^{7}\ \si{S/m}$），$\eps_r=1$ 时判据给出 $f\ll\sigma/(2\pi\eps_0)\approx1.04\times10^{18}\ \si{Hz}$，即从直流到约 $10^{17}\ \si{Hz}$（远紫外）都算良导体；到了硬 X 射线，$\sigma/(\omega\eps_0)$ 已降到 $1$ 以下，直流电导率模型本身也不再适用。但对海水（$\sigma\approx4\ \si{S/m}$，$\eps_r\approx81$），判据给出 $f\ll890\ \si{MHz}$；对电离层等离子体，$\sigma\propto n_e$，判据在 MHz 频段就可能反转。把“金属”的经验直接套到“稍导电的介质”上，是本题最常见的错。
 \end{warning}
 
 \begin{example}{铜屏蔽与海水通信}{w8-copper}
@@ -506,7 +507,7 @@ R_{\rm ac}=\frac{8.26\times10^{-3}}{2\pi\times5.0\times10^{-4}}=2.63\ \ensuremat
 \end{example}
 
 \begin{insight}{三种倏逝波是同一件事}{w8-insight-evan}
-本章会出现三种"不传播但场不为零"的波：良导体中的 $\ee^{-\alpha z}$（\cref{eq:w8-skin-decay}）、波导截止频率以下的 $\ee^{-\gamma z}$（\cref{eq:w8-guide-dispersion}）、全反射外的 $\ee^{-\kappa x}$（\cref{eq:w8-evanescent}）。三者的数学形式相同：波数在传播方向上变成纯虚数，相位不再推进，只剩指数衰减。判据也统一：把色散关系代入，看 $k_z^{2}$ 是否变负。三种现象、一个机制——\cref{sec:w8-reflection} 的最后一道习题会把它们放在一起比较穿透深度。
+本章会出现三种“不传播但场不为零”的波：良导体中的 $\ee^{-\alpha z}$（\cref{eq:w8-skin-decay}）、波导截止频率以下的 $\ee^{-\gamma z}$（\cref{eq:w8-guide-dispersion}）、全反射外的 $\ee^{-\kappa x}$（\cref{eq:w8-evanescent}）。三者的数学形式相同：波数在传播方向上变成纯虚数，相位不再推进，只剩指数衰减。判据也统一：把色散关系代入，看 $k_z^{2}$ 是否变负。三种现象、一个机制——\cref{sec:w8-reflection} 的最后一道习题会把它们放在一起比较穿透深度。
 \end{insight}
 
 \begin{takeaway}
@@ -595,7 +596,7 @@ B_z=B_0\cos\frac{\pi x}{a},
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth,font=\small,scale=1.0]
+\scalebox{0.9}{\begin{tikzpicture}[>=Stealth,font=\small,scale=1.0]
   \def\a{4.2}
   \def\b{1.9}
   % 波导截面
@@ -625,7 +626,7 @@ B_z=B_0\cos\frac{\pi x}{a},
     \draw[ink,dashed] (0,0) -- (5.2,0);
     \node[crimson,anchor=west] at (5.4,0.55) {$\propto\cos(\omega t-k_zz)$};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{矩形波导 TE$_{10}$ 模。上：横截面内电场沿 $y$ 方向，中央最强、两侧壁为零，$\vecE\perp\vecB$，磁场线位于 $x$–$z$ 平面，横截面上只显示 $B_x$ 分量；下：固定时刻沿 $z$ 的电场快照，空间周期即波导波长 $\lambda_g$（\cref{eq:w8-lambda-g}）。}
 \label{fig:w8-te10}
 \end{figure}
@@ -655,7 +656,7 @@ v_pv_g=c^{2},\qquad
 \lambda_g=\frac{v_p}{f}=\frac{\lambda_0}{\sqrt{1-(f_c/f)^{2}}}.
 \label{eq:w8-vpvg}
 \end{equation}
-相速度超过光速不是相对论危机：相速度描述等相位面的推进，不携带信息；能量与信息的传播速度是群速度 $v_g<c$。$f\to f_c^{+}$ 时 $v_p\to\infty$、$v_g\to0$：波在截止点附近"原地振荡"，这正是 \cref{sec:w8-conductor} 的倏逝波在 $f<f_c$ 一侧的延续。\index{群速度}\index{相速度!波导}
+相速度超过光速不是相对论危机：相速度描述等相位面的推进，不携带信息；能量与信息的传播速度是群速度 $v_g<c$。$f\to f_c^{+}$ 时 $v_p\to\infty$、$v_g\to0$：波在截止点附近“原地振荡”，这正是 \cref{sec:w8-conductor} 的倏逝波在 $f<f_c$ 一侧的延续。\index{群速度}\index{相速度!波导}
 
 波阻抗也随频率变化：TE 模的横向电场与横向磁场之比为
 \begin{equation}
@@ -703,7 +704,7 @@ Z_{\rm TE}=\frac{376.7}{0.7550}=499\ \ensuremath{\Omega}.
 \SI{12.4}{GHz}：$f_c/f=0.5288$，$\sqrt{1-\cdot}=0.8488$，$\lambda_g=24.18/0.8488=28.5\ \si{mm}$。
 所以 $\lambda_g$ 从 \SI{60.9}{mm} 变到 \SI{28.5}{mm}，变化超过一倍。
 
-\textbf{讨论}\quad 波导波长比自由空间波长大 $32\%$（10 GHz），而且随频率剧烈变化：同一根管子在波段低端与高端的电长度相差一倍以上。宽带微波器件（如喇叭天线、定向耦合器）必须按 $\lambda_g(f)$ 设计，不能按几何长度等分；窄带器件则利用这种强色散做频率选择。名称中的 "90" 指内宽 $0.9$ 英寸，是早期军用标准（MIL 系列）留下的习惯叫法。
+\textbf{讨论}\quad 波导波长比自由空间波长大 $32\%$（10 GHz），而且随频率剧烈变化：同一根管子在波段低端与高端的电长度相差一倍以上。宽带微波器件（如喇叭天线、定向耦合器）必须按 $\lambda_g(f)$ 设计，不能按几何长度等分；窄带器件则利用这种强色散做频率选择。名称中的 “90” 指内宽 $0.9$ 英寸，是早期军用标准（MIL 系列）留下的习惯叫法。
 \end{example}
 
 \begin{example}{模式计数与简并}{w8-modes}
@@ -777,7 +778,7 @@ v_p=\frac{\omega}{k}.
 \label{eq:w8-group-velocity}
 \end{equation}
 
-\cref{eq:w8-packet-expanded} 的前提很重要：$\Delta\omega$ 足够小，使 $k(\omega)$ 的二阶项在传播距离内不显著。色散强的介质（如光纤远离零色散点的波段、波导截止点附近）里，二阶项 $k''\Delta\omega^{2}z$ 会随 $z$ 累积，包络会展宽、变形。这解释了光纤通信中"脉宽随距离增长"的现象——它不是损耗造成的，而是不同频率分量跑得快慢不同，超短脉冲在长距离传输后必须做色散补偿。\index{色散!脉冲展宽}
+\cref{eq:w8-packet-expanded} 的前提很重要：$\Delta\omega$ 足够小，使 $k(\omega)$ 的二阶项在传播距离内不显著。色散强的介质（如光纤远离零色散点的波段、波导截止点附近）里，二阶项 $k''\Delta\omega^{2}z$ 会随 $z$ 累积，包络会展宽、变形。这解释了光纤通信中“脉宽随距离增长”的现象——它不是损耗造成的，而是不同频率分量跑得快慢不同，超短脉冲在长距离传输后必须做色散补偿。\index{色散!脉冲展宽}
 
 \begin{definition}{正常色散与反常色散}{w8-normal-disp}
 若 $\dd n/\dd\lambda<0$（折射率随波长增大而减小），称\textbf{正常色散}；若 $\dd n/\dd\lambda>0$，称\textbf{反常色散}。对 $\lambda-\omega$ 关系 $\lambda=2\pi c/\omega$，$\dd\lambda/\dd\omega<0$，所以正常色散对应 $\dd n/\dd\omega>0$。
@@ -789,7 +790,7 @@ n_g=n+\omega\frac{\dd n}{\dd\omega}=n-\lambda\frac{\dd n}{\dd\lambda}.
 \end{definition}
 \index{正常色散}\index{反常色散}\index{群折射率}
 
-\cref{eq:w8-ng} 的最后一项给出一个反直觉的结论：在正常色散区（$\dd n/\dd\lambda<0$），$n_g>n$，即群速度小于相速度；$v_p$ 与 $v_g$ 都可以小于 $c$，但在反常色散区（吸收带内）$n_g<n$，群速度可以超过 $c$——这不违反相对论，因为此时波包本身被介质强烈吸收、形状迅速失真，"信号速度"必须另用前沿速度定义，且始终小于 $c$。\index{群速度!超过光速}
+\cref{eq:w8-ng} 的最后一项给出一个反直觉的结论：在正常色散区（$\dd n/\dd\lambda<0$），$n_g>n$，即群速度小于相速度；$v_p$ 与 $v_g$ 都可以小于 $c$，但在反常色散区（吸收带内）$n_g<n$，群速度可以超过 $c$——这不违反相对论，因为此时波包本身被介质强烈吸收、形状迅速失真，“信号速度”必须另用前沿速度定义，且始终小于 $c$。\index{群速度!超过光速}
 
 \subsection{洛伦兹振子模型}
 
@@ -827,32 +828,32 @@ n(\omega)-1\approx\frac{\omega_p^{2}}{2(\omega_0^{2}-\omega^{2})}.
 \frac{\dd n}{\dd\omega}=\frac{\omega\omega_p^{2}}{n\,(\omega_0^{2}-\omega^{2})^{2}}>0 ,
 \label{eq:w8-dndw}
 \end{equation}
-共振两侧都为正：远离共振时折射率随频率单调增大，这就是正常色散——可见光在玻璃中属于这一类（玻璃的共振在紫外，$\omega<\omega_0$）。反常色散（$\dd n/\dd\omega<0$）只出现在共振吸收带内部，宽度约为阻尼 $\gamma$：\cref{eq:w8-n2-lorentz} 是无阻尼近似，在 $\omega\to\omega_0$ 处发散，无法描述带内行为，必须保留 \cref{eq:w8-lorentz-eps} 的虚部。材料手册里标注的"反常色散区"，指的就是吸收线两侧转折点之间的窄带，它总是与强吸收同时出现。\index{色散!共振}
+共振两侧都为正：远离共振时折射率随频率单调增大，这就是正常色散——可见光在玻璃中属于这一类（玻璃的共振在紫外，$\omega<\omega_0$）。反常色散（$\dd n/\dd\omega<0$）只出现在共振吸收带内部，宽度约为阻尼 $\gamma$：\cref{eq:w8-n2-lorentz} 是无阻尼近似，在 $\omega\to\omega_0$ 处发散，无法描述带内行为，必须保留 \cref{eq:w8-lorentz-eps} 的虚部。材料手册里标注的“反常色散区”，指的就是吸收线两侧转折点之间的窄带，它总是与强吸收同时出现。\index{色散!共振}
 
 \cref{eq:w8-n2-lorentz} 还解释了 \cref{sec:w8-medium} 留下的疑问：水的静态 $\eps_r\approx80$ 与光频 $n^{2}\approx1.77$ 并不矛盾，但单个 Lorentz 振子解释不了：静态常数来自微波/红外的取向与振动极化，可见光折射率来自紫外电子跃迁。把多个振子叠加，低频振子给出 $\eps_r(0)\approx80$，高频电子振子给出 $n^{2}\approx1.77$；若只保留一个 $\omega_0$，$\omega\gg\omega_0$ 时只能得到 $n^{2}<1$。\index{介电常数!频率依赖}
 
 \begin{insight}{为什么玻璃是透明的，金属是不透明的}{w8-insight-metal}
-同样的洛伦兹模型，铜的 $\omega_0\to0$（自由电子没有回复力），对应 \cref{eq:w8-n2-lorentz} 的 $\omega_0=0$：$n^{2}=1-\omega_p^{2}/\omega^{2}$。当 $\omega<\omega_p$ 时 $n^{2}<0$，$k$ 变成纯虚数，波只能指数衰减——金属不透明。铜的 $\omega_p\approx1.6\times10^{16}\ \si{rad/s}$，对应 $\lambda\approx110\ \si{nm}$ 的紫外；波长比这更短的紫外光能穿透铜，这就是为什么金属在极紫外是"半透明"的，也是软 X 射线能穿透金属薄膜的原因。玻璃的 $\omega_0$ 在紫外而 $\omega_p$ 能动用的电子少，可见光低于所有共振区，因此透明。
+同样的洛伦兹模型，铜的 $\omega_0\to0$（自由电子没有回复力），对应 \cref{eq:w8-n2-lorentz} 的 $\omega_0=0$：$n^{2}=1-\omega_p^{2}/\omega^{2}$。当 $\omega<\omega_p$ 时 $n^{2}<0$，$k$ 变成纯虚数，波只能指数衰减——金属不透明。铜的 $\omega_p\approx1.6\times10^{16}\ \si{rad/s}$，对应 $\lambda\approx110\ \si{nm}$ 的紫外；波长比这更短的紫外光能穿透铜，这就是为什么金属在极紫外是“半透明”的，也是软 X 射线能穿透金属薄膜的原因。玻璃的 $\omega_0$ 在紫外而 $\omega_p$ 能动用的电子少，可见光低于所有共振区，因此透明。
 \end{insight}
 
 \subsection{波导的色散曲线}
 
-波导是"几何色散"的例子：色散不来自材料，而来自边界条件。把 \cref{eq:w8-guide-dispersion} 写成 $\omega^{2}=c^{2}(k_z^{2}+k_c^{2})$，与相对论性的能量动量关系同形。色散曲线上任意一点，斜率是 $v_g$，割线斜率是 $v_p$（\cref{fig:w8-dispersion}）。\index{色散曲线}
+波导是“几何色散”的例子：色散不来自材料，而来自边界条件。把 \cref{eq:w8-guide-dispersion} 写成 $\omega^{2}=c^{2}(k_z^{2}+k_c^{2})$，与相对论性的能量动量关系同形。色散曲线上任意一点，斜率是 $v_g$，割线斜率是 $v_p$（\cref{fig:w8-dispersion}）。\index{色散曲线}
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth,font=\small,scale=0.92]
+\scalebox{0.9}{\begin{tikzpicture}[>=Stealth,font=\small,scale=0.92]
   % 单模区（fc10 < f < fc20）
   \fill[primary,opacity=0.07] (0,1) rectangle (4.7,2);
   % 坐标轴
   \draw[->,thick,ink] (0,0) -- (4.7,0) node[right] {$k_z a/\pi$};
   \draw[->,thick,ink] (0,0) -- (0,4.9) node[above] {$\omega a/(\pi c)$};
-  \foreach \x in {1,2,3,4} \draw[ink] (\x,0) -- (\x,-0.08) node[below,font=\scriptsize] {\x};
-  \foreach \y in {1,2,3,4} \draw[ink] (0,\y) -- (-0.08,\y) node[left,font=\scriptsize] {\y};
+  \foreach \x in {1,2,3,4} \draw[ink] (\x,0) -- (\x,-0.08) node[below,font=\footnotesize] {\x};
+  \foreach \y in {1,2,3,4} \draw[ink] (0,\y) -- (-0.08,\y) node[left,font=\footnotesize] {\y};
   % 光锥
   \draw[ink,dashed,thick] (0,0) -- (4.35,4.35);
   \draw[ink,dashed,thick] (1.15,0.86) -- (1.55,0.86);
-  \node[ink,anchor=west,font=\scriptsize] at (1.6,0.86) {光锥 $\omega=ck_z$};
+  \node[ink,anchor=west,font=\footnotesize] at (1.6,0.86) {光锥 $\omega=ck_z$};
   % 色散曲线：TE10，TE20，以及与之重合的 TE01
   \draw[crimson,very thick,domain=0:4.05,samples=90] plot (\x,{sqrt(1+\x*\x)});
   \draw[primary,very thick,domain=0:3.4,samples=90] plot (\x,{sqrt(4+\x*\x)});
@@ -864,15 +865,15 @@ n(\omega)-1\approx\frac{\omega_p^{2}}{2(\omega_0^{2}-\omega^{2})}.
   \node[crimson,anchor=west] at (0.16,1.26) {$\mathrm{TE}_{10}$};
   \node[primary,anchor=west] at (0.16,2.30) {$\mathrm{TE}_{20}$};
   \draw[teal,thick,densely dashed] (2.35,0.52) -- (2.65,0.52);
-  \node[teal,anchor=west,font=\scriptsize] at (2.7,0.48) {$\mathrm{TE}_{01}$（与 $\mathrm{TE}_{20}$ 重合）};
+  \node[teal,anchor=west,font=\footnotesize] at (2.7,0.48) {$\mathrm{TE}_{01}$（与 $\mathrm{TE}_{20}$ 重合）};
   % 单模带标注
-  \node[ink,anchor=west,font=\scriptsize] at (2.05,1.46) {单模区：只有 $\mathrm{TE}_{10}$ 传播};
-\end{tikzpicture}
+  \node[ink,anchor=west,font=\footnotesize] at (2.05,1.46) {单模区：只有 $\mathrm{TE}_{10}$ 传播};
+\end{tikzpicture}}
 \caption{矩形波导（$a=2b$）的色散曲线。横轴为归一化 $k_z$，纵轴为归一化 $\omega$。曲线为 $\omega^{2}=c^{2}(k_z^{2}+k_c^{2})$，起点在 $\omega=ck_c$；$k_z\to0$ 处曲线趋于水平（$v_g\to0$），$k_z$ 大时渐近于光锥（$v_p\to c$）。$\mathrm{TE}_{20}$ 与 $\mathrm{TE}_{01}$ 因 $a=2b$ 简并，两条曲线重合。阴影带 $1<\omega a/(\pi c)<2$ 内只有一个模能传播。}
 \label{fig:w8-dispersion}
 \end{figure}
 
-\cref{fig:w8-dispersion} 的几何读法值得记住：双曲线的每一点到原点的"割线斜率"是相速度，"切线斜率"是群速度；在截止点切线水平（$v_g=0$），远离截止时双曲线贴着光锥（$v_p\approx v_g\approx c$）。波导色散与材料色散的曲线形状不同，但 在空波导里 $v_pv_g=c^{2}$ 是恒等式；填充介质时改为 $(c/n)^{2}$，在材料里则只是近似。
+\cref{fig:w8-dispersion} 的几何读法值得记住：双曲线的每一点到原点的“割线斜率”是相速度，“切线斜率”是群速度；在截止点切线水平（$v_g=0$），远离截止时双曲线贴着光锥（$v_p\approx v_g\approx c$）。波导色散与材料色散的曲线形状不同，但 在空波导里 $v_pv_g=c^{2}$ 是恒等式；填充介质时改为 $(c/n)^{2}$，在材料里则只是近似。
 
 \begin{example}{熔融石英的群速度}{w8-silica}
 \diffTag{基础}
@@ -991,7 +992,7 @@ T_p=\frac{n_2\cos\theta_t}{n_1\cos\theta_i}|t_p|^{2}.
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth,font=\small,scale=1.0]
+\scalebox{0.9}{\begin{tikzpicture}[>=Stealth,font=\small,scale=1.0]
   % 坐标
   \draw[->,thick,ink] (-0.3,0) -- (6.9,0) node[right] {$\theta_i$（$^\circ$）};
   \draw[->,thick,ink] (0,-0.25) -- (0,4.6) node[above] {$|r|^{2}$};
@@ -1018,7 +1019,7 @@ T_p=\frac{n_2\cos\theta_t}{n_1\cos\theta_i}|t_p|^{2}.
   \fill[primary] ({0.065*45},{4*0.00847}) circle (1.6pt);
   \node[ink,anchor=north west,scale=0.75] at ({0.065*46},{4*0.0920}) {$R_s(45^\circ)=9.2\%$};
   \node[ink,anchor=north west,scale=0.75] at ({0.065*46.5},{4*0.00847-0.06}) {$R_p(45^\circ)=0.85\%$};
-\end{tikzpicture}
+\end{tikzpicture}}
 \caption{空气（$n_1=1$）到玻璃（$n_2=1.5$）界面的反射率随入射角变化，纵轴为 $R$（线性刻度到 0.8）。$R_s$ 单调增大到 $1$；$R_p$ 在布儒斯特角 $\theta_B=56.31^\circ$ 降为零，$\theta_i>\theta_B$ 后迅速上升。正入射时两者相等，$R=4\%$。}
 \label{fig:w8-fresnel}
 \end{figure}
@@ -1048,7 +1049,7 @@ d=\frac{1}{k_2\kappa_0}
 \end{equation}
 沿界面方向它仍有 $\ee^{\ii k_x x}$ 的相位推进（$k_x=n_1k_0\sin\theta_i$），沿界面法向指数衰减：这是一个\textbf{倏逝波}（evanescent wave）。\index{倏逝波}
 
-倏逝波有两个可直接观测的后果。其一，反射点的能量并不"停在界面上"：能流在界面前后来回，反射光束在光疏介质一侧有一个横向位移——古斯–汉欣位移（Goos–Hänchen shift）。其二，若在 $z\lesssim d$ 处放第二块介质，倏逝波可以"隧穿"过去重新变成传播波，即受抑全反射（frustrated total internal reflection，FTIR）。\cref{fig:w8-evanescent} 画出了界面两侧的场分布。\cref{sec:w8-conductor} 的趋肤深度、波导截止区的衰减、这里的倏逝波，是同一个数学机制的三次出现。
+倏逝波有两个可直接观测的后果。其一，反射点的能量并不“停在界面上”：能流在界面前后来回，反射光束在光疏介质一侧有一个横向位移——古斯–汉欣位移（Goos–Hänchen shift）。其二，若在 $z\lesssim d$ 处放第二块介质，倏逝波可以“隧穿”过去重新变成传播波，即受抑全反射（frustrated total internal reflection，FTIR）。\cref{fig:w8-evanescent} 画出了界面两侧的场分布。\cref{sec:w8-conductor} 的趋肤深度、波导截止区的衰减、这里的倏逝波，是同一个数学机制的三次出现。
 
 光纤把全反射做成了器件。纤芯折射率 $n_1$ 略高于包层 $n_2$，光线在芯–包界面的入射角大于 $\theta_c=\arcsin(n_2/n_1)$ 时被完全反射，沿纤芯曲折前进。能进入纤芯并被导引的最大入射角由数值孔径（numerical aperture）给出：\index{数值孔径}
 \begin{equation}
@@ -1059,7 +1060,7 @@ $n_0$ 是外部介质（通常为空气）。典型单模光纤 $n_1=1.4710$、$
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
+\scalebox{0.9}{\begin{tikzpicture}[>=Stealth,font=\small,scale=0.95]
   % 光疏介质淡色底
   \fill[mist] (-0.3,-2.45) rectangle (6.9,0);
   \draw[thick,ink] (-0.3,0) -- (6.9,0);
@@ -1067,35 +1068,35 @@ $n_0$ 是外部介质（通常为空气）。典型单模光纤 $n_1=1.4710$、$
   \node[ink,anchor=west] at (0.15,-2.15) {介质 2（光疏）$n_2=1$};
   % 法线
   \draw[ink,dashed] (3.4,2.3) -- (3.4,-2.3);
-  \node[ink,font=\scriptsize,anchor=south] at (3.4,2.32) {法线};
+  \node[ink,font=\footnotesize,anchor=south] at (3.4,2.32) {法线};
   % 入射与反射：相对法线 50 度
   \draw[->,very thick,crimson] (0.9,2.1) -- (3.4,0);
   \draw[->,very thick,crimson] (3.4,0) -- (5.9,2.1);
-  \node[crimson,font=\scriptsize,anchor=south,inner sep=1pt] at (2.4,1.30) {入射};
-  \node[crimson,font=\scriptsize,anchor=south,inner sep=1pt] at (4.4,1.30) {反射};
+  \node[crimson,font=\footnotesize,anchor=south,inner sep=1pt] at (2.4,1.30) {入射};
+  \node[crimson,font=\footnotesize,anchor=south,inner sep=1pt] at (4.4,1.30) {反射};
   % 角度弧
   \draw[ink,thin] (3.4,0.8) arc (90:140:0.8);
-  \node[ink,font=\scriptsize,inner sep=1pt] at (2.75,1.05) {$\theta_i$};
+  \node[ink,font=\footnotesize,inner sep=1pt] at (2.75,1.05) {$\theta_i$};
   \draw[ink,thin] (3.4,0.8) arc (90:40:0.8);
-  \node[ink,font=\scriptsize,inner sep=1pt] at (4.05,1.05) {$\theta_r$};
+  \node[ink,font=\footnotesize,inner sep=1pt] at (4.05,1.05) {$\theta_r$};
   % 倏逝波振幅包络（实线）与镜像（虚线）
   \draw[primary,very thick,domain=0:2.0,samples=60] plot ({3.4+1.2*exp(-\x/0.62)},-\x);
   \draw[primary,thick,densely dashed,domain=0:2.0,samples=60] plot ({3.4-1.2*exp(-\x/0.62)},-\x);
   % 衰减长度标尺
-  \draw[ink,<->] (6.55,0) -- (6.55,-0.62) node[midway,right,font=\scriptsize,inner sep=1pt] {$d$};
-  \draw[ink,<->] (6.55,-0.62) -- (6.55,-1.86) node[midway,right,font=\scriptsize,inner sep=1pt] {$2d$};
+  \draw[ink,<->] (6.55,0) -- (6.55,-0.62) node[midway,right,font=\footnotesize,inner sep=1pt] {$d$};
+  \draw[ink,<->] (6.55,-0.62) -- (6.55,-1.86) node[midway,right,font=\footnotesize,inner sep=1pt] {$2d$};
   % 标注
-  \node[primary,font=\scriptsize,anchor=west] at (0.55,-1.0) {倏逝波 $\propto\ee^{-z/d}$};
+  \node[primary,font=\footnotesize,anchor=west] at (0.55,-1.0) {倏逝波 $\propto\ee^{-z/d}$};
   \draw[->,primary,thin] (2.35,-1.0) -- (3.1,-1.0);
-  \node[ink,font=\scriptsize,anchor=west] at (4.95,-0.32) {无折射波};
-\end{tikzpicture}
+  \node[ink,font=\footnotesize,anchor=west] at (4.95,-0.32) {无折射波};
+\end{tikzpicture}}
 \caption{从光密介质到光疏介质的全反射（$\theta_i=50^\circ>\theta_c=41.8^\circ$）。界面上没有折射波，介质 2 一侧的场沿法向按 $\ee^{-z/d}$ 衰减、沿界面仍有相位推进；蓝色实线是振幅包络，虚线是其镜像。衰减长度 $d=\lambda_0/[2\pi\sqrt{n_1^{2}\sin^{2}\theta_i-n_2^{2}}]$，图中取 $n_1=1.5$、$n_2=1$、$\lambda_0=\SI{633}{nm}$，得 $d=\SI{178}{nm}$。}
 \label{fig:w8-evanescent}
 \end{figure}
 
 \begin{example}{空气–玻璃界面的菲涅尔反射与布儒斯特角}{w8-fresnel}
 \diffTag{基础}
-空气（$n_1=1$）到玻璃（$n_2=1.5$）界面，入射角 $45^\circ$。求：(a) 折射角；(b) $r_s$、$r_p$ 与 $R_s$、$R_p$；(c) 布儒斯特角与此时的折射角；(d) 若光的偏振方向任意，"消光比"（$p$ 分量与 $s$ 分量反射强度比）是多少？
+空气（$n_1=1$）到玻璃（$n_2=1.5$）界面，入射角 $45^\circ$。求：(a) 折射角；(b) $r_s$、$r_p$ 与 $R_s$、$R_p$；(c) 布儒斯特角与此时的折射角；(d) 若光的偏振方向任意，“消光比”（$p$ 分量与 $s$ 分量反射强度比）是多少？
 \tcblower
 \textbf{解}\quad (a) $\sin\theta_t=\sin45^\circ/1.5=0.4714$，$\theta_t=28.13^\circ$，$\cos\theta_t=0.8819$。
 
@@ -1122,7 +1123,7 @@ $r_s$ 为负：$s$ 分量反射时有 $\pi$ 的相位反转（半波损失，对
 \]
 即反射光中 $s$ 占 $91.6\%$、$p$ 占 $8.4\%$，偏振度 $\mathcal{P}=|I_s-I_p|/(I_s+I_p)=0.832$。
 
-\textbf{讨论}\quad 45° 入射时 $R_p$ 只有 $0.85\%$，比正入射的 $4\%$ 还低：入射角增大时 $p$ 分量先被"减反"，到 $\theta_B$ 完全消失，之后才快速上升。真实窗玻璃（两面）在 45° 时常被用作偏振分束的粗略手段，但消光比只有 $0.09$，远不如多层介质膜偏振片（$10^{-4}$ 量级）。布儒斯特角的应用之一是激光器的布儒斯特窗：腔内以 $\theta_B$ 放置的玻璃片对 $p$ 偏振无反射损耗，使激光输出自然成为线偏振。
+\textbf{讨论}\quad 45° 入射时 $R_p$ 只有 $0.85\%$，比正入射的 $4\%$ 还低：入射角增大时 $p$ 分量先被“减反”，到 $\theta_B$ 完全消失，之后才快速上升。真实窗玻璃（两面）在 45° 时常被用作偏振分束的粗略手段，但消光比只有 $0.09$，远不如多层介质膜偏振片（$10^{-4}$ 量级）。布儒斯特角的应用之一是激光器的布儒斯特窗：腔内以 $\theta_B$ 放置的玻璃片对 $p$ 偏振无反射损耗，使激光输出自然成为线偏振。
 \end{example}
 
 \begin{example}{玻璃–空气的全反射与倏逝波}{w8-tir}
@@ -1145,9 +1146,9 @@ d=\frac{\lambda_0}{2\pi\sqrt{0.3204}}=\frac{633\times10^{-9}}{2\pi\times0.5660}
 \[
 \frac{I}{I_0}\sim\ee^{-2\times100/178}=\ee^{-1.124}=0.325 .
 \]
-这是量级估计（精确值还要乘上界面的透射因子与两界面的多次反射），说明约三分之一的能量能"穿"过 100 nm 的空气隙。
+这是量级估计（精确值还要乘上界面的透射因子与两界面的多次反射），说明约三分之一的能量能“穿”过 100 nm 的空气隙。
 
-\textbf{讨论}\quad 受抑全反射是光学中最实用的量子隧穿类比：光子没有"越过"空气隙，而是倏逝波在另一侧重新激发出传播波。显微镜的油浸物镜、光纤连接器的折射率匹配胶、以及表面等离子体共振传感器（SPR）都建立在这个效应上：SPR 传感器把金膜贴在棱镜底面，倏逝波与金膜表面的等离子体耦合，共振角随表面吸附的分子层厚度移动，灵敏度达到皮克量级。
+\textbf{讨论}\quad 受抑全反射是光学中最实用的量子隧穿类比：光子没有“越过”空气隙，而是倏逝波在另一侧重新激发出传播波。显微镜的油浸物镜、光纤连接器的折射率匹配胶、以及表面等离子体共振传感器（SPR）都建立在这个效应上：SPR 传感器把金膜贴在棱镜底面，倏逝波与金膜表面的等离子体耦合，共振角随表面吸附的分子层厚度移动，灵敏度达到皮克量级。
 \end{example}
 
 \begin{takeaway}
@@ -1185,7 +1186,6 @@ d=\frac{\lambda_0}{2\pi\sqrt{0.3204}}=\frac{633\times10^{-9}}{2\pi\times0.5660}
 \end{center}
 \end{chapterreview}
 
-\newpage
 \begin{miniquiz}
 \begin{enumerate}[label=\arabic*.,leftmargin=1.6em]
 \item 真空中平面电磁波的电场与磁场：
@@ -1238,7 +1238,6 @@ d=\frac{\lambda_0}{2\pi\sqrt{0.3204}}=\frac{633\times10^{-9}}{2\pi\times0.5660}
 \end{foldable}
 \end{miniquiz}
 
-\newpage
 \section*{第8章综合练习题}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em]
@@ -1261,7 +1260,6 @@ d=\frac{\lambda_0}{2\pi\sqrt{0.3204}}=\frac{633\times10^{-9}}{2\pi\times0.5660}
 \item \textbf{挑战} 设计一根 \SI{3}{GHz}--\SI{5}{GHz} 单模工作的矩形波导：(a) 由单模条件定出 $a$、$b$ 的允许范围；(b) 取 $a=\SI{5.5}{cm}$、$b=\SI{2.5}{cm}$，列出 \SI{3}{GHz} 与 \SI{5}{GHz} 之间的传播模，校核单模性；(c) 若加工误差使 $a$ 偏大 $2\%$，单模上限变到多少？
 \end{enumerate}
 
-\newpage
 \section*{习题解答}
 
 \textbf{题1解析：}
@@ -1377,7 +1375,7 @@ $\omega\neq\omega_0$ 且 $n^{2}>0$ 时上式恒正：共振两侧都是正常色
 =\frac{6.0\times10^{48}}{(3\times2.25\times10^{32})^{2}}=1.32\times10^{-17},
 \]
 $\dd n/\dd\omega=1.32\times10^{-17}/(2\times0.9230)=7.13\times10^{-18}$，$n_g=n+\omega\dd n/\dd\omega=0.9230+0.2140=1.1370$，$v_g=c/n_g=2.64\times10^{8}\ \si{m/s}<c$。
-(c) $v_p>c$ 只说明等相位面推进得比光快，它不携带信息；携带信息和能量的包络以 $v_g<c$ 传播，因果律不受威胁。$n<1$ 的介质（等离子体、波导）普遍如此，这并不是"超光速介质"，而是 $v_p$ 与 $v_g$ 的定义不同。
+(c) $v_p>c$ 只说明等相位面推进得比光快，它不携带信息；携带信息和能量的包络以 $v_g<c$ 传播，因果律不受威胁。$n<1$ 的介质（等离子体、波导）普遍如此，这并不是“超光速介质”，而是 $v_p$ 与 $v_g$ 的定义不同。
 
 \textbf{题9解析：}
 
