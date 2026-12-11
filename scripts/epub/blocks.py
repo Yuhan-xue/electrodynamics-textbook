@@ -322,7 +322,8 @@ def render_nodes(nodes: list[dict], ctx: dict) -> str:
         if k == "heading":
             lvl = nd["level"]
             label = nd.get("label") or ""
-            hid = (' id="%s"' % label.replace(":", "-")) if label else ""
+            anchor = nd.get("anchor") or (label.replace(":", "-") if label else "")
+            hid = (' id="%s"' % anchor) if anchor else ""
             num = LABELS.get(label, "") if label else ""
             if num and label.startswith("ch:"):
                 num = "第 %s 章" % num

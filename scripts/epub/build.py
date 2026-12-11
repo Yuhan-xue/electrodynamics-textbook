@@ -25,7 +25,9 @@ def _read_version() -> str:
 
 
 VERSION = _read_version()
-DATE = "2026-12-03"
+EDITION_TAG = "r3"  # R3 设计轮（175 页）
+VERSION_LABEL = "%s-%s" % (VERSION, EDITION_TAG)
+DATE = "2026-12-11"
 
 ORDER = [
     ("frontmatter/preface", "front", ""),
@@ -104,6 +106,23 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+def _assign_anchors(nodes: list[dict], slug: str) -> None:
+    """给每个标题一个稳定 id：有 \\label 用标签（冒号换减号），否则 sec-N。
+    导航/NCX 一律链接到锚点，避免同一文件出现多个不同 playOrder 的目标。"""
+    used: set[str] = set()
+    n = 0
+    for nd in nodes:
+        if nd["kind"] != "heading":
+            continue
+        n += 1
+        base = (nd.get("label") or "").replace(":", "-") or ("%s-sec-%d" % (slug, n))
+        anc, k = base, 2
+        while anc in used:
+            anc = "%s-%d" % (base, k); k += 1
+        used.add(anc)
+        nd["anchor"] = anc
+
+
 def doc_title(nodes, ctx) -> str:
     for nd in nodes:
         if nd["kind"] == "heading" and nd["level"] == "h1":
@@ -146,6 +165,7 @@ def build() -> dict:
         raw = strip_comments(io.open(p, encoding="utf-8").read())
         raw = clean_preamble_lines(raw)
         nodes = parse(B.expand_inputs(raw))
+        _assign_anchors(nodes, slug(rel))
         body = fix_amp(render_nodes(nodes, ctx))
         title = fix_amp(doc_title(nodes, ctx))
         name = slug(rel) + ".xhtml"
@@ -162,51 +182,129 @@ def build() -> dict:
             shutil.copy2(src, oebps / "figures" / f["file"])
 
     io.open(oebps / "style.css", "w", encoding="utf-8").write(CSS)
-    cover = COVER_SVG % {"ver": VERSION}
+    cover = COVER_SVG % {"ver": VERSION_LABEL}
     io.open(oebps / "text" / "cover.xhtml", "w", encoding="utf-8").write(
         XHTML.format(lang=LANG, title="封面", bodyattr=' class="coverpage"', body=cover, css="../style.css"))
 
     write_nav(oebps, docs)
+    write_ncx(oebps, docs)
     write_opf(oebps, docs)
     write_zip(oebps)
     return {"docs": len(docs), "figs": len(figs), "leftover": sorted(ctx.get("leftover", []))}
 
 
+def _nav_doc(d: dict) -> str:
+    head = d["title"] or d["src"]
+    if d["kind"] == "chapter":
+        lab = next((nd.get("label") for nd in d["nodes"] if nd["kind"] == "heading" and nd["level"] == "h1"), "")
+        num = LABELS.get(lab, "") if lab else ""
+        if num: head = "第 %s 章 %s" % (num, head)
+    elif d["kind"] == "appendix":
+        head = "附录 %s %s" % (d["letter"], head)
+    subs = []
+    for nd in d["nodes"]:
+        if nd["kind"] != "heading" or nd["level"] != "h2" or nd.get("starred"):
+            continue
+        lab = nd.get("label") or ""
+        sid = (' id="%s"' % lab.replace(":", "-")) if lab else ""
+        snum = LABELS.get(lab, "")
+        stx = B.plain_of(inline(nd["text"], {}))
+        subs.append((sid, ("%s %s" % (snum, stx)).strip()))
+    h1 = next((nd.get("anchor") for nd in d["nodes"]
+               if nd["kind"] == "heading" and nd["level"] == "h1"), "")
+    doc_href = "%s#%s" % (d["file"], h1) if h1 else d["file"]
+    if not subs:
+        return '<li><a href="%s">%s</a></li>' % (doc_href, esc(head))
+    inner = "".join(
+        '<li><a href="%s#%s">%s</a></li>' % (d["file"], sid.split('"')[1], esc(tx))
+        if sid else '<li><a href="%s">%s</a></li>' % (doc_href, esc(tx))
+        for sid, tx in subs)
+    return '<li><a href="%s">%s</a><ol>%s</ol></li>' % (d["file"], esc(head), inner)
+
+
+# 编 → 章 → 节三级目录（与主书 parts/partN.tex 对应）
+PARTS = [
+    ("场的语言", ["ch01"]),
+    ("静态场", ["ch02", "ch03", "ch04", "ch05", "ch06"]),
+    ("时变场与波", ["ch07", "ch08"]),
+    ("辐射与相对论", ["ch09", "ch10"]),
+]
+
+
 def write_nav(oebps: Path, docs: list[dict]) -> None:
     items = ['<li><a href="text/cover.xhtml">封面</a></li>']
-    for d in docs:
-        head = d["title"] or d["src"]
-        if d["kind"] == "chapter":
-            lab = next((nd.get("label") for nd in d["nodes"] if nd["kind"] == "heading" and nd["level"] == "h1"), "")
-            num = LABELS.get(lab, "") if lab else ""
-            if num: head = "第 %s 章 %s" % (num, head)
-        elif d["kind"] == "appendix":
-            head = "附录 %s %s" % (d["letter"], head)
-        subs = []
-        for nd in d["nodes"]:
-            if nd["kind"] != "heading" or nd["level"] != "h2" or nd.get("starred"):
-                continue
-            lab = nd.get("label") or ""
-            sid = (' id="%s"' % lab.replace(":", "-")) if lab else ""
-            snum = LABELS.get(lab, "")
-            stx = B.plain_of(inline(nd["text"], {}))
-            subs.append((sid, ("%s %s" % (snum, stx)).strip()))
-        if subs:
-            inner = "".join(
-                '<li><a href="%s#%s">%s</a></li>' % (d["file"], sid.split('"')[1], esc(tx))
-                if sid else '<li><a href="%s">%s</a></li>' % (d["file"], esc(tx))
-                for sid, tx in subs)
-            items.append('<li><a href="%s">%s</a><ol>%s</ol></li>' % (d["file"], esc(head), inner))
-        else:
-            items.append('<li><a href="%s">%s</a></li>' % (d["file"], esc(head)))
+    items += [_nav_doc(d) for d in docs if d["kind"] == "front"]
+    for i, (ptitle, slugs) in enumerate(PARTS, 1):
+        inner = "".join(_nav_doc(d) for d in docs
+                        if d["kind"] == "chapter" and d["src"].split("/")[-1] in slugs)
+        items.append('<li><span>第 %d 编 %s</span><ol>%s</ol></li>' % (i, esc(ptitle), inner))
+    items += [_nav_doc(d) for d in docs if d["kind"] == "appendix"]
     nav = '<nav epub:type="toc" id="toc"><h1>目录</h1><ol>%s</ol></nav>' % "".join(items)
     io.open(oebps / "nav.xhtml", "w", encoding="utf-8").write(
         XHTML.format(lang=LANG, title="目录", bodyattr=' epub:type="frontmatter"', body=fix_amp(nav), css="style.css"))
 
 
+def _ncx_title(d: dict) -> str:
+    head = d["title"] or d["src"]
+    if d["kind"] == "chapter":
+        lab = next((nd.get("label") for nd in d["nodes"] if nd["kind"] == "heading" and nd["level"] == "h1"), "")
+        num = LABELS.get(lab, "") if lab else ""
+        if num: head = "第 %s 章 %s" % (num, head)
+    elif d["kind"] == "appendix":
+        head = "附录 %s %s" % (d["letter"], head)
+    return head
+
+
+class _Ncx:
+    def __init__(self) -> None:
+        self.n = 0
+
+    def point(self, text: str, src: str, inner: str = "") -> str:
+        self.n += 1
+        return ('<navPoint id="np%d" playOrder="%d"><navLabel><text>%s</text></navLabel>'
+                '<content src="%s"/>%s</navPoint>' % (self.n, self.n, esc(text), src, inner))
+
+    def doc(self, d: dict) -> str:
+        inner = ""
+        for nd in d["nodes"]:
+            if nd["kind"] != "heading" or nd["level"] != "h2" or nd.get("starred"):
+                continue
+            lab = (nd.get("label") or "").replace(":", "-")
+            snum = LABELS.get(nd.get("label") or "", "")
+            stx = B.plain_of(inline(nd["text"], {}))
+            anchor = nd.get("anchor") or lab
+            src = d["file"] + ("#" + anchor if anchor else "")
+            inner += self.point(("%s %s" % (snum, stx)).strip(), src)
+        h1 = next((nd.get("anchor") for nd in d["nodes"]
+                   if nd["kind"] == "heading" and nd["level"] == "h1"), "")
+        own = d["file"] + ("#" + h1 if h1 else "")
+        return self.point(_ncx_title(d), own, inner)
+
+
+def write_ncx(oebps: Path, docs: list[dict]) -> None:
+    ncx = _Ncx()
+    pts = [ncx.point("封面", "text/cover.xhtml")]
+    pts += [ncx.doc(d) for d in docs if d["kind"] == "front"]
+    for i, (ptitle, slugs) in enumerate(PARTS, 1):
+        inner = "".join(ncx.doc(d) for d in docs
+                        if d["kind"] == "chapter" and d["src"].split("/")[-1] in slugs)
+        part_src = "text/%s.xhtml" % slugs[0]
+        pts.append(ncx.point("第 %d 编 %s" % (i, ptitle), part_src, inner))
+    pts += [ncx.doc(d) for d in docs if d["kind"] == "appendix"]
+    xml = """<?xml version="1.0" encoding="utf-8"?>
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1" xml:lang="{lang}">
+<head><meta name="dtb:uid" content="urn:uuid:{uid}"/><meta name="dtb:depth" content="3"/></head>
+<docTitle><text>{title}（第三版 {ver}）</text></docTitle>
+<navMap>{pts}</navMap></ncx>
+""".format(lang=LANG, uid=uuid.uuid5(uuid.NAMESPACE_URL, "electrodynamics-%s" % VERSION_LABEL),
+           title=esc(TITLE), ver=VERSION_LABEL, pts="".join(pts))
+    io.open(oebps / "toc.ncx", "w", encoding="utf-8").write(xml)
+
+
 def write_opf(oebps: Path, docs: list[dict]) -> None:
-    bid = "urn:uuid:%s" % uuid.uuid5(uuid.NAMESPACE_URL, "electrodynamics-%s" % VERSION)
+    bid = "urn:uuid:%s" % uuid.uuid5(uuid.NAMESPACE_URL, "electrodynamics-%s" % VERSION_LABEL)
     man = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+           '<item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>',
            '<item id="css" href="style.css" media-type="text/css"/>',
            '<item id="cover" href="text/cover.xhtml" media-type="application/xhtml+xml" properties="svg"/>']
     spine = ['<itemref idref="cover"/>']
@@ -224,7 +322,7 @@ def write_opf(oebps: Path, docs: list[dict]) -> None:
 <dc:title>{title}（第三版 {version}）</dc:title><dc:creator>{author}</dc:creator>
 <dc:language>{lang}</dc:language><dc:date>{date}</dc:date>
 <dc:publisher>物理自学丛书</dc:publisher>
-<dc:description>电动力学教材，四编十章，含 MathML 公式与可重排图文。</dc:description>
+<dc:description>电动力学教材，四编十章，含 MathML 公式与可重排图文。R3 设计轮：正文 9.5 pt、版心 16-17-15-14 mm、175 页；47 幅图与 686 个标签对应 R3 主书。</dc:description>
 <meta property="dcterms:modified">{mod}</meta><meta name="cover" content="cover"/>
 <meta property="schema:accessMode">textual</meta><meta property="schema:accessMode">visual</meta>
 <meta property="schema:accessibilityFeature">MathML</meta><meta property="schema:accessibilityFeature">structuralNavigation</meta>
@@ -232,11 +330,11 @@ def write_opf(oebps: Path, docs: list[dict]) -> None:
 <meta property="schema:accessibilitySummary">可重排文本、MathML 公式与 47 幅带替代文本的图。</meta>
 </metadata><manifest>
 {man}
-</manifest><spine>
+</manifest><spine toc="ncx">
 {spine}
 </spine></package>
-""".format(lang=LANG, bid=bid, title=esc(TITLE), author=esc(AUTHOR), date=DATE, version=VERSION,
-           mod="2026-12-03T00:00:00Z", man="\n".join(man), spine="\n".join(spine))
+""".format(lang=LANG, bid=bid, title=esc(TITLE), author=esc(AUTHOR), date=DATE, version=VERSION_LABEL,
+           mod="2026-12-11T00:00:00Z", man="\n".join(man), spine="\n".join(spine))
     io.open(oebps / "content.opf", "w", encoding="utf-8").write(opf)
 
 

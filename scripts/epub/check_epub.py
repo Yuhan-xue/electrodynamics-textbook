@@ -8,7 +8,8 @@ import xml.etree.ElementTree as ET
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-EPUB = HERE / ".work" / "out" / "mechanics-textbook.epub"
+BOOK_ROOT = HERE.parents[1]  # electrodynamics-textbook/
+EPUB = Path(sys.argv[1]) if len(sys.argv) > 1 else BOOK_ROOT / "epub" / ".work" / "out" / "electrodynamics-textbook.epub"
 
 z = zipfile.ZipFile(EPUB)
 names = z.namelist()

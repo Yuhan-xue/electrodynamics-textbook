@@ -82,19 +82,26 @@ def write_atlas(items: list[dict]) -> Path:
         parts += [r"\noindent\textcolor{white}{\tiny ATLASSTART:%s}\par" % it["id"],
                   r"\begin{center}", it["body"], r"\end{center}", r"\clearpage"]
     parts.append(r"\end{document}")
-    p = SRC / "_atlas.tex"
+    ATLAS_DIR.mkdir(parents=True, exist_ok=True)
+    p = ATLAS_DIR / "_atlas.tex"  # 不落 src/（书稿目录只读）
     io.open(p, "w", encoding="utf-8", newline="\n").write("\n".join(parts) + "\n")
     return p
 
 def compile_atlas() -> Path:
     ATLAS_DIR.mkdir(parents=True, exist_ok=True)
+    pdf = ATLAS_DIR / "_atlas.pdf"
+    for stale in ("_atlas.pdf", "_atlas.xdv", "_atlas.fdb_latexmk", "_atlas.fls", "_atlas.aux"):
+        q = ATLAS_DIR / stale
+        if q.is_file():
+            q.unlink()
+    env = os.environ.copy()
+    env["TEXINPUTS"] = str(SRC) + ":" + env.get("TEXINPUTS", "")
     cmd = ["latexmk", "-xelatex", "-interaction=nonstopmode", "-halt-on-error",
            "-output-directory=" + str(ATLAS_DIR), "_atlas.tex"]
-    r = subprocess.run(cmd, cwd=str(SRC), capture_output=True, text=True,
-                       encoding="utf-8", errors="replace", timeout=2400, env=os.environ.copy())
-    pdf = ATLAS_DIR / "_atlas.pdf"
+    r = subprocess.run(cmd, cwd=str(ATLAS_DIR), capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=2400, env=env)
     if not pdf.is_file():
-        print(r.stdout[-4000:]); print(r.stderr[-2000:]); raise SystemExit("图集编译失败")
+        print(r.stdout[-4000:]); print(r.stderr[-2000:]); raise SystemExit("图集编译失败 rc=%s" % r.returncode)
     return pdf
 
 def render(pdf: Path, items: list[dict]) -> list[dict]:

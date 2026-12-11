@@ -7,7 +7,9 @@ from pathlib import Path
 
 from lxml import etree
 
-ROOT = Path(__file__).resolve().parent / ".work" / "out" / "OEBPS"
+HERE = Path(__file__).resolve().parent
+BOOK_ROOT = HERE.parents[1]  # electrodynamics-textbook/
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else BOOK_ROOT / "epub" / ".work" / "out" / "OEBPS"
 NS = {"x": "http://www.w3.org/1999/xhtml"}
 TEXT = ROOT / "text"
 
