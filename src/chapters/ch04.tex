@@ -141,16 +141,16 @@ W_{\text{外}}=\int_{\infty}^{d}\frac{q^2}{16\pi\eps_0z^2}\dd z=-\frac{q^2}{16\p
   \fill[crimson] (0,2.4) circle (2.4pt) node[right,font=\small] {$q$};
   \fill[primary] (0,-2.4) circle (2.4pt) node[right,font=\small] {$q'=-q$};
   \draw[dashed,ink!55] (0,2.4)--(0,-2.4);
-  \node[font=\footnotesize,left] at (0,1.2) {$d$};
-  \node[font=\footnotesize,left] at (0,-1.2) {$d$};
+  \node[font=\small,left] at (0,1.2) {$d$};
+  \node[font=\small,left] at (0,-1.2) {$d$};
   \foreach \x in {-2.6,-1.4,0,1.4,2.6}{
     \draw[->,crimson!55,thin] (0.06,2.32) .. controls (0.55*\x,1.75) and (0.85*\x,0.55) .. (0.9*\x,0.06);
   }
-  \node[font=\footnotesize,align=center] at (-2.9,1.55) {真实空间\\$z>0$};
-  \node[font=\footnotesize,align=center,primary] at (2.9,-1.3) {镜像区 $z<0$\\无真实场};
-  \draw[->,primary!70,thick] (0.55,-2.4)--(0.55,-3.3) node[right,font=\footnotesize,text=primary] {$F$};
+  \node[font=\small,align=center] at (-2.9,1.55) {真实空间\\$z>0$};
+  \node[font=\small,align=center,primary] at (2.9,-1.3) {镜像区 $z<0$\\无真实场};
+  \draw[->,primary!70,thick] (0.55,-2.4)--(0.55,-3.3) node[right,font=\small,text=primary] {$F$};
 \end{tikzpicture}}
-\caption{接地导体板上方点电荷的镜像构造。横轴为 $\rho$、纵轴为 $z$（cm），板位于 $z=0$；真实电荷 $q$ 在 $z=d$，镜像电荷 $-q$ 在 $z=-d$，两者关于板对称。红色箭头是 $z>0$ 区域的真实场线，垂直于板终止，对应式 \eqref{eq:image-plane-sigma} 的负感应电荷；$z<0$ 区域内没有真实场，镜像电荷只用来在板上凑出 $\phi=0$。}
+\caption{接地导体板上方点电荷的镜像构造。横轴为 $\rho$、纵轴为 $z$（cm），板位于 $z=0$；真实电荷 $q$ 在 $z=d$，镜像电荷 $-q$ 在 $z=-d$，两者关于板对称。红色箭头是 $z>0$ 区域的真实场线，垂直于板终止，对应式 \eqref{eq:image-plane-sigma} 的负感应电荷；$z<0$ 区域内没有真实场，镜像电荷只用来在板上凑出 $\phi=0$（自绘）。}
 \label{fig:image-plane}
 \end{figure}
 
@@ -205,18 +205,18 @@ q'=-\frac{R}{a}q,\qquad b=\frac{R^2}{a}.
   \fill[crimson] (2.9,0) circle (2.4pt) node[above right,font=\small] {$q$};
   \fill[primary] (0.583,0) circle (2.4pt) node[below,font=\small] {$q'$};
   \draw[dashed,ink!55] (0,0)--(2.9,0);
-  \node[font=\footnotesize,below] at (1.45,-0.02) {$a$};
-  \node[font=\footnotesize,below] at (0.29,-0.02) {$b$};
+  \node[font=\small,below] at (1.45,-0.02) {$a$};
+  \node[font=\small,below] at (0.29,-0.02) {$b$};
   \coordinate (P) at (62:1.3);
   \fill[accent] (P) circle (1.8pt) node[above right,font=\small] {$P$};
-  \draw[thick,accent!80] (0,0)--(P) node[midway,left,font=\footnotesize,text=accent] {$R$};
-  \draw[crimson,dashed] (P)--(2.9,0) node[midway,above right,font=\footnotesize] {$r_1$};
-  \draw[primary,dashed] (P)--(0.583,0) node[midway,below left,font=\footnotesize] {$r_2$};
+  \draw[thick,accent!80] (0,0)--(P) node[midway,left,font=\small,text=accent] {$R$};
+  \draw[crimson,dashed] (P)--(2.9,0) node[midway,above right,font=\small] {$r_1$};
+  \draw[primary,dashed] (P)--(0.583,0) node[midway,below left,font=\small] {$r_2$};
   \draw (0.5,0) arc (0:62:0.5);
-  \node[font=\footnotesize] at (0.38,0.36) {$\theta$};
-  \node[font=\footnotesize,align=center,primary] at (-1.55,-1.75) {球内 $r<R$：\\镜像区};
+  \node[font=\small] at (0.38,0.36) {$\theta$};
+  \node[font=\small,align=center,primary] at (-1.55,-1.75) {球内 $r<R$：\\镜像区};
 \end{tikzpicture}}
-\caption{接地导体球的镜像几何。球半径 $R$，真实电荷 $q$ 距球心 $a$，镜像电荷 $q'=-qR/a$ 在球内距球心 $b=R^2/a$ 处，三者在同一直线上。对球面上任一点 $P$，有 $r_2=(R/a)r_1$（相似三角形 $OPq$ 与 $Oq'P$），这正是球面为等势面的几何原因；$a=12$ cm、$R=5$ cm 时 $b=2.1$ cm。}
+\caption{接地导体球的镜像几何。球半径 $R$，真实电荷 $q$ 距球心 $a$，镜像电荷 $q'=-qR/a$ 在球内距球心 $b=R^2/a$ 处，三者在同一直线上。对球面上任一点 $P$，有 $r_2=(R/a)r_1$（相似三角形 $OPq$ 与 $Oq'P$），这正是球面为等势面的几何原因；$a=12$ cm、$R=5$ cm 时 $b=2.1$ cm（自绘）。}
 \label{fig:image-sphere}
 \end{figure}
 
@@ -299,18 +299,18 @@ r_2^2=R^2+b^2-2Rb\cos\theta
   \fill[crimson] (2.55,0) circle (2.3pt) node[above right,font=\small] {$+\lambda$};
   \fill[accent] (0.474,0) circle (2.3pt) node[above,font=\small] {$-\lambda$};
   \draw[dashed,ink!55] (-1.6,0)--(3.3,0);
-  \node[font=\footnotesize,below] at (1.275,-0.02) {$d$};
-  \node[font=\footnotesize,below] at (0.237,-0.02) {$b$};
+  \node[font=\small,below] at (1.275,-0.02) {$d$};
+  \node[font=\small,below] at (0.237,-0.02) {$b$};
   \coordinate (P) at (48:1.1);
   \fill[moss] (P) circle (1.7pt) node[above right,font=\small] {$P$};
-  \draw[crimson,dashed] (P)--(2.55,0) node[midway,above right,font=\footnotesize] {$r_1$};
-  \draw[accent,dashed] (P)--(0.474,0) node[midway,below,font=\footnotesize] {$r_2$};
+  \draw[crimson,dashed] (P)--(2.55,0) node[midway,above right,font=\small] {$r_1$};
+  \draw[accent,dashed] (P)--(0.474,0) node[midway,below,font=\small] {$r_2$};
   \draw (0.42,0) arc (0:48:0.42);
-  \node[font=\footnotesize] at (0.33,0.28) {$\varphi$};
-  \draw[->,accent!80,thick] (2.9,0.45)--(3.5,0.45) node[right,font=\footnotesize,text=accent] {$f$};
-  \node[font=\footnotesize,align=center] at (0,-1.75) {圆柱面 $\phi=0$，$\sigma(\varphi)<0$};
+  \node[font=\small] at (0.33,0.28) {$\varphi$};
+  \draw[->,accent!80,thick] (2.9,0.45)--(3.5,0.45) node[right,font=\small,text=accent] {$f$};
+  \node[font=\small,align=center] at (0,-1.75) {圆柱面 $\phi=0$，$\sigma(\varphi)<0$};
 \end{tikzpicture}}
-\caption{线电荷与接地导体圆柱的截面。圆柱半径 $R=2.0$ cm，线电荷 $+\lambda$ 距轴 $d=10$ cm，镜像线电荷 $-\lambda$ 在轴与源之间 $b=R^2/d=0.4$ cm 处。对柱面上任一点 $P$，$r_2/r_1=R/d$ 为常数，故柱面是等势面；$f$ 为线电荷所受的单位长度吸引力，指向柱轴。}
+\caption{线电荷与接地导体圆柱的截面。圆柱半径 $R=2.0$ cm，线电荷 $+\lambda$ 距轴 $d=10$ cm，镜像线电荷 $-\lambda$ 在轴与源之间 $b=R^2/d=0.4$ cm 处。对柱面上任一点 $P$，$r_2/r_1=R/d$ 为常数，故柱面是等势面；$f$ 为线电荷所受的单位长度吸引力，指向柱轴（自绘）。}
 \label{fig:image-line}
 \end{figure}
 
@@ -661,7 +661,7 @@ $m$ & $x_{m1}$ & $x_{m2}$ & $x_{m3}$\\
   \node[font=\small,primary] at (9.9,0.95) {$J_0(x)$};
   \node[font=\small,warm] at (10.9,-0.42) {$J_1(x)$};
 \end{tikzpicture}}
-\caption{零阶与一阶贝塞尔函数。横轴 $x=k\rho$，纵轴为函数值（无量纲）；实线 $J_0$、虚线 $J_1$。竖虚线标出前三个零点 $x_{01}=2.4048$、$x_{02}=5.5201$、$x_{03}=8.6537$ 与前两个 $J_1$ 零点 $x_{11}=3.8317$、$x_{12}=7.0156$，它们由柱面边界条件 $J_m(ka)=0$ 定出；两曲线都呈衰减振荡且零点渐近等间距，故高次模沿 $z$ 衰减更快。}
+\caption{零阶与一阶贝塞尔函数。横轴 $x=k\rho$，纵轴为函数值（无量纲）；实线 $J_0$、虚线 $J_1$。竖虚线标出前三个零点 $x_{01}=2.4048$、$x_{02}=5.5201$、$x_{03}=8.6537$ 与前两个 $J_1$ 零点 $x_{11}=3.8317$、$x_{12}=7.0156$，它们由柱面边界条件 $J_m(ka)=0$ 定出；两曲线都呈衰减振荡且零点渐近等间距，故高次模沿 $z$ 衰减更快（自绘）。}
 \label{fig:bessel}
 \end{figure}
 
@@ -801,19 +801,19 @@ Q_{ij}=\int\left(3x'_ix'_j-r'^2\delta_{ij}\right)\rho(\vecr')\dd^3r'
   \draw[primary!65] plot[smooth cycle] coordinates
     {(-1.5,0.35) (-0.8,1.15) (0.5,1.05) (1.15,0.25) (0.55,-0.7) (-0.6,-0.9) (-1.4,-0.2)};
   \node[font=\small] at (-0.55,-0.2) {$\rho(\vecr')$};
-  \fill[ink] (0,0) circle (1.7pt) node[below left,font=\footnotesize] {$O$};
+  \fill[ink] (0,0) circle (1.7pt) node[below left,font=\small] {$O$};
   \fill[crimson] (0.55,0.75) circle (1.7pt);
-  \draw[->,crimson,thick] (0,0)--(0.55,0.75) node[midway,above left,font=\footnotesize] {$\vecr'$};
+  \draw[->,crimson,thick] (0,0)--(0.55,0.75) node[midway,above left,font=\small] {$\vecr'$};
   \coordinate (P) at (4.8,1.6);
   \fill[accent] (P) circle (2.3pt) node[right,font=\small] {$P$};
   \draw[->,accent,thick] (0,0)--(P) node[midway,below right,font=\small] {$r$};
   \draw[dashed,crimson] (0.55,0.75)--(P) node[midway,right,font=\small] {$|\vecr-\vecr'|$};
   \draw[ink!70] (1.234,0.410) arc (18.4:53.7:1.3);
-  \node[font=\footnotesize] at (1.29,0.94) {$\gamma$};
-  \node[font=\footnotesize,align=left,anchor=west] at (1.9,-1.5)
+  \node[font=\small] at (1.29,0.94) {$\gamma$};
+  \node[font=\small,align=left,anchor=west] at (1.9,-1.5)
     {$r\gg r_{\max}$：$\dfrac{1}{|\vecr-\vecr'|}=\sum\limits_l\dfrac{r'^l}{r^{l+1}}P_l(\cos\gamma)$};
 \end{tikzpicture}}
-\caption{多极展开的几何。原点 $O$ 取在源分布内部，源点 $\vecr'$ 扫过整个带电体（最大尺度 $r_{\max}$），场点 $P$ 在远处（$r\gg r_{\max}$），$\gamma$ 是 $\vecr$ 与 $\vecr'$ 的夹角；示意图，未按比例。展开参数是比值 $r'/r$，第 $l$ 项带因子 $(r'/r)^l$，故 $r$ 每增大一个量级，高阶项就缩小一个量级。}
+\caption{多极展开的几何。原点 $O$ 取在源分布内部，源点 $\vecr'$ 扫过整个带电体（最大尺度 $r_{\max}$），场点 $P$ 在远处（$r\gg r_{\max}$），$\gamma$ 是 $\vecr$ 与 $\vecr'$ 的夹角；示意图，未按比例。展开参数是比值 $r'/r$，第 $l$ 项带因子 $(r'/r)^l$，故 $r$ 每增大一个量级，高阶项就缩小一个量级（自绘）。}
 \label{fig:multipole}
 \end{figure}
 
@@ -1170,8 +1170,8 @@ Q_{\text{ind}}=-\eps_0\oint_S\frac{\partial\phi}{\partial r}\dd S
 \end{itemize}
 \end{tip}
 
-% ---------- 第4章综合练习题 ----------
-\section*{第4章综合练习题}
+% ---------- 第 4 章综合练习题 ----------
+\section*{第 4 章综合练习题}
 \begin{enumerate}[label=\textbf{\arabic*.}]
 \item \textbf{[B]} 点电荷 $q$ 距无限大接地导体板 $d$。求板上感应电荷面密度 $\sigma(\rho)$ 与总感应电荷，并讨论 $d\to\infty$ 与 $d\to0$ 两个极限下 $\sigma$ 的峰值行为。
 
@@ -1202,8 +1202,8 @@ Q_{\text{ind}}=-\eps_0\oint_S\frac{\partial\phi}{\partial r}\dd S
 \item \textbf{[B]} 半空间 $z>0$ 内两个点电荷 $q_1$、$q_2$ 同在高度 $h$、相距 $d$，$z=0$ 为接地平面。求二者的相互作用能与相互作用力，并说明 $d\gg h$ 时相对库仑值的偏离按什么幂次衰减。
 \end{enumerate}
 
-% ---------- 第4章习题解答 ----------
-\section*{第4章习题解答}
+% ---------- 第 4 章习题解答 ----------
+\section*{第 4 章习题解答}
 
 \textbf{4.1} 取柱坐标，$\sigma(\rho)=-\eps_0\partial_z\phi|_{z=0}=-qd/\left[2\pi(\rho^2+d^2)^{3/2}\right]$，峰值 $\sigma(0)=-q/(2\pi d^2)$；总感应电荷 $Q_{\text{ind}}=\int_0^\infty\sigma\,2\pi\rho\dd\rho=-q$，与 $d$ 无关。$d\to\infty$ 时峰值按 $d^{-2}$ 衰减，板“感觉不到”电荷；$d\to0$ 时峰值发散，但积分仍是 $-q$——分布被压缩到原点附近，总通量不变。
 

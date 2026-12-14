@@ -25,9 +25,9 @@ def _read_version() -> str:
 
 
 VERSION = _read_version()
-EDITION_TAG = "r3"  # R3 设计轮（175 页）
+EDITION_TAG = "r4"  # R4 校对轮（175 页）
 VERSION_LABEL = "%s-%s" % (VERSION, EDITION_TAG)
-DATE = "2026-12-11"
+DATE = "2026-12-15"
 
 ORDER = [
     ("frontmatter/preface", "front", ""),
@@ -322,7 +322,7 @@ def write_opf(oebps: Path, docs: list[dict]) -> None:
 <dc:title>{title}（第三版 {version}）</dc:title><dc:creator>{author}</dc:creator>
 <dc:language>{lang}</dc:language><dc:date>{date}</dc:date>
 <dc:publisher>物理自学丛书</dc:publisher>
-<dc:description>电动力学教材，四编十章，含 MathML 公式与可重排图文。R3 设计轮：正文 9.5 pt、版心 16-17-15-14 mm、175 页；47 幅图与 686 个标签对应 R3 主书。</dc:description>
+<dc:description>电动力学教材，四编十章，含 MathML 公式与可重排图文。R4 校对轮：正文 9.5 pt、版心 16-17-15-14 mm、176 页；47 幅图与 686 个标签对应 R4 主书。</dc:description>
 <meta property="dcterms:modified">{mod}</meta><meta name="cover" content="cover"/>
 <meta property="schema:accessMode">textual</meta><meta property="schema:accessMode">visual</meta>
 <meta property="schema:accessibilityFeature">MathML</meta><meta property="schema:accessibilityFeature">structuralNavigation</meta>

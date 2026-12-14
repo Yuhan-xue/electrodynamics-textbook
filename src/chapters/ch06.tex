@@ -538,12 +538,12 @@ H_{2n}-H_{1n}=\sigma_m .
   \node[align=left,anchor=west] at (1.1,-0.55)
     {\footnotesize $B_{1n}=B_{2n}$\\[1pt] $H_{1t}=H_{2t}$（$\vect{K}_f=0$）};
 \end{tikzpicture}}
-\caption{磁通线在介质分界面上的折射。上方介质 1 的磁导率为 $\mu_1$，下方介质 2 的磁导率为 $\mu_2$，界面为水平面，$\unitvec{n}$ 由 1 指向 2，$\theta_1,\theta_2$ 是 $\vecB$ 与法向的夹角。图中取 $\mu_1>\mu_2$，由 \eqref{eq:mag-refract} 得 $\theta_2<\theta_1$，磁通线从铁磁体射入空气后更靠拢法向；从空气进入铁磁体时，磁通线几乎平行于界面。为看清角度，图中把折射角画大了。}
+\caption{磁通线在介质分界面上的折射。上方介质 1 的磁导率为 $\mu_1$，下方介质 2 的磁导率为 $\mu_2$，界面为水平面，$\unitvec{n}$ 由 1 指向 2，$\theta_1,\theta_2$ 是 $\vecB$ 与法向的夹角。图中取 $\mu_1>\mu_2$，由 \eqref{eq:mag-refract} 得 $\theta_2<\theta_1$，磁通线从铁磁体射入空气后更靠拢法向；从空气进入铁磁体时，磁通线几乎平行于界面。为看清角度，图中把折射角画大了（自绘）。}
 \label{fig:mag-refraction}
 \end{figure}
 
 \begin{example}{铁磁--空气界面的磁场}{mag-refract}
-\label{ex:ferromagnet-bc-ex-v2}% 兼容第5章对 v2 标签的引用，指向同一道例题
+\label{ex:ferromagnet-bc-ex-v2}% 兼容第 5 章对 v2 标签的引用，指向同一道例题
 \diffTag{基础}
 铁磁材料（$\mu_r=2000$）表面附近的磁场与表面法向成 $60^\circ$，大小 $H_1=100\ \si{A/m}$。界面无自由面电流。求空气侧磁场 $\vect{H}_2$ 的大小与方向，以及两侧 $\vecB$ 的大小。
 \tcblower
@@ -645,7 +645,7 @@ NI=\oint\vect{H}\cdot\diff\vect{l}=\sum_iH_il_i=\sum_i\frac{B_i}{\mu_i}l_i .
   \node[above] at (2,2.96) {$l_c$：铁芯磁路长度};
   \node[anchor=north] at (2,-0.2) {\footnotesize 铁芯：$\mu=\mu_0\mu_r$，截面 $A_c$};
 \end{tikzpicture}}
-\caption{带气隙的环形磁路。灰色粗带为铁芯，左腿断口为气隙 $l_g$，右腿绕有 $N$ 匝线圈，虚线箭头为磁通 $\Phi$ 的走向。磁阻由铁芯段 $l_c/(\mu A_c)$ 与气隙段 $l_g/(\muz A_g)$ 串联组成，气隙段通常占总磁阻的 90\% 以上。}
+\caption{带气隙的环形磁路。灰色粗带为铁芯，左腿断口为气隙 $l_g$，右腿绕有 $N$ 匝线圈，虚线箭头为磁通 $\Phi$ 的走向。磁阻由铁芯段 $l_c/(\mu A_c)$ 与气隙段 $l_g/(\muz A_g)$ 串联组成，气隙段通常占总磁阻的 90\% 以上（自绘）。}
 \label{fig:mag-circuit}
 \end{figure}
 
@@ -743,19 +743,19 @@ F=\frac{B^2A}{2\muz},
   \fill[white] (0,0) circle (1.02);
   \draw[thick] (0,0) circle (1.32);
   \draw[thick] (0,0) circle (1.02);
-  \node[inner sep=1pt] at (0,0.30) {\footnotesize 空腔};
+  \node[inner sep=1pt] at (0,0.30) {\small 空腔};
   % 壳壁中的磁通
   \draw[->,thick,gray!70!black] (0,1.17) arc (90:20:1.17);
   \draw[->,thick,gray!70!black] (0,-1.17) arc (270:340:1.17);
   % 半径
-  \draw[<->] (0,0) -- (1.02,0) node[midway,above,inner sep=1.5pt] {\footnotesize $a$};
-  \draw[<->] (0,0) -- (-35:1.32) node[pos=0.78,below right,inner sep=1pt] {\footnotesize $b$};
+  \draw[<->] (0,0) -- (1.02,0) node[midway,above,inner sep=1.5pt] {\small $a$};
+  \draw[<->] (0,0) -- (-35:1.32) node[pos=0.78,below right,inner sep=1pt] {\small $b$};
   % 标注
-  \node[anchor=west,inner sep=1pt] at (1.44,1.02) {\footnotesize 壳：$\mu_r\gg1$};
+  \node[anchor=west,inner sep=1pt] at (1.44,1.02) {\small 壳：$\mu_r\gg1$};
   \draw[<-] (1.40,0.98) -- (0.96,0.90);
-  \node[anchor=west,inner sep=1pt] at (1.44,-1.02) {\footnotesize 空腔内 $H_{\mathrm{in}}\ll H_0$};
+  \node[anchor=west,inner sep=1pt] at (1.44,-1.02) {\small 空腔内 $H_{\mathrm{in}}\ll H_0$};
 \end{tikzpicture}}
-\caption{球壳磁屏蔽。外场磁通线绕过球壳、优先沿高磁导率壳壁绕行（壁厚在图中放大），空腔内只剩下 $H_0$ 的千分之一量级。内半径 $a$、外半径 $b$，薄壳近似下衰减系数为 $3/(2\mu_r\delta)$。}
+\caption{球壳磁屏蔽。外场磁通线绕过球壳、优先沿高磁导率壳壁绕行（壁厚在图中放大），空腔内只剩下 $H_0$ 的千分之一量级。内半径 $a$、外半径 $b$，薄壳近似下衰减系数为 $3/(2\mu_r\delta)$（自绘）。}
 \label{fig:mag-shield}
 \end{figure}
 
@@ -834,7 +834,7 @@ B_{\text{in}}=B_0\frac{H_{\text{in}}}{H_0}=50\ \si{\mu T}\times9.7\times10^{-4}=
     \draw[->,very thick,blue!55!black] (\x,\y+0.28) -- (\x,\y-0.28);
   % 180° 畴壁
   \draw[dashed,thick,red!60!black] (2.6,0) -- (2.6,2.2);
-  \node[above,red!60!black,inner sep=2pt] at (2.6,2.2) {\footnotesize $180^\circ$ 畴壁};
+  \node[above,red!60!black,inner sep=2pt] at (2.6,2.2) {\small $180^\circ$ 畴壁};
   % 四角闭合畴
   \draw[thick,black!65] (0,2.2) -- (1.0,1.78) -- (0,1.36);
   \draw[thick,black!65] (5.2,2.2) -- (4.2,1.78) -- (5.2,1.36);
@@ -846,11 +846,11 @@ B_{\text{in}}=B_0\frac{H_{\text{in}}}{H_0}=50\ \si{\mu T}\times9.7\times10^{-4}=
     \draw[->,thick,blue!55!black] (\x+0.16,0.42) -- (\x-0.16,0.42);
   }
   % 磁化方向标注
-  \node[font=\footnotesize] at (1.70,0.26) {$\vect{M}=M_s\unitvec{z}$};
-  \node[font=\footnotesize] at (3.50,0.26) {$\vect{M}=-M_s\unitvec{z}$};
-  \node[anchor=west,align=left,inner sep=1pt] at (5.32,1.62) {\footnotesize 闭合畴：\\[-1pt] 磁通在\\[-1pt] 表面闭合};
+  \node[font=\small] at (1.70,0.26) {$\vect{M}=M_s\unitvec{z}$};
+  \node[font=\small] at (3.50,0.26) {$\vect{M}=-M_s\unitvec{z}$};
+  \node[anchor=west,align=left,inner sep=1pt] at (5.32,1.62) {\small 闭合畴：\\[-1pt] 磁通在\\[-1pt] 表面闭合};
 \end{tikzpicture}}
-\caption{铁磁样品的闭合畴结构。左右两块主畴的磁化反向平行，中间为 $180^\circ$ 畴壁；上下边缘的三角形闭合畴让磁通在样品内部闭合，避免在表面产生退磁场。外场增加时，畴壁移动使与外场同向的畴长大，这是磁化的主要机制。}
+\caption{铁磁样品的闭合畴结构。左右两块主畴的磁化反向平行，中间为 $180^\circ$ 畴壁；上下边缘的三角形闭合畴让磁通在样品内部闭合，避免在表面产生退磁场。外场增加时，畴壁移动使与外场同向的畴长大，这是磁化的主要机制（自绘）。}
 \label{fig:mag-domains}
 \end{figure}
 
@@ -880,7 +880,7 @@ $\gamma_w$ 是单位面积的畴壁能。铁的 $A=2.1\times10^{-11}$ J/m、$K=4
   axis lines=middle, axis line style={-},
   xmin=-200, xmax=200, ymin=-1.9, ymax=1.9,
   xtick={-160,-80,80,160}, ytick={-1.5,0,1.5},
-  xticklabel style={font=\footnotesize}, yticklabel style={font=\footnotesize},
+  xticklabel style={font=\small}, yticklabel style={font=\small},
   label style={font=\small}, grid=major, grid style={gray!20},
   every axis plot/.append style={line width=1.1pt},
 ]
@@ -888,17 +888,17 @@ $\gamma_w$ 是单位面积的畴壁能。铁的 $A=2.1\times10^{-11}$ J/m、$K=4
 \addplot[thick,crimson,domain=-192:192,samples=160] {1.5*tanh((x-40)/36)};
 \addplot[dashed,gray!60!black,domain=0:192,samples=100] {1.5*tanh(x/36)};
 \draw[dashed,gray!55] (axis cs:0,1.21) -- (axis cs:-192,1.21);
-\node[font=\footnotesize,anchor=south west,inner sep=1pt] at (axis cs:-170,1.21) {$B_r$};
+\node[font=\small,anchor=south west,inner sep=1pt] at (axis cs:-170,1.21) {$B_r$};
 \draw[dashed,gray!55] (axis cs:40,0) -- (axis cs:40,-1.75);
 \draw[dashed,gray!55] (axis cs:-40,0) -- (axis cs:-40,1.75);
-\node[font=\footnotesize,anchor=north west,inner sep=2pt] at (axis cs:44,-0.05) {$H_c$};
-\node[font=\footnotesize,anchor=south east,inner sep=2pt] at (axis cs:-44,0.05) {$-H_c$};
-\node[font=\footnotesize,anchor=west,inner sep=1pt] at (axis cs:150,1.60) {$B_s$};
-\node[font=\footnotesize,anchor=west,primary] at (axis cs:34,0.80) {下降支};
-\node[font=\footnotesize,anchor=east,crimson] at (axis cs:-34,-0.80) {上升支};
+\node[font=\small,anchor=north west,inner sep=2pt] at (axis cs:44,-0.05) {$H_c$};
+\node[font=\small,anchor=south east,inner sep=2pt] at (axis cs:-44,0.05) {$-H_c$};
+\node[font=\small,anchor=west,inner sep=1pt] at (axis cs:150,1.60) {$B_s$};
+\node[font=\small,anchor=west,primary] at (axis cs:34,0.80) {下降支};
+\node[font=\small,anchor=east,crimson] at (axis cs:-34,-0.80) {上升支};
 \end{axis}
 \end{tikzpicture}}
-\caption{铁磁材料的磁滞回线（示意）。纵轴 $B$、横轴 $H$，蓝色为场从正到负的下降支，红色为反向的上升支，灰色虚线为从原点到饱和的起始磁化曲线。$B_s$ 为饱和磁感应强度，$B_r$ 为剩余磁感应强度，$\pm H_c$ 为矫顽力；回线包围的面积等于单位体积每周期的磁滞损耗。}
+\caption{铁磁材料的磁滞回线（示意）。纵轴 $B$、横轴 $H$，蓝色为场从正到负的下降支，红色为反向的上升支，灰色虚线为从原点到饱和的起始磁化曲线。$B_s$ 为饱和磁感应强度，$B_r$ 为剩余磁感应强度，$\pm H_c$ 为矫顽力；回线包围的面积等于单位体积每周期的磁滞损耗（自绘）。}
 \label{fig:mag-hysteresis}
 \end{figure}
 
@@ -1004,8 +1004,8 @@ SmCo$_5$ & 永磁 & 1.05 & 1.0 & $1.5\times10^{3}$ \\
 \end{itemize}
 \end{chapterreview}
 
-% ---------- 第6章随堂自测 ----------
-\section*{第6章随堂自测}
+% ---------- 第 6 章随堂自测 ----------
+\section*{第 6 章随堂自测}
 
 \begin{miniquiz}
 \textbf{一、选择题}
@@ -1067,8 +1067,8 @@ SmCo$_5$ & 永磁 & 1.05 & 1.0 & $1.5\times10^{3}$ \\
 \end{miniquiz}
 \toggleButton{显示答案}{ocg答案6}
 
-% ---------- 第6章综合练习题 ----------
-\section*{第6章综合练习题}
+% ---------- 第 6 章综合练习题 ----------
+\section*{第 6 章综合练习题}
 \begin{enumerate}[label=\textbf{\arabic*.},itemsep=2pt]
 \item \diffTag{基础} 半径 $R$ 的磁介质球（$\mu_r=100$）置于均匀外场 $B_0=0.10$ T 的真空中，球内场均匀。求球内 $\vecB_{\text{in}}$、$\vect{H}_{\text{in}}$ 与磁化强度 $M$，并验证 $\vecB_{\text{in}}=\mu_0\mu_r\vect{H}_{\text{in}}$。
 \item \diffTag{基础} 铁磁体（$\mu_r=5000$）内部 $\vect{H}_1$ 与表面法向成 $30^\circ$，表面无自由电流。求空气侧 $\vect{H}_2$ 与法向的夹角，以及 $B_2/B_1$。

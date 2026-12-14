@@ -162,7 +162,7 @@ k^{2}=\frac{\omega^{2}}{c^{2}},\qquad k=\frac{\omega}{c}.
   \node[primary,anchor=west] at (4.15,-1.35) {$\vecB$（沿 $y$）};
   \node[ink,anchor=west] at (5.6,0.28) {$\veck$};
 \end{tikzpicture}}
-\caption{单色平面波的瞬时场结构（示意，未按比例）。横轴 $z$ 为传播方向，纵轴 $x$ 为电场方向，磁场沿 $y$ 轴、以斜投影画出；取 $E_0=1\ \si{V/m}$。电场与磁场同相、互相垂直，$\vecE\times\vecB$ 指向 $+z$，两个场矢量在波前内各自振荡。}
+\caption{单色平面波的瞬时场结构（示意，未按比例）。横轴 $z$ 为传播方向，纵轴 $x$ 为电场方向，磁场沿 $y$ 轴、以斜投影画出；取 $E_0=1\ \si{V/m}$。电场与磁场同相、互相垂直，$\vecE\times\vecB$ 指向 $+z$，两个场矢量在波前内各自振荡（自绘）。}
 \label{fig:w8-plane}
 \end{figure}
 
@@ -455,7 +455,7 @@ $\vect{H}_{\rm surf}$ 是紧贴表面的磁场切向分量。微波工程里“�
 \node[ink,font=\footnotesize,anchor=west,fill=white,fill opacity=0.85,text opacity=1,inner sep=1.5pt] at (axis cs:3e8,2.4e-3) {\SI{1}{mm}};
 \end{axis}
 \end{tikzpicture}}
-\caption{三种介质的趋肤深度随频率的变化（双对数坐标）。三条直线斜率都是 $-1/2$，即 $\delta\propto f^{-1/2}$；同一频率下铜与铝的差别只来自 $\sqrt{\sigma}$，海水则比铜深约三个半量级（$\sqrt{\sigma_{\mathrm{Cu}}/\sigma_{\mathrm{sea}}}=3.8\times10^{3}$ 倍）。水平虚线标出 \SI{1}{mm}：铜在 \SI{4.4}{kHz} 以上就比它薄，海水要到 \SI{63}{GHz} 才降到这个厚度。}
+\caption{三种介质的趋肤深度随频率的变化（双对数坐标）。三条直线斜率都是 $-1/2$，即 $\delta\propto f^{-1/2}$；同一频率下铜与铝的差别只来自 $\sqrt{\sigma}$，海水则比铜深约三个半量级（$\sqrt{\sigma_{\mathrm{Cu}}/\sigma_{\mathrm{sea}}}=3.8\times10^{3}$ 倍）。水平虚线标出 \SI{1}{mm}：铜在 \SI{4.4}{kHz} 以上就比它薄，海水要到 \SI{63}{GHz} 才降到这个厚度（自绘）。}
 \label{fig:w8-skin}
 \end{figure}
 
@@ -627,7 +627,7 @@ B_z=B_0\cos\frac{\pi x}{a},
     \node[crimson,anchor=west] at (5.4,0.55) {$\propto\cos(\omega t-k_zz)$};
   \end{scope}
 \end{tikzpicture}}
-\caption{矩形波导 TE$_{10}$ 模。上：横截面内电场沿 $y$ 方向，中央最强、两侧壁为零，$\vecE\perp\vecB$，磁场线位于 $x$–$z$ 平面，横截面上只显示 $B_x$ 分量；下：固定时刻沿 $z$ 的电场快照，空间周期即波导波长 $\lambda_g$（\cref{eq:w8-lambda-g}）。}
+\caption{矩形波导 TE$_{10}$ 模。上：横截面内电场沿 $y$ 方向，中央最强、两侧壁为零，$\vecE\perp\vecB$，磁场线位于 $x$–$z$ 平面，横截面上只显示 $B_x$ 分量；下：固定时刻沿 $z$ 的电场快照，空间周期即波导波长 $\lambda_g$（\cref{eq:w8-lambda-g}）（自绘）。}
 \label{fig:w8-te10}
 \end{figure}
 
@@ -848,12 +848,12 @@ n(\omega)-1\approx\frac{\omega_p^{2}}{2(\omega_0^{2}-\omega^{2})}.
   % 坐标轴
   \draw[->,thick,ink] (0,0) -- (4.7,0) node[right] {$k_z a/\pi$};
   \draw[->,thick,ink] (0,0) -- (0,4.9) node[above] {$\omega a/(\pi c)$};
-  \foreach \x in {1,2,3,4} \draw[ink] (\x,0) -- (\x,-0.08) node[below,font=\footnotesize] {\x};
-  \foreach \y in {1,2,3,4} \draw[ink] (0,\y) -- (-0.08,\y) node[left,font=\footnotesize] {\y};
+  \foreach \x in {1,2,3,4} \draw[ink] (\x,0) -- (\x,-0.08) node[below,font=\small] {\x};
+  \foreach \y in {1,2,3,4} \draw[ink] (0,\y) -- (-0.08,\y) node[left,font=\small] {\y};
   % 光锥
   \draw[ink,dashed,thick] (0,0) -- (4.35,4.35);
   \draw[ink,dashed,thick] (1.15,0.86) -- (1.55,0.86);
-  \node[ink,anchor=west,font=\footnotesize] at (1.6,0.86) {光锥 $\omega=ck_z$};
+  \node[ink,anchor=west,font=\small] at (1.6,0.86) {光锥 $\omega=ck_z$};
   % 色散曲线：TE10，TE20，以及与之重合的 TE01
   \draw[crimson,very thick,domain=0:4.05,samples=90] plot (\x,{sqrt(1+\x*\x)});
   \draw[primary,very thick,domain=0:3.4,samples=90] plot (\x,{sqrt(4+\x*\x)});
@@ -865,11 +865,11 @@ n(\omega)-1\approx\frac{\omega_p^{2}}{2(\omega_0^{2}-\omega^{2})}.
   \node[crimson,anchor=west] at (0.16,1.26) {$\mathrm{TE}_{10}$};
   \node[primary,anchor=west] at (0.16,2.30) {$\mathrm{TE}_{20}$};
   \draw[teal,thick,densely dashed] (2.35,0.52) -- (2.65,0.52);
-  \node[teal,anchor=west,font=\footnotesize] at (2.7,0.48) {$\mathrm{TE}_{01}$（与 $\mathrm{TE}_{20}$ 重合）};
+  \node[teal,anchor=west,font=\small] at (2.7,0.48) {$\mathrm{TE}_{01}$（与 $\mathrm{TE}_{20}$ 重合）};
   % 单模带标注
-  \node[ink,anchor=west,font=\footnotesize] at (2.05,1.46) {单模区：只有 $\mathrm{TE}_{10}$ 传播};
+  \node[ink,anchor=west,font=\small] at (2.05,1.46) {单模区：只有 $\mathrm{TE}_{10}$ 传播};
 \end{tikzpicture}}
-\caption{矩形波导（$a=2b$）的色散曲线。横轴为归一化 $k_z$，纵轴为归一化 $\omega$。曲线为 $\omega^{2}=c^{2}(k_z^{2}+k_c^{2})$，起点在 $\omega=ck_c$；$k_z\to0$ 处曲线趋于水平（$v_g\to0$），$k_z$ 大时渐近于光锥（$v_p\to c$）。$\mathrm{TE}_{20}$ 与 $\mathrm{TE}_{01}$ 因 $a=2b$ 简并，两条曲线重合。阴影带 $1<\omega a/(\pi c)<2$ 内只有一个模能传播。}
+\caption{矩形波导（$a=2b$）的色散曲线。横轴为归一化 $k_z$，纵轴为归一化 $\omega$。曲线为 $\omega^{2}=c^{2}(k_z^{2}+k_c^{2})$，起点在 $\omega=ck_c$；$k_z\to0$ 处曲线趋于水平（$v_g\to0$），$k_z$ 大时渐近于光锥（$v_p\to c$）。$\mathrm{TE}_{20}$ 与 $\mathrm{TE}_{01}$ 因 $a=2b$ 简并，两条曲线重合。阴影带 $1<\omega a/(\pi c)<2$ 内只有一个模能传播（自绘）。}
 \label{fig:w8-dispersion}
 \end{figure}
 
@@ -974,7 +974,7 @@ T_p=\frac{n_2\cos\theta_t}{n_1\cos\theta_i}|t_p|^{2}.
 对无损耗介质有 $R+T=1$（分别对 $s$、$p$ 成立）。
 
 \begin{warning}{$T\neq|t|^{2}$}{w8-warn-T}
-透射率不是振幅透射系数的平方。\cref{eq:w8-RT} 里的因子 $n_2\cos\theta_t/(n_1\cos\theta_i)$ 来自两件事：介质中的能流为 $\frac12 nZ_0^{-1}|E|^{2}\cos\theta$，而界面两侧的波阻抗与光束法向截面都变了。正入射的空气–玻璃界面，$t=2n_1/(n_1+n_2)=0.8$，$|t|^{2}=0.64$，而 $T=(n_2/n_1)|t|^{2}=1.5\times0.64=0.96$；若误用 $T=|t|^{2}=0.64$，就与 $R=0.04$ 及 \cref{eq:w8-normal-R} 的 $4\%$ 矛盾。斜入射时把 $T$ 画成 $|t|^{2}$ 还会得到 $T>1$ 的假象，根源都是漏掉这个因子。
+透射率不是振幅透射系数的平方。\cref{eq:w8-RT} 的因子 $n_2\cos\theta_t/(n_1\cos\theta_i)$ 来自两件事：介质中的能流为 $\frac12 nZ_0^{-1}|E|^{2}\cos\theta$，而界面两侧的波阻抗与光束法向截面都变了。正入射的空气–玻璃界面，$t=2n_1/(n_1+n_2)=0.8$，$|t|^{2}=0.64$，而 $T=(n_2/n_1)|t|^{2}=1.5\times0.64=0.96$；若误用 $T=|t|^{2}=0.64$，就与 $R=0.04$ 及 \cref{eq:w8-normal-R} 的 $4\%$ 矛盾。斜入射时把 $T$ 画成 $|t|^{2}$ 还会得到 $T>1$ 的假象，根源都是漏掉这个因子。
 \end{warning}
 
 \subsection{布儒斯特角}
@@ -998,10 +998,10 @@ T_p=\frac{n_2\cos\theta_t}{n_1\cos\theta_i}|t_p|^{2}.
   \draw[->,thick,ink] (0,-0.25) -- (0,4.6) node[above] {$|r|^{2}$};
   % 刻度
   \foreach \x in {10,20,30,40,50,60,70,80,90}{
-    \draw[ink] ({0.06*\x},0) -- ({0.06*\x},-0.07) node[below,scale=0.8] {\x};
+    \draw[ink] ({0.06*\x},0) -- ({0.06*\x},-0.07) node[below,scale=0.95] {\x};
   }
   \foreach \y in {0.2,0.4,0.6,0.8}{
-    \draw[ink] (0,{4*\y}) -- (-0.07,{4*\y}) node[left,scale=0.8] {\y};
+    \draw[ink] (0,{4*\y}) -- (-0.07,{4*\y}) node[left,scale=0.95] {\y};
   }
   % rs 曲线（空气->玻璃 n=1.5）：R_s = ((cos i - sqrt(n^2-sin^2 i))/(cos i + sqrt(...)))^2
   \draw[crimson,very thick,domain=0:90,samples=180]
@@ -1011,16 +1011,15 @@ T_p=\frac{n_2\cos\theta_t}{n_1\cos\theta_i}|t_p|^{2}.
     plot ({0.065*\x},{4*pow((2.25*cos(\x)-sqrt(2.25-pow(sin(\x),2)))/(2.25*cos(\x)+sqrt(2.25-pow(sin(\x),2))),2)});
   % Brewster 角竖线
   \draw[ink,dashed] ({0.065*56.31},0) -- ({0.065*56.31},4);
-  \node[ink,anchor=south,scale=0.85] at ({0.065*56.31},4.02) {$\theta_B=56.3^\circ$};
-  \node[primary,anchor=north west,scale=0.85] at ({0.065*57.5},0.30) {$R_p$};
-  \node[crimson,anchor=south east,scale=0.85] at ({0.065*88},3.45) {$R_s$};
+  \node[ink,anchor=south,scale=0.95] at ({0.065*56.31},4.02) {$\theta_B=56.3^\circ$};
+  \node[primary,anchor=north west,scale=0.95] at ({0.065*57.5},0.30) {$R_p$};
+  \node[crimson,anchor=south east,scale=0.95] at ({0.065*88},3.45) {$R_s$};
   % 标注几个值
   \fill[crimson] ({0.065*45},{4*0.0920}) circle (1.6pt);
   \fill[primary] ({0.065*45},{4*0.00847}) circle (1.6pt);
-  \node[ink,anchor=north west,scale=0.75] at ({0.065*46},{4*0.0920}) {$R_s(45^\circ)=9.2\%$};
-  \node[ink,anchor=north west,scale=0.75] at ({0.065*46.5},{4*0.00847-0.06}) {$R_p(45^\circ)=0.85\%$};
+  \node[draw=ink!35,fill=white,inner sep=2pt,align=left,anchor=north west,font=\small] at (0.2,4.45) {$R_s(45^\circ)=9.2\%$\\$R_p(45^\circ)=0.85\%$};
 \end{tikzpicture}}
-\caption{空气（$n_1=1$）到玻璃（$n_2=1.5$）界面的反射率随入射角变化，纵轴为 $R$（线性刻度到 0.8）。$R_s$ 单调增大到 $1$；$R_p$ 在布儒斯特角 $\theta_B=56.31^\circ$ 降为零，$\theta_i>\theta_B$ 后迅速上升。正入射时两者相等，$R=4\%$。}
+\caption{空气（$n_1=1$）到玻璃（$n_2=1.5$）界面的反射率随入射角变化，纵轴为 $R$（线性刻度到 0.8）。$R_s$ 单调增大到 $1$；$R_p$ 在布儒斯特角 $\theta_B=56.31^\circ$ 降为零，$\theta_i>\theta_B$ 后迅速上升。正入射时两者相等，$R=4\%$（自绘）。}
 \label{fig:w8-fresnel}
 \end{figure}
 
@@ -1090,7 +1089,7 @@ $n_0$ 是外部介质（通常为空气）。典型单模光纤 $n_1=1.4710$、$
   \draw[->,primary,thin] (2.35,-1.0) -- (3.1,-1.0);
   \node[ink,font=\footnotesize,anchor=west] at (4.95,-0.32) {无折射波};
 \end{tikzpicture}}
-\caption{从光密介质到光疏介质的全反射（$\theta_i=50^\circ>\theta_c=41.8^\circ$）。界面上没有折射波，介质 2 一侧的场沿法向按 $\ee^{-z/d}$ 衰减、沿界面仍有相位推进；蓝色实线是振幅包络，虚线是其镜像。衰减长度 $d=\lambda_0/[2\pi\sqrt{n_1^{2}\sin^{2}\theta_i-n_2^{2}}]$，图中取 $n_1=1.5$、$n_2=1$、$\lambda_0=\SI{633}{nm}$，得 $d=\SI{178}{nm}$。}
+\caption{从光密介质到光疏介质的全反射（$\theta_i=50^\circ>\theta_c=41.8^\circ$）。界面上没有折射波，介质 2 一侧的场沿法向按 $\ee^{-z/d}$ 衰减、沿界面仍有相位推进；蓝色实线是振幅包络，虚线是其镜像。衰减长度 $d=\lambda_0/[2\pi\sqrt{n_1^{2}\sin^{2}\theta_i-n_2^{2}}]$，图中取 $n_1=1.5$、$n_2=1$、$\lambda_0=\SI{633}{nm}$，得 $d=\SI{178}{nm}$（自绘）。}
 \label{fig:w8-evanescent}
 \end{figure}
 
@@ -1238,7 +1237,7 @@ d=\frac{\lambda_0}{2\pi\sqrt{0.3204}}=\frac{633\times10^{-9}}{2\pi\times0.5660}
 \end{foldable}
 \end{miniquiz}
 
-\section*{第8章综合练习题}
+\section*{第 8 章综合练习题}
 
 \begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2.2em]
 \item \textbf{基础} 真空中一平面波，电场峰值 $E_0=\SI{300}{V/m}$，频率 \SI{100}{MHz}。(a) 求 $B_0$、强度、动量密度与完全吸收时的辐射压；(b) 若该波进入 $n=1.5$ 的玻璃，求相速度与波长（真空中波长 $\lambda_0=\SI{3.0}{m}$）。

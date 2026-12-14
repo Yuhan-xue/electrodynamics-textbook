@@ -181,10 +181,10 @@ $\eps'$ 在 $\omega\tau=1$ 附近下降半个台阶，$\eps''$ 在同一频率�
   \draw[->,thick] (0,0) -- (15.8,0) node[below] {$\log_{10}(f/\si{Hz})$};
   \draw[->,thick] (0,0) -- (0,6.8) node[left] {$\eps'/\eps_0,\ \eps''/\eps_0$};
   \foreach \x/\lab in {0/3,3/6,6/9,9/12,12/15,15/18}{
-    \draw[slate] (\x,0.08) -- (\x,-0.08) node[below,font=\footnotesize] {$\lab$};
+    \draw[slate] (\x,0.08) -- (\x,-0.08) node[below,font=\small] {$\lab$};
   }
   \foreach \y in {1,3,5}{
-    \draw[slate] (0.08,\y) -- (-0.08,\y) node[left,font=\footnotesize] {$\y$};
+    \draw[slate] (0.08,\y) -- (-0.08,\y) node[left,font=\small] {$\y$};
   }
   \draw[very thick,primary] plot[smooth] coordinates {
     (0,5.80) (3.5,5.80) (4.5,5.79) (5.2,5.77) (5.7,5.72) (6.0,5.68)
@@ -199,16 +199,16 @@ $\eps'$ 在 $\omega\tau=1$ 附近下降半个台阶，$\eps''$ 在同一频率�
     (7.8,0.42) (8.2,0.20) (8.6,0.10) (9.0,0.15) (9.4,0.29) (9.8,0.50)
     (10.0,0.60) (10.2,0.50) (10.6,0.30) (11.0,0.18) (11.3,0.18) (11.6,0.22)
     (12.0,0.30) (12.4,0.20) (12.8,0.11) (13.2,0.06) (13.6,0.03) (14.0,0.01) (15.0,0.00)};
-  \node[primary,font=\footnotesize] at (2.4,6.15) {$\eps_s$};
-  \node[primary,font=\footnotesize] at (8.7,3.10) {$\eps_i$};
-  \node[primary,font=\footnotesize] at (13.7,1.35) {$\eps_\infty$};
-  \draw[very thick,primary] (12.5,4.9) -- (13.3,4.9) node[right,font=\footnotesize] {$\eps'$};
-  \draw[very thick,accent,dashed] (12.5,4.3) -- (13.3,4.3) node[right,font=\footnotesize] {$\eps''$};
-  \node[slate,font=\footnotesize] at (4.7,0.45) {取向};
-  \node[slate,font=\footnotesize] at (8.5,0.45) {离子};
-  \node[slate,font=\footnotesize] at (10.9,0.45) {电子};
+  \node[primary,font=\small] at (2.4,6.15) {$\eps_s$};
+  \node[primary,font=\small] at (8.7,3.10) {$\eps_i$};
+  \node[primary,font=\small] at (13.7,1.35) {$\eps_\infty$};
+  \draw[very thick,primary] (12.5,4.9) -- (13.3,4.9) node[right,font=\small] {$\eps'$};
+  \draw[very thick,accent,dashed] (12.5,4.3) -- (13.3,4.3) node[right,font=\small] {$\eps''$};
+  \node[slate,font=\small] at (4.7,0.45) {取向};
+  \node[slate,font=\small] at (8.5,0.45) {离子};
+  \node[slate,font=\small] at (10.9,0.45) {电子};
 \end{tikzpicture}}
-\caption{三种极化机制的频率响应（按德拜弛豫绘制的示意曲线，不是某一种材料的实测数据）。横轴为频率的对数 $\log_{10}(f/\si{Hz})$，从 $1\,\mathrm{kHz}$ 到 $1\,\mathrm{EHz}$；纵轴为相对介电常数的实部 $\eps'/\eps_0$（实线）与虚部 $\eps''/\eps_0$（虚线）。取三个台阶高度 $\Delta\eps=3.0,\,1.2,\,0.6$，特征频率 $10^{10}$、$10^{13}$、$10^{15}\,\si{Hz}$，分别对应取向、离子、电子机制。每越过一个特征频率，$\eps'$ 下降一个台阶，$\eps''$ 在同一频率出现高度为 $\Delta\eps/2$ 的损耗峰；从直流到紫外介电常数单调减小，这就是介质色散。}
+\caption{三种极化机制的频率响应（按德拜弛豫绘制的示意曲线，不是某一种材料的实测数据）。横轴为频率的对数 $\log_{10}(f/\si{Hz})$，从 $1\,\mathrm{kHz}$ 到 $1\,\mathrm{EHz}$；纵轴为相对介电常数的实部 $\eps'/\eps_0$（实线）与虚部 $\eps''/\eps_0$（虚线）。取三个台阶高度 $\Delta\eps=3.0,\,1.2,\,0.6$，特征频率 $10^{10}$、$10^{13}$、$10^{15}\,\si{Hz}$，分别对应取向、离子、电子机制。每越过一个特征频率，$\eps'$ 下降一个台阶，$\eps''$ 在同一频率出现高度为 $\Delta\eps/2$ 的损耗峰；从直流到紫外介电常数单调减小，这就是介质色散（自绘）。}
 \label{fig:mechanisms}
 \end{figure}
 
@@ -429,7 +429,7 @@ E_{2t}=E_{1t},\qquad\text{或}\qquad
   \node[font=\small] at (0,-1.65) {(c)};
 \end{scope}
 \end{tikzpicture}}
-\caption{界面上的两种积分极限与场线折射。图中横线为介质分界面，浅色为介质 1。(a) 药盒形高斯面：厚度趋于零时只剩两个底面，法向 $\vect{D}$ 的跃变等于自由面电荷密度 $\sigma_f$；(b) 紧贴界面的矩形回路：短边趋于零时只剩两条长边，切向 $\vecE$ 连续，与界面电荷无关；(c) 无自由电荷时场线在界面折射，$\theta$ 从法线量起，$\tan\theta_1/\tan\theta_2=\eps_1/\eps_2$，图中 $\eps_2>\eps_1$，$\vecE_2$ 更贴近界面。}
+\caption{界面上的两种积分极限与场线折射。图中横线为介质分界面，浅色为介质 1。(a) 药盒形高斯面：厚度趋于零时只剩两个底面，法向 $\vect{D}$ 的跃变等于自由面电荷密度 $\sigma_f$；(b) 紧贴界面的矩形回路：短边趋于零时只剩两条长边，切向 $\vecE$ 连续，与界面电荷无关；(c) 无自由电荷时场线在界面折射，$\theta$ 从法线量起，$\tan\theta_1/\tan\theta_2=\eps_1/\eps_2$，图中 $\eps_2>\eps_1$，$\vecE_2$ 更贴近界面（自绘）。}
 \label{fig:boundary}
 \end{figure}
 

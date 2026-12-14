@@ -210,7 +210,7 @@ x' = \gamma\,(x-\beta ct),\qquad y'=y,\qquad z'=z,
   \fill[ink] (1.55,1.60) circle (1.7pt);
   \node[above left,font=\small] at (1.58,1.62) {$Q$};
 \end{tikzpicture}}
-\caption{闵可夫斯基图：横轴为空间坐标 $x$（m），纵轴为 $ct$（m），两者同量纲同比例，故光锥是 $45^\circ$ 直线（灰色虚线）。蓝色为 $S'$ 系的 $ct'$ 与 $x'$ 轴（$\beta=0.5$），它们向光锥倾斜且张角对称。绿色双曲线 $c^2t^2-x^2=1$ 上的事件与原点的间隔都相同，是“单位间隔”的几何轨迹。过 $P$ 的两条虚线分别是 $S$ 的同时线（水平）与 $S'$ 的同时线（平行于 $x'$）：同一对事件 $P$、$Q$ 在 $S'$ 中同时、在 $S$ 中不同时，同时性依赖参考系；而双曲线给出与参考系无关的间隔。}
+\caption{闵可夫斯基图：横轴为空间坐标 $x$（m），纵轴为 $ct$（m），两者同量纲同比例，故光锥是 $45^\circ$ 直线（灰色虚线）。蓝色为 $S'$ 系的 $ct'$ 与 $x'$ 轴（$\beta=0.5$），它们向光锥倾斜且张角对称。绿色双曲线 $c^2t^2-x^2=1$ 上的事件与原点的间隔都相同，是“单位间隔”的几何轨迹。过 $P$ 的两条虚线分别是 $S$ 的同时线（水平）与 $S'$ 的同时线（平行于 $x'$）：同一对事件 $P$、$Q$ 在 $S'$ 中同时、在 $S$ 中不同时，同时性依赖参考系；而双曲线给出与参考系无关的间隔（自绘）。}
 \label{fig:minkowski}
 \end{figure}
 
@@ -426,7 +426,7 @@ E_z/c & -B_y & B_x & 0
   \node[right,font=\footnotesize,align=left] at ({4.35*\cw},{0.85*\cw})
     {反对称：$F^{\mu\nu}=-F^{\nu\mu}$\\ 对角为零：$F^{00}=F^{ii}=0$};
 \end{tikzpicture}}
-\caption{电磁场张量 $F^{\mu\nu}$ 的分块结构。行标 $\mu$、列标 $\nu$ 取 $0,1,2,3$；第 0 行与第 0 列的六个格子（红色）装电场分量，除以 $c$ 后与磁场同量纲；$1$–$3$ 的 $3\times3$ 空间块（蓝色）装磁场分量。六个独立分量的另一半由反对称性填出，所以 16 个格子里只有 6 个是独立的。读图结论：$E$ 与 $B$ 在同一张矩阵里占据互补的两块，任何把时间轴与空间轴混合的洛伦兹变换都会把一块的内容搬到另一块——这就是电场与磁场互相转化的矩阵图像。}
+\caption{电磁场张量 $F^{\mu\nu}$ 的分块结构。行标 $\mu$、列标 $\nu$ 取 $0,1,2,3$；第 0 行与第 0 列的六个格子（红色）装电场分量，除以 $c$ 后与磁场同量纲；$1$–$3$ 的 $3\times3$ 空间块（蓝色）装磁场分量。六个独立分量的另一半由反对称性填出，所以 16 个格子里只有 6 个是独立的。读图结论：$E$ 与 $B$ 在同一张矩阵里占据互补的两块，任何把时间轴与空间轴混合的洛伦兹变换都会把一块的内容搬到另一块——这就是电场与磁场互相转化的矩阵图像（自绘）。}
 \label{fig:field-tensor}
 \end{figure}
 
@@ -668,11 +668,11 @@ B'&=\frac{1.25\times0.60\times3.00\times10^{8}\times1.0\times10^{6}}{(3.00\times
   \fill[ink] (0,0) circle (2.4pt);
   \node[below left,font=\small] at (0,0) {$q$};
   \draw[->,warm,thick] (1.95,0)--(2.75,0) node[right,font=\small] {$\vecv$};
-  \node[warm,font=\footnotesize,below] at (2.35,-0.02) {$\beta=0.8$};
-  \node[slate,font=\footnotesize] at (0,-2.12) {灰虚线：静止系（每 $11.25^\circ$）};
-  \node[crimson,font=\footnotesize] at (0,-2.40) {红实线：实验室系（等通量）};
+  \node[warm,font=\small,below] at (2.35,-0.02) {$\beta=0.8$};
+  \node[slate,font=\small] at (0,-2.12) {灰虚线：静止系（每 $11.25^\circ$）};
+  \node[crimson,font=\small] at (0,-2.40) {红实线：实验室系（等通量）};
 \end{tikzpicture}}
-\caption{匀速运动点电荷的场线。圆心为电荷的瞬时位置，橙色箭头标出速度方向（$\beta=0.8$）。灰色虚线是静止系中按角度均匀分布的 32 条场线（示意）；红色实线是实验室系中等通量的场线位置，由积分 $\int\sin\theta\,\dd\theta/(1-\beta^2\sin^2\theta)^{3/2}$ 等分得到。半径只示意场线的伸延，物理量是角度：场线向 $\theta=90^\circ$（垂直于运动）堆积，沿运动方向变稀，对应 \cref{eq:moving-charge-e} 的角因子；$\beta\to1$ 时全部场线压进一张垂直于速度的薄饼。}
+\caption{匀速运动点电荷的场线。圆心为电荷的瞬时位置，橙色箭头标出速度方向（$\beta=0.8$）。灰色虚线是静止系中按角度均匀分布的 32 条场线（示意）；红色实线是实验室系中等通量的场线位置，由积分 $\int\sin\theta\,\dd\theta/(1-\beta^2\sin^2\theta)^{3/2}$ 等分得到。半径只示意场线的伸延，物理量是角度：场线向 $\theta=90^\circ$（垂直于运动）堆积，沿运动方向变稀，对应 \cref{eq:moving-charge-e} 的角因子；$\beta\to1$ 时全部场线压进一张垂直于速度的薄饼（自绘）。}
 \label{fig:moving-charge}
 \end{figure}
 

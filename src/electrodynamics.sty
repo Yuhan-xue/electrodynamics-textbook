@@ -377,7 +377,11 @@
 }
 \urlstyle{same}
 \RequirePackage{cleveref}
-\crefname{chapter}{章}{章}
+\crefname{chapter}{第}{章}
+\Crefname{chapter}{第}{章}
+% 章引用统一渲染为「第 7 章」，与 ch01 手写 `第~\ref{ch:...}~章` 一致（E5）。
+\crefformat{chapter}{第~#2#1#3~章}
+\Crefformat{chapter}{第~#2#1#3~章}
 \crefname{section}{节}{节}
 \crefname{subsection}{小节}{小节}
 \crefname{equation}{式}{式}

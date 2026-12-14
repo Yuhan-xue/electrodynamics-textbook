@@ -8,17 +8,17 @@
 
 | 项目 | 内容 |
 |---|---|
-| PDF | [`pdf/电动力学_v3.6.4.pdf`](pdf/电动力学_v3.6.4.pdf)（175 页，2.20 MB，R3 版式（9.5 pt）· 人味改写 · 节要点 · 教材对照） |
-| EPUB | [`epub/电动力学_v3.6.4-r3.epub`](epub/电动力学_v3.6.4-r3.epub)（流式 EPUB 3 + MathML，47 幅图，2.07 MB；R3 175 页稿；可重排、可检索、公式可复制） |
-| 规模 | 10 章 + 10 个附录（A–J），四编；正文 153 页，附录 21 页，索引 4 页（另有前置 12 页、编首页 4 页） |
+| PDF | [`pdf/电动力学_v3.6.4.pdf`](pdf/电动力学_v3.6.4.pdf)（176 页，2.19 MB，R4 校对轮 · R3 版式（9.5 pt）· 人味改写 · 节要点 · 教材对照 · R4c2 图字/图注） |
+| EPUB | [`epub/电动力学_v3.6.4-r4.epub`](epub/电动力学_v3.6.4-r4.epub)（流式 EPUB 3 + MathML，47 幅图，2.07 MB；R4 176 页稿；可重排、可检索、公式可复制） |
+| 规模 | 10 章 + 10 个附录（A–J），四编；正文 136 页，附录 19 页，索引 4 页（另有前置 12 页、编首页 4 页） |
 | 版本 | 3.6.4（2026 年 12 月，第三版 · 先修表 + 节要点 + 教材对照 + 流式 MathML EPUB + 全章物理审校） |
 | 排版 | 9.5 pt 正文、11.5 pt 行距（1.21）、1.6–1.7 cm 页边距；3.0 宽松版（275 页）存档 |
 | 源文件 | [`src/main.tex`](src/main.tex) |
 | 版式 | [`src/electrodynamics.sty`](src/electrodynamics.sty) |
 | 基线 | v2.16（187 页）存档于 [`archive/v2/`](archive/v2/) |
 | 构建统计 | [`build/report.json`](build/report.json)：页数、字节、SHA-256、例题/图/索引计数 |
-| 校验值 | **本轮构建**（2026-12-09 r3f，175 页）：PDF SHA-256 `9c560b51de8bb172b510012889e6cdb7c12500f77f83ef520c358dadd3ff64b5`；**v3.6.4 发布件**（2026-12-03，209 页，历史）：PDF SHA-256 `dda135de1376047004ffe28775b2aff313d4707a53ab6ebfd64fc71a03e0a59d`；**R3 EPUB**（2026-12-11，175 页稿）SHA-256 `6c9e868b3feabd35dffb42ad2db5afa9125c3c7c7b1d2bc20eaef5a074333b62`（v3.6.4 发行件 EPUB `c4cad185…` 为历史） |
-| 站点 | [`site/`](site/) 内嵌 PDF 为 v3.6.4 历史件（209 页 / 2,290,314 B）；正式交付以 R3 175 页件为准（本站点 194 页为 R2 历史件），站点未同步（`STATUS.md` §3.6） |
+| 校验值 | **本轮构建**（2026-12-15 r4c4，176 页）：源 PDF SHA-256 `c279283bff4751a6626085a551a0ab1f9cdb2aa3f1bf81e23d3f333160542cf7`（2,179,697 B）；屏幕版（sRGB OI）`617b2ffe4aa23d907d624746eaa7bd6034907b27ba6ab4d2cf253fc7159d24cb`（2,697,650 B）；印刷版（CMYK/PDF-X）`90e01bbb9170e403e5e4359d3ae222185dfc6c82e477b44c65303681c4661c17`（2,701,256 B，parity 176/176）；**R4 EPUB** SHA-256 `d43344b2f28759dd001ab656f3dcfa739e2d07fb2bd5d79fc91f9b86c06ddb9b`（2,075,631 B）。R4 cycle-1 读数 `d450aabd…`（PDF）/`ea3c8db5…`（EPUB）为上一轮，留档 |
+| 站点 | [`site/`](site/) 内嵌 PDF 为 v3.6.4 历史件（209 页 / 2,290,314 B）；正式交付以 R4 176 页件为准（本站点 194 页为 R2 历史件），站点未同步（`STATUS.md` §3.6） |
 
 ## 这本书解决什么问题
 
@@ -51,7 +51,7 @@
 
 | 指标 | 第三版实际 |
 |---|---|
-| 全书 | 175 页（前置 12 页、编首页 4 页、十章正文 136 页、附录 A–J 19 页、索引 4 页） |
+| 全书 | 176 页（R4c2 图注补标与图字号增大 +1 页；前置 12 页、编首页 4 页、索引 4 页，其余为十章正文与附录 A–J） |
 | 例题 | 100 道，全部可复算，带讨论或极限检查 |
 | 定理/定义 | 40 条定理 + 27 条定义，编号并可交叉引用 |
 | 图/表 | 48 幅 TikZ 图、42 张表；图注含坐标、单位、参数、结论 |
@@ -83,7 +83,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
 产物：
 
 - `pdf/电动力学_v3.6.4.pdf`
-- `epub/电动力学_v3.6.4-r3.epub`（`python3 scripts/epub/build.py`；R3 175 页稿）
+- `epub/电动力学_v3.6.4-r4.epub`（`python3 scripts/epub/build.py`；R4 176 页稿）
 - `build/report.json`（页数、字节、SHA-256、环境计数）
 - 在线站点（无密码）：http://zsyq.hxlab.tech:7654/view/electrodynamics-v362
 - 网页版（可重排 HTML，非 PDF 外框）：`python3 scripts/build_web.py` 生成 `web/`，含 25 个正文页、全书检索、主题与字号切换
